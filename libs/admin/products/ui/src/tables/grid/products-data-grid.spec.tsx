@@ -68,6 +68,7 @@ describe('ProductsDataGrid responsive actions', () => {
         filterModel={{ items: [] }}
         onFilterChange={onFilterChange}
         onBooleanFilterChange={() => undefined}
+        onStatusFilterChange={() => undefined}
         onPageChange={() => undefined}
         onPageSizeChange={() => undefined}
         onRetry={() => undefined}
@@ -113,7 +114,7 @@ describe('ProductsDataGrid responsive actions', () => {
     expect(onEditProduct).toHaveBeenCalledWith(row);
   }, 10000);
 
-  it('shows separate boolean columns with a check only for true values', () => {
+  it('shows one «Статус» column marking only what needs attention', () => {
     vi.stubGlobal('matchMedia', (query: string) => ({
       matches: false,
       media: query,
@@ -128,6 +129,7 @@ describe('ProductsDataGrid responsive actions', () => {
         filterModel={{ items: [] }}
         onFilterChange={() => undefined}
         onBooleanFilterChange={() => undefined}
+        onStatusFilterChange={() => undefined}
         onPageChange={() => undefined}
         onPageSizeChange={() => undefined}
         onRetry={() => undefined}
@@ -160,18 +162,17 @@ describe('ProductsDataGrid responsive actions', () => {
       />,
     );
 
-    expect(screen.getByRole('columnheader', { name: /Наявність/ })).toBeTruthy();
-    expect(screen.getByRole('columnheader', { name: /Акція/ })).toBeTruthy();
-    expect(screen.getByRole('columnheader', { name: /Новинка/ })).toBeTruthy();
+    expect(screen.getByRole('columnheader', { name: /Статус/ })).toBeTruthy();
+    expect(screen.queryByRole('columnheader', { name: /Наявність/ })).toBeNull();
+    expect(screen.queryByRole('columnheader', { name: /Акція/ })).toBeNull();
+    expect(screen.queryByRole('columnheader', { name: /Новинка/ })).toBeNull();
     expect(screen.queryByRole('columnheader', { name: /На сайті/ })).toBeNull();
     expect(screen.getByRole('columnheader', { name: 'Категорія' })).toBeTruthy();
     const cellText = (field: string) =>
       document.querySelector(`[role="gridcell"][data-field="${field}"]`)?.textContent;
-    expect(cellText('inStock')).toBe('Є');
     expect(screen.getByRole('columnheader', { name: /Залишок/ })).toBeTruthy();
     expect(cellText('stock')).toBe('2');
-    expect(cellText('isNew')).toBe('Новинка');
-    expect(screen.getByRole('img', { name: 'Ні' }).textContent).toBe('—');
+    expect(cellText('status')).toBe('Новинка');
   });
 
   it('replaces «Категорія» with the «Модель» column when a model opener is given', () => {
@@ -190,6 +191,7 @@ describe('ProductsDataGrid responsive actions', () => {
         filterModel={{ items: [] }}
         onFilterChange={() => undefined}
         onBooleanFilterChange={() => undefined}
+        onStatusFilterChange={() => undefined}
         onOpenModel={onOpenModel}
         onPageChange={() => undefined}
         onPageSizeChange={() => undefined}
@@ -229,7 +231,7 @@ describe('ProductsDataGrid responsive actions', () => {
     expect(onOpenModel).toHaveBeenCalledWith(42);
   });
 
-  it('offers independent yes/no filters in boolean column headers', () => {
+  it('offers a multi-select «Статус» filter for any combination', () => {
     vi.stubGlobal('matchMedia', (query: string) => ({
       matches: false,
       media: query,
@@ -237,12 +239,14 @@ describe('ProductsDataGrid responsive actions', () => {
       removeEventListener: vi.fn(),
     }));
     const onBooleanFilterChange = vi.fn();
+    const onStatusFilterChange = vi.fn();
     render(
       <ProductsDataGrid
         booleanFilters={{ inStock: false, isSale: true }}
         filterModel={{ items: [] }}
         loading={false}
         onBooleanFilterChange={onBooleanFilterChange}
+        onStatusFilterChange={onStatusFilterChange}
         onFilterChange={() => undefined}
         onPageChange={() => undefined}
         onPageSizeChange={() => undefined}
@@ -256,12 +260,15 @@ describe('ProductsDataGrid responsive actions', () => {
         sort="id-asc"
       />,
     );
-    expect(screen.getByRole('combobox', { name: 'Фільтр Наявність' }).textContent).toContain('Ні');
-    expect(screen.getByRole('combobox', { name: 'Фільтр Акція' }).textContent).toContain('Так');
-    expect(screen.queryByRole('combobox', { name: 'Фільтр На сайті' })).toBeNull();
-    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Фільтр Новинка' }));
-    fireEvent.click(screen.getByRole('option', { name: 'Ні' }));
-    expect(onBooleanFilterChange).toHaveBeenCalledWith('isNew', false);
+    const statusFilter = screen.getByRole('combobox', { name: 'Фільтр Статус' });
+    expect(statusFilter.textContent).toContain('Немає в наявності + Акція');
+    fireEvent.mouseDown(statusFilter);
+    fireEvent.click(screen.getByRole('option', { name: 'Новинка' }));
+    expect(onStatusFilterChange).toHaveBeenCalledWith({
+      inStock: false,
+      isSale: true,
+      isNew: true,
+    });
   });
 
   it('filters by actual stock in the «Залишок» header', () => {
@@ -278,6 +285,7 @@ describe('ProductsDataGrid responsive actions', () => {
         filterModel={{ items: [] }}
         loading={false}
         onBooleanFilterChange={onBooleanFilterChange}
+        onStatusFilterChange={() => undefined}
         onFilterChange={() => undefined}
         onPageChange={() => undefined}
         onPageSizeChange={() => undefined}
@@ -298,7 +306,7 @@ describe('ProductsDataGrid responsive actions', () => {
     expect(onBooleanFilterChange).toHaveBeenCalledWith('hasStock', true);
   });
 
-  it('keeps only search, category and the stock filter in basic mode', () => {
+  it('keeps the status filter but drops the filter panel in basic mode', () => {
     vi.stubGlobal('matchMedia', (query: string) => ({
       matches: false,
       media: query,
@@ -312,6 +320,7 @@ describe('ProductsDataGrid responsive actions', () => {
         filterModel={{ items: [] }}
         loading={false}
         onBooleanFilterChange={() => undefined}
+        onStatusFilterChange={() => undefined}
         onFilterChange={() => undefined}
         onPageChange={() => undefined}
         onPageSizeChange={() => undefined}
@@ -329,8 +338,6 @@ describe('ProductsDataGrid responsive actions', () => {
     expect(screen.getByRole('combobox', { name: 'Категорія' })).toBeTruthy();
     expect(screen.getByRole('combobox', { name: 'Фільтр Залишок' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Фільтри' })).toBeNull();
-    expect(screen.queryByRole('combobox', { name: 'Фільтр Наявність' })).toBeNull();
-    expect(screen.queryByRole('combobox', { name: 'Фільтр Акція' })).toBeNull();
-    expect(screen.queryByRole('combobox', { name: 'Фільтр Новинка' })).toBeNull();
+    expect(screen.getByRole('combobox', { name: 'Фільтр Статус' })).toBeTruthy();
   });
 });

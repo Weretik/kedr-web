@@ -1,6 +1,6 @@
 import { Box, MenuItem, Select, Typography } from '@mui/material';
 
-export type ProductBooleanField = 'inStock' | 'hasStock' | 'isSale' | 'isNew';
+export type ProductBooleanField = 'hasStock';
 
 const optionLabels: Partial<Record<ProductBooleanField, { yes: string; no: string }>> = {
   hasStock: { yes: 'Є', no: 'Немає' },

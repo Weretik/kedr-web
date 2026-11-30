@@ -40,6 +40,7 @@ describe('ProductsGridToolbar category tree', () => {
         filterModel={{ items: [] }}
         loading={false}
         onBooleanFilterChange={() => undefined}
+        onStatusFilterChange={() => undefined}
         onCategoryChange={onCategoryChange}
         onFilterChange={() => undefined}
         onPageChange={() => undefined}
@@ -108,6 +109,7 @@ describe('ProductsGridToolbar category tree', () => {
         filterModel={{ items: [] }}
         loading={false}
         onBooleanFilterChange={() => undefined}
+        onStatusFilterChange={() => undefined}
         onCategoryChange={onCategoryChange}
         onFilterChange={() => undefined}
         onPageChange={() => undefined}
@@ -144,6 +146,7 @@ describe('ProductsGridToolbar search', () => {
         filterModel={{ items: [] }}
         loading={false}
         onBooleanFilterChange={() => undefined}
+        onStatusFilterChange={() => undefined}
         onFilterChange={onFilterChange}
         onPageChange={() => undefined}
         onPageSizeChange={() => undefined}

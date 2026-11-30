@@ -188,7 +188,7 @@ describe('products navigation context', () => {
     );
   });
 
-  it('combines the stock filter with the missing-photo search and category and resets its page', async () => {
+  it('combines the stock and status filters with the missing-photo search and category and resets its page', async () => {
     render(
       <MemoryRouter
         initialEntries={[
@@ -213,12 +213,11 @@ describe('products navigation context', () => {
         { skip: false },
       ),
     );
-    expect(api.missing).toHaveBeenLastCalledWith(
-      expect.not.objectContaining({ isSale: expect.anything() }),
-      { skip: false },
-    );
+    expect(api.missing).toHaveBeenLastCalledWith(expect.objectContaining({ isSale: true }), {
+      skip: false,
+    });
     expect(screen.getByTestId('location').textContent).toContain('missingHasStock=false');
-    expect(screen.getByTestId('location').textContent).not.toContain('missingIsSale');
+    expect(screen.getByTestId('location').textContent).toContain('missingIsSale=true');
     expect(screen.getByTestId('location').textContent).not.toContain('missingPage=3');
   });
 

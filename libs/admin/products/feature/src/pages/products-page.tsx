@@ -53,7 +53,10 @@ export function ProductsPage({
     [navigate, search],
   );
 
-  const openModel = useCallback((modelId: number) => navigate(`/site-models/${modelId}`), [navigate]);
+  const openModel = useCallback(
+    (modelId: number) => navigate(`/site-models/${modelId}`),
+    [navigate],
+  );
 
   return (
     <Stack component="section" spacing={3}>
@@ -98,6 +101,7 @@ export function ProductsPage({
             loading={activeQuery.isLoading || activeQuery.isFetching}
             onFilterChange={list.changeFilters}
             onBooleanFilterChange={list.changeBooleanFilter}
+            onStatusFilterChange={list.changeStatusFilter}
             onCategoryChange={list.changeCategory}
             onPageChange={list.changePage}
             onPageSizeChange={list.changePageSize}

@@ -6,29 +6,23 @@ import { ProductsModelCell } from '../tables/cells/products-model-cell';
 import { ProductsViewActionCell } from '../tables/cells/products-view-action-cell';
 import { productCategoryPath } from '../tables/grid/product-category-path';
 import { productsDataGridColumns } from '../tables/grid/products-data-grid.columns';
+import { ProductsStatusFilterHeader } from '../tables/status/products-status-filter-header';
 
 import type { ProductBooleanField } from '../tables/cells/products-boolean-filter-header';
+import type { ProductsDataGridProps } from '../tables/grid/products-data-grid.props';
+import type { ProductStatusFlags } from '../tables/status/products-status-filter';
 import type { AdminProductListItem, ProductCategoryOption } from '@admin/products/model';
 import type { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 
-/** Columns whose header holds a yes/no filter, and the query field it sets. */
-const headerFilterFields: Readonly<Record<string, ProductBooleanField>> = {
-  stock: 'hasStock',
-  inStock: 'inStock',
-  isSale: 'isSale',
-  isNew: 'isNew',
-};
-/** The only header filter in basic mode («Без фото»), where the server list has no other flags. */
-const basicHeaderFilterFields: readonly ProductBooleanField[] = ['hasStock'];
-
 export interface ProductsGridColumnsOptions {
   categories: readonly ProductCategoryOption[];
-  booleanFilters: Partial<Record<ProductBooleanField, boolean>>;
+  booleanFilters: Partial<Record<ProductBooleanField, boolean>> & ProductStatusFlags;
   onBooleanFilterChange: (field: ProductBooleanField, value: boolean | undefined) => void;
+  onStatusFilterChange: ProductsDataGridProps['onStatusFilterChange'];
   onViewProduct: (product: AdminProductListItem) => void;
   onEditProduct?: (product: AdminProductListItem) => void;
   onAddProduct?: (product: AdminProductListItem) => void;
-  /** «Без фото»: no price filter and only the stock header filter. */
+  /** «Без фото»: no price filter. */
   basicFilters: boolean;
   /** Set on the site tabs: «Модель» replaces «Категорія». */
   onOpenModel?: (modelId: number) => void;
@@ -39,6 +33,7 @@ export function useProductsGridColumns({
   categories,
   booleanFilters,
   onBooleanFilterChange,
+  onStatusFilterChange,
   onViewProduct,
   onEditProduct,
   onAddProduct,
@@ -82,17 +77,24 @@ export function useProductsGridColumns({
             ),
           };
         if (column.field === 'price' && basicFilters) return { ...column, filterable: false };
-        const field = headerFilterFields[column.field];
-        if (field && (!basicFilters || basicHeaderFilterFields.includes(field))) {
+        if (column.field === 'stock') {
           return {
             ...column,
             renderHeader: () => (
               <ProductsBooleanFilterHeader
-                field={field}
+                field="hasStock"
                 label={column.headerName ?? ''}
-                value={booleanFilters[field]}
+                value={booleanFilters.hasStock}
                 onChange={onBooleanFilterChange}
               />
+            ),
+          };
+        }
+        if (column.field === 'status') {
+          return {
+            ...column,
+            renderHeader: () => (
+              <ProductsStatusFilterHeader value={booleanFilters} onChange={onStatusFilterChange} />
             ),
           };
         }
@@ -121,6 +123,7 @@ export function useProductsGridColumns({
       categoriesById,
       onAddProduct,
       onBooleanFilterChange,
+      onStatusFilterChange,
       onEditProduct,
       onViewProduct,
       phone,
