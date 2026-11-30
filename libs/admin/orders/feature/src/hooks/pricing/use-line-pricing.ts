@@ -30,7 +30,6 @@ export function useLinePricing({ customerId, lines, quote, previewQuote }: Input
             productName: product.nameUk || product.nameRu,
             unitPrice: product.price,
             stock: product.stock,
-            categoryName: product.categoryName || null,
           },
         ]),
       ),

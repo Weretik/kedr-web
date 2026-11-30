@@ -15,7 +15,6 @@ const line = (change: Partial<LinePricing> = {}): LinePricing => ({
   noPrice: false,
   stock: 18,
   issue: null,
-  categoryName: null,
   priceType: null,
   ...change,
 });

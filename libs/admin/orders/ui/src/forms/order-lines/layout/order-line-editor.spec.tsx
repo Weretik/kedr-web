@@ -7,9 +7,9 @@ import { OrderLineEditor } from './order-line-editor';
 import type { CatalogLineInfo, CustomerPrice, OrderInputLine } from '@admin/orders/model';
 
 const catalogLines: CatalogLineInfo[] = [
-  { productId: 'P1', productName: 'Ручка', unitPrice: 10, stock: 40, categoryName: 'Ручки' },
-  { productId: 'P2', productName: 'Петля', unitPrice: 96.5, stock: 18, categoryName: 'Завіси' },
-  { productId: 'P3', productName: 'Циліндр', unitPrice: 500, stock: 64, categoryName: null },
+  { productId: 'P1', productName: 'Ручка', unitPrice: 10, stock: 40 },
+  { productId: 'P2', productName: 'Петля', unitPrice: 96.5, stock: 18 },
+  { productId: 'P3', productName: 'Циліндр', unitPrice: 500, stock: 64 },
 ];
 const price = (
   unitPrice: number | null,
@@ -157,7 +157,7 @@ describe('OrderLineEditor', () => {
     expect(within(rows[2]).getByText('Немає ціни')).toBeTruthy();
   });
 
-  it('shows the code, the category and the price type under the name, and the stock under the quantity', () => {
+  it('shows only the code under the name, plus the price type when a category rule chose it', () => {
     render(
       <Editor
         customerPrices={{
@@ -171,12 +171,8 @@ describe('OrderLineEditor', () => {
       />,
     );
 
-    expect(plain(screen.getByText(/Код P1/).parentElement?.textContent ?? '')).toBe(
-      'Код P1 · Ручки · *ОПТ $ (за замовч.)',
-    );
-    expect(plain(screen.getByText(/Код P2/).parentElement?.textContent ?? '')).toBe(
-      'Код P2 · Завіси · РОЗНИЦА $',
-    );
+    expect(plain(screen.getByText(/Код P1/).textContent)).toBe('Код P1');
+    expect(plain(screen.getByText(/Код P2/).textContent)).toBe('Код P2 · РОЗНИЦА $');
     expect(screen.getByText('є 40')).toBeTruthy();
   });
 

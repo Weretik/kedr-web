@@ -1,45 +1,27 @@
-import { Box, Tooltip, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 
 import type { LinePricing } from '@admin/orders/model';
 
 /**
- * What the line is: the full product name on top, then «Код 10482 · Механізми · *ОПТ $» small and
- * muted; the price type says «за замовч.» when the customer's default type priced it.
+ * The product name and «Код 10482» under it. The price type is not repeated on every line (the
+ * «Клієнт» card lists it); a line names it only when a category rule, not the customer's default
+ * type, priced it.
  */
 export function OrderLineProduct({ line }: { line: LinePricing }) {
-  const type = line.priceType;
+  const ruleType = line.priceType?.ruleCategoryId != null ? line.priceType : null;
   return (
     <Box sx={{ minWidth: 0 }}>
-      <Typography sx={{ fontWeight: 600, overflowWrap: 'anywhere' }} variant="body2">
+      <Typography sx={{ overflowWrap: 'anywhere' }} variant="body2">
         {line.productName}
       </Typography>
       <Typography
         color="text.secondary"
         component="div"
-        sx={{ overflowWrap: 'anywhere' }}
+        sx={{ fontVariantNumeric: 'tabular-nums' }}
         variant="caption"
       >
-        <Box component="span" sx={{ fontVariantNumeric: 'tabular-nums' }}>
-          Код {line.productId}
-        </Box>
-        {line.categoryName && ` · ${line.categoryName}`}
-        {type && (
-          <>
-            {' · '}
-            <Tooltip
-              title={
-                type.ruleCategoryId === null
-                  ? 'Тип цін клієнта за замовчуванням'
-                  : 'Тип цін за правилом клієнта для категорії товару'
-              }
-            >
-              <Box component="span" sx={{ color: 'text.primary', fontWeight: 600 }}>
-                {type.name ?? `Тип ${type.id}`}
-                {type.ruleCategoryId === null && ' (за замовч.)'}
-              </Box>
-            </Tooltip>
-          </>
-        )}
+        Код {line.productId}
+        {ruleType && ` · ${ruleType.name ?? `Тип ${ruleType.id}`}`}
       </Typography>
     </Box>
   );

@@ -2,11 +2,11 @@ import { Box, TableCell, TableHead, TableRow } from '@mui/material';
 
 /** Fixed widths of the number columns; the product takes the rest (variant A). */
 const columns = [
-  { label: 'Кількість', width: 150 },
-  { label: 'Ціна, шт.', width: 120, align: 'right' },
-  { label: '± за шт.', width: 124, align: 'right' },
-  { label: 'Сума', width: 116, align: 'right' },
-  { label: 'Дія', width: 48, hidden: true },
+  { label: 'Кількість', width: 124 },
+  { label: 'Ціна, шт.', width: 96, align: 'right' },
+  { label: '± за шт.', width: 92, align: 'right' },
+  { label: 'Сума', width: 104, align: 'right' },
+  { label: 'Дія', width: 44, hidden: true },
 ] as const;
 
 /** How many columns a group header row spans. */

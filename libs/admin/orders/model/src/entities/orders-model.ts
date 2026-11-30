@@ -61,8 +61,6 @@ export interface CatalogLineInfo {
   unitPrice: number | null;
   /** Stock in the catalog; null when unknown. */
   stock: number | null;
-  /** The product's category name in the Admin; null when unknown. */
-  categoryName: string | null;
 }
 export interface OrderQuote {
   counterpartyId: string;
