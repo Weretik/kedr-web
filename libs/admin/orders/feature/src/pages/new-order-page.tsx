@@ -1,125 +1,107 @@
-import { OrderLineEditor } from '@admin/orders/ui';
-import { useGetAllAdminProductsQuery } from '@admin/products/data-access';
+import { CheckoutSummary, OrderLineEditor } from '@admin/orders/ui';
 import { AdminPageHeader, PageIssues, SectionCard } from '@admin/shared/ui';
-import { Alert, Button, CircularProgress, Stack } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { Alert, Box, Button, Stack } from '@mui/material';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 
 import { CurrentOrderSetAlert } from '../components/current-order-set-alert';
 import { SaveDraftDialog } from '../dialogs/save-draft-dialog';
 import { SubmitOrderDialog } from '../dialogs/submit-order-dialog';
-import { useCustomerPrices } from '../hooks/editor/use-customer-prices';
-import { useOrderQuote } from '../hooks/editor/use-order-quote';
-import { useSaveDraft } from '../hooks/editor/use-save-draft';
-import { useSubmitOrder } from '../hooks/editor/use-submit-order';
-import { getCurrentOrderCustomer, setCurrentOrderCustomer } from '../state/current-order-customer';
-import { setCurrentOrderLines, useCurrentOrderSet } from '../state/current-order-set';
+import { useCheckout } from '../hooks/editor/use-checkout';
+import { getCurrentOrderCustomer } from '../state/current-order-customer';
+import { setCurrentOrderLines } from '../state/current-order-set';
 
 import type { CustomerPickerComponent } from '../orders.routes';
 
+/** Checkout (concept B): client and products on the left, a sticky «Підсумок» on the right from lg. */
 export function NewOrderPage({ CustomerPicker }: { CustomerPicker: CustomerPickerComponent }) {
   const [params] = useSearchParams();
-  const current = useCurrentOrderSet();
-  const [customerId, setCustomerId] = useState(
-    () => params.get('customerId') ?? getCurrentOrderCustomer(),
-  );
-  useEffect(() => {
-    setCurrentOrderCustomer(customerId);
-  }, [customerId]);
-  const [draftOpen, setDraftOpen] = useState(false);
-  const quoted = useOrderQuote(customerId, current.lines);
-  const customerPrices = useCustomerPrices(customerId, current.lines);
-  const catalog = useGetAllAdminProductsQuery();
-  const order = useSubmitOrder(customerId, current.lines, quoted.key, quoted.quote, quoted.loading);
-  const draft = useSaveDraft(customerId, current.lines, order.ready);
-  const hasQuoteInput = Boolean(customerId) && current.lines.length > 0;
+  const checkout = useCheckout(params.get('customerId') ?? getCurrentOrderCustomer());
+  const { order, draft, summary } = checkout;
   return (
     <Stack component="section" spacing={3}>
-      <AdminPageHeader title="Оформлення замовлення" />
+      <AdminPageHeader
+        actions={
+          <Button component={RouterLink} to="/orders/pick-products" variant="outlined">
+            Додати з каталогу
+          </Button>
+        }
+        title="Оформлення замовлення"
+      />
       <PageIssues
-        messages={[
-          order.error,
-          draft.error,
-          hasQuoteInput && !quoted.loading && quoted.error && quoted.errorMessage,
-        ]}
-        revealKey={order.error || draft.error}
+        messages={checkout.issues}
+        revealKey={checkout.revealKey}
         title="Замовлення не можна оформити"
       />
-      <CurrentOrderSetAlert warning={current.warning} />
-      <SectionCard title="Клієнт">
-        <CustomerPicker
-          label="Клієнт для замовлення"
-          value={customerId}
-          onChange={(id) => setCustomerId(id)}
-        />
-        {params.get('fromDraft') && (
-          <Alert severity="info">
-            Товари додані з чернетки. Джерельна чернетка залишається доступною.
-          </Alert>
-        )}
-      </SectionCard>
-      <OrderLineEditor
-        lines={current.lines}
-        quote={order.quote}
-        previewQuote={quoted.previewQuote}
-        customerPrices={customerPrices}
-        hasCustomer={Boolean(customerId)}
-        catalogLines={(catalog.data ?? []).map((product) => ({
-          productId: String(product.id),
-          productName: product.nameUk || product.nameRu,
-          unitPrice: product.price,
-        }))}
-        onChange={setCurrentOrderLines}
-      />
-      {catalog.isError && (
-        <Alert severity="warning">
-          Не вдалося завантажити назви й базові ціни товарів. Повторіть завантаження.
-        </Alert>
-      )}
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-        <Button component={RouterLink} to="/orders/pick-products" variant="outlined">
-          Додати з каталогу
-        </Button>
-        <Button
-          disabled={!order.ready || draft.saving}
-          onClick={() => setDraftOpen(true)}
-          variant="outlined"
-        >
-          Зберегти як чернетку
-        </Button>
-        <Button
-          disabled={!order.ready || order.submitting}
-          onClick={() => order.setConfirm(true)}
-          variant="contained"
-        >
-          Оформити замовлення
-        </Button>
-      </Stack>
-      {hasQuoteInput && quoted.loading && (
-        <Alert icon={<CircularProgress size={18} />} severity="info">
-          Розраховуємо актуальну суму…
-        </Alert>
-      )}
+      <CurrentOrderSetAlert warning={checkout.current.warning} />
+      <Box
+        sx={{
+          alignItems: 'start',
+          display: 'grid',
+          gap: 3,
+          gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'minmax(0, 1fr) 340px' },
+        }}
+      >
+        <Stack spacing={3} sx={{ minWidth: 0 }}>
+          <SectionCard title="Клієнт">
+            <CustomerPicker
+              label="Клієнт для замовлення"
+              onChange={checkout.setCustomerId}
+              value={checkout.customerId}
+            />
+            {params.get('fromDraft') && (
+              <Alert severity="info">
+                Товари додані з чернетки. Джерельна чернетка залишається доступною.
+              </Alert>
+            )}
+          </SectionCard>
+          <OrderLineEditor
+            disabled={order.submitting}
+            hasCustomer={checkout.hasCustomer}
+            lines={checkout.current.lines}
+            onChange={setCurrentOrderLines}
+            pricing={checkout.pricing}
+          />
+          {checkout.catalogFailed && (
+            <Alert severity="warning">
+              Не вдалося завантажити назви, залишки й базові ціни товарів. Повторіть завантаження.
+            </Alert>
+          )}
+        </Stack>
+        <Box sx={{ position: { lg: 'sticky' }, top: { lg: 80 } }}>
+          <CheckoutSummary
+            blocker={summary.blocker?.reason ?? null}
+            calculating={summary.blocker?.calculating ?? false}
+            comment={order.comment}
+            commentMaxLength={summary.commentMaxLength}
+            onCommentChange={order.setComment}
+            onSaveDraft={() => checkout.setDraftOpen(true)}
+            onSubmit={() => order.setConfirm(true)}
+            preliminary={summary.preliminary}
+            savingDraft={draft.saving}
+            split={summary.split}
+            submitting={order.submitting}
+            totals={summary.totals}
+          />
+        </Box>
+      </Box>
       <SaveDraftDialog
-        open={draftOpen}
-        title={draft.title}
         note={draft.note}
+        onClose={() => checkout.setDraftOpen(false)}
+        onNoteChange={draft.setNote}
+        onSave={() => void draft.save()}
+        onTitleChange={draft.setTitle}
+        open={checkout.draftOpen}
         ready={order.ready}
         saving={draft.saving}
-        onTitleChange={draft.setTitle}
-        onNoteChange={draft.setNote}
-        onClose={() => setDraftOpen(false)}
-        onSave={() => void draft.save()}
+        title={draft.title}
       />
       <SubmitOrderDialog
-        open={order.confirm}
-        comment={order.comment}
-        quote={order.quote}
-        ready={order.ready}
-        submitting={order.submitting}
-        onCommentChange={order.setComment}
         onClose={() => order.setConfirm(false)}
         onSubmit={() => void order.submit()}
+        open={order.confirm}
+        ready={order.ready}
+        submitting={order.submitting}
+        totals={summary.preliminary ? [] : summary.totals}
       />
     </Stack>
   );

@@ -1,3 +1,4 @@
+import { formatMoney } from '@admin/shared/money';
 import { Stack } from '@mui/material';
 
 import { OrderListActionsCell } from './order-list-actions-cell';
@@ -11,7 +12,6 @@ import type { DraftSummary, OrderSummary } from '@admin/orders/model';
 import type { GridColDef } from '@mui/x-data-grid';
 
 const dateFormat = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'medium', timeStyle: 'short' });
-const moneyFormat = new Intl.NumberFormat('uk-UA', { style: 'currency', currency: 'UAH' });
 
 /** Columns of the orders or drafts list, with the row actions last. */
 export function orderListColumns(
@@ -45,7 +45,7 @@ export function orderListColumns(
           headerName: 'Сума',
           minWidth: 130,
           flex: 0.7,
-          valueFormatter: (value: number) => moneyFormat.format(value),
+          valueFormatter: (value: number, row: OrderSummary) => formatMoney(value, row.currency),
         },
         {
           field: 'adjustmentAmount',
@@ -53,7 +53,12 @@ export function orderListColumns(
           minWidth: 140,
           flex: 0.7,
           sortable: false,
-          renderCell: ({ value }) => <PriceAdjustmentText value={Number(value ?? 0)} />,
+          renderCell: ({ value, row }) => (
+            <PriceAdjustmentText
+              currency={(row as OrderSummary).currency}
+              value={Number(value ?? 0)}
+            />
+          ),
         },
         ...siteOrderColumn(actions.onOpenSiteOrder),
         {

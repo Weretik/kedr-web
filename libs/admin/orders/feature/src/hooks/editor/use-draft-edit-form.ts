@@ -6,13 +6,14 @@ import { withNotice } from '@admin/shared/routing';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
-import { useCustomerPrices } from './use-customer-prices';
-import { useOrderQuote } from './use-order-quote';
+import { checkoutTotals } from '../../model/checkout-totals';
 import {
   clearDraftEditSession,
   readDraftEditSession,
   writeDraftEditSession,
 } from '../../state/draft-edit-session';
+import { useLinePricing } from '../pricing/use-line-pricing';
+import { useOrderQuote } from '../pricing/use-order-quote';
 
 import type { DraftEditSession } from '../../state/draft-edit-session';
 import type { OrderInputLine } from '@admin/orders/model';
@@ -48,7 +49,12 @@ export function useDraftEditForm(id: number, valid: boolean) {
   const [lines, setLines] = useState<OrderInputLine[]>([]);
   const [error, setError] = useState('');
   const quote = useOrderQuote(customerId, lines);
-  const customerPrices = useCustomerPrices(customerId, lines);
+  const { pricing } = useLinePricing({
+    customerId,
+    lines,
+    quote: quote.quote,
+    previewQuote: quote.previewQuote,
+  });
   const apply = (values: DraftEditValues) => {
     setTitle(values.title);
     setNote(values.note);
@@ -113,7 +119,8 @@ export function useDraftEditForm(id: number, valid: boolean) {
     setLines,
     error,
     quote,
-    customerPrices,
+    pricing,
+    totals: checkoutTotals(quote.quote, pricing),
     reload,
     save,
     saving: updating.isLoading,

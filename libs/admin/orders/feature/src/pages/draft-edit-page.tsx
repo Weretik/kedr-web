@@ -1,4 +1,4 @@
-import { OrderLineEditor } from '@admin/orders/ui';
+import { CurrencyTotals, OrderLineEditor } from '@admin/orders/ui';
 import { PageIssues, PageLoader, SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Stack, TextField } from '@mui/material';
 import { Link as RouterLink, useParams } from 'react-router-dom';
@@ -23,7 +23,8 @@ export function DraftEditPage({ CustomerPicker }: { CustomerPicker: CustomerPick
     setLines,
     error,
     quote,
-    customerPrices,
+    pricing,
+    totals,
     reload,
     save,
     saving,
@@ -84,12 +85,16 @@ export function DraftEditPage({ CustomerPicker }: { CustomerPicker: CustomerPick
             <CustomerPicker label="Клієнт" value={customerId} onChange={setCustomerId} />
           </SectionCard>
           <OrderLineEditor
+            hasCustomer={Boolean(customerId)}
             lines={lines}
-            quote={quote.quote}
-            previewQuote={quote.previewQuote}
-            customerPrices={customerPrices}
             onChange={setLines}
+            pricing={pricing}
           />
+          {totals.totals.length > 0 && (
+            <SectionCard title="Підсумок">
+              <CurrencyTotals preliminary={totals.preliminary} totals={totals.totals} />
+            </SectionCard>
+          )}
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
             <Button component={RouterLink} to={pickerPath} variant="outlined">
               Додати з каталогу

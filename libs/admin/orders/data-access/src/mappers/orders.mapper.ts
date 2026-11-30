@@ -1,5 +1,5 @@
 import {
-  createdOrderSchema,
+  checkoutResultSchema,
   customerPricesSchema,
   draftPageSchema,
   draftRecordSchema,
@@ -10,6 +10,8 @@ import {
 } from '../validators/orders.schemas';
 
 import type {
+  CheckoutResult,
+  CustomerPrice,
   DraftRecord,
   DraftSummary,
   OrderInputLine,
@@ -57,11 +59,14 @@ export function mapDraftRecord(value: unknown): DraftRecord {
     pricingErrorCode: parsed.pricingErrorCode ?? null,
   };
 }
-export const mapCreatedOrder = (value: unknown) => createdOrderSchema.parse(value);
-/** Customer unit prices by product ID; null when the product has no price for that customer. */
-export function mapCustomerPrices(value: unknown): Record<string, number | null> {
+export const mapCheckoutResult = (value: unknown): CheckoutResult =>
+  checkoutResultSchema.parse(value);
+/** Customer unit prices and their currency by product ID; nulls when the customer has no price. */
+export function mapCustomerPrices(value: unknown): Record<string, CustomerPrice> {
   return Object.fromEntries(
-    customerPricesSchema.parse(value).prices.map((price) => [price.productId, price.unitPrice]),
+    customerPricesSchema
+      .parse(value)
+      .prices.map(({ productId, unitPrice, currency }) => [productId, { unitPrice, currency }]),
   );
 }
 /** Request lines with the adjustment always present, as the server contract expects. */

@@ -1,7 +1,7 @@
 import { apiCall, apiClient, baseApi } from '@admin/shared/api-client';
 
 import {
-  mapCreatedOrder,
+  mapCheckoutResult,
   mapCustomerPrices,
   mapDraftPage,
   mapDraftRecord,
@@ -12,7 +12,8 @@ import {
 } from '../mappers/orders.mapper';
 
 import type {
-  CreatedOrder,
+  CheckoutResult,
+  CustomerPrice,
   DraftInput,
   DraftRecord,
   DraftSummary,
@@ -89,7 +90,7 @@ export const ordersApi = baseApi.injectEndpoints({
         ),
     }),
     getWorkspaceCustomerPrices: build.query<
-      Record<string, number | null>,
+      Record<string, CustomerPrice>,
       { counterpartyId: string; productIds: string[] }
     >({
       queryFn: (body, { signal }) =>
@@ -101,7 +102,7 @@ export const ordersApi = baseApi.injectEndpoints({
           mapCustomerPrices,
         ),
     }),
-    createWorkspaceOrder: build.mutation<CreatedOrder, CreateOrderArgs>({
+    createWorkspaceOrder: build.mutation<CheckoutResult, CreateOrderArgs>({
       queryFn: ({ idempotencyKey, lines, ...body }, { signal }) =>
         apiCall(
           apiClient.POST('/api/admin/order-workspace/orders', {
@@ -113,7 +114,7 @@ export const ordersApi = baseApi.injectEndpoints({
             headers: { 'Idempotency-Key': idempotencyKey },
             signal,
           }),
-          mapCreatedOrder,
+          mapCheckoutResult,
         ),
       invalidatesTags: ['AdminOrders'],
     }),

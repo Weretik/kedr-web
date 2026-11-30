@@ -121,7 +121,7 @@ export function DraftDetailPage() {
           date={draft.updatedAtUtc}
           note={draft.note}
           lines={draft.lines}
-          totalAmount={draft.totalAmount}
+          totals={draft.totals}
           pricingUnavailable={draft.pricingStatus === 'Unavailable'}
         />
       ) : null}

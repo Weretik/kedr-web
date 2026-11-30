@@ -1,10 +1,16 @@
 import { maxPriceAdjustment, parsePriceAdjustment, priceAdjustmentTone } from '@admin/orders/model';
-import { TextField } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { currencySymbol } from '@admin/shared/money';
+import { InputAdornment, TextField } from '@mui/material';
+import { useState } from 'react';
+
+import type { Currency } from '@admin/shared/money';
 
 interface Props {
   productId: string;
   value: number;
+  /** The line's currency: the amount is typed in it. Null while the line has no price. */
+  currency: Currency | null;
+  disabled?: boolean;
   /** A problem with the resulting price, shown under the field like a typing error. */
   issue?: string | null;
   onChange: (value: number) => void;
@@ -14,25 +20,34 @@ const toText = (value: number) =>
   value ? `${value > 0 ? '+' : ''}${value}`.replace('.', ',') : '';
 
 /**
- * "Знижка/Націнка" per unit in UAH: a minus sign makes a discount (red), a plus or a bare number a
- * markup (green). Keeps what the manager types until it is a valid amount.
+ * "Знижка/Націнка" per unit in the line's currency («₴/шт.» or «$/шт.» in the field): a minus sign
+ * makes a discount (red), a plus or a bare number a markup (green). Keeps what the manager types
+ * until it is a valid amount.
  */
-export function PriceAdjustmentField({ productId, value, issue, onChange }: Props) {
+export function PriceAdjustmentField({
+  productId,
+  value,
+  currency,
+  disabled,
+  issue,
+  onChange,
+}: Props) {
   const [text, setText] = useState(() => toText(value));
   const [error, setError] = useState('');
-  useEffect(() => {
+  const [shownValue, setShownValue] = useState(value);
+  if (shownValue !== value) {
     // Follow outside changes (another tab, a reload) without fighting the manager's typing.
-    setText((current) => {
-      const parsed = parsePriceAdjustment(current);
-      return 'value' in parsed && parsed.value === value ? current : toText(value);
-    });
-  }, [value]);
+    setShownValue(value);
+    const parsed = parsePriceAdjustment(text);
+    if (!('value' in parsed && parsed.value === value)) setText(toText(value));
+  }
   const tone = priceAdjustmentTone(value);
   const message = error || issue || '';
   const toneColor =
     tone === 'discount' ? 'error.main' : tone === 'markup' ? 'success.main' : undefined;
   return (
     <TextField
+      disabled={disabled}
       error={Boolean(message)}
       helperText={message || undefined}
       onBlur={() => {
@@ -41,7 +56,7 @@ export function PriceAdjustmentField({ productId, value, issue, onChange }: Prop
       onChange={(event) => {
         const next = event.target.value;
         setText(next);
-        const parsed = parsePriceAdjustment(next);
+        const parsed = parsePriceAdjustment(next, currency);
         if ('error' in parsed) {
           setError(parsed.error);
           return;
@@ -52,6 +67,13 @@ export function PriceAdjustmentField({ productId, value, issue, onChange }: Prop
       placeholder="0"
       size="small"
       slotProps={{
+        input: {
+          endAdornment: (
+            <InputAdornment position="end">
+              {currency ? `${currencySymbol(currency)}/шт.` : '/шт.'}
+            </InputAdornment>
+          ),
+        },
         htmlInput: {
           'aria-label': `Знижка або націнка за штуку, товар ${productId}`,
           inputMode: 'decimal',
@@ -60,7 +82,7 @@ export function PriceAdjustmentField({ productId, value, issue, onChange }: Prop
         },
       }}
       sx={{
-        width: 116,
+        width: 148,
         // The border follows the sign too, so a discount never looks "fine" in green on focus.
         '& .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline, & .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline':
           toneColor ? { borderColor: message ? 'error.main' : toneColor } : {},
