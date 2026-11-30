@@ -11,9 +11,7 @@ vi.mock('./use-customer-prices', () => ({ useCustomerPrices: vi.fn() }));
 describe('useLinePricing', () => {
   beforeEach(() => {
     vi.mocked(useGetAllAdminProductsQuery).mockReturnValue({
-      data: [
-        { id: 7, nameUk: 'Петля', nameRu: 'Петля', price: 96.5, stock: 18, categoryName: 'Завіси' },
-      ],
+      data: [{ id: 7, nameUk: 'Петля', nameRu: 'Петля', price: 96.5, stock: 18 }],
       isError: false,
     } as unknown as ReturnType<typeof useGetAllAdminProductsQuery>);
   });
@@ -36,7 +34,6 @@ describe('useLinePricing', () => {
 
     expect(result.current.pricing[0]).toMatchObject({
       productName: 'Петля',
-      categoryName: 'Завіси',
       priceType: { id: 4, name: '*ОПТ $', ruleCategoryId: null },
       stock: 18,
       unitPrice: 12.5,

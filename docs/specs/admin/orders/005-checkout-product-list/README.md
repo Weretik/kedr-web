@@ -13,8 +13,8 @@ On the checkout the product name was squeezed into a narrow column (four or five
 
 ## Product rules
 
-- **R-001.** From `md` (900 px) the lines are a table with fixed columns «Кількість», «Ціна, шт.» («Ціна (роздріб)» without a customer), «± за шт.», «Сума» and a delete button; «Товар» takes the rest. The product cell shows the full name, then «Код <ID 1С> · <категорія> · <тип цін>»; the customer's default type is marked «(за замовч.)». The stock sits under the quantity («є 14»); a shortage keeps «Є 18 шт., у замовленні 24» in red.
-- **R-002.** Below `md` every line is a card: the name across the card with the same second line, a delete button, and labelled cells «Кількість», «± за шт.», «Ціна, шт.», «Сума» that wrap into two columns on a phone.
+- **R-001.** From `md` (900 px) the lines are a table with narrow fixed columns «Кількість» (124 px), «Ціна, шт.» (96, «Ціна (роздріб)» without a customer), «± за шт.» (92), «Сума» (104) and a delete button (44); «Товар» takes the rest, with no horizontal scroll. The product cell shows the name and only «Код <ID>» under it; the price type is added («Код 6 · РОЗНИЦА $») only when a category rule, not the customer's default type, priced the line, because the «Клієнт» card already lists the types. The stock sits under the quantity («є 14»); a shortage keeps «Є 18 шт., у замовленні 24» in red. (Changed 30.11 after the owner's review: the category and «(за замовч.)» were removed from the line.)
+- **R-002.** Below `md` every line is a card: the name across the card with the same code line, a delete button, and labelled cells «Кількість», «± за шт.», «Ціна, шт.», «Сума» that wrap into two columns on a phone.
 - **R-003.** A currency group header names the price types of its lines («*ОПТ $» or «*ОПТ $ — 2, РОЗНИЦА $ — 1»); «Без ціни» says «немає ціни в <тип>».
 - **R-004.** With a discount or markup the customer price is struck through and the new price follows in red or green; the adjustment field shows only «₴» or «$».
 - **R-005.** With a customer chosen (checkout and draft editing) the «Клієнт» card shows «Типи цін клієнта»: the default type and each category rule with its currency; the rules this order uses come first with «N позицій у замовленні»; with more than four rules the unused ones fold under «Ще N правил клієнта»; a type without a currency says «валюту не задано»; loading shows a skeleton and a failed read offers «Повторити». Read only, with «Картка клієнта ↗».
@@ -23,13 +23,13 @@ On the checkout the product name was squeezed into a narrow column (four or five
 
 ## Acceptance scenarios
 
-| ID         | Scenario                                                                                                                                          | Test level |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| **SC-001** | Given lines priced by a default type and a rule, the product cells read «Код P1 · Ручки · *ОПТ $ (за замовч.)» and «Код P2 · Завіси · РОЗНИЦА $». | Component  |
-| **SC-002** | Given a product without a price in its type, the «Без ціни» header says «немає ціни в *ОПТ $»; a hryvnia group names «ОПТ ГРН».                   | Component  |
-| **SC-003** | Given a screen narrower than 900 px, the lines are cards, not a table.                                                                            | Component  |
-| **SC-004** | Given a chosen customer, the «Клієнт» card lists the default type and the rules with currencies and line counts; five rules fold four.            | Component  |
-| **SC-005** | Given the checkout, «Додати з каталогу» is contained, and the price types block appears only with a customer.                                     | Component  |
+| ID         | Scenario                                                                                                                               | Test level |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **SC-001** | Given lines priced by a default type and a rule, the product cells read «Код P1» and «Код P2 · РОЗНИЦА $».                             | Component  |
+| **SC-002** | Given a product without a price in its type, the «Без ціни» header says «немає ціни в *ОПТ $»; a hryvnia group names «ОПТ ГРН».        | Component  |
+| **SC-003** | Given a screen narrower than 900 px, the lines are cards, not a table.                                                                 | Component  |
+| **SC-004** | Given a chosen customer, the «Клієнт» card lists the default type and the rules with currencies and line counts; five rules fold four. | Component  |
+| **SC-005** | Given the checkout, «Додати з каталогу» is contained, and the price types block appears only with a customer.                          | Component  |
 
 ## Design and file map
 

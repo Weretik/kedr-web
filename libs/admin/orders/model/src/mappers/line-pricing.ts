@@ -45,8 +45,6 @@ export interface LinePricing extends CurrencyLine {
   stock: number | null;
   /** Why the line cannot be ordered as entered, for example a discount above the price. */
   issue: string | null;
-  /** Category name from the catalog; null when unknown. */
-  categoryName: string | null;
   /** The customer's price type for the product; null for retail prices or while unknown. */
   priceType: LinePriceType | null;
 }
@@ -84,7 +82,6 @@ export function priceLine(line: OrderInputLine, sources: LinePriceSources): Line
     retail: current ? false : retail,
     noPrice: !known && !retail && customerPrice !== undefined && customerPrice.unitPrice === null,
     stock: product?.stock ?? null,
-    categoryName: product?.categoryName ?? null,
     priceType:
       retail && !current ? null : toPriceType(known?.priceTypeId != null ? known : customerPrice),
   };

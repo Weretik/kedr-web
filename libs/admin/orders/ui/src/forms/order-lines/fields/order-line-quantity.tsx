@@ -25,7 +25,7 @@ export function OrderLineQuantity({ productId, quantity, stock, disabled, onQuan
           disabled={disabled || quantity <= 1}
           onClick={() => onQuantity(quantity - 1)}
           size="small"
-          sx={{ p: 0.5 }}
+          sx={{ p: 0.25 }}
         >
           <RemoveIcon fontSize="small" />
         </IconButton>
@@ -37,7 +37,7 @@ export function OrderLineQuantity({ productId, quantity, stock, disabled, onQuan
           onChange={(event) => onQuantity(Number(event.target.value))}
           size="small"
           sx={{
-            width: 64,
+            width: 52,
             // No browser spinners: the −/+ buttons and the keyboard arrows do the same.
             '& input': { MozAppearance: 'textfield', px: 0.5 },
             '& input::-webkit-outer-spin-button, & input::-webkit-inner-spin-button': {
@@ -53,7 +53,7 @@ export function OrderLineQuantity({ productId, quantity, stock, disabled, onQuan
           disabled={disabled || quantity >= 1_000_000}
           onClick={() => onQuantity(quantity + 1)}
           size="small"
-          sx={{ p: 0.5 }}
+          sx={{ p: 0.25 }}
         >
           <AddIcon fontSize="small" />
         </IconButton>
@@ -64,7 +64,7 @@ export function OrderLineQuantity({ productId, quantity, stock, disabled, onQuan
         </Typography>
       ) : (
         stock !== null && (
-          <Typography color="text.secondary" sx={{ pl: 3.5 }} variant="caption">
+          <Typography color="text.secondary" sx={{ pl: 3 }} variant="caption">
             є {stock}
           </Typography>
         )

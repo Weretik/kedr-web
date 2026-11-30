@@ -4,10 +4,7 @@ import type { LinePriceSources } from './line-pricing';
 import type { CustomerPrice, OrderQuote } from '../entities/orders-model';
 
 const catalog = new Map([
-  [
-    'P1',
-    { productId: 'P1', productName: 'Ручка', unitPrice: 485, stock: 40, categoryName: 'Ручки' },
-  ],
+  ['P1', { productId: 'P1', productName: 'Ручка', unitPrice: 485, stock: 40 }],
 ]);
 const noType = { priceTypeId: null, priceTypeName: null, priceTypeRuleCategoryId: null };
 const price = (unitPrice: number | null, currency: 'UAH' | 'USD' | null): CustomerPrice => ({
@@ -43,9 +40,8 @@ const quote: OrderQuote = {
 };
 
 describe('priceLine', () => {
-  it('names the category and the price type that priced the line, and the rule that chose it', () => {
+  it('names the price type that priced the line and the rule that chose it', () => {
     expect(priceLine({ productId: 'P1', quantity: 2 }, sources({ quote }))).toMatchObject({
-      categoryName: 'Ручки',
       priceType: { id: 4, name: '*ОПТ $', ruleCategoryId: 10 },
     });
   });

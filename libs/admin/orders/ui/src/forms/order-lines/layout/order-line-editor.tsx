@@ -79,7 +79,14 @@ export function OrderLineEditor({
         </Stack>
       ) : (
         <TableContainer>
-          <Table size="small" sx={{ minWidth: 600, tableLayout: 'fixed' }}>
+          <Table
+            size="small"
+            sx={{
+              tableLayout: 'fixed',
+              // Narrow padding in the number columns leaves the width to the product name.
+              '& td:not(:first-of-type), & th:not(:first-of-type)': { px: 1 },
+            }}
+          >
             <OrderLinesTableHead retail={!hasCustomer} />
             <TableBody>
               {groups.map((group) => (

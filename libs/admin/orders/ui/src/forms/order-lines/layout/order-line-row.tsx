@@ -60,6 +60,7 @@ export function OrderLineRow({
           onChange={onAdjustment}
           productId={line.productId}
           value={line.priceAdjustment}
+          width={76}
         />
       </TableCell>
       <TableCell
