@@ -15,6 +15,7 @@ This catalog describes the current implementation, not plans from SDDs. Each car
 | [Dashboard](admin/dashboard.md)                   | `/dashboard`                                         | What needs attention, today, latest orders                                                                                         |
 | [Products](admin/products.md)                     | `/catalog`, `/catalog/:productSlug`                  | List, details, and adding products to an order set                                                                                 |
 | [Роздрібні ціни з файлу](admin/retail-prices.md)  | `/catalog` header button                             | Site retail prices from the owner's Excel file; keeps them from the 1C sync; returns them to 1C                                    |
+| [Типи цін](admin/price-types.md)                  | `/price-types`                                       | 1C price types with the currency staff set (UAH/USD); right panel; Manager and Admin edit                                          |
 | [Categories](admin/categories.md)                 | `/categories`, `/categories/:categoryId`             | Tree table with «На сайті» switch; category page with SEO, Google preview, «Що бракує»; edited on the page                         |
 | [Ознаки та фільтри](admin/catalog-attributes.md)  | `/site-attributes`                                   | Properties, values with swatches, category filters; 1C codes on «Перевірка»                                                        |
 | [Моделі та перевірка](admin/site-models.md)       | `/site-models`, `/site-review`                       | All site models with category, switchers and SEO gaps; model page; shared panels; review of proposals and products without a model |
@@ -33,7 +34,7 @@ This catalog describes the current implementation, not plans from SDDs. Each car
 | [Site gallery](admin/gallery.md)                  | `/gallery`                                           | Photos from the media library and YouTube videos by link; order, UK/RU titles; all staff                                           |
 | [Оновити сайт зараз](admin/site-refresh.md)       | top bar, all routes                                  | Drops the site content and catalogue cache now; all staff                                                                          |
 | [Customers](admin/clients.md)                     | `/customers`, `/customers/:counterpartyId`           | List, details, and order tables                                                                                                    |
-| [Orders and drafts](admin/orders.md)              | `/orders`, `/orders/new`, details and drafts         | Lists, checkout, and draft editing                                                                                                 |
+| [Orders and drafts](admin/orders.md)              | `/orders`, `/orders/new`, details and drafts         | Lists, checkout split by currency (two 1C orders in one request), drafts grouped by currency                                       |
 | [Замовлення з сайту](admin/site-orders.md)        | `/site-orders`, `/site-orders/:orderId`              | Orders buyers sent from the site, Telegram delivery state, resend of a failed one; all staff                                       |
 
 ## Mobile React Native

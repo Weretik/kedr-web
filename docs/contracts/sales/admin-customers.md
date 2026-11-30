@@ -19,7 +19,7 @@ The updated provider OpenAPI accepts `page >= 1`, `pageSize` from 1 to 100, opti
 ## Response projection and UI
 
 - List: `pagedInfo` provides server pagination and the total number of matching customers; rows contain `counterpartyId`, `name`, and nullable `phone`.
-- Details: the same identity and contact fields, plus `email`, `defaultPriceTypeId`, nullable `defaultPriceTypeName`, and `categoryPriceTypes[{categoryId,categoryName,priceTypeId,priceTypeName}]`; both names in the array item are also nullable. The UI shows the price type name instead of the ID, and the category by name and ID. For `null`, it uses the UI text “Назва недоступна”.
+- Details: the same identity and contact fields, plus `email`, `defaultPriceTypeId`, nullable `defaultPriceTypeName`, and `categoryPriceTypes[{categoryId,categoryName,priceTypeId,priceTypeName}]`; both names in the array item are also nullable. The UI shows the price type name instead of the ID, and the category by name and ID. For `null`, it uses the UI text “Назва недоступна”. Each price type also carries its currency (`defaultPriceTypeCurrency`, `categoryPriceTypes[].priceTypeCurrency`, `'UAH' | 'USD'`, `null` like the name); the card shows it as a pill next to the name.
 - These operations do not return addresses, orders, payment history, an avatar, or customer status.
 - `@admin/clients/data-access` validates unknown responses at runtime and maps generated transport types to UI models. Feature and UI do not import DTOs.
 - A detail `404` means “not found”. Network/server errors provide a safe retry action without showing the response body or logging contact details.
