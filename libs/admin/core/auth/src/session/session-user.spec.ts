@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   canDeleteMedia,
   canEditCatalog,
+  canEditPriceTypes,
   canManageBackgroundTasks,
   canManageRequisites,
   canManageUsers,
@@ -39,6 +40,12 @@ describe('session user rules', () => {
 
   it('keeps catalog structure closed to a manager', () => {
     expect(canEditCatalog(userWith(['Manager']))).toBe(false);
+  });
+
+  it('lets managers and administrators, not SEO, set the currency of a price type', () => {
+    expect(canEditPriceTypes(userWith(['Manager']))).toBe(true);
+    expect(canEditPriceTypes(userWith(['Admin']))).toBe(true);
+    expect(canEditPriceTypes(userWith(['Seo']))).toBe(false);
   });
 });
 

@@ -18,6 +18,7 @@ import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
 import LanguageOutlinedIcon from '@mui/icons-material/LanguageOutlined';
 import ManageAccountsOutlinedIcon from '@mui/icons-material/ManageAccountsOutlined';
 import ManageSearchOutlinedIcon from '@mui/icons-material/ManageSearchOutlined';
+import PaymentsOutlinedIcon from '@mui/icons-material/PaymentsOutlined';
 import PeopleOutlinedIcon from '@mui/icons-material/PeopleOutlined';
 import PhotoLibraryOutlinedIcon from '@mui/icons-material/PhotoLibraryOutlined';
 import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
@@ -67,6 +68,7 @@ export const navigationGroups: NavigationGroup[] = [
       { icon: <FactCheckOutlinedIcon />, label: 'Перевірка', to: '/site-review' },
       { icon: <TuneOutlinedIcon />, label: 'Ознаки та фільтри', to: '/site-attributes' },
       { icon: <AccountTreeOutlinedIcon />, label: 'Категорії', to: '/categories' },
+      { icon: <PaymentsOutlinedIcon />, label: 'Типи цін', to: '/price-types' },
       { icon: <PhotoLibraryOutlinedIcon />, label: 'Медіа', to: '/media' },
     ],
   },
