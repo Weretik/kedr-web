@@ -11,17 +11,21 @@ interface Props {
   onQuantity: (quantity: number) => void;
 }
 
-/** −/+ and the quantity field; only a quantity above the stock gets a note («Є 18 шт., у замовленні 24»). */
+/**
+ * Compact −/+ and the quantity field with the stock under it («є 14»); a quantity above the stock
+ * turns red with «Є 18 шт., у замовленні 24».
+ */
 export function OrderLineQuantity({ productId, quantity, stock, disabled, onQuantity }: Props) {
   const shortage = stockShortage(stock, quantity);
   return (
     <Stack spacing={0.25}>
-      <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
+      <Stack direction="row" sx={{ alignItems: 'center' }}>
         <IconButton
           aria-label={`Зменшити кількість товару ${productId}`}
           disabled={disabled || quantity <= 1}
           onClick={() => onQuantity(quantity - 1)}
           size="small"
+          sx={{ p: 0.5 }}
         >
           <RemoveIcon fontSize="small" />
         </IconButton>
@@ -29,10 +33,18 @@ export function OrderLineQuantity({ productId, quantity, stock, disabled, onQuan
           aria-label={`Кількість товару ${productId}`}
           disabled={disabled}
           error={Boolean(shortage)}
-          slotProps={{ htmlInput: { min: 1, max: 1000000 } }}
+          slotProps={{ htmlInput: { min: 1, max: 1000000, style: { textAlign: 'center' } } }}
           onChange={(event) => onQuantity(Number(event.target.value))}
           size="small"
-          sx={{ width: 82 }}
+          sx={{
+            width: 64,
+            // No browser spinners: the −/+ buttons and the keyboard arrows do the same.
+            '& input': { MozAppearance: 'textfield', px: 0.5 },
+            '& input::-webkit-outer-spin-button, & input::-webkit-inner-spin-button': {
+              WebkitAppearance: 'none',
+              margin: 0,
+            },
+          }}
           type="number"
           value={quantity}
         />
@@ -41,14 +53,21 @@ export function OrderLineQuantity({ productId, quantity, stock, disabled, onQuan
           disabled={disabled || quantity >= 1_000_000}
           onClick={() => onQuantity(quantity + 1)}
           size="small"
+          sx={{ p: 0.5 }}
         >
           <AddIcon fontSize="small" />
         </IconButton>
       </Stack>
-      {shortage && (
+      {shortage ? (
         <Typography color="error.main" variant="caption">
           {shortage}
         </Typography>
+      ) : (
+        stock !== null && (
+          <Typography color="text.secondary" sx={{ pl: 3.5 }} variant="caption">
+            є {stock}
+          </Typography>
+        )
       )}
     </Stack>
   );

@@ -7,6 +7,7 @@ export type {
   DraftInput,
   DraftRecord,
   DraftSummary,
+  LinePriceTypeSource,
   LinkedOrder,
   ListQuery,
   OrderInputLine,
@@ -31,7 +32,9 @@ export type { ParsedPriceAdjustment, PriceAdjustmentTone } from './mappers/price
 export { currencyGroups, isSplitCheckout } from './mappers/currency-groups';
 export type { CurrencyGroup, CurrencyLine } from './mappers/currency-groups';
 export { priceLine } from './mappers/line-pricing';
-export type { LinePriceSources, LinePricing } from './mappers/line-pricing';
+export type { LinePriceSources, LinePriceType, LinePricing } from './mappers/line-pricing';
 export { stockShortage } from './mappers/stock-shortage';
 export { positionsLabel } from './mappers/positions-label';
 export { orderCommentMaxLength } from './entities/orders-model';
+export { priceTypeSummary, priceTypeUsage } from './mappers/price-type-usage';
+export type { PriceTypeUsage } from './mappers/price-type-usage';

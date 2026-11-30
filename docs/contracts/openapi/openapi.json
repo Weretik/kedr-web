@@ -18590,7 +18590,14 @@
         }
       },
       "WorkspaceCustomerPrice": {
-        "required": ["productId", "unitPrice", "currency"],
+        "required": [
+          "productId",
+          "unitPrice",
+          "currency",
+          "priceTypeId",
+          "priceTypeName",
+          "priceTypeRuleCategoryId"
+        ],
         "type": "object",
         "properties": {
           "productId": {
@@ -18602,6 +18609,17 @@
           },
           "currency": {
             "type": ["null", "string"]
+          },
+          "priceTypeId": {
+            "type": ["null", "integer"],
+            "format": "int32"
+          },
+          "priceTypeName": {
+            "type": ["null", "string"]
+          },
+          "priceTypeRuleCategoryId": {
+            "type": ["null", "integer"],
+            "format": "int32"
           }
         }
       },
@@ -18768,7 +18786,10 @@
           "lineAmount",
           "priceAdjustment",
           "baseUnitPrice",
-          "currency"
+          "currency",
+          "priceTypeId",
+          "priceTypeName",
+          "priceTypeRuleCategoryId"
         ],
         "type": "object",
         "properties": {
@@ -18800,6 +18821,17 @@
           },
           "currency": {
             "type": ["null", "string"]
+          },
+          "priceTypeId": {
+            "type": ["null", "integer"],
+            "format": "int32"
+          },
+          "priceTypeName": {
+            "type": ["null", "string"]
+          },
+          "priceTypeRuleCategoryId": {
+            "type": ["null", "integer"],
+            "format": "int32"
           }
         }
       },
@@ -19144,7 +19176,10 @@
           "lineAmount",
           "baseUnitPrice",
           "priceAdjustment",
-          "currency"
+          "currency",
+          "priceTypeId",
+          "priceTypeName",
+          "priceTypeRuleCategoryId"
         ],
         "type": "object",
         "properties": {
@@ -19176,6 +19211,17 @@
           },
           "currency": {
             "type": "string"
+          },
+          "priceTypeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "priceTypeName": {
+            "type": ["null", "string"]
+          },
+          "priceTypeRuleCategoryId": {
+            "type": ["null", "integer"],
+            "format": "int32"
           }
         }
       },

@@ -195,18 +195,38 @@ describe('Admin workspace runtime contract', () => {
       ['SO-21', 'USD'],
     ]);
   });
-  it('maps customer prices with their currency by product and always sends an adjustment', () => {
+  it('maps customer prices with their currency and price type by product and always sends an adjustment', () => {
     expect(
       mapCustomerPrices({
         counterpartyId: 'C1',
         prices: [
-          { productId: '7', unitPrice: 80, currency: 'USD' },
+          {
+            productId: '7',
+            unitPrice: 80,
+            currency: 'USD',
+            priceTypeId: 4,
+            priceTypeName: '*ОПТ $',
+            priceTypeRuleCategoryId: 10,
+          },
+          // A backend older than spec sales/010 R-13 sends no price type.
           { productId: '8', unitPrice: null, currency: null },
         ],
       }),
     ).toEqual({
-      '7': { unitPrice: 80, currency: 'USD' },
-      '8': { unitPrice: null, currency: null },
+      '7': {
+        unitPrice: 80,
+        currency: 'USD',
+        priceTypeId: 4,
+        priceTypeName: '*ОПТ $',
+        priceTypeRuleCategoryId: 10,
+      },
+      '8': {
+        unitPrice: null,
+        currency: null,
+        priceTypeId: null,
+        priceTypeName: null,
+        priceTypeRuleCategoryId: null,
+      },
     });
     expect(toInputLines([{ productId: '7', quantity: 1 }])).toEqual([
       { productId: '7', quantity: 1, priceAdjustment: 0 },

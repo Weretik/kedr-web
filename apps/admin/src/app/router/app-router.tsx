@@ -42,6 +42,7 @@ import { Navigate, useRoutes } from 'react-router-dom';
 
 import { AdminShellRoute } from './admin-shell-route';
 import { CustomerPicker } from '../slots/customer-picker/customer-picker';
+import { CustomerPriceTypes } from '../slots/customer-price-types/customer-price-types';
 import {
   useCanDeleteMedia,
   useCanEditCatalog,
@@ -90,7 +91,7 @@ export function AppRouter() {
         ...categoriesRoutes,
         ...siteModelsRoutes,
         ...priceTypesRoutes,
-        ...createOrdersRoutes({ CustomerPicker }),
+        ...createOrdersRoutes({ CustomerPicker, CustomerPriceTypes }),
         ...siteOrdersRoutes,
         ...createClientsRoutes({
           renderOrdersPanel: (counterpartyId, returnTo) => (

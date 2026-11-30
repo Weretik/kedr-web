@@ -6,5 +6,5 @@ export { OrderSyncCard } from './details/order-sync-card';
 export { SiteOrderLink } from './components/site-order-link';
 export { CurrencyTotals } from './components/currency-totals';
 export type { CurrencyTotalItem } from './components/currency-totals';
-export { OrderLineEditor } from './forms/order-lines/order-line-editor';
+export { OrderLineEditor } from './forms/order-lines/layout/order-line-editor';
 export { CheckoutSummary } from './forms/checkout/checkout-summary';
