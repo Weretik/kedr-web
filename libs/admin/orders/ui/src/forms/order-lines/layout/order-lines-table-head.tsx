@@ -2,10 +2,12 @@ import { Box, TableCell, TableHead, TableRow } from '@mui/material';
 
 /** Fixed widths of the number columns; the product takes the rest (variant A). */
 const columns = [
-  { label: 'Кількість', width: 124 },
-  { label: 'Ціна, шт.', width: 96, align: 'right' },
+  // Each width holds its widest content plus 16 px of padding (the delete column 8 px), so no cell
+  // overflows and the table never scrolls sideways: stepper 100, «12 345,00 ₴» about 90, field 76.
+  { label: 'Кількість', width: 120 },
+  { label: 'Ціна, шт.', width: 108, align: 'right' },
   { label: '± за шт.', width: 92, align: 'right' },
-  { label: 'Сума', width: 104, align: 'right' },
+  { label: 'Сума', width: 116, align: 'right' },
   { label: 'Дія', width: 44, hidden: true },
 ] as const;
 
