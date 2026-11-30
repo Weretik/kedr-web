@@ -23,6 +23,7 @@ describe('overview mappers', () => {
           counterpartyName: 'ФОП',
           createdAtUtc: '2026-11-05T09:00:00Z',
           totalAmount: 120.5,
+          currency: 'USD',
           syncStatus: 'Pending',
           lineCount: 1,
           counterpartyId: 'c',
@@ -34,6 +35,7 @@ describe('overview mappers', () => {
           counterpartyName: 'Іван',
           createdAtUtc: '2026-11-05T08:00:00Z',
           totalAmount: 10,
+          currency: 'UAH',
           syncStatus: 'DeadLetter',
           lineCount: 1,
           counterpartyId: 'c',
@@ -44,6 +46,7 @@ describe('overview mappers', () => {
 
     expect(orders.syncProblems[0]).toMatchObject({ status: 'BusinessError', errorMessage: null });
     expect(orders.latestOrders.map((order) => order.hasSyncProblem)).toEqual([false, true]);
+    expect(orders.latestOrders.map((order) => order.currency)).toEqual(['USD', 'UAH']);
   });
 
   it('refuses a response of another shape', () => {

@@ -1,3 +1,4 @@
+import { currencies } from '@admin/shared/money';
 import { z } from 'zod';
 
 /** Runtime shapes of the three «Огляд» blocks; mappers receive data that passed these schemas. */
@@ -22,6 +23,7 @@ export const workspaceOverviewSchema = z.object({
       counterpartyName: z.string(),
       createdAtUtc: z.string(),
       totalAmount: z.number(),
+      currency: z.enum(currencies),
       syncStatus: z.string(),
     }),
   ),
