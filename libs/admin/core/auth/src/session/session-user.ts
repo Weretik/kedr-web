@@ -24,9 +24,9 @@ export const canManageUsers = (user: SessionUser): boolean => user.roles.include
 export const canEditCatalog = (user: SessionUser): boolean =>
   user.roles.includes('Admin') || user.roles.includes('Seo');
 
-/** The currency of a price type is about money and orders: managers and administrators, as the backend policy. */
+/** Price type currencies follow the backend CanManageProducts policy: managers, SEO specialists, and administrators. */
 export const canEditPriceTypes = (user: SessionUser): boolean =>
-  user.roles.includes('Admin') || user.roles.includes('Manager');
+  user.roles.includes('Admin') || user.roles.includes('Seo') || user.roles.includes('Manager');
 
 /** Media files and folders are deleted from the CDN for good, so only administrators may. */
 export const canDeleteMedia = (user: SessionUser): boolean => user.roles.includes('Admin');

@@ -42,10 +42,11 @@ describe('session user rules', () => {
     expect(canEditCatalog(userWith(['Manager']))).toBe(false);
   });
 
-  it('lets managers and administrators, not SEO, set the currency of a price type', () => {
+  it('lets every product manager role, not a customer, set the currency of a price type', () => {
     expect(canEditPriceTypes(userWith(['Manager']))).toBe(true);
     expect(canEditPriceTypes(userWith(['Admin']))).toBe(true);
-    expect(canEditPriceTypes(userWith(['Seo']))).toBe(false);
+    expect(canEditPriceTypes(userWith(['Seo']))).toBe(true);
+    expect(canEditPriceTypes(userWith(['User']))).toBe(false);
   });
 });
 

@@ -1,6 +1,6 @@
 # Admin «Типи цін»
 
-**Status:** implemented. Route: `/price-types`, menu «Каталог» → «Типи цін». All staff read the list; Manager and Admin change a currency (`canEditPriceTypes`). Backend: operations `getAdminPriceTypes` and `setAdminPriceTypeCurrency`, consumer projection [admin price types](../../contracts/catalog/admin-price-types.md). Requirements: [currency SDD](../../specs/admin/orders/004-currency-split-checkout/README.md) R-010.
+**Status:** implemented. Route: `/price-types`, menu «Каталог» → «Типи цін». Manager, Seo, and Admin read the list and change a currency (`canEditPriceTypes`, the backend CanManageProducts policy). Backend: operations `getAdminPriceTypes` and `setAdminPriceTypeCurrency`, consumer projection [admin price types](../../contracts/catalog/admin-price-types.md). Requirements: [currency SDD](../../specs/admin/orders/004-currency-split-checkout/README.md) R-010.
 
 - 1C sends prices without a currency. Each price type has its currency in KedrStore, set here; 1C updates only the name. A new type from 1C gets USD when its name contains «$».
 - The [page](../../../libs/admin/price-types/feature/src/pages/price-types-page.tsx) shows one Data Grid with ID, name from 1C, and the currency pill; no paging (about fifteen types) and no bulk selection.

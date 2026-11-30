@@ -5,7 +5,7 @@
 - OpenAPI: [OpenAPI snapshot](../openapi/openapi.json)
 - Operations: `getAdminPriceTypes` (`GET /api/admin/price-types`), `setAdminPriceTypeCurrency` (`PUT /api/admin/price-types/{priceTypeId}/currency`)
 - Consumer: `@admin/price-types/data-access`, page [«Типи цін»](../../features/admin/price-types.md); generated types stay in `data-access/src/contracts`.
-- Backend source: KedrStore branch `feat/price-type-currency-split-orders` (price type owns its currency). Read: the staff policy of admin catalog reads; change: Manager or Admin; global rate limit.
+- Backend source: KedrStore spec sales/010, operations `getAdminPriceTypes` and `setAdminPriceTypeCurrency` (price type owns its currency). Read and change: policy CanManageProducts (Manager, Seo, and Admin); global rate limit.
 
 ## Projection
 
