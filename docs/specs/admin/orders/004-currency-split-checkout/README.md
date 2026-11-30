@@ -1,7 +1,7 @@
 # 004 — Price type currency and checkout split by currency
 
 - **Application:** Admin React (`apps/admin`); Mobile and the site are out of scope.
-- **Status:** Implemented 2026-11-30 (branch `feat/price-type-currency-split-orders`); contract sync pending the KedrStore merge.
+- **Status:** Implemented 2026-11-30 (branch `feat/price-type-currency-split-orders`); contract snapshot taken from the KedrStore branch working tree; re-sync with `npm run contracts:sync` after the backend merges.
 - **Backend:** KedrStore branch `feat/price-type-currency-split-orders` (price type owns its currency; one checkout creates one 1C order per currency). Operations: `getAdminPriceTypes`, `setAdminPriceTypeCurrency`, and the new fields of the order workspace, overview, and customer reads ([orders contract](../../../../contracts/sales/admin-order-workspace.md), [price types contract](../../../../contracts/catalog/admin-price-types.md)).
 - **Source:** the owner's agreed brief of 2026-11-30 and the checkout concept B («Таблиця з групами + липкий підсумок»).
 
@@ -22,7 +22,7 @@ Since 30.11 some 1C price types are in dollars. A customer can buy one category 
 - **R-007.** Drafts stay one document; their view and edit pages group lines by currency with a total per currency.
 - **R-008.** Order lists, order details, and the dashboard's latest orders show each amount in the order's currency; order details link the other order of the same checkout («Парне замовлення»).
 - **R-009.** Customer details show the currency next to each price type.
-- **R-010.** «Типи цін» (menu «Каталог», `/price-types`) lists id, name, and currency of every 1C price type. The eye opens the right panel read-only; «Редагувати» or the pencil switch it to a currency select (UAH/USD) with a note on what the change does. Only Manager and Admin edit (Seo reads); saving is locked while it runs; the server's reason (for example the site retail type must stay in hryvnias) stays in the panel. No bulk selection. Rate limit: the backend keeps the global limit for this cheap signed-in call.
+- **R-010.** «Типи цін» (menu «Каталог», `/price-types`) lists id, name, and currency of every 1C price type. The eye opens the right panel read-only; «Редагувати» or the pencil switch it to a currency select (UAH/USD) with a note on what the change does. Manager, Seo, and Admin edit, as the backend CanManageProducts policy; a role without `canEditPriceTypes` only looks; saving is locked while it runs; the server's reason (for example the site retail type must stay in hryvnias) stays in the panel. No bulk selection. Rate limit: the backend keeps the global limit for this cheap signed-in call.
 
 ## Acceptance scenarios
 
@@ -36,7 +36,7 @@ Since 30.11 some 1C price types are in dollars. A customer can buy one category 
 | **SC-006** | Given a mixed draft, its view shows a section and a total per currency.                                                                         | Component  |
 | **SC-007** | Given an order of a split checkout, its details link the other order; lists and the dashboard show each amount in its currency.                 | Component  |
 | **SC-008** | Given a manager on «Типи цін», when they set a type to USD, then the list reloads and a notice confirms; a refused retail type keeps the panel. | Component  |
-| **SC-009** | Given an Seo user, «Типи цін» shows no pencil and no «Редагувати».                                                                              | Component  |
+| **SC-009** | Given a role without `canEditPriceTypes`, «Типи цін» shows no pencil and no «Редагувати»; Manager, Seo, and Admin may edit.                     | Component  |
 
 ## Design and file map
 

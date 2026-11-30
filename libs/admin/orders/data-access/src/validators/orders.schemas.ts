@@ -108,7 +108,7 @@ const createdOrder = z.object({
 });
 /** The top-level order fields repeat the first order for the old mobile app; `orders` holds them all. */
 export const checkoutResultSchema = z.object({
-  checkoutId: z.string().uuid(),
+  checkoutId: z.string().uuid().nullable(),
   orders: createdOrder.array().min(1),
 });
 export const orderPageSchema = z.object({

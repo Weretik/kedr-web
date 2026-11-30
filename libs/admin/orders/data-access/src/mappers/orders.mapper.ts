@@ -29,8 +29,9 @@ type BackendDraftPage =
 
 export function mapOrderPage(value: unknown): Page<OrderSummary> {
   const parsed = orderPageSchema.parse(value);
+  // The parsed page must still fit the contract; the items keep the narrowed currency.
   const typed: BackendOrderPage = { pagedInfo: parsed.pagedInfo, value: parsed.value };
-  return { items: typed.value, pageInfo: typed.pagedInfo };
+  return { items: parsed.value, pageInfo: typed.pagedInfo };
 }
 export function mapDraftPage(value: unknown): Page<DraftSummary> {
   const parsed = draftPageSchema.parse(value);

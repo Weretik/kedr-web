@@ -1,7 +1,8 @@
 import type { Currency } from '@admin/shared/money';
 
 /** Longest manager comment; the server appends the currency label and the pair number for 1C. */
-export const orderCommentMaxLength = 1000;
+/** Backend Order.CommentMaxLength (1000) minus 64 characters reserved for the 1C currency and pair marks. */
+export const orderCommentMaxLength = 936;
 
 export interface OrderInputLine {
   productId: string;
@@ -153,6 +154,6 @@ export interface CreatedOrder {
 }
 /** One checkout creates one order per currency (hryvnias first) in one request. */
 export interface CheckoutResult {
-  checkoutId: string;
+  checkoutId: string | null;
   orders: CreatedOrder[];
 }
