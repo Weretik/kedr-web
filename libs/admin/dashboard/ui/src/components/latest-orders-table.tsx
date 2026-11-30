@@ -1,3 +1,4 @@
+import { formatMoney } from '@admin/shared/money';
 import { SectionCard, StatusPill } from '@admin/shared/ui';
 import {
   Box,
@@ -13,10 +14,6 @@ import {
 
 import type { DashboardOrder } from '@admin/dashboard/model';
 
-const money = new Intl.NumberFormat('uk-UA', {
-  maximumFractionDigits: 2,
-  minimumFractionDigits: 0,
-});
 const time = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'short', timeStyle: 'short' });
 
 /** The newest orders; only a 1C problem gets a mark. */
@@ -40,7 +37,7 @@ export function LatestOrdersTable({ orders }: { orders: readonly DashboardOrder[
                 <TableCell>№</TableCell>
                 <TableCell>Клієнт</TableCell>
                 <TableCell>Створено</TableCell>
-                <TableCell align="right">Сума, грн</TableCell>
+                <TableCell align="right">Сума</TableCell>
                 <TableCell>1С</TableCell>
               </TableRow>
             </TableHead>
@@ -57,7 +54,7 @@ export function LatestOrdersTable({ orders }: { orders: readonly DashboardOrder[
                     {time.format(new Date(order.createdAt))}
                   </TableCell>
                   <TableCell align="right" sx={{ fontWeight: 600, whiteSpace: 'nowrap' }}>
-                    {money.format(order.totalAmount)}
+                    {formatMoney(order.totalAmount, order.currency)}
                   </TableCell>
                   <TableCell>
                     {order.hasSyncProblem ? <StatusPill label="Не передано" tone="error" /> : null}

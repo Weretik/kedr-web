@@ -4,7 +4,7 @@ export type { ProductPickerRow } from './tables/product-picker/product-picker-gr
 export { OrderDocumentView } from './details/order-document-view';
 export { OrderSyncCard } from './details/order-sync-card';
 export { SiteOrderLink } from './components/site-order-link';
-export { OrderLineEditor } from './forms/order-line-editor';
-export { SaveDraftForm } from './forms/save-draft-form';
-export { CheckoutForm } from './forms/checkout-form';
-export { ConfirmOrderDialog } from './dialogs/confirm-order-dialog';
+export { CurrencyTotals } from './components/currency-totals';
+export type { CurrencyTotalItem } from './components/currency-totals';
+export { OrderLineEditor } from './forms/order-lines/order-line-editor';
+export { CheckoutSummary } from './forms/checkout/checkout-summary';

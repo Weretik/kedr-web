@@ -50,7 +50,7 @@ describe('SiteModelProductsPreview', () => {
   it('shows the products only, without pickers, when nothing can be edited (SC-002a)', () => {
     renderPreview();
     expect(screen.getByText('Ручка Rio NM')).toBeTruthy();
-    expect(screen.getByText('250 грн')).toBeTruthy();
+    expect(screen.getByText(/^250,00\s₴$/)).toBeTruthy();
     expect(screen.queryByRole('combobox')).toBeNull();
   });
 

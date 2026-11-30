@@ -18,6 +18,8 @@ const order = (
     createdAtUtc: '2026-10-20T10:00:00Z',
     lineCount: 1,
     totalAmount: 100,
+    currency: 'UAH',
+    checkoutId: null,
     syncStatus,
     syncError: null,
     syncAttempts: 0,
@@ -97,6 +99,20 @@ describe('OrderListGrid', () => {
     expect(onOpenSiteOrder).toHaveBeenCalledWith(siteOrderId);
     expect(onView).not.toHaveBeenCalled();
     expect(screen.getAllByRole('button', { name: /Відкрити замовлення з сайту/ })).toHaveLength(1);
+  });
+
+  it('shows each amount and adjustment in the currency of its order', () => {
+    renderGrid({
+      rowCount: 2,
+      rows: [
+        order(1, 'Accepted', { totalAmount: 9324, adjustmentAmount: -160 }),
+        order(2, 'Accepted', { totalAmount: 456.5, adjustmentAmount: -3.2, currency: 'USD' }),
+      ],
+    });
+
+    expect(screen.getByText(/^9\s324,00\s₴$/)).toBeTruthy();
+    expect(screen.getByText(/^456,50\s\$$/)).toBeTruthy();
+    expect(screen.getByText(/^−3,20\s\$$/)).toBeTruthy();
   });
 
   it('shows a load error inside the table with a retry action', () => {

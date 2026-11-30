@@ -608,6 +608,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/price-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the 1C price types with their currencies
+         * @description Spec sales/010. Policy CanManageProducts (Manager, Seo, and Admin). Every price type by code with its currency, `UAH` or `USD`; about fifteen rows, no paging.
+         */
+        get: operations["getAdminPriceTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/price-types/{priceTypeId}/currency": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set a price type's currency and re-stamp its prices
+         * @description Spec sales/010 R-02. Policy CanManageProducts (Manager, Seo, and Admin). Sets the currency (`UAH` or `USD`) and moves every price of the type to it in the same transaction; nothing is converted. The 1C sync never changes it. 409 for the site's retail price type (`Catalog:Pricing:RetailPriceTypeId`), which stays UAH. Setting the same currency again changes nothing.
+         */
+        put: operations["setAdminPriceTypeCurrency"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/products/{productId}/attributes": {
         parameters: {
             query?: never;
@@ -2927,7 +2967,10 @@ export interface paths {
         /** Search persisted Admin orders */
         get: operations["getAdminWorkspaceOrders"];
         put?: never;
-        /** Create one priced order and pending 1C sync */
+        /**
+         * Create the priced orders of a checkout, one per currency, each with a pending 1C sync
+         * @description Spec sales/010 R-04. Policy CanManageOrders. Header `Idempotency-Key` (UUID). Lines priced in hryvnias and in dollars become two orders in one transaction, hryvnias first, each sent to 1C on its own; `orders` lists them and the top-level fields describe the first. The same key with the same data returns every order of the checkout (200); with other data 409 `idempotency_conflict`; a changed quote 409 `quote_changed` with the fresh `quote`.
+         */
         post: operations["createAdminWorkspaceOrder"];
         delete?: never;
         options?: never;
@@ -3640,6 +3683,12 @@ export interface components {
             /** Format: uint32 */
             version: number;
         };
+        AdminPriceTypeDto: {
+            /** Format: int32 */
+            id: number;
+            name: string;
+            currency: string;
+        };
         AdminProblemReasonDto: {
             code: string;
             /** Format: int32 */
@@ -4293,6 +4342,7 @@ export interface components {
             priceTypeId: number;
             categoryName: null | string;
             priceTypeName: null | string;
+            priceTypeCurrency: null | string;
         };
         GetAdminCustomerDetailResponse: {
             counterpartyId: string;
@@ -4303,11 +4353,18 @@ export interface components {
             defaultPriceTypeId: number;
             categoryPriceTypes: components["schemas"]["GetAdminCustomerCategoryPriceTypeResponse"][];
             defaultPriceTypeName: null | string;
+            defaultPriceTypeCurrency: null | string;
         };
         GetAdminCustomerListItemResponse: {
             counterpartyId: string;
             name: string;
             phone: null | string;
+        };
+        GetAdminLinkedOrderResponse: {
+            /** Format: int64 */
+            orderId: number;
+            orderNumber: string;
+            currency: string;
         };
         GetAdminOrderCounterpartyResponse: {
             counterpartyId: string;
@@ -4326,6 +4383,10 @@ export interface components {
             /** Format: double */
             totalAmount: number;
             sync: components["schemas"]["GetAdminOrderSyncResponse"];
+            currency: string;
+            /** Format: uuid */
+            checkoutId: null | string;
+            linkedOrders: components["schemas"]["GetAdminLinkedOrderResponse"][];
         };
         GetAdminOrderLineResponse: {
             productId: string;
@@ -4349,6 +4410,9 @@ export interface components {
             totalAmount: number;
             syncStatus: string;
             oneCDocumentNumber: null | string;
+            currency: string;
+            /** Format: uuid */
+            checkoutId: null | string;
         };
         GetAdminOrderSyncResponse: {
             status: string;
@@ -5089,6 +5153,9 @@ export interface components {
             roles: string[];
             avatarUrl: null | string;
         };
+        SetAdminPriceTypeCurrencyRequest: {
+            currency: string;
+        };
         SetCategoryAttributeFilterRequest: {
             /** Format: int32 */
             attributeId: number;
@@ -5473,6 +5540,15 @@ export interface components {
             activity: components["schemas"]["WorkActivityDto"][];
             activityTruncated: boolean;
         };
+        WorkspaceCheckoutOrder: {
+            /** Format: int64 */
+            orderId: number;
+            orderNumber: string;
+            currency: string;
+            /** Format: double */
+            totalAmount: number;
+            syncStatus: string;
+        };
         WorkspaceCreatedOrder: {
             /** Format: int64 */
             orderId: number;
@@ -5480,6 +5556,9 @@ export interface components {
             /** Format: double */
             totalAmount: number;
             syncStatus: string;
+            /** Format: uuid */
+            checkoutId: null | string;
+            orders: components["schemas"]["WorkspaceCheckoutOrder"][];
         };
         WorkspaceCreateOrderRequest: {
             counterpartyId: string;
@@ -5487,10 +5566,18 @@ export interface components {
             quoteFingerprint: string;
             comment: null | string;
         };
+        WorkspaceCurrencyTotal: {
+            currency: string;
+            /** Format: double */
+            amount: number;
+            /** Format: double */
+            adjustmentAmount: number;
+        };
         WorkspaceCustomerPrice: {
             productId: string;
             /** Format: double */
             unitPrice: null | number;
+            currency: null | string;
         };
         WorkspaceCustomerPrices: {
             counterpartyId: string;
@@ -5517,6 +5604,7 @@ export interface components {
             totalAmount: null | number;
             pricingStatus: string;
             pricingErrorCode: null | string;
+            totals: components["schemas"]["WorkspaceCurrencyTotal"][];
         };
         WorkspaceDraftInput: {
             title: string;
@@ -5548,6 +5636,7 @@ export interface components {
             priceAdjustment: number;
             /** Format: double */
             baseUnitPrice: null | number;
+            currency: null | string;
         };
         WorkspaceInputLine: {
             productId: string;
@@ -5558,6 +5647,12 @@ export interface components {
              * @default 0
              */
             priceAdjustment: number;
+        };
+        WorkspaceLinkedOrder: {
+            /** Format: int64 */
+            orderId: number;
+            orderNumber: string;
+            currency: string;
         };
         WorkspaceOrderDetail: {
             /** Format: int64 */
@@ -5583,6 +5678,10 @@ export interface components {
             /** Format: uuid */
             siteOrderId: null | string;
             siteOrderNumber: null | string;
+            currency: string;
+            /** Format: uuid */
+            checkoutId: null | string;
+            linkedOrders: components["schemas"]["WorkspaceLinkedOrder"][];
         };
         WorkspaceOrderListItem: {
             /** Format: int64 */
@@ -5609,6 +5708,9 @@ export interface components {
             /** Format: uuid */
             siteOrderId: null | string;
             siteOrderNumber: null | string;
+            currency: string;
+            /** Format: uuid */
+            checkoutId: null | string;
         };
         WorkspaceOverview: {
             /** Format: int32 */
@@ -5644,6 +5746,7 @@ export interface components {
             /** Format: double */
             totalAmount: number;
             quoteFingerprint: string;
+            totals: components["schemas"]["WorkspaceCurrencyTotal"][];
         };
         WorkspaceQuoteLine: {
             productId: string;
@@ -5658,6 +5761,7 @@ export interface components {
             baseUnitPrice: number;
             /** Format: double */
             priceAdjustment: number;
+            currency: string;
         };
         WorkspaceQuoteRequest: {
             counterpartyId: string;
@@ -7422,6 +7526,97 @@ export interface operations {
             };
             /** @description Forbidden */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminPriceTypes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPriceTypeDto"][];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    setAdminPriceTypeCurrency: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                priceTypeId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetAdminPriceTypeCurrencyRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPriceTypeDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -1,3 +1,4 @@
+import { formatMoney } from '@admin/shared/money';
 import { getGridNumericOperators } from '@mui/x-data-grid';
 
 import { ProductsDataGridBooleanCell } from '../cells/products-data-grid-boolean-cell';
@@ -8,12 +9,6 @@ import type { AdminProductListItem } from '@admin/products/model';
 import type { GridColDef } from '@mui/x-data-grid';
 
 const stockFormatter = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 3 });
-
-const priceFormatter = new Intl.NumberFormat('uk-UA', {
-  currency: 'UAH',
-  maximumFractionDigits: 2,
-  style: 'currency',
-});
 
 export const productsDataGridColumns: readonly GridColDef<AdminProductListItem>[] = [
   {
@@ -47,7 +42,7 @@ export const productsDataGridColumns: readonly GridColDef<AdminProductListItem>[
     type: 'number',
     headerAlign: 'right',
     headerName: 'Ціна (роздріб)',
-    valueFormatter: (value) => (value == null ? '—' : priceFormatter.format(value)),
+    valueFormatter: (value) => (value == null ? '—' : formatMoney(value, 'UAH')),
     filterOperators: getGridNumericOperators().filter(
       (operator) => operator.value === '>=' || operator.value === '<=' || operator.value === '=',
     ),

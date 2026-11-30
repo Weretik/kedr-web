@@ -1,3 +1,4 @@
+import { formatMoney } from '@admin/shared/money';
 import { DataGridMessageOverlay } from '@admin/shared/ui';
 import AddShoppingCartOutlinedIcon from '@mui/icons-material/AddShoppingCartOutlined';
 import { Box, IconButton, Tooltip } from '@mui/material';
@@ -21,8 +22,6 @@ interface ProductPickerGridProps {
   onAdd: (row: ProductPickerRow) => void;
 }
 
-const money = new Intl.NumberFormat('uk-UA', { style: 'currency', currency: 'UAH' });
-
 export function ProductPickerGrid({
   rows,
   loading,
@@ -44,7 +43,7 @@ export function ProductPickerGrid({
       headerName: 'Ціна (роздріб)',
       width: 140,
       type: 'number',
-      valueFormatter: (value: number | null) => (value == null ? '—' : money.format(value)),
+      valueFormatter: (value: number | null) => (value == null ? '—' : formatMoney(value, 'UAH')),
     },
     {
       align: 'center',

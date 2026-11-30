@@ -81,6 +81,7 @@ describe('CustomerDetailsPage', () => {
       email: '',
       defaultPriceTypeId: 5,
       defaultPriceTypeName: 'Роздрібна',
+      defaultPriceTypeCurrency: 'UAH',
       categoryPriceTypes: [],
     };
     vi.mocked(useGetCustomerByIdQuery).mockReturnValue({
@@ -118,6 +119,7 @@ describe('CustomerDetailsPage', () => {
       email: '',
       defaultPriceTypeId: 5,
       defaultPriceTypeName: 'Роздрібна',
+      defaultPriceTypeCurrency: 'UAH',
       categoryPriceTypes: [],
     };
     vi.mocked(useGetCustomerByIdQuery).mockReturnValue({
@@ -152,6 +154,7 @@ describe('CustomerDetailsPage', () => {
         email: '',
         defaultPriceTypeId: 5,
         defaultPriceTypeName: 'Роздрібна',
+        defaultPriceTypeCurrency: 'UAH',
         categoryPriceTypes: [],
       },
       error: undefined,

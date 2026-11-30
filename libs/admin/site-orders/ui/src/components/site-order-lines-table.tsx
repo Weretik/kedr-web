@@ -1,5 +1,5 @@
+import { formatMoney } from '@admin/shared/money';
 import { SectionCard } from '@admin/shared/ui';
-import { formatSiteOrderMoney } from '@admin/site-orders/model';
 import {
   Table,
   TableBody,
@@ -28,9 +28,9 @@ export function SiteOrderLinesTable({
             <TableRow>
               <TableCell>Код</TableCell>
               <TableCell>Назва</TableCell>
-              <TableCell align="right">Ціна, грн</TableCell>
+              <TableCell align="right">Ціна</TableCell>
               <TableCell align="right">Кількість</TableCell>
-              <TableCell align="right">Сума, грн</TableCell>
+              <TableCell align="right">Сума</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -38,9 +38,9 @@ export function SiteOrderLinesTable({
               <TableRow key={`${line.productId}-${index}`}>
                 <TableCell>{line.productId}</TableCell>
                 <TableCell sx={{ overflowWrap: 'anywhere' }}>{line.title}</TableCell>
-                <TableCell align="right">{formatSiteOrderMoney(line.unitPrice)}</TableCell>
+                <TableCell align="right">{formatMoney(line.unitPrice, 'UAH')}</TableCell>
                 <TableCell align="right">{line.quantity}</TableCell>
-                <TableCell align="right">{formatSiteOrderMoney(line.amount)}</TableCell>
+                <TableCell align="right">{formatMoney(line.amount, 'UAH')}</TableCell>
               </TableRow>
             ))}
           </TableBody>
@@ -50,7 +50,7 @@ export function SiteOrderLinesTable({
                 Разом
               </TableCell>
               <TableCell align="right" sx={{ fontWeight: 700 }}>
-                {formatSiteOrderMoney(total)}
+                {formatMoney(total, 'UAH')}
               </TableCell>
             </TableRow>
           </TableFooter>

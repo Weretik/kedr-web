@@ -1,3 +1,5 @@
+import type { Currency } from '@admin/shared/money';
+
 /** 1C statuses a manager can retry from the order page. */
 export type SyncProblemStatus = 'BusinessError' | 'DeadLetter';
 
@@ -16,6 +18,8 @@ export interface DashboardOrder {
   counterpartyName: string;
   createdAt: string;
   totalAmount: number;
+  /** The order's currency; an order holds lines of one currency only. */
+  currency: Currency;
   /** 1C refused or gave up on the order; the only status the overview marks. */
   hasSyncProblem: boolean;
 }

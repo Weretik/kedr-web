@@ -28,6 +28,7 @@ export function mapDashboardOrders(value: unknown): DashboardOrders {
       counterpartyName: order.counterpartyName,
       createdAt: order.createdAtUtc,
       totalAmount: order.totalAmount,
+      currency: order.currency,
       hasSyncProblem: syncProblemStatuses.has(order.syncStatus),
     })),
   };

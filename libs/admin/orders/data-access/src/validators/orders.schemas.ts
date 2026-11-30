@@ -1,3 +1,4 @@
+import { currencies } from '@admin/shared/money';
 import { z } from 'zod';
 
 /** Runtime shape of order responses; mappers receive data that passed these schemas. */
@@ -11,6 +12,9 @@ export const pageInfoSchema = z.object({
   totalRecords: z.number().int().nonnegative(),
 });
 const adjustment = z.number();
+const currency = z.enum(currencies);
+/** Totals per currency; the legacy `totalAmount` (hryvnias only, for the old mobile app) is ignored. */
+const currencyTotal = z.object({ currency, amount: nonNegative, adjustmentAmount: adjustment });
 const inputLine = z.object({ productId: z.string().min(1), quantity: positive });
 const pricedLine = inputLine.extend({
   productName: z.string().nullable(),
@@ -18,6 +22,7 @@ const pricedLine = inputLine.extend({
   lineAmount: nonNegative.nullable(),
   priceAdjustment: adjustment,
   baseUnitPrice: nonNegative.nullable(),
+  currency: currency.nullable(),
 });
 const quotedLine = inputLine.extend({
   productName: z.string(),
@@ -25,11 +30,12 @@ const quotedLine = inputLine.extend({
   lineAmount: nonNegative,
   baseUnitPrice: nonNegative,
   priceAdjustment: adjustment,
+  currency,
 });
 export const quoteSchema = z.object({
   counterpartyId: z.string().min(1),
   lines: quotedLine.array().min(1),
-  totalAmount: nonNegative,
+  totals: currencyTotal.array(),
   quoteFingerprint: z.string().min(1),
 });
 export const orderSummarySchema = z.object({
@@ -40,6 +46,8 @@ export const orderSummarySchema = z.object({
   createdAtUtc: date,
   lineCount: positive,
   totalAmount: nonNegative,
+  currency,
+  checkoutId: z.string().uuid().nullable(),
   syncStatus: z.string(),
   syncError: z.string().nullable().default(null),
   syncAttempts: z.number().int().nonnegative().default(0),
@@ -65,6 +73,7 @@ export const orderRecordSchema = orderSummarySchema
       .extend({ productName: z.string(), amount: nonNegative, priceAdjustment: adjustment })
       .array(),
     oneCDocumentNumber: z.string().nullish(),
+    linkedOrders: z.object({ orderId: positive, orderNumber: z.string(), currency }).array(),
   });
 export const draftRecordSchema = z.object({
   draftId: positive,
@@ -76,19 +85,31 @@ export const draftRecordSchema = z.object({
   createdAtUtc: date,
   updatedAtUtc: date,
   lines: pricedLine.array(),
-  totalAmount: nonNegative.nullable(),
+  totals: currencyTotal.array(),
   pricingStatus: z.enum(['Available', 'Unavailable']),
   pricingErrorCode: z.string().nullish(),
 });
 export const customerPricesSchema = z.object({
   counterpartyId: z.string(),
-  prices: z.object({ productId: z.string(), unitPrice: nonNegative.nullable() }).array(),
+  prices: z
+    .object({
+      productId: z.string(),
+      unitPrice: nonNegative.nullable(),
+      currency: currency.nullable(),
+    })
+    .array(),
 });
-export const createdOrderSchema = z.object({
+const createdOrder = z.object({
   orderId: positive,
   orderNumber: z.string(),
+  currency,
   totalAmount: nonNegative,
   syncStatus: z.string(),
+});
+/** The top-level order fields repeat the first order for the old mobile app; `orders` holds them all. */
+export const checkoutResultSchema = z.object({
+  checkoutId: z.string().uuid().nullable(),
+  orders: createdOrder.array().min(1),
 });
 export const orderPageSchema = z.object({
   pagedInfo: pageInfoSchema,

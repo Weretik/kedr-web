@@ -121,8 +121,12 @@ describe('AdminNavigation by role', () => {
       'Перевірка',
       'Ознаки та фільтри',
       'Категорії',
+      'Типи цін',
       'Медіа',
     ]);
+    expect(screen.getByRole('link', { name: 'Типи цін' }).getAttribute('href')).toBe(
+      '/price-types',
+    );
     expect(screen.getByRole('link', { name: 'Моделі' }).getAttribute('href')).toBe('/site-models');
     expect(screen.getByRole('link', { name: 'Перевірка' }).getAttribute('aria-current')).toBe(
       'page',

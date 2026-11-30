@@ -1,15 +1,10 @@
+import { formatMoney } from '@admin/shared/money';
 import { DetailField, DetailFieldList, SectionCard, StatusPill } from '@admin/shared/ui';
 import AddShoppingCartOutlinedIcon from '@mui/icons-material/AddShoppingCartOutlined';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { Box, Button, Divider, Stack, Typography } from '@mui/material';
 
 import type { ProductDetails } from '@admin/products/model';
-
-const priceFormatter = new Intl.NumberFormat('uk-UA', {
-  style: 'currency',
-  currency: 'UAH',
-  maximumFractionDigits: 2,
-});
 
 interface ProductInformationCardProps {
   product: ProductDetails;
@@ -44,7 +39,7 @@ export function ProductInformationCard({
           Ціна (роздріб)
         </Typography>
         <Typography component="p" sx={{ fontVariantNumeric: 'tabular-nums' }} variant="h4">
-          {product.price === null ? 'Не вказано' : priceFormatter.format(product.price)}
+          {product.price === null ? 'Не вказано' : formatMoney(product.price, 'UAH')}
         </Typography>
       </Box>
       <Divider />

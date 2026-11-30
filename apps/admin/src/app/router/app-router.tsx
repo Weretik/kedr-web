@@ -25,6 +25,7 @@ import {
   CustomerOrdersPanel,
 } from '@admin/orders/feature';
 import { pageSeoRoutes } from '@admin/page-seo/feature';
+import { createPriceTypesRoutes } from '@admin/price-types/feature';
 import { createProductsRoutes } from '@admin/products/feature';
 import { RetailPricesButton } from '@admin/retail-prices/feature';
 import { backgroundTasksRoutes } from '@admin/scheduling/feature';
@@ -44,6 +45,7 @@ import { CustomerPicker } from '../slots/customer-picker/customer-picker';
 import {
   useCanDeleteMedia,
   useCanEditCatalog,
+  useCanEditPriceTypes,
   useSignedInUserId,
   useSignedInUserName,
 } from '../slots/session/use-session-permissions';
@@ -57,6 +59,7 @@ const siteModelsRoutes = createSiteModelsRoutes({
   renderDictionaryTab: (props) => <CatalogDictionaryTab {...props} />,
   useUnresolvedCodesCount,
 });
+const priceTypesRoutes = createPriceTypesRoutes({ useCanEditPriceTypes });
 const seoReviewRoutes = createSeoReviewRoutes({ useCanEditCatalog });
 const mediaRoutes = createMediaRoutes({ useCanDelete: useCanDeleteMedia });
 const dashboardRoutes = createDashboardRoutes({
@@ -86,6 +89,7 @@ export function AppRouter() {
         }),
         ...categoriesRoutes,
         ...siteModelsRoutes,
+        ...priceTypesRoutes,
         ...createOrdersRoutes({ CustomerPicker }),
         ...siteOrdersRoutes,
         ...createClientsRoutes({

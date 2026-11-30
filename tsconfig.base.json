@@ -190,7 +190,12 @@
       "@admin/site-orders/ui": ["./libs/admin/site-orders/ui/src/index.ts"],
       "@admin/site-orders/feature": ["./libs/admin/site-orders/feature/src/index.ts"],
       "@admin/retail-prices/data-access": ["./libs/admin/retail-prices/data-access/src/index.ts"],
-      "@admin/retail-prices/feature": ["./libs/admin/retail-prices/feature/src/index.ts"]
+      "@admin/retail-prices/feature": ["./libs/admin/retail-prices/feature/src/index.ts"],
+      "@admin/shared/money": ["./libs/admin/shared/money/src/index.ts"],
+      "@admin/price-types/model": ["./libs/admin/price-types/model/src/index.ts"],
+      "@admin/price-types/data-access": ["./libs/admin/price-types/data-access/src/index.ts"],
+      "@admin/price-types/ui": ["./libs/admin/price-types/ui/src/index.ts"],
+      "@admin/price-types/feature": ["./libs/admin/price-types/feature/src/index.ts"]
     }
   }
 }

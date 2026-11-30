@@ -34,6 +34,7 @@ const orders: DashboardOrders = {
       counterpartyName: 'ФОП Кравчук',
       createdAt: '2026-11-05T10:12:00Z',
       totalAmount: 12480,
+      currency: 'UAH',
       hasSyncProblem: false,
     },
     {
@@ -42,6 +43,7 @@ const orders: DashboardOrders = {
       counterpartyName: 'Іван Мельник',
       createdAt: '2026-11-05T08:51:00Z',
       totalAmount: 1640,
+      currency: 'USD',
       hasSyncProblem: true,
     },
   ],
@@ -100,6 +102,9 @@ describe('DashboardPage', () => {
     );
     expect(screen.getByText('ФОП Кравчук')).toBeDefined();
     expect(screen.getAllByText('Не передано')).toHaveLength(1);
+    // Each order in its own currency, never converted.
+    expect(screen.getByText(/^12\s480,00\s₴$/)).toBeDefined();
+    expect(screen.getByText(/^1\s640,00\s\$$/)).toBeDefined();
     expect(screen.getByRole('button', { name: 'Оновити сайт зараз' })).toBeDefined();
     expect(screen.queryByText(/Демо/)).toBeNull();
   });

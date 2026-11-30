@@ -9,6 +9,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { DetailHeader } from '../components/detail-header';
 import { OrderSyncRetryPanel } from '../components/order-sync-retry-panel';
 import { OrderSyncSendNowButton } from '../components/order-sync-send-now-button';
+import { orderDocumentLines } from '../model/order-document-lines';
 
 export function OrderDetailPage() {
   const { notice, close: closeNotice } = useRouteNotice();
@@ -62,12 +63,15 @@ export function OrderDetailPage() {
             reference={query.data.orderNumber}
             date={query.data.createdAtUtc}
             note={query.data.comment}
-            lines={query.data.lines.map((line) => ({
-              ...line,
-              unitPrice: Math.round((line.amount / line.quantity) * 100) / 100,
-              lineAmount: line.amount,
-            }))}
-            totalAmount={query.data.totalAmount}
+            lines={orderDocumentLines(query.data)}
+            linkedOrders={query.data.linkedOrders}
+            totals={[
+              {
+                currency: query.data.currency,
+                amount: query.data.totalAmount,
+                adjustmentAmount: query.data.adjustmentAmount,
+              },
+            ]}
             siteOrder={
               query.data.siteOrderId && query.data.siteOrderNumber ? (
                 <SiteOrderLink

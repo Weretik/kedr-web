@@ -21,13 +21,22 @@ describe('price adjustment', () => {
     expect(parsePriceAdjustment('1000000.01')).toHaveProperty('error');
   });
 
+  it('asks for the amount in the currency of the line', () => {
+    expect(parsePriceAdjustment('abc', 'UAH')).toEqual({
+      error: 'Вкажіть суму в гривнях, до двох знаків після коми.',
+    });
+    expect(parsePriceAdjustment('abc', 'USD')).toEqual({
+      error: 'Вкажіть суму в доларах, до двох знаків після коми.',
+    });
+  });
+
   it('names the tone and formats the sign', () => {
     expect(priceAdjustmentTone(-1)).toBe('discount');
     expect(priceAdjustmentTone(2)).toBe('markup');
     expect(priceAdjustmentTone(0)).toBe('none');
-    expect(formatPriceAdjustment(-50)).toMatch(/^−50,00/);
-    expect(formatPriceAdjustment(10.5)).toMatch(/^\+10,50/);
-    expect(formatPriceAdjustment(0)).toBe('—');
+    expect(formatPriceAdjustment(-50, 'UAH')).toMatch(/^−50,00\s₴$/);
+    expect(formatPriceAdjustment(10.5, 'USD')).toMatch(/^\+10,50\s\$$/);
+    expect(formatPriceAdjustment(0, 'UAH')).toBe('—');
   });
 
   it('applies the adjustment per unit', () => {
@@ -36,12 +45,19 @@ describe('price adjustment', () => {
   });
 
   it('keeps a discounted unit price at 1 UAH or more', () => {
-    expect(adjustedPriceIssue(90, -89)).toBeNull();
-    expect(adjustedPriceIssue(90, -91)).toMatch(
+    expect(adjustedPriceIssue(90, -89, 'UAH')).toBeNull();
+    expect(adjustedPriceIssue(90, -91, 'UAH')).toMatch(
       /щонайменше 1,00\s₴ за шт\. Найбільша знижка — 89,00\s₴/,
     );
-    expect(adjustedPriceIssue(0.5, -0.1)).toMatch(/знижку застосувати не можна/);
-    expect(adjustedPriceIssue(0.5, 0)).toBeNull();
-    expect(adjustedPriceIssue(0.5, 10)).toBeNull();
+    expect(adjustedPriceIssue(0.5, -0.1, 'UAH')).toMatch(/знижку застосувати не можна/);
+    expect(adjustedPriceIssue(0.5, 0, 'UAH')).toBeNull();
+    expect(adjustedPriceIssue(0.5, 10, 'UAH')).toBeNull();
+  });
+
+  it('keeps a discounted dollar price at 1 $ or more', () => {
+    expect(adjustedPriceIssue(18.9, -17.9, 'USD')).toBeNull();
+    expect(adjustedPriceIssue(18.9, -18.4, 'USD')).toMatch(
+      /Ціна після знижки 0,50\s\$, а має бути щонайменше 1,00\s\$ за шт\. Найбільша знижка — 17,90\s\$/,
+    );
   });
 });

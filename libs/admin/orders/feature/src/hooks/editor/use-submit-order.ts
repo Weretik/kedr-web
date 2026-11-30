@@ -6,12 +6,17 @@ import { withNotice } from '@admin/shared/routing';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import { checkoutNotice } from '../../model/checkout-notice';
 import { clearCurrentOrder } from '../../state/current-order-set';
 import { keyForRequest } from '../../state/idempotency-key';
 
 import type { PendingRequest } from '../../state/idempotency-key';
 import type { OrderInputLine, OrderQuote } from '@admin/orders/model';
 
+/**
+ * Sends the checkout: one request and one Idempotency-Key create one order per currency. The key is
+ * kept for a retry of the same request and renewed after success or a change.
+ */
 export function useSubmitOrder(
   customerId: string,
   lines: OrderInputLine[],
@@ -34,7 +39,7 @@ export function useSubmitOrder(
   const ready = Boolean(customerId && lines.length && quote && !loading);
 
   const submit = async () => {
-    if (!quote || !ready) return;
+    if (!quote || !ready || state.isLoading) return;
     const request = {
       counterpartyId: customerId,
       lines,
@@ -49,10 +54,7 @@ export function useSubmitOrder(
       }).unwrap();
       clearCurrentOrder();
       pending.current = null;
-      navigate(
-        `/orders/${result.orderId}`,
-        withNotice(`Замовлення ${result.orderNumber} оформлено.`),
-      );
+      navigate(`/orders/${result.orders[0].orderId}`, withNotice(checkoutNotice(result)));
     } catch (cause) {
       const conflict = getOrderSubmissionConflict(cause);
       if (conflict?.type === 'quote-changed') {
