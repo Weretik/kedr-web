@@ -36,7 +36,10 @@ export function readProductsUrlState(params: URLSearchParams): ProductsUrlState 
   const missingQuery = normalizeProductsListQuery({
     ...DEFAULT_PRODUCTS_LIST_QUERY,
     searchTerm: params.get('missingSearchTerm') ?? undefined,
+    inStock: readBoolean(params, 'missingInStock'),
     hasStock: readBoolean(params, 'missingHasStock'),
+    isSale: readBoolean(params, 'missingIsSale'),
+    isNew: readBoolean(params, 'missingIsNew'),
     categoryId: readPositiveInteger(params.get('missingCategoryId'), 0) || undefined,
     sort: (params.get('missingSort') ??
       DEFAULT_PRODUCTS_LIST_QUERY.sort) as ProductsListQuery['sort'],
@@ -62,7 +65,10 @@ export function readProductsUrlState(params: URLSearchParams): ProductsUrlState 
   const siteMissing = normalizeProductsListQuery({
     ...DEFAULT_PRODUCTS_LIST_QUERY,
     searchTerm: params.get('siteMissingSearchTerm') ?? undefined,
+    inStock: readBoolean(params, 'siteMissingInStock'),
     hasStock: readBoolean(params, 'siteMissingHasStock'),
+    isSale: readBoolean(params, 'siteMissingIsSale'),
+    isNew: readBoolean(params, 'siteMissingIsNew'),
     categoryId: readPositiveInteger(params.get('siteMissingCategoryId'), 0) || undefined,
     exportToSite: true,
     sort: (params.get('siteMissingSort') ??
@@ -86,7 +92,10 @@ export function readProductsUrlState(params: URLSearchParams): ProductsUrlState 
     siteQuery,
     siteMissingQuery: {
       searchTerm: siteMissing.searchTerm,
+      inStock: siteMissing.inStock,
       hasStock: siteMissing.hasStock,
+      isSale: siteMissing.isSale,
+      isNew: siteMissing.isNew,
       categoryId: siteMissing.categoryId,
       exportToSite: true,
       sort: siteMissing.sort,
@@ -95,7 +104,10 @@ export function readProductsUrlState(params: URLSearchParams): ProductsUrlState 
     },
     missingQuery: {
       searchTerm: missingQuery.searchTerm,
+      inStock: missingQuery.inStock,
       hasStock: missingQuery.hasStock,
+      isSale: missingQuery.isSale,
+      isNew: missingQuery.isNew,
       categoryId: missingQuery.categoryId,
       sort: missingQuery.sort,
       page: missingQuery.page,

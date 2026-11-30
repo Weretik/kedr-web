@@ -9,7 +9,7 @@ import type { ProductsListQuery, ProductsListSort } from '@admin/products/model'
 import type { GridFilterModel } from '@mui/x-data-grid';
 
 type QueryKey = 'allQuery' | 'missingQuery' | 'siteQuery' | 'siteMissingQuery' | 'deletedQuery';
-type BooleanFilterField = 'inStock' | 'hasStock' | 'isSale' | 'isNew';
+type BooleanFilterField = 'hasStock';
 
 const queryKeys: Record<ProductsListMode, QueryKey> = {
   all: 'allQuery',
@@ -58,6 +58,8 @@ export function useProductsListState(canSeeDeleted: boolean) {
       ),
     changeBooleanFilter: (field: BooleanFilterField, value: boolean | undefined) =>
       updateCurrent({ [field]: value }),
+    changeStatusFilter: (flags: Pick<ProductsListQuery, 'inStock' | 'isSale' | 'isNew'>) =>
+      updateCurrent(flags),
     changeCategory: (categoryId: number | undefined) => updateCurrent({ categoryId }),
     changeDeletedQuery: (deletedQuery: ProductsListQuery) => write({ ...urlState, deletedQuery }),
   };

@@ -1,9 +1,9 @@
 import { formatMoney } from '@admin/shared/money';
 import { getGridNumericOperators } from '@mui/x-data-grid';
 
-import { ProductsDataGridBooleanCell } from '../cells/products-data-grid-boolean-cell';
 import { ProductsDataGridNameCell } from '../cells/products-data-grid-name-cell';
 import { ProductsDataGridPhotoCell } from '../cells/products-data-grid-photo-cell';
+import { ProductsStatusCell } from '../status/products-status-cell';
 
 import type { AdminProductListItem } from '@admin/products/model';
 import type { GridColDef } from '@mui/x-data-grid';
@@ -61,35 +61,12 @@ export const productsDataGridColumns: readonly GridColDef<AdminProductListItem>[
   },
   {
     align: 'center',
-    field: 'inStock',
-    type: 'boolean',
+    field: 'status',
     filterable: false,
     headerAlign: 'center',
-    headerName: 'Наявність',
-    renderCell: ProductsDataGridBooleanCell,
+    headerName: 'Статус',
+    renderCell: ProductsStatusCell,
     sortable: false,
-    width: 110,
-  },
-  {
-    align: 'center',
-    field: 'isSale',
-    type: 'boolean',
-    filterable: false,
-    headerAlign: 'center',
-    headerName: 'Акція',
-    renderCell: ProductsDataGridBooleanCell,
-    sortable: false,
-    width: 96,
-  },
-  {
-    align: 'center',
-    field: 'isNew',
-    type: 'boolean',
-    filterable: false,
-    headerAlign: 'center',
-    headerName: 'Новинка',
-    renderCell: ProductsDataGridBooleanCell,
-    sortable: false,
-    width: 104,
+    width: 190,
   },
 ];

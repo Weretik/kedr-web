@@ -32,7 +32,7 @@ describe('products URL state', () => {
     expect(next.get('missingSearchTerm')).toBe('wire');
     expect(next.get('missingHasStock')).toBe('false');
     expect(next.get('hasStock')).toBe('true');
-    expect(next.get('missingInStock')).toBeNull();
+    expect(next.get('missingInStock')).toBe('false');
     expect(next.get('missingPage')).toBeNull();
   });
 

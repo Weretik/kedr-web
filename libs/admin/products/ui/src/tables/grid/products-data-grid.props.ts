@@ -1,5 +1,9 @@
 import type { ProductBooleanField } from '../cells/products-boolean-filter-header';
 import type {
+  ProductStatusFilterChange,
+  ProductStatusFlags,
+} from '../status/products-status-filter';
+import type {
   AdminProductListItem,
   ProductCategoryOption,
   ProductsListSort,
@@ -14,13 +18,15 @@ export interface ProductsDataGridProps {
   categoriesError?: boolean;
   emptyMessage?: string;
   errorMessage?: string;
-  booleanFilters: Partial<Record<ProductBooleanField, boolean>>;
+  booleanFilters: Partial<Record<ProductBooleanField, boolean>> & ProductStatusFlags;
   filterModel: GridFilterModel;
   loading: boolean;
   onPageChange: (page: number) => void;
   onPageSizeChange: (pageSize: number) => void;
   onFilterChange: (model: GridFilterModel) => void;
   onBooleanFilterChange: (field: ProductBooleanField, value: boolean | undefined) => void;
+  /** «Статус» header filter: availability, sale and novelty set together. */
+  onStatusFilterChange: (flags: ProductStatusFilterChange) => void;
   onCategoryChange?: (categoryId: number | undefined) => void;
   onRetry: () => void;
   onSortChange: (sort: ProductsListSort) => void;
@@ -32,7 +38,7 @@ export interface ProductsDataGridProps {
   rowCount: number;
   rows: readonly AdminProductListItem[];
   sort: ProductsListSort;
-  /** «Без фото»: search, category and the stock filter only, without the filter panel. */
+  /** «Без фото»: no price filter and no filter panel. */
   basicFilters?: boolean;
   sortable?: boolean;
   /** «На сайті»: the «Модель» column (model ID as a link) replaces «Категорія». */
