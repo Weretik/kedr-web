@@ -1,4 +1,5 @@
 import { StatusPill } from '@admin/shared/ui';
+import { formatSitePrice } from '@admin/site-models/model';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import { Box, Button, Stack, Typography } from '@mui/material';
 
@@ -22,9 +23,6 @@ export interface SiteModelPreviewEditing {
   onCreateValue: (attributeId: number, name: string) => Promise<number | undefined>;
   onEditAttributes: (product: SiteModelProduct) => void;
 }
-
-const price = (value: number | null) =>
-  value === null ? '—' : `${value.toLocaleString('uk-UA')} грн`;
 
 /** One product under an opened model: photo, name, code, price, site mark, and the switcher pickers. */
 export function SiteModelPreviewItem({
@@ -54,7 +52,7 @@ export function SiteModelPreviewItem({
           </Typography>
         </Box>
         <Typography sx={{ fontVariantNumeric: 'tabular-nums' }} variant="body2">
-          {price(product.retailPrice)}
+          {formatSitePrice(product.retailPrice)}
         </Typography>
         {product.exportToSite ? (
           <StatusPill label="На сайті" tone="success" />

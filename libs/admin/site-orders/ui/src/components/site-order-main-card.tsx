@@ -1,9 +1,6 @@
+import { formatMoney } from '@admin/shared/money';
 import { DetailField, DetailFieldList, SectionCard } from '@admin/shared/ui';
-import {
-  formatSiteOrderMoney,
-  formatSiteOrderTime,
-  siteOrderNumber,
-} from '@admin/site-orders/model';
+import { formatSiteOrderTime, siteOrderNumber } from '@admin/site-orders/model';
 import { Link } from '@mui/material';
 
 import { SiteOrderOneCLink } from './site-order-one-c-link';
@@ -31,7 +28,7 @@ export function SiteOrderMainCard({
           label="Телефон"
           value={<Link href={`tel:${order.phone.replace(/[^\d+]/g, '')}`}>{order.phone}</Link>}
         />
-        <DetailField label="Сума, грн" value={formatSiteOrderMoney(order.total)} />
+        <DetailField label="Сума" value={formatMoney(order.total, 'UAH')} />
         <DetailField
           label="Telegram"
           value={

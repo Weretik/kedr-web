@@ -1,3 +1,5 @@
+import { formatMoney } from '@admin/shared/money';
+
 import type { SiteModelProblem } from './site-model-problem';
 
 export type SiteModelStatus = 'proposed' | 'accepted';
@@ -101,9 +103,7 @@ export function siteModelAllProblems(model: SiteModel): SiteModelProblem[] {
   ];
 }
 
-const money = new Intl.NumberFormat('uk-UA', { style: 'currency', currency: 'UAH' });
-
-/** A retail price for a table cell; «—» without one. */
+/** A retail price for a table cell; «—» without one. Site retail prices are always in hryvnias. */
 export function formatSitePrice(price: number | null): string {
-  return price === null ? '—' : money.format(price);
+  return price === null ? '—' : formatMoney(price, 'UAH');
 }

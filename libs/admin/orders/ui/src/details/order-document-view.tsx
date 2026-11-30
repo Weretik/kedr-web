@@ -1,21 +1,11 @@
 import { DetailField, DetailFieldList, SectionCard } from '@admin/shared/ui';
-import {
-  Alert,
-  Box,
-  Divider,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-} from '@mui/material';
+import { Alert, Box, Divider, Stack } from '@mui/material';
 
-import { PriceAdjustmentText } from '../components/price-adjustment-text';
+import { DocumentLinesTable } from './document-lines-table';
+import { LinkedOrderLinks } from './linked-order-links';
+import { CurrencyTotals } from '../components/currency-totals';
 
-import type { PricedLine } from '@admin/orders/model';
+import type { CurrencyTotal, LinkedOrder, PricedLine } from '@admin/orders/model';
 import type { ReactNode } from 'react';
 
 interface Props {
@@ -25,14 +15,15 @@ interface Props {
   date: string;
   note?: string | null;
   lines: PricedLine[];
-  totalAmount: number | null;
+  /** Totals per currency, hryvnias first; empty when pricing is unavailable. */
+  totals: readonly CurrencyTotal[];
   pricingUnavailable?: boolean;
   /** Link to the site order this order was made from. */
   siteOrder?: ReactNode;
+  /** The other orders of the same checkout. */
+  linkedOrders?: readonly LinkedOrder[];
 }
-const money = new Intl.NumberFormat('uk-UA', { style: 'currency', currency: 'UAH' });
 const dateFormat = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'medium', timeStyle: 'short' });
-const numeric = { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } as const;
 
 export function OrderDocumentView({
   customerName,
@@ -41,11 +32,12 @@ export function OrderDocumentView({
   date,
   note,
   lines,
-  totalAmount,
+  totals,
   pricingUnavailable,
   siteOrder,
+  linkedOrders = [],
 }: Props) {
-  const adjusted = lines.some((line) => line.priceAdjustment);
+  const lineCount = (currency: string) => lines.filter((line) => line.currency === currency).length;
   return (
     <Stack spacing={3}>
       {pricingUnavailable && (
@@ -70,6 +62,12 @@ export function OrderDocumentView({
           <DetailFieldList columns={2}>
             <DetailField label="Дата" value={dateFormat.format(new Date(date))} />
             {siteOrder && <DetailField label="Замовлення з сайту" value={siteOrder} />}
+            {linkedOrders.length > 0 && (
+              <DetailField
+                label="Парне замовлення"
+                value={<LinkedOrderLinks orders={linkedOrders} />}
+              />
+            )}
             {note && (
               <Box sx={{ gridColumn: '1 / -1' }}>
                 <DetailField label="Примітка" value={note} />
@@ -79,66 +77,20 @@ export function OrderDocumentView({
         </SectionCard>
       </Box>
       <SectionCard title="Товари">
-        <TableContainer>
-          <Table size="small" sx={{ minWidth: 500 }}>
-            <TableHead>
-              <TableRow>
-                <TableCell>Товар</TableCell>
-                <TableCell align="right">Кількість</TableCell>
-                <TableCell align="right">Ціна</TableCell>
-                {adjusted && <TableCell align="right">Знижка/Націнка за шт.</TableCell>}
-                <TableCell align="right">Сума</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {lines.map((line) => (
-                <TableRow key={line.productId}>
-                  <TableCell sx={{ fontWeight: 600 }}>
-                    {line.productName ?? `ID ${line.productId}`}
-                  </TableCell>
-                  <TableCell align="right" sx={numeric}>
-                    {line.quantity}
-                  </TableCell>
-                  <TableCell align="right" sx={numeric}>
-                    {line.unitPrice === null ? '—' : money.format(line.unitPrice)}
-                  </TableCell>
-                  {adjusted && (
-                    <TableCell align="right" sx={numeric}>
-                      <PriceAdjustmentText value={line.priceAdjustment} />
-                    </TableCell>
-                  )}
-                  <TableCell align="right" sx={numeric}>
-                    {line.lineAmount === null ? '—' : money.format(line.lineAmount)}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
+        <DocumentLinesTable lines={lines} />
         <Divider />
-        <Stack
-          direction="row"
-          spacing={2}
-          sx={{ alignItems: 'baseline', justifyContent: 'flex-end' }}
-        >
-          {adjusted && (
-            <Typography sx={numeric} variant="body2">
-              <PriceAdjustmentText
-                label
-                value={lines.reduce(
-                  (sum, line) => sum + (line.priceAdjustment ?? 0) * line.quantity,
-                  0,
-                )}
-              />
-            </Typography>
+        <Box sx={{ alignSelf: 'flex-end', minWidth: { xs: '100%', sm: 320 } }}>
+          {totals.length === 0 ? (
+            <Alert severity="info">Сума недоступна.</Alert>
+          ) : (
+            <CurrencyTotals
+              totals={totals.map((total) => ({
+                ...total,
+                lineCount: totals.length > 1 ? lineCount(total.currency) : undefined,
+              }))}
+            />
           )}
-          <Typography color="text.secondary" variant="subtitle2">
-            Разом
-          </Typography>
-          <Typography component="p" sx={numeric} variant="h5">
-            {totalAmount === null ? 'Недоступно' : money.format(totalAmount)}
-          </Typography>
-        </Stack>
+        </Box>
       </SectionCard>
     </Stack>
   );

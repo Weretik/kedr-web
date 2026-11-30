@@ -72,8 +72,8 @@ describe('SiteOrderDetailsContent', () => {
     expect(screen.queryByText('3f2b8c1e-7a4d-4e1b-9c2a-1d2e3f4a5b6c')).toBeNull();
     const table = screen.getByRole('table', { name: 'Товари замовлення' });
     expect(within(table).getByText('Ручка «Кедр»')).toBeTruthy();
-    expect(within(table).getByText('136,50')).toBeTruthy();
-    expect(within(table).getAllByText('409,50')).toHaveLength(2);
+    expect(within(table).getByText(/^136,50\s₴$/)).toBeTruthy();
+    expect(within(table).getAllByText(/^409,50\s₴$/)).toHaveLength(2);
     expect(screen.queryByRole('alert')).toBeNull();
   });
 

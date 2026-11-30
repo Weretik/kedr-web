@@ -1,8 +1,5 @@
-import {
-  formatSiteOrderMoney,
-  formatSiteOrderTime,
-  siteOrderNumber,
-} from '@admin/site-orders/model';
+import { formatMoney } from '@admin/shared/money';
+import { formatSiteOrderTime, siteOrderNumber } from '@admin/site-orders/model';
 
 import { SiteOrderGridViewCell } from './site-order-grid-view-cell';
 import { SiteOrderTelegramCell } from './site-order-telegram-cell';
@@ -56,9 +53,9 @@ export function siteOrdersGridColumns(
       align: 'right',
       field: 'total',
       headerAlign: 'right',
-      headerName: 'Сума, грн',
+      headerName: 'Сума',
       minWidth: 120,
-      valueFormatter: (value: number) => formatSiteOrderMoney(value),
+      valueFormatter: (value: number) => formatMoney(value, 'UAH'),
     },
     {
       ...fixed,
