@@ -1,3 +1,4 @@
+import { currencies } from '@admin/shared/money';
 import { z } from 'zod';
 
 /** Runtime shape of customer responses; mappers receive data that passed these schemas. */
@@ -21,12 +22,15 @@ export const customerDetailSchema = customerListItemSchema.extend({
   email: z.string().max(320),
   defaultPriceTypeId: z.number().int().min(1),
   defaultPriceTypeName: z.string().nullable(),
+  /** Null like the name when the price type is missing from the catalog. */
+  defaultPriceTypeCurrency: z.enum(currencies).nullable(),
   categoryPriceTypes: z.array(
     z.object({
       categoryId: z.number().int().min(1),
       categoryName: z.string().nullable(),
       priceTypeId: z.number().int().min(1),
       priceTypeName: z.string().nullable(),
+      priceTypeCurrency: z.enum(currencies).nullable(),
     }),
   ),
 });

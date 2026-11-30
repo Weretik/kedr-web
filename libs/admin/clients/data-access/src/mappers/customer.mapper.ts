@@ -23,12 +23,14 @@ export function mapCustomerDetail(response: unknown): CustomerDetail {
     email: parsed.email,
     defaultPriceTypeId: parsed.defaultPriceTypeId,
     defaultPriceTypeName: parsed.defaultPriceTypeName,
+    defaultPriceTypeCurrency: parsed.defaultPriceTypeCurrency,
     categoryPriceTypes: parsed.categoryPriceTypes.map(
-      ({ categoryId, categoryName, priceTypeId, priceTypeName }) => ({
+      ({ categoryId, categoryName, priceTypeId, priceTypeName, priceTypeCurrency }) => ({
         categoryId,
         categoryName,
         priceTypeId,
         priceTypeName,
+        priceTypeCurrency,
       }),
     ),
   };

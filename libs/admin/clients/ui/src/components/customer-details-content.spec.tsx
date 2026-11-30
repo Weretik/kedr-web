@@ -16,7 +16,16 @@ describe('CustomerDetailsContent', () => {
           email: 'a@example.com',
           defaultPriceTypeId: 5,
           defaultPriceTypeName: 'Роздрібна',
-          categoryPriceTypes: [{ categoryId: 3, categoryName: 'Замки', priceTypeId: 7, priceTypeName: 'Оптова' }],
+          defaultPriceTypeCurrency: 'UAH',
+          categoryPriceTypes: [
+            {
+              categoryId: 3,
+              categoryName: 'Замки',
+              priceTypeId: 7,
+              priceTypeName: 'Оптова',
+              priceTypeCurrency: 'USD',
+            },
+          ],
         }}
       />,
     );
@@ -31,6 +40,9 @@ describe('CustomerDetailsContent', () => {
     expect(screen.getByText('Роздрібна')).toBeTruthy();
     expect(screen.getByText('Замки · ID 3')).toBeTruthy();
     expect(screen.getByText('Оптова')).toBeTruthy();
+    // The currency of each price type, next to its name.
+    expect(screen.getByText('₴ UAH')).toBeTruthy();
+    expect(screen.getByText('$ USD')).toBeTruthy();
     expect(screen.queryByText('5')).toBeNull();
     expect(screen.queryByText('7')).toBeNull();
     expect(screen.queryByRole('button', { name: /редагувати|видалити/i })).toBeNull();
@@ -38,14 +50,30 @@ describe('CustomerDetailsContent', () => {
 
   it('shows unavailable names without falling back to price type IDs', () => {
     render(
-      <CustomerDetailsContent customer={{
-        counterpartyId: '0002', name: 'Бета', phone: '+380123', email: '',
-        defaultPriceTypeId: 5, defaultPriceTypeName: null,
-        categoryPriceTypes: [{ categoryId: 3, categoryName: null, priceTypeId: 7, priceTypeName: null }],
-      }} />,
+      <CustomerDetailsContent
+        customer={{
+          counterpartyId: '0002',
+          name: 'Бета',
+          phone: '+380123',
+          email: '',
+          defaultPriceTypeId: 5,
+          defaultPriceTypeName: null,
+          defaultPriceTypeCurrency: null,
+          categoryPriceTypes: [
+            {
+              categoryId: 3,
+              categoryName: null,
+              priceTypeId: 7,
+              priceTypeName: null,
+              priceTypeCurrency: null,
+            },
+          ],
+        }}
+      />,
     );
 
     expect(screen.getAllByText('Назва недоступна')).toHaveLength(2);
+    expect(screen.queryByText(/UAH|USD/)).toBeNull();
     expect(screen.getByText('Назва недоступна · ID 3')).toBeTruthy();
     expect(screen.queryByText('5')).toBeNull();
     expect(screen.queryByText('7')).toBeNull();

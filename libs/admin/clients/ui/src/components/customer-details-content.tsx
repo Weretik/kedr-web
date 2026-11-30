@@ -31,6 +31,7 @@ export function CustomerDetailsContent({ customer }: { customer: CustomerDetail 
       <CustomerContactCard email={customer.email} phone={customer.phone} />
       <CustomerPriceTypesCard
         categoryPriceTypes={customer.categoryPriceTypes}
+        defaultPriceTypeCurrency={customer.defaultPriceTypeCurrency}
         defaultPriceTypeName={customer.defaultPriceTypeName}
       />
     </Box>

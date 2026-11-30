@@ -37,7 +37,16 @@ describe('customer API mapping', () => {
         email: 'a@example.com',
         defaultPriceTypeId: 5,
         defaultPriceTypeName: 'Роздрібна',
-        categoryPriceTypes: [{ categoryId: 3, categoryName: 'Замки', priceTypeId: 7, priceTypeName: 'Оптова' }],
+        defaultPriceTypeCurrency: 'UAH',
+        categoryPriceTypes: [
+          {
+            categoryId: 3,
+            categoryName: 'Замки',
+            priceTypeId: 7,
+            priceTypeName: 'Оптова',
+            priceTypeCurrency: 'USD',
+          },
+        ],
       }),
     ).toEqual({
       counterpartyId: '0002',
@@ -46,19 +55,42 @@ describe('customer API mapping', () => {
       email: 'a@example.com',
       defaultPriceTypeId: 5,
       defaultPriceTypeName: 'Роздрібна',
-      categoryPriceTypes: [{ categoryId: 3, categoryName: 'Замки', priceTypeId: 7, priceTypeName: 'Оптова' }],
+      defaultPriceTypeCurrency: 'UAH',
+      categoryPriceTypes: [
+        {
+          categoryId: 3,
+          categoryName: 'Замки',
+          priceTypeId: 7,
+          priceTypeName: 'Оптова',
+          priceTypeCurrency: 'USD',
+        },
+      ],
     });
   });
 
   it('preserves nullable names for a missing Catalog reference', () => {
     const detail = mapCustomerDetail({
-      counterpartyId: '0002', name: 'Бета', phone: null, email: '',
-      defaultPriceTypeId: 5, defaultPriceTypeName: null,
-      categoryPriceTypes: [{ categoryId: 3, categoryName: null, priceTypeId: 7, priceTypeName: null }],
+      counterpartyId: '0002',
+      name: 'Бета',
+      phone: null,
+      email: '',
+      defaultPriceTypeId: 5,
+      defaultPriceTypeName: null,
+      defaultPriceTypeCurrency: null,
+      categoryPriceTypes: [
+        {
+          categoryId: 3,
+          categoryName: null,
+          priceTypeId: 7,
+          priceTypeName: null,
+          priceTypeCurrency: null,
+        },
+      ],
     });
     expect(detail.defaultPriceTypeName).toBeNull();
     expect(detail.categoryPriceTypes[0].categoryName).toBeNull();
     expect(detail.categoryPriceTypes[0].priceTypeName).toBeNull();
+    expect(detail.categoryPriceTypes[0].priceTypeCurrency).toBeNull();
   });
 
   it('rejects malformed customer detail', () => {
