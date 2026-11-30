@@ -1,7 +1,7 @@
 # 005 — Checkout product list and the customer's price types
 
 - **Application:** Admin React (`apps/admin`); Mobile and the site are out of scope.
-- **Status:** Implemented 2026-11-30 (branch `feat/checkout-product-list-price-types`); the contract snapshot comes from the KedrStore branch, re-synced with `npm run contracts:sync` after the backend merges.
+- **Status:** Implemented 2026-11-30 (branch `feat/checkout-product-list-price-types`); contract synced from KedrStore master after #289 merged.
 - **Backend:** KedrStore spec sales/010 R-13: customer prices, quote lines and draft lines return `priceTypeId`, `priceTypeName`, `priceTypeRuleCategoryId` ([orders contract](../../../../contracts/sales/admin-order-workspace.md)).
 - **Source:** the owner's choice of 2026-11-30 from the product list concepts: variant A on a computer, cards of variant B below 900 px, the «Типи цін клієнта» block; plus «Додати з каталогу» as the main button.
 
