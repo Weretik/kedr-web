@@ -12,7 +12,7 @@ export const lineMoney = (line: LinePricing, value: number | null) =>
 
 /**
  * The price for one unit: «Немає ціни» without one; with a discount or markup the customer price is
- * struck through and the new price follows in red or green.
+ * struck through and the new price sits under it in red or green, both on the right edge.
  */
 export function OrderLineUnitPrice({ line }: { line: LinePricing }) {
   if (line.noPrice)
@@ -29,7 +29,11 @@ export function OrderLineUnitPrice({ line }: { line: LinePricing }) {
       </Box>
     );
   return (
-    <Box component="span" sx={{ ...numeric, display: 'inline-flex', flexWrap: 'wrap', gap: 0.75 }}>
+    // A column aligned to the right edge, so the price stays in line with the other rows.
+    <Box
+      component="span"
+      sx={{ ...numeric, alignItems: 'flex-end', display: 'inline-flex', flexDirection: 'column' }}
+    >
       <Box component="s" sx={{ color: 'text.secondary' }}>
         {lineMoney(line, line.baseUnitPrice)}
       </Box>

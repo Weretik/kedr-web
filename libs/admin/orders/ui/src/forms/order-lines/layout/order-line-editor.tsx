@@ -85,6 +85,8 @@ export function OrderLineEditor({
               tableLayout: 'fixed',
               // Narrow padding in the number columns leaves the width to the product name.
               '& td:not(:first-of-type), & th:not(:first-of-type)': { px: 1 },
+              // The delete column: a 34 px button and 4 px on each side fit its 44 px.
+              '& td:last-of-type, & th:last-of-type': { px: 0.5 },
             }}
           >
             <OrderLinesTableHead retail={!hasCustomer} />
