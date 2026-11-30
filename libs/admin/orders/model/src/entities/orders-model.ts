@@ -10,7 +10,18 @@ export interface OrderInputLine {
   /** Per-unit discount (negative) or markup (positive) in the line's currency; missing means 0. */
   priceAdjustment?: number;
 }
-export interface PricedLine extends OrderInputLine {
+/**
+ * The customer's price type that priced a product and the category of the customer rule that chose
+ * it (`priceTypeRuleCategoryId` null = the default type). All null while unknown.
+ */
+export interface LinePriceTypeSource {
+  priceTypeId: number | null;
+  /** Null while 1C has not sent the type. */
+  priceTypeName: string | null;
+  priceTypeRuleCategoryId: number | null;
+}
+/** Price type fields come with a draft line; a stored order line has none. */
+export interface PricedLine extends OrderInputLine, Partial<LinePriceTypeSource> {
   productName: string | null;
   /** Final unit price including the adjustment. */
   unitPrice: number | null;
@@ -20,7 +31,7 @@ export interface PricedLine extends OrderInputLine {
   /** Currency of the line's price type; null when the line has no price. */
   currency: Currency | null;
 }
-export interface QuotedLine extends OrderInputLine {
+export interface QuotedLine extends OrderInputLine, LinePriceTypeSource {
   productName: string;
   /** Final unit price: the customer price plus the adjustment. */
   unitPrice: number;
@@ -39,7 +50,7 @@ export interface CurrencyTotal {
   adjustmentAmount: number;
 }
 /** The chosen customer's price for one product; null fields when there is no price. */
-export interface CustomerPrice {
+export interface CustomerPrice extends LinePriceTypeSource {
   unitPrice: number | null;
   currency: Currency | null;
 }
@@ -50,6 +61,8 @@ export interface CatalogLineInfo {
   unitPrice: number | null;
   /** Stock in the catalog; null when unknown. */
   stock: number | null;
+  /** The product's category name in the Admin; null when unknown. */
+  categoryName: string | null;
 }
 export interface OrderQuote {
   counterpartyId: string;

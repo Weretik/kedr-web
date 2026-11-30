@@ -14,8 +14,8 @@ interface Input {
 }
 
 /**
- * Price, currency, and stock of every line: the quote first, then the customer's prices, then retail;
- * names and stock come from the catalog.
+ * Price, currency, price type, and stock of every line: the quote first, then the customer's prices, then retail;
+ * names, categories, and stock come from the catalog.
  */
 export function useLinePricing({ customerId, lines, quote, previewQuote }: Input) {
   const customerPrices = useCustomerPrices(customerId, lines);
@@ -30,6 +30,7 @@ export function useLinePricing({ customerId, lines, quote, previewQuote }: Input
             productName: product.nameUk || product.nameRu,
             unitPrice: product.price,
             stock: product.stock,
+            categoryName: product.categoryName || null,
           },
         ]),
       ),

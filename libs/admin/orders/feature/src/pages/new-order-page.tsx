@@ -1,3 +1,4 @@
+import { priceTypeUsage } from '@admin/orders/model';
 import { CheckoutSummary, OrderLineEditor } from '@admin/orders/ui';
 import { AdminPageHeader, PageIssues, SectionCard } from '@admin/shared/ui';
 import { Alert, Box, Button, Stack } from '@mui/material';
@@ -10,10 +11,13 @@ import { useCheckout } from '../hooks/editor/use-checkout';
 import { getCurrentOrderCustomer } from '../state/current-order-customer';
 import { setCurrentOrderLines } from '../state/current-order-set';
 
-import type { CustomerPickerComponent } from '../orders.routes';
+import type { OrderCustomerSlots } from '../orders.routes';
 
-/** Checkout (concept B): client and products on the left, a sticky «Підсумок» on the right from lg. */
-export function NewOrderPage({ CustomerPicker }: { CustomerPicker: CustomerPickerComponent }) {
+/**
+ * Checkout: client (with the customer's price types) and products on the left, a sticky «Підсумок»
+ * on the right from xl (1536 px); below xl the summary goes under the products so the names get the width.
+ */
+export function NewOrderPage({ CustomerPicker, CustomerPriceTypes }: OrderCustomerSlots) {
   const [params] = useSearchParams();
   const checkout = useCheckout(params.get('customerId') ?? getCurrentOrderCustomer());
   const { order, draft, summary } = checkout;
@@ -21,7 +25,7 @@ export function NewOrderPage({ CustomerPicker }: { CustomerPicker: CustomerPicke
     <Stack component="section" spacing={3}>
       <AdminPageHeader
         actions={
-          <Button component={RouterLink} to="/orders/pick-products" variant="outlined">
+          <Button component={RouterLink} to="/orders/pick-products" variant="contained">
             Додати з каталогу
           </Button>
         }
@@ -38,7 +42,7 @@ export function NewOrderPage({ CustomerPicker }: { CustomerPicker: CustomerPicke
           alignItems: 'start',
           display: 'grid',
           gap: 3,
-          gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'minmax(0, 1fr) 340px' },
+          gridTemplateColumns: { xs: 'minmax(0, 1fr)', xl: 'minmax(0, 1fr) 340px' },
         }}
       >
         <Stack spacing={3} sx={{ minWidth: 0 }}>
@@ -48,6 +52,12 @@ export function NewOrderPage({ CustomerPicker }: { CustomerPicker: CustomerPicke
               onChange={checkout.setCustomerId}
               value={checkout.customerId}
             />
+            {checkout.hasCustomer && (
+              <CustomerPriceTypes
+                counterpartyId={checkout.customerId}
+                usage={priceTypeUsage(checkout.pricing)}
+              />
+            )}
             {params.get('fromDraft') && (
               <Alert severity="info">
                 Товари додані з чернетки. Джерельна чернетка залишається доступною.
@@ -67,7 +77,7 @@ export function NewOrderPage({ CustomerPicker }: { CustomerPicker: CustomerPicke
             </Alert>
           )}
         </Stack>
-        <Box sx={{ position: { lg: 'sticky' }, top: { lg: 80 } }}>
+        <Box sx={{ position: { xl: 'sticky' }, top: { xl: 80 } }}>
           <CheckoutSummary
             blocker={summary.blocker?.reason ?? null}
             calculating={summary.blocker?.calculating ?? false}

@@ -48,6 +48,9 @@ const line = {
   baseUnitPrice: 10,
   priceAdjustment: 0,
   currency: 'UAH' as const,
+  priceTypeId: 2,
+  priceTypeName: 'ОПТ ГРН',
+  priceTypeRuleCategoryId: 10,
 };
 const first: OrderQuote = {
   counterpartyId: 'C1',
@@ -106,7 +109,16 @@ const renderPage = (entry = '/orders/new?customerId=C1') =>
       <Routes>
         <Route
           path="orders/new"
-          element={<NewOrderPage CustomerPicker={({ value }) => <div>Клієнт {value}</div>} />}
+          element={
+            <NewOrderPage
+              CustomerPicker={({ value }) => <div>Клієнт {value}</div>}
+              CustomerPriceTypes={({ counterpartyId, usage }) => (
+                <div>
+                  Типи цін {counterpartyId}: {JSON.stringify(usage)}
+                </div>
+              )}
+            />
+          }
         />
         <Route path="orders/drafts/:id" element={<div>Чернетку збережено</div>} />
         <Route path="orders/:id" element={<OrderPage />} />
@@ -201,8 +213,19 @@ describe('checkout', () => {
     expect(create).toHaveBeenCalledTimes(1);
     expect(create.mock.calls[0][0]).toMatchObject({ comment: 'Нова пошта' });
   });
+  it('shows the customer price types with the lines each rule priced, and a highlighted catalog button', async () => {
+    renderPage();
+
+    expect(
+      await screen.findByText('Типи цін C1: {"defaultCount":0,"byCategory":{"10":1}}'),
+    ).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Додати з каталогу' }).className).toMatch(
+      /MuiButton-contained/,
+    );
+  });
   it('says why the order cannot be sent without a customer', () => {
     renderPage('/orders/new');
+    expect(screen.queryByText(/Типи цін/)).toBeNull();
     expect(screen.getByText('Оформлення недоступне: Оберіть клієнта.')).toBeTruthy();
     expect(
       (screen.getByRole('button', { name: 'Оформити замовлення' }) as HTMLButtonElement).disabled,

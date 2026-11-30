@@ -5578,6 +5578,11 @@ export interface components {
             /** Format: double */
             unitPrice: null | number;
             currency: null | string;
+            /** Format: int32 */
+            priceTypeId: null | number;
+            priceTypeName: null | string;
+            /** Format: int32 */
+            priceTypeRuleCategoryId: null | number;
         };
         WorkspaceCustomerPrices: {
             counterpartyId: string;
@@ -5637,6 +5642,11 @@ export interface components {
             /** Format: double */
             baseUnitPrice: null | number;
             currency: null | string;
+            /** Format: int32 */
+            priceTypeId: null | number;
+            priceTypeName: null | string;
+            /** Format: int32 */
+            priceTypeRuleCategoryId: null | number;
         };
         WorkspaceInputLine: {
             productId: string;
@@ -5762,6 +5772,11 @@ export interface components {
             /** Format: double */
             priceAdjustment: number;
             currency: string;
+            /** Format: int32 */
+            priceTypeId: number;
+            priceTypeName: null | string;
+            /** Format: int32 */
+            priceTypeRuleCategoryId: null | number;
         };
         WorkspaceQuoteRequest: {
             counterpartyId: string;

@@ -13,6 +13,8 @@ interface Props {
   disabled?: boolean;
   /** A problem with the resulting price, shown under the field like a typing error. */
   issue?: string | null;
+  /** Field width; a card gives it the whole cell. */
+  width?: number | string;
   onChange: (value: number) => void;
 }
 
@@ -20,7 +22,7 @@ const toText = (value: number) =>
   value ? `${value > 0 ? '+' : ''}${value}`.replace('.', ',') : '';
 
 /**
- * "Знижка/Націнка" per unit in the line's currency («₴/шт.» or «$/шт.» in the field): a minus sign
+ * "Знижка/Націнка" per unit in the line's currency («₴» or «$» in the field, «за шт.» in the column): a minus sign
  * makes a discount (red), a plus or a bare number a markup (green). Keeps what the manager types
  * until it is a valid amount.
  */
@@ -30,6 +32,7 @@ export function PriceAdjustmentField({
   currency,
   disabled,
   issue,
+  width = 104,
   onChange,
 }: Props) {
   const [text, setText] = useState(() => toText(value));
@@ -70,7 +73,7 @@ export function PriceAdjustmentField({
         input: {
           endAdornment: (
             <InputAdornment position="end">
-              {currency ? `${currencySymbol(currency)}/шт.` : '/шт.'}
+              {currency ? currencySymbol(currency) : ''}
             </InputAdornment>
           ),
         },
@@ -82,7 +85,8 @@ export function PriceAdjustmentField({
         },
       }}
       sx={{
-        width: 148,
+        width,
+        '& .MuiOutlinedInput-root': { pr: 1 },
         // The border follows the sign too, so a discount never looks "fine" in green on focus.
         '& .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline, & .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline':
           toneColor ? { borderColor: message ? 'error.main' : toneColor } : {},

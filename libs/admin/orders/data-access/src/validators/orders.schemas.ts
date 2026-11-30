@@ -16,6 +16,12 @@ const currency = z.enum(currencies);
 /** Totals per currency; the legacy `totalAmount` (hryvnias only, for the old mobile app) is ignored. */
 const currencyTotal = z.object({ currency, amount: nonNegative, adjustmentAmount: adjustment });
 const inputLine = z.object({ productId: z.string().min(1), quantity: positive });
+/** The price type that priced a line; missing from a backend older than spec sales/010 R-13. */
+const priceType = {
+  priceTypeId: z.number().int().nullable().default(null),
+  priceTypeName: z.string().nullable().default(null),
+  priceTypeRuleCategoryId: z.number().int().nullable().default(null),
+};
 const pricedLine = inputLine.extend({
   productName: z.string().nullable(),
   unitPrice: nonNegative.nullable(),
@@ -23,6 +29,7 @@ const pricedLine = inputLine.extend({
   priceAdjustment: adjustment,
   baseUnitPrice: nonNegative.nullable(),
   currency: currency.nullable(),
+  ...priceType,
 });
 const quotedLine = inputLine.extend({
   productName: z.string(),
@@ -31,6 +38,7 @@ const quotedLine = inputLine.extend({
   baseUnitPrice: nonNegative,
   priceAdjustment: adjustment,
   currency,
+  ...priceType,
 });
 export const quoteSchema = z.object({
   counterpartyId: z.string().min(1),
@@ -96,6 +104,7 @@ export const customerPricesSchema = z.object({
       productId: z.string(),
       unitPrice: nonNegative.nullable(),
       currency: currency.nullable(),
+      ...priceType,
     })
     .array(),
 });

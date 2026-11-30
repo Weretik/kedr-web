@@ -1,3 +1,4 @@
+import { priceTypeUsage } from '@admin/orders/model';
 import { CurrencyTotals, OrderLineEditor } from '@admin/orders/ui';
 import { PageIssues, PageLoader, SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Stack, TextField } from '@mui/material';
@@ -6,9 +7,9 @@ import { Link as RouterLink, useParams } from 'react-router-dom';
 import { DetailHeader } from '../components/detail-header';
 import { useDraftEditForm } from '../hooks/editor/use-draft-edit-form';
 
-import type { CustomerPickerComponent } from '../orders.routes';
+import type { OrderCustomerSlots } from '../orders.routes';
 
-export function DraftEditPage({ CustomerPicker }: { CustomerPicker: CustomerPickerComponent }) {
+export function DraftEditPage({ CustomerPicker, CustomerPriceTypes }: OrderCustomerSlots) {
   const id = Number(useParams<{ draftId: string }>().draftId);
   const valid = Number.isSafeInteger(id) && id > 0;
   const {
@@ -83,6 +84,9 @@ export function DraftEditPage({ CustomerPicker }: { CustomerPicker: CustomerPick
               slotProps={{ htmlInput: { maxLength: 2000 } }}
             />
             <CustomerPicker label="Клієнт" value={customerId} onChange={setCustomerId} />
+            {customerId && (
+              <CustomerPriceTypes counterpartyId={customerId} usage={priceTypeUsage(pricing)} />
+            )}
           </SectionCard>
           <OrderLineEditor
             hasCustomer={Boolean(customerId)}

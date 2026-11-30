@@ -62,12 +62,13 @@ export function mapDraftRecord(value: unknown): DraftRecord {
 }
 export const mapCheckoutResult = (value: unknown): CheckoutResult =>
   checkoutResultSchema.parse(value);
-/** Customer unit prices and their currency by product ID; nulls when the customer has no price. */
+/**
+ * Customer unit prices, their currency and price type by product ID; the price is null when the
+ * customer's type has none, the type is still named.
+ */
 export function mapCustomerPrices(value: unknown): Record<string, CustomerPrice> {
   return Object.fromEntries(
-    customerPricesSchema
-      .parse(value)
-      .prices.map(({ productId, unitPrice, currency }) => [productId, { unitPrice, currency }]),
+    customerPricesSchema.parse(value).prices.map(({ productId, ...price }) => [productId, price]),
   );
 }
 /** Request lines with the adjustment always present, as the server contract expects. */

@@ -11,13 +11,23 @@ vi.mock('./use-customer-prices', () => ({ useCustomerPrices: vi.fn() }));
 describe('useLinePricing', () => {
   beforeEach(() => {
     vi.mocked(useGetAllAdminProductsQuery).mockReturnValue({
-      data: [{ id: 7, nameUk: 'Петля', nameRu: 'Петля', price: 96.5, stock: 18 }],
+      data: [
+        { id: 7, nameUk: 'Петля', nameRu: 'Петля', price: 96.5, stock: 18, categoryName: 'Завіси' },
+      ],
       isError: false,
     } as unknown as ReturnType<typeof useGetAllAdminProductsQuery>);
   });
 
-  it('prices lines by the customer price and currency, with the catalog name and stock', () => {
-    vi.mocked(useCustomerPrices).mockReturnValue({ '7': { unitPrice: 12.5, currency: 'USD' } });
+  it('prices lines by the customer price, currency and type, with the catalog name, category and stock', () => {
+    vi.mocked(useCustomerPrices).mockReturnValue({
+      '7': {
+        unitPrice: 12.5,
+        currency: 'USD',
+        priceTypeId: 4,
+        priceTypeName: '*ОПТ $',
+        priceTypeRuleCategoryId: null,
+      },
+    });
     const lines = [{ productId: '7', quantity: 2 }];
 
     const { result } = renderHook(() =>
@@ -26,6 +36,8 @@ describe('useLinePricing', () => {
 
     expect(result.current.pricing[0]).toMatchObject({
       productName: 'Петля',
+      categoryName: 'Завіси',
+      priceType: { id: 4, name: '*ОПТ $', ruleCategoryId: null },
       stock: 18,
       unitPrice: 12.5,
       lineAmount: 25,

@@ -7,10 +7,21 @@ import { OrderLineEditor } from './order-line-editor';
 import type { CatalogLineInfo, CustomerPrice, OrderInputLine } from '@admin/orders/model';
 
 const catalogLines: CatalogLineInfo[] = [
-  { productId: 'P1', productName: 'Ручка', unitPrice: 10, stock: 40 },
-  { productId: 'P2', productName: 'Петля', unitPrice: 96.5, stock: 18 },
-  { productId: 'P3', productName: 'Циліндр', unitPrice: 500, stock: 64 },
+  { productId: 'P1', productName: 'Ручка', unitPrice: 10, stock: 40, categoryName: 'Ручки' },
+  { productId: 'P2', productName: 'Петля', unitPrice: 96.5, stock: 18, categoryName: 'Завіси' },
+  { productId: 'P3', productName: 'Циліндр', unitPrice: 500, stock: 64, categoryName: null },
 ];
+const price = (
+  unitPrice: number | null,
+  currency: 'UAH' | 'USD' | null,
+  type: [number, string, number | null] | null = null,
+): CustomerPrice => ({
+  unitPrice,
+  currency,
+  priceTypeId: type?.[0] ?? null,
+  priceTypeName: type?.[1] ?? null,
+  priceTypeRuleCategoryId: type?.[2] ?? null,
+});
 const catalog = new Map(catalogLines.map((item) => [item.productId, item]));
 
 function Editor({
@@ -56,8 +67,8 @@ describe('OrderLineEditor', () => {
     render(<Editor hasCustomer={false} initial={[{ productId: 'P1', quantity: 1 }]} />);
 
     expect(screen.getByRole('columnheader', { name: 'Ціна (роздріб)' })).toBeTruthy();
-    expect(screen.getByRole('columnheader', { name: 'Залишок' })).toBeTruthy();
-    expect(screen.getByRole('columnheader', { name: 'Знижка/Націнка за шт.' })).toBeTruthy();
+    expect(screen.getByRole('columnheader', { name: 'Кількість' })).toBeTruthy();
+    expect(screen.getByRole('columnheader', { name: '± за шт.' })).toBeTruthy();
     expect(screen.getByText(/Оберіть клієнта/)).toBeTruthy();
     expect(screen.queryByText(/Гривня/)).toBeNull();
   });
@@ -66,9 +77,9 @@ describe('OrderLineEditor', () => {
     render(
       <Editor
         customerPrices={{
-          P1: { unitPrice: 485, currency: 'UAH' },
-          P2: { unitPrice: 96.5, currency: 'UAH' },
-          P3: { unitPrice: 12.5, currency: 'USD' },
+          P1: price(485, 'UAH'),
+          P2: price(96.5, 'UAH'),
+          P3: price(12.5, 'USD'),
         }}
         initial={[
           { productId: 'P3', quantity: 20 },
@@ -88,7 +99,7 @@ describe('OrderLineEditor', () => {
   it('marks only a quantity above the stock', () => {
     render(
       <Editor
-        customerPrices={{ P2: { unitPrice: 96.5, currency: 'UAH' } }}
+        customerPrices={{ P2: price(96.5, 'UAH') }}
         initial={[{ productId: 'P2', quantity: 24 }]}
       />,
     );
@@ -99,13 +110,13 @@ describe('OrderLineEditor', () => {
   it('takes the adjustment in the line currency and keeps a dollar price at 1 $ or more', () => {
     render(
       <Editor
-        customerPrices={{ P3: { unitPrice: 18.9, currency: 'USD' } }}
+        customerPrices={{ P3: price(18.9, 'USD') }}
         initial={[{ productId: 'P3', quantity: 1 }]}
       />,
     );
 
     const field = screen.getByLabelText('Знижка або націнка за штуку, товар P3');
-    expect(screen.getByText('$/шт.')).toBeTruthy();
+    expect(screen.getByText('$')).toBeTruthy();
     fireEvent.change(field, { target: { value: '-18,4' } });
 
     expect(field.getAttribute('aria-invalid')).toBe('true');
@@ -115,7 +126,7 @@ describe('OrderLineEditor', () => {
   it('rejects an amount with more than two decimals in the words of the currency', () => {
     render(
       <Editor
-        customerPrices={{ P1: { unitPrice: 100, currency: 'UAH' } }}
+        customerPrices={{ P1: price(100, 'UAH') }}
         initial={[{ productId: 'P1', quantity: 1 }]}
       />,
     );
@@ -131,8 +142,8 @@ describe('OrderLineEditor', () => {
     render(
       <Editor
         customerPrices={{
-          P1: { unitPrice: 485, currency: 'UAH' },
-          P2: { unitPrice: null, currency: null },
+          P1: price(485, 'UAH'),
+          P2: price(null, null),
         }}
         initial={[
           { productId: 'P1', quantity: 1 },
@@ -144,5 +155,70 @@ describe('OrderLineEditor', () => {
     const rows = screen.getAllByRole('row');
     expect(plain(rows[1].textContent)).toBe('Без ціни · 1 позиція');
     expect(within(rows[2]).getByText('Немає ціни')).toBeTruthy();
+  });
+
+  it('shows the code, the category and the price type under the name, and the stock under the quantity', () => {
+    render(
+      <Editor
+        customerPrices={{
+          P1: price(12.5, 'USD', [4, '*ОПТ $', null]),
+          P2: price(96.5, 'USD', [12, 'РОЗНИЦА $', 7]),
+        }}
+        initial={[
+          { productId: 'P1', quantity: 1 },
+          { productId: 'P2', quantity: 1 },
+        ]}
+      />,
+    );
+
+    expect(plain(screen.getByText(/Код P1/).parentElement?.textContent ?? '')).toBe(
+      'Код P1 · Ручки · *ОПТ $ (за замовч.)',
+    );
+    expect(plain(screen.getByText(/Код P2/).parentElement?.textContent ?? '')).toBe(
+      'Код P2 · Завіси · РОЗНИЦА $',
+    );
+    expect(screen.getByText('є 40')).toBeTruthy();
+  });
+
+  it('names the price types of a group and the type a product has no price in', () => {
+    render(
+      <Editor
+        customerPrices={{
+          P1: price(485, 'UAH', [2, 'ОПТ ГРН', 7]),
+          P2: price(null, null, [4, '*ОПТ $', null]),
+        }}
+        initial={[
+          { productId: 'P1', quantity: 1 },
+          { productId: 'P2', quantity: 1 },
+        ]}
+      />,
+    );
+
+    const rows = screen.getAllByRole('row').map((row) => plain(row.textContent));
+    expect(rows[1]).toBe('Без ціни · 1 позиція · немає ціни в *ОПТ $');
+    expect(rows[3]).toMatch(/^₴ Гривня · 1 позиція · ОПТ ГРН485,00 ₴$/);
+  });
+
+  it('shows cards instead of the table below 900 px', () => {
+    const matchMedia = window.matchMedia;
+    window.matchMedia = ((query: string) => ({
+      matches: query.includes('max-width'),
+      media: query,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+      addListener: () => undefined,
+      removeListener: () => undefined,
+    })) as unknown as typeof window.matchMedia;
+    try {
+      render(<Editor hasCustomer={false} initial={[{ productId: 'P1', quantity: 2 }]} />);
+
+      expect(screen.queryByRole('table')).toBeNull();
+      const card = screen.getByRole('listitem');
+      expect(within(card).getByText('Ручка')).toBeTruthy();
+      expect(within(card).getByText('Ціна (роздріб)')).toBeTruthy();
+      expect(within(card).getByText(/^20,00\s₴$/)).toBeTruthy();
+    } finally {
+      window.matchMedia = matchMedia;
+    }
   });
 });

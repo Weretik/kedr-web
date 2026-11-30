@@ -1,0 +1,99 @@
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineOutlined';
+import { Box, IconButton, Paper, Stack, Typography } from '@mui/material';
+
+import { isProblemLine, problemBackground } from './order-line-row';
+import { OrderLineProduct } from '../fields/order-line-product';
+import { OrderLineQuantity } from '../fields/order-line-quantity';
+import { lineMoney, OrderLineUnitPrice } from '../fields/order-line-unit-price';
+import { PriceAdjustmentField } from '../fields/price-adjustment-field';
+
+import type { OrderLineActions } from './order-line-row';
+import type { ReactNode } from 'react';
+
+function Cell({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <Stack spacing={0.5} sx={{ minWidth: 0 }}>
+      <Typography color="text.secondary" variant="caption">
+        {label}
+      </Typography>
+      <Box sx={{ fontVariantNumeric: 'tabular-nums' }}>{children}</Box>
+    </Stack>
+  );
+}
+
+/**
+ * Variant B for narrow screens: the name over the whole card, then labelled numbers that wrap into
+ * two columns on a phone.
+ */
+export function OrderLineCard({
+  line,
+  disabled,
+  onQuantity,
+  onAdjustment,
+  onRemove,
+}: OrderLineActions) {
+  const problem = isProblemLine(line);
+  return (
+    <Paper
+      component="li"
+      sx={(theme) => ({
+        borderColor: problem ? 'error.main' : 'divider',
+        bgcolor: problem ? problemBackground(theme) : undefined,
+        listStyle: 'none',
+        p: 1.5,
+      })}
+      variant="outlined"
+    >
+      <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
+        <Box sx={{ flex: 1, minWidth: 0 }}>
+          <OrderLineProduct line={line} />
+        </Box>
+        <IconButton
+          aria-label={`Видалити товар ${line.productId}`}
+          disabled={disabled}
+          onClick={onRemove}
+          size="small"
+        >
+          <DeleteOutlineIcon fontSize="small" />
+        </IconButton>
+      </Stack>
+      <Box
+        sx={{
+          display: 'grid',
+          gap: 1.5,
+          gridTemplateColumns: 'repeat(auto-fill, minmax(132px, 1fr))',
+          mt: 1.5,
+        }}
+      >
+        <Cell label="Кількість">
+          <OrderLineQuantity
+            disabled={disabled}
+            onQuantity={onQuantity}
+            productId={line.productId}
+            quantity={line.quantity}
+            stock={line.stock}
+          />
+        </Cell>
+        <Cell label="± за шт.">
+          <PriceAdjustmentField
+            currency={line.currency}
+            disabled={disabled}
+            issue={line.issue}
+            onChange={onAdjustment}
+            productId={line.productId}
+            value={line.priceAdjustment}
+            width="100%"
+          />
+        </Cell>
+        <Cell label={line.retail ? 'Ціна (роздріб)' : 'Ціна, шт.'}>
+          <OrderLineUnitPrice line={line} />
+        </Cell>
+        <Cell label="Сума">
+          <Box component="span" sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}>
+            {lineMoney(line, line.lineAmount)}
+          </Box>
+        </Cell>
+      </Box>
+    </Paper>
+  );
+}
