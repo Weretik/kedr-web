@@ -1,4 +1,5 @@
 import { localizedPath } from '@site/core/i18n';
+import { ContactDialogLink, formatStoreHours } from '@site/shared/contact';
 import { Button } from '@site/shared/ui';
 import { CheckIcon, PhoneIcon } from 'lucide-react';
 import Link from 'next/link';
@@ -14,11 +15,11 @@ const WHOLESALE_PATH = '/wholesale';
 export function WholesalePanel({
   locale,
   dictionary,
-  phone,
+  contacts,
 }: {
   locale: Locale;
   dictionary: HomeDictionary;
-  phone: CompanyContacts['phone'];
+  contacts: CompanyContacts;
 }) {
   return (
     <aside
@@ -41,10 +42,15 @@ export function WholesalePanel({
           <Link href={localizedPath(locale, WHOLESALE_PATH)}>{dictionary.wholesaleCta}</Link>
         </Button>
         <Button asChild variant="outline">
-          <a href={`tel:${phone.e164}`}>
+          <ContactDialogLink
+            locale={locale}
+            phone={contacts.phone}
+            links={contacts.links}
+            hours={formatStoreHours(contacts.store, locale)}
+          >
             <PhoneIcon aria-hidden strokeWidth={1.75} />
-            {dictionary.wholesaleCall} {phone.display}
-          </a>
+            {dictionary.wholesaleCall} {contacts.phone.display}
+          </ContactDialogLink>
         </Button>
       </div>
     </aside>

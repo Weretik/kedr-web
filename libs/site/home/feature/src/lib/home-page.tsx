@@ -30,7 +30,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
   const dictionary = getHomeDictionary(locale);
   const companyDictionary = getCompanyDictionary(locale);
   const allProducts = localizedPath(locale, CATALOG_PATH);
-  const [sections, { phone }, blocks] = await Promise.all([
+  const [sections, contacts, blocks] = await Promise.all([
     getCatalogSections(locale),
     getCompanyContacts(),
     getHomeBlocks(locale),
@@ -47,7 +47,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
           dictionary={dictionary}
           searchAction={localizedPath(locale, SEARCH_PATH)}
         />
-        <WholesalePanel locale={locale} dictionary={dictionary} phone={phone} />
+        <WholesalePanel locale={locale} dictionary={dictionary} contacts={contacts} />
       </div>
 
       <HomeSection
@@ -66,10 +66,10 @@ export async function HomePage({ locale }: { locale: Locale }) {
         )}
       </HomeSection>
 
-      <HomeCompany dictionary={companyDictionary} phone={phone} />
+      <HomeCompany locale={locale} dictionary={companyDictionary} contacts={contacts} />
       <HomeResults dictionary={companyDictionary} />
       <HomeBrands dictionary={companyDictionary} brands={brands} />
-      <HomeFaq dictionary={companyDictionary} items={faq} phone={phone} />
+      <HomeFaq locale={locale} dictionary={companyDictionary} items={faq} contacts={contacts} />
 
       <JsonLd data={buildWebSiteJsonLd(locale)} />
     </>
