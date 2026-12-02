@@ -1,3 +1,4 @@
+import { ContactDialogLink, formatStoreHours } from '@site/shared/contact';
 import {
   ArrowRightIcon,
   ClipboardCheckIcon,
@@ -8,15 +9,18 @@ import {
 
 import type { CompanyDictionary } from '../i18n/company-dictionary';
 import type { CompanyContacts } from '@site/core/config';
+import type { Locale } from '@site/core/i18n';
 
 const ICONS = [LayersIcon, WarehouseIcon, ClipboardCheckIcon, TruckIcon] as const;
 
 export function HomeCompany({
+  locale,
   dictionary,
-  phone,
+  contacts,
 }: {
+  locale: Locale;
   dictionary: CompanyDictionary;
-  phone: CompanyContacts['phone'];
+  contacts: CompanyContacts;
 }) {
   return (
     <section
@@ -36,13 +40,16 @@ export function HomeCompany({
             <p key={text}>{text}</p>
           ))}
         </div>
-        <a
-          href={'tel:' + phone.e164}
+        <ContactDialogLink
+          locale={locale}
+          phone={contacts.phone}
+          links={contacts.links}
+          hours={formatStoreHours(contacts.store, locale)}
           className="mt-7 flex w-fit items-center gap-3 border-b border-brand-text pb-1 font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
           {dictionary.contact}
           <ArrowRightIcon aria-hidden className="size-5" strokeWidth={1.75} />
-        </a>
+        </ContactDialogLink>
       </div>
       <aside
         aria-labelledby="home-partner-support-title"

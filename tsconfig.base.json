@@ -58,6 +58,7 @@
       "@site/core/seo": ["./libs/site/core/seo/src/index.ts"],
       "@site/core/shell": ["./libs/site/core/shell/src/index.ts"],
       "@site/core/shell/error": ["./libs/site/core/shell/src/error.ts"],
+      "@site/shared/contact": ["./libs/site/shared/contact/src/index.ts"],
       "@site/shared/ui": ["./libs/site/shared/ui/src/index.ts"],
       "@site/shared/api-client": ["./libs/site/shared/api-client/src/index.ts"],
       "@site/catalog/model": ["./libs/site/catalog/model/src/index.ts"],

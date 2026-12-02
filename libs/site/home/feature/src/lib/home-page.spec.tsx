@@ -1,3 +1,4 @@
+import { FALLBACK_COMPANY_CONTACTS } from '@site/core/config';
 import { render, screen, within } from '@testing-library/react';
 
 import { HomePage } from './home-page';
@@ -13,6 +14,7 @@ vi.mock('@site/home/data-access', () => ({ getHomeBlocks }));
 beforeEach(() => getHomeBlocks.mockResolvedValue({ kind: 'unavailable' }));
 vi.mock('@site/shared/company', () => ({
   getCompanyContacts: vi.fn(async () => ({
+    ...FALLBACK_COMPANY_CONTACTS,
     phone: { display: '(067) 111-22-33', e164: '+380671112233' },
   })),
 }));

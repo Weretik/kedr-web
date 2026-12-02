@@ -1,8 +1,10 @@
+import { ContactDialogLink, formatStoreHours } from '@site/shared/contact';
 import { Button, FaqList } from '@site/shared/ui';
 import { PhoneIcon } from 'lucide-react';
 
 import type { CompanyDictionary } from '../i18n/company-dictionary';
 import type { CompanyContacts } from '@site/core/config';
+import type { Locale } from '@site/core/i18n';
 
 /** One question with its answer, already in the page language. */
 export interface HomeFaqItem {
@@ -16,13 +18,15 @@ export function defaultHomeFaq(dictionary: CompanyDictionary): HomeFaqItem[] {
 }
 
 export function HomeFaq({
+  locale,
   dictionary,
   items,
-  phone,
+  contacts,
 }: {
+  locale: Locale;
   dictionary: CompanyDictionary;
   items: readonly HomeFaqItem[];
-  phone: CompanyContacts['phone'];
+  contacts: CompanyContacts;
 }) {
   if (!items.length) return null;
   return (
@@ -38,10 +42,15 @@ export function HomeFaq({
         <div className="mt-8 lg:mt-auto lg:pt-12">
           <h3 className="mb-3 text-xl font-bold">{dictionary.helpTitle}</h3>
           <Button asChild className="h-auto min-h-11 whitespace-normal py-3 text-left">
-            <a href={'tel:' + phone.e164}>
+            <ContactDialogLink
+              locale={locale}
+              phone={contacts.phone}
+              links={contacts.links}
+              hours={formatStoreHours(contacts.store, locale)}
+            >
               <PhoneIcon aria-hidden strokeWidth={1.75} />
               {dictionary.manager}
-            </a>
+            </ContactDialogLink>
           </Button>
         </div>
       </div>
