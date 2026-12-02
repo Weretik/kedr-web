@@ -207,6 +207,9 @@
     },
     "@node-minify/core": {
       "glob": "^10.5.0"
+    },
+    "miniflare": {
+      "ws": "8.23.1"
     }
   },
   "nx": {}
