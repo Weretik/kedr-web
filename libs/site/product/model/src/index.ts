@@ -36,3 +36,4 @@ export type {
   ModelAxisOptions,
   ModelSearchParams,
 } from './lib/model/model-selection';
+export type { MerchantFeedItem, MerchantFeedResult } from './lib/entities/merchant-feed';

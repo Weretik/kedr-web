@@ -15,3 +15,4 @@ export type ApiSiteModelProduct = components['schemas']['PublicSiteModelProductD
 export type ApiSiteModelAxis = components['schemas']['PublicSiteModelAxisDto'];
 export type ApiSiteModelAddress = components['schemas']['PublicSiteModelAddressDto'];
 export type ApiSiteModelList = components['schemas']['PublicSiteModelListDto'];
+export type ApiMerchantFeed = components['schemas']['PublicMerchantFeedDto'];

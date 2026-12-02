@@ -9,3 +9,4 @@ export type {
   ProductGroupSeoInput,
   ProductGroupVariantInput,
 } from './lib/inputs/product-group-seo-input';
+export { fallbackProductDescription } from './lib/metadata/fallback-description';
