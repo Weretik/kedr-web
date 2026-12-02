@@ -1309,6 +1309,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/catalog/{lang}/merchant-feed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Products for the Google Merchant feed
+         * @description Every on-site product with a retail price and a photo, outside categories closed from search, ordered by 1C code. `description` is the model text the admin wrote (search, short, then full description) and is empty when none is written; `modelSlug` and `selection` give the page that shows the product. The whole catalogue in one answer, so the site caches it.
+         */
+        get: operations["getPublicMerchantFeed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/articles": {
         parameters: {
             query?: never;
@@ -4784,6 +4804,26 @@ export interface components {
         PublicHomeFaqItemResponse: {
             question: string;
             answer: string;
+        };
+        PublicMerchantFeedDto: {
+            items: components["schemas"]["PublicMerchantFeedItemDto"][];
+        };
+        PublicMerchantFeedItemDto: {
+            /** Format: int32 */
+            id: number;
+            title: string;
+            description: string;
+            modelSlug: string;
+            selection: {
+                [key: string]: string;
+            };
+            groupId: null | string;
+            photo: string;
+            /** Format: double */
+            price: number;
+            inStock: boolean;
+            categoryPath: string[];
+            brand: null | string;
         };
         PublicPageSeoResponse: {
             page: string;
@@ -9337,6 +9377,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CatalogRedirect"];
+                };
+            };
+        };
+    };
+    getPublicMerchantFeed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lang: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicMerchantFeedDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };

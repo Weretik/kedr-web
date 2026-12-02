@@ -10,3 +10,4 @@ export {
   getProductSitemapIds,
   getProductSitemapIndexResponse,
 } from './lib/crawling/product-sitemap';
+export { getMerchantFeedResponse } from './lib/merchant-feed/merchant-feed-response';

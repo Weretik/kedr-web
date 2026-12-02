@@ -1,6 +1,7 @@
 import { COMPANY, siteConfig } from '@site/core/config';
 
 import { buildOffer } from './offer-terms';
+import { fallbackProductDescription } from '../metadata/fallback-description';
 import { canonicalProductUrl } from '../urls/product-seo-urls';
 
 import type { ProductSeoInput } from '../inputs/product-seo-input';
@@ -20,8 +21,8 @@ export function buildProductJsonLd(
     sku: input.sku,
     url,
     brand: { '@type': 'Brand', name: COMPANY.name },
-    // Only a text written for the site (model «Вітрина сайту»); the generated meta text is not a description.
-    ...(input.description ? { description: input.description } : {}),
+    // The text written for the site (model «Вітрина сайту»), else a temporary one until it is written.
+    description: input.description || fallbackProductDescription(input),
     ...(input.images.length ? { image: [...input.images] } : {}),
     ...(offer ? { offers: offer } : {}),
   };

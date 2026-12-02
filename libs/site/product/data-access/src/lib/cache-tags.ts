@@ -4,6 +4,7 @@ export const PRODUCT_CACHE_TAGS = {
   products: 'catalog:products',
   index: 'catalog:products:index',
   models: 'catalog:models',
+  merchantFeed: 'catalog:merchant-feed',
   product: (sku: string) => 'product:' + sku,
   // The complete slug is still a cache key. Bound tags to Next's 256-character limit.
   slug: (slug: string) => 'product:slug:' + slug.slice(0, 200),
