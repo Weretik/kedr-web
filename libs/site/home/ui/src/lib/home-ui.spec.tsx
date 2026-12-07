@@ -1,3 +1,4 @@
+import { FALLBACK_COMPANY_CONTACTS } from '@site/core/config';
 import { render, screen, within } from '@testing-library/react';
 
 import { HomeHero } from './hero/home-hero';
@@ -23,7 +24,10 @@ describe('home UI', () => {
       <WholesalePanel
         locale="ru"
         dictionary={getHomeDictionary('ru')}
-        phone={{ display: '(067) 111-22-33', e164: '+380671112233' }}
+        contacts={{
+          ...FALLBACK_COMPANY_CONTACTS,
+          phone: { display: '(067) 111-22-33', e164: '+380671112233' },
+        }}
       />,
     );
 

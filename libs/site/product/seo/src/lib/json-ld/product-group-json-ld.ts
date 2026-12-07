@@ -1,6 +1,7 @@
 import { COMPANY, siteConfig } from '@site/core/config';
 
 import { buildOffer } from './offer-terms';
+import { fallbackProductDescription } from '../metadata/fallback-description';
 import { absoluteProductUrl, canonicalProductUrl } from '../urls/product-seo-urls';
 
 import type { ProductGroupSeoInput } from '../inputs/product-group-seo-input';
@@ -31,7 +32,7 @@ export function buildProductGroupJsonLd(
     url,
     productGroupID: input.groupId,
     brand: { '@type': 'Brand', name: COMPANY.name },
-    ...(input.page.description ? { description: input.page.description } : {}),
+    description: input.page.description || fallbackProductDescription(input.page),
     ...(input.page.images.length ? { image: [...input.page.images] } : {}),
     ...(input.variesBy.length ? { variesBy: input.variesBy.map((code) => VARIES_BY[code]) } : {}),
     hasVariant: input.variants.map((variant) => {

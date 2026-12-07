@@ -36,7 +36,7 @@ describe('product structured data', () => {
   it('does not invent an Offer or product characteristics', () => {
     for (const price of [null, 0, -1, Number.NaN]) {
       const data = buildProductJsonLd({ ...input, price, images: [] }, config);
-      for (const field of ['offers', 'image', 'description', 'aggregateRating', 'review'])
+      for (const field of ['offers', 'image', 'aggregateRating', 'review'])
         expect(data).not.toHaveProperty(field);
     }
   });
@@ -63,6 +63,12 @@ describe('product structured data', () => {
     expect(
       buildProductJsonLd({ ...input, description: 'Ручка з цинкового сплаву.' }, config),
     ).toMatchObject({ description: 'Ручка з цинкового сплаву.' });
+  });
+
+  it('describes a product without a written text by its name, category and code', () => {
+    expect(buildProductJsonLd(input, config)['description']).toBe(
+      `${input.name}. ${input.categoryName}, код ${input.sku}. Дверна фурнітура оптом і в роздріб від Class Kedr.`,
+    );
   });
 
   it('uses the exact visible breadcrumb trail with absolute URLs', () => {
