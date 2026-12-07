@@ -1,5 +1,6 @@
-import { describeSchedule, formatKyivDateTime } from '@admin/scheduling/model';
+import { canRunNow, describeSchedule, formatKyivDateTime } from '@admin/scheduling/model';
 import { RowEditAction } from '@admin/shared/ui';
+import PlayArrowOutlinedIcon from '@mui/icons-material/PlayArrowOutlined';
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 import {
   Alert,
@@ -29,6 +30,9 @@ interface BackgroundTasksTableProps {
   onRetry: () => void;
   onView: (task: ScheduledTask) => void;
   onEdit: (task: ScheduledTask) => void;
+  onRun: (task: ScheduledTask) => void;
+  /** True while a «Запустити зараз» request is in flight: every play button waits. */
+  runBusy: boolean;
 }
 
 /** Every task in the backend's order with its schedule and last results; only problems are marked. */
@@ -37,7 +41,9 @@ export function BackgroundTasksTable({
   loading,
   onEdit,
   onRetry,
+  onRun,
   onView,
+  runBusy,
   tasks,
 }: BackgroundTasksTableProps) {
   if (error) {
@@ -94,6 +100,20 @@ export function BackgroundTasksTable({
                     <VisibilityOutlinedIcon fontSize="small" />
                   </IconButton>
                 </Tooltip>
+                {canRunNow(task) ? (
+                  <Tooltip title="Запустити зараз">
+                    <span>
+                      <IconButton
+                        aria-label={`Запустити зараз задачу ${task.name}`}
+                        disabled={runBusy}
+                        onClick={() => onRun(task)}
+                        size="small"
+                      >
+                        <PlayArrowOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    </span>
+                  </Tooltip>
+                ) : null}
                 {task.editable ? (
                   <RowEditAction
                     label={`Змінити розклад задачі ${task.name}`}

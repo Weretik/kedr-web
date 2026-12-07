@@ -5,10 +5,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { outboxTask, pricesTask, stocksTask } from './background-tasks-fixtures';
 import { BackgroundTasksPage } from './background-tasks-page';
 
-const api = vi.hoisted(() => ({ list: vi.fn(), update: vi.fn() }));
+const api = vi.hoisted(() => ({ list: vi.fn(), update: vi.fn(), run: vi.fn() }));
 
 vi.mock('@admin/scheduling/data-access', () => ({
   useGetScheduledTasksQuery: api.list,
+  useRunScheduledTaskNowMutation: () => [api.run, { isLoading: false }],
   useUpdateScheduledTaskScheduleMutation: () => [api.update, { isLoading: false }],
 }));
 
@@ -33,6 +34,7 @@ describe('BackgroundTasksPage', () => {
       refetch: vi.fn(),
     });
     api.update.mockReset();
+    api.run.mockReset();
   });
 
   it('lists every task with its schedule and marks only problems', () => {
@@ -56,6 +58,28 @@ describe('BackgroundTasksPage', () => {
     ).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Переглянути задачу Залишки' }));
     expect(screen.getByText('Сторінка задачі')).toBeDefined();
+  });
+
+  it('runs a task now from the arrow and hides the arrow where a run is not allowed', async () => {
+    api.run.mockReturnValue({ unwrap: () => Promise.resolve(stocksTask) });
+    renderPage();
+
+    expect(
+      within(row('Досилання повідомлень')).queryByRole('button', { name: /Запустити зараз/ }),
+    ).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Запустити зараз задачу Залишки' }));
+
+    await waitFor(() => expect(api.run).toHaveBeenCalledWith('stocks'));
+    expect(screen.getByText(/Запуск заплановано/)).toBeDefined();
+  });
+
+  it('shows the error when the run is refused', async () => {
+    api.run.mockReturnValue({ unwrap: () => Promise.reject(new Error('boom')) });
+    renderPage();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Запустити зараз задачу Залишки' }));
+
+    await waitFor(() => expect(screen.getByText('Не вдалося запустити задачу.')).toBeDefined());
   });
 
   it('checks the schedule in the side panel before saving it', async () => {
