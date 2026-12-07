@@ -4,6 +4,12 @@
 
 Frontend monorepo of the **Kedr** platform: a door hardware wholesaler's public site, staff admin app and offline mobile app for sales managers. The backend, the system overview and the architecture diagrams are in [KedrStore](https://github.com/Weretik/KedrStore#readme). The workspace is managed with [Nx](https://nx.dev).
 
+| Home (desktop)                               | Product page                                       | Home (phone)                                                                            |
+| -------------------------------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| ![Home page](docs/screenshots/site-home.png) | ![Product page](docs/screenshots/site-product.png) | <img src="docs/screenshots/site-home-phone.png" alt="Home page on a phone" width="220"> |
+
+Live: [classkedr.com.ua](https://classkedr.com.ua). The platform has ~1,070 tests across backend and frontends, and managers work **about 25% faster** than with the old desktop app.
+
 ## Applications
 
 | Application | Stack                                                       | Purpose                                                                                       |
