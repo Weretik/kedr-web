@@ -95,9 +95,11 @@ describe('SiteShell', () => {
   });
 
   it('shows a quiet developer credit link in the footer', () => {
-    render(<SiteShell contacts={FALLBACK_COMPANY_CONTACTS} locale="uk">
+    render(
+      <SiteShell contacts={FALLBACK_COMPANY_CONTACTS} locale="uk">
         content
-      </SiteShell>);
+      </SiteShell>,
+    );
 
     const link = within(screen.getByRole('contentinfo')).getByRole('link', { name: 'tsiupin.dev' });
     expect(link.getAttribute('href')).toBe('https://tsiupin.dev');
