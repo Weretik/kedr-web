@@ -31,6 +31,7 @@ const uk = {
   footerInfo: 'Покупцям',
   footerContacts: 'Контакти',
   copyright: 'Class Kedr. Усі права захищені.',
+  developerCredit: 'Розробка сайту:',
   links: {
     aboutCompany: 'Про компанію',
     deliveryAndPayment: 'Доставка та оплата',
@@ -86,6 +87,7 @@ const ru: ShellDictionary = {
   footerInfo: 'Покупателям',
   footerContacts: 'Контакты',
   copyright: 'Class Kedr. Все права защищены.',
+  developerCredit: 'Разработка сайта:',
   links: {
     aboutCompany: 'О компании',
     deliveryAndPayment: 'Доставка и оплата',
