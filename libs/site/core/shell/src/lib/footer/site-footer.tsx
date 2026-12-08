@@ -95,9 +95,22 @@ export function SiteFooter({
         </address>
       </div>
       <div className="border-t border-border">
-        <p className="mx-auto max-w-[90rem] px-4 py-4 text-xs text-muted-foreground lg:px-6">
-          © <CopyrightYear /> {dictionary.copyright}
-        </p>
+        <div className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-4 text-xs text-muted-foreground lg:px-6">
+          <p>
+            © <CopyrightYear /> {dictionary.copyright}
+          </p>
+          <p className="opacity-70">
+            {dictionary.developerCredit}{' '}
+            <a
+              href="https://tsiupin.dev"
+              target="_blank"
+              rel="noopener"
+              className="underline-offset-2 hover:text-foreground hover:underline"
+            >
+              tsiupin.dev
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );

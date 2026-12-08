@@ -94,6 +94,19 @@ describe('SiteShell', () => {
     ).toBe('https://t.me/kedr_sales');
   });
 
+  it('shows a quiet developer credit link in the footer', () => {
+    render(
+      <SiteShell contacts={FALLBACK_COMPANY_CONTACTS} locale="uk">
+        content
+      </SiteShell>,
+    );
+
+    const link = within(screen.getByRole('contentinfo')).getByRole('link', { name: 'tsiupin.dev' });
+    expect(link.getAttribute('href')).toBe('https://tsiupin.dev');
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')).toContain('noopener');
+  });
+
   it('uses the catalog navigation passed by the layout', () => {
     render(
       <SiteShell
