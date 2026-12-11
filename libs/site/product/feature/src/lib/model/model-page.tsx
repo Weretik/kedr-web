@@ -123,11 +123,12 @@ export async function ModelPage({
       <JsonLd
         data={[
           // A model of several products is one ProductGroup with a «від» price; a single product keeps its offer.
+          // Without a photo there is no product markup (Google requires `image`), only the breadcrumb.
           model.products.length > 1
             ? buildProductGroupJsonLd(modelGroupSeoInput(locale, model, seo))
             : buildProductJsonLd(seo),
           buildProductBreadcrumbJsonLd(seo),
-        ]}
+        ].filter((item) => item !== null)}
       />
     </>
   );

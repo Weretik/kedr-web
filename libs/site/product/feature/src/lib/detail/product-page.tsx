@@ -56,7 +56,11 @@ export async function ProductPage({
         stickyPurchaseAction={stickyPurchaseAction}
       />
       <ProductOpenGraphType />
-      <JsonLd data={[buildProductJsonLd(seo), buildProductBreadcrumbJsonLd(seo)]} />
+      <JsonLd
+        data={[buildProductJsonLd(seo), buildProductBreadcrumbJsonLd(seo)].filter(
+          (item) => item !== null,
+        )}
+      />
     </>
   );
 }

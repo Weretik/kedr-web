@@ -20,7 +20,12 @@ const isPrice = (price: number | null): price is number =>
 export function buildProductGroupJsonLd(
   input: ProductGroupSeoInput,
   config: SiteConfig = siteConfig,
-): Record<string, unknown> {
+): Record<string, unknown> | null {
+  // `image` is required for Google merchant listings: the group takes the model photos, else the variants' own;
+  // a variant without its own photo shows the group's first one, and with no photo anywhere there is no markup.
+  const ownImages = input.variants.flatMap((variant) => (variant.image ? [variant.image] : []));
+  const images = input.page.images.length ? [...input.page.images] : ownImages;
+  if (!images.length) return null;
   const url = canonicalProductUrl(input.page, config);
   const prices = input.variants.map((variant) => variant.price).filter(isPrice);
   const inStock = input.variants.some((variant) => variant.inStock);
@@ -33,7 +38,7 @@ export function buildProductGroupJsonLd(
     productGroupID: input.groupId,
     brand: { '@type': 'Brand', name: COMPANY.name },
     description: input.page.description || fallbackProductDescription(input.page),
-    ...(input.page.images.length ? { image: [...input.page.images] } : {}),
+    image: images,
     ...(input.variesBy.length ? { variesBy: input.variesBy.map((code) => VARIES_BY[code]) } : {}),
     hasVariant: input.variants.map((variant) => {
       const variantUrl = absoluteProductUrl(variant.path, config);
@@ -49,7 +54,7 @@ export function buildProductGroupJsonLd(
         name: variant.name,
         sku: variant.sku,
         url: variantUrl,
-        ...(variant.image ? { image: variant.image } : {}),
+        image: variant.image ?? images[0],
         ...variant.properties,
         ...(offer ? { offers: offer } : {}),
       };
