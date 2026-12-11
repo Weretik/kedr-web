@@ -34,6 +34,15 @@ const input: ProductGroupSeoInput = {
 };
 
 describe('model ProductGroup structured data', () => {
+  it('takes the variants photos when the model has none, and gives no markup without any photo', () => {
+    const page = { ...input.page, images: [] };
+    expect(buildProductGroupJsonLd({ ...input, page }, config)).toMatchObject({
+      image: ['https://images-kedr.cdn.express/2.jpg'],
+    });
+    const bare = input.variants.map((variant) => ({ ...variant, image: null }));
+    expect(buildProductGroupJsonLd({ ...input, page, variants: bare }, config)).toBeNull();
+  });
+
   it('lists every variant with its color and own offer, plus the group «від» offer', () => {
     const data = buildProductGroupJsonLd(input, config);
 
@@ -51,13 +60,14 @@ describe('model ProductGroup structured data', () => {
         availability: 'https://schema.org/InStock',
       },
     });
-    expect(data['offers']).not.toHaveProperty('highPrice');
-    expect(data['hasVariant']).toEqual([
+    expect(data?.['offers']).not.toHaveProperty('highPrice');
+    expect(data?.['hasVariant']).toEqual([
       {
         '@type': 'Product',
         name: 'Завіса FLUSH хром',
         sku: '1',
         url: 'https://shop.example/uk/product/zavisa-flush?kolir=khrom',
+        image: 'https://images-kedr.cdn.express/handle.jpg',
         color: 'Хром',
         offers: expect.objectContaining({
           '@type': 'Offer',
@@ -89,7 +99,7 @@ describe('model ProductGroup structured data', () => {
       config,
     );
     expect(data).not.toHaveProperty('offers');
-    for (const variant of data['hasVariant'] as Record<string, unknown>[])
+    for (const variant of data?.['hasVariant'] as Record<string, unknown>[])
       expect(variant).not.toHaveProperty('offers');
   });
 });

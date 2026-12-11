@@ -35,14 +35,19 @@ describe('product structured data', () => {
 
   it('does not invent an Offer or product characteristics', () => {
     for (const price of [null, 0, -1, Number.NaN]) {
-      const data = buildProductJsonLd({ ...input, price, images: [] }, config);
-      for (const field of ['offers', 'image', 'aggregateRating', 'review'])
+      const data = buildProductJsonLd({ ...input, price }, config);
+      expect(data).toHaveProperty('image');
+      for (const field of ['offers', 'aggregateRating', 'review'])
         expect(data).not.toHaveProperty(field);
     }
   });
 
+  it('gives a product without a photo no Product markup, since Google requires an image', () => {
+    expect(buildProductJsonLd({ ...input, images: [] }, config)).toBeNull();
+  });
+
   it('adds the new condition, the seller, and the 14-day return policy to the offer', () => {
-    expect(buildProductJsonLd(input, config)['offers']).toMatchObject({
+    expect(buildProductJsonLd(input, config)?.['offers']).toMatchObject({
       itemCondition: 'https://schema.org/NewCondition',
       seller: { '@type': 'Organization', '@id': 'https://shop.example/#organization' },
       hasMerchantReturnPolicy: {
@@ -54,7 +59,7 @@ describe('product structured data', () => {
         merchantReturnLink: 'https://shop.example/uk/returns-exchanges',
       },
     });
-    expect(buildProductJsonLd({ ...input, locale: 'ru' }, config)['offers']).toMatchObject({
+    expect(buildProductJsonLd({ ...input, locale: 'ru' }, config)?.['offers']).toMatchObject({
       hasMerchantReturnPolicy: { merchantReturnLink: 'https://shop.example/ru/returns-exchanges' },
     });
   });
