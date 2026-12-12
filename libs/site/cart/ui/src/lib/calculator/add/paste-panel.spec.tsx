@@ -53,6 +53,11 @@ describe('PastePanel', () => {
     expect(props.onAdd).toHaveBeenCalled();
   });
 
+  it('moves focus to the first line that needs attention', () => {
+    render(<PastePanel {...props} />);
+    expect(document.activeElement?.textContent).toContain('Строка 2');
+  });
+
   it('cannot recognise an empty list', () => {
     render(<PastePanel {...props} text=" " outcomes={null} />);
     expect((screen.getByRole('button', { name: 'Распознать' }) as HTMLButtonElement).disabled).toBe(

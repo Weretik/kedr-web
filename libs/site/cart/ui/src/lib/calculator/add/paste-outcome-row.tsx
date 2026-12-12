@@ -55,6 +55,8 @@ export function PasteOutcomeRow({
   const product = 'product' in outcome ? outcome.product : null;
   return (
     <li
+      data-problem={tone === 'ok' ? undefined : ''}
+      tabIndex={tone === 'ok' ? undefined : -1}
       className={`grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-2 gap-y-1 border-b border-(--oc-rule) py-2.5 text-sm ${skipped ? 'opacity-50' : ''}`}
     >
       <Icon aria-hidden className={`mt-0.5 size-4 ${COLORS[tone]}`} strokeWidth={1.75} />

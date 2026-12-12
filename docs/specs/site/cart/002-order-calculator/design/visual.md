@@ -51,11 +51,11 @@ Declared on `[data-calculator]` and `.dark [data-calculator]` in the calculator 
 | `--oc-desk`                              | `#EEECE6`                         | `#0F100E`                         | page background under the sheet      |
 | `--oc-paper` / `--oc-paper-2`            | `#FBFAF6` / `#F4F2EC`             | `#171915` / `#1D201B`             | sheet, entry row                     |
 | `--oc-rule` / `--oc-rule-strong`         | `#DCD8CD` / `#B9B3A4`             | `#2C3029` / `#454A40`             | ruled lines, field borders           |
-| `--oc-ink` / `--oc-ink-2` / `--oc-ink-3` | `#171A16` / `#545A50` / `#6F7569` | `#ECEBE4` / `#B3B6A9` / `#959A8C` | text levels, primary button          |
+| `--oc-ink` / `--oc-ink-2` / `--oc-ink-3` | `#171A16` / `#545A50` / `#62685C` | `#ECEBE4` / `#B3B6A9` / `#959A8C` | text levels, primary button          |
 | `--oc-ok` / `--oc-warn` / `--oc-bad`     | `#2A7323` / `#8A5A08` / `#A6281C` | `#86D277` / `#E9B357` / `#FF9D8E` | state text on their soft backgrounds |
 | `--oc-tape` / `--oc-tape-fg`             | `#171A16` / `#F3F1EA`             | `#ECEBE4` / `#171915`             | summary tape (inverted to the sheet) |
 
-All text pairs pass WCAG AA (≥ 4.5:1 for body, ≥ 3:1 for the 34 px total); checked with the token values above in stage 2 tests.
+All text pairs pass WCAG AA (≥ 4.5:1 for body, ≥ 3:1 for the 34 px total); checked by [calculator-theme.spec.ts](../../../../../../libs/site/cart/ui/src/lib/calculator/frame/calculator-theme.spec.ts) (stage 2 raised light `--oc-ink-3` from `#6F7569` to `#62685C`: 4.2:1 on the entry row; the tape's secondary text is `#C4C7BB` light / `#4A4E44` dark).
 
 ## Accessibility
 

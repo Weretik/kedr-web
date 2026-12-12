@@ -11,6 +11,9 @@ import type { CalculatorStore } from '../state/calculator-store';
 import type { CalculatorLookup, PasteLookups, PasteOutcome } from '@site/cart/model';
 import type { Locale } from '@site/core/i18n';
 
+/** The lookup Server Function accepts names up to 100 characters; a longer line is reported as not checked. */
+const MAX_NAME_LENGTH = 100;
+
 /** Paste panel: read the list, look up its codes and names, let the customer pick or skip, then add. */
 export function useCalculatorPaste(
   locale: Locale,
@@ -36,7 +39,9 @@ export function useCalculatorPaste(
     const names = [
       ...new Set(
         parsed.lines.flatMap((line) =>
-          line.kind === 'name' && !line.quantityIssue ? [line.query] : [],
+          line.kind === 'name' && !line.quantityIssue && line.query.length <= MAX_NAME_LENGTH
+            ? [line.query]
+            : [],
         ),
       ),
     ];

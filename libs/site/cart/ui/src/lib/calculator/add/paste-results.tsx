@@ -1,4 +1,7 @@
+'use client';
+
 import { Button } from '@site/shared/ui';
+import { useEffect, useRef } from 'react';
 
 import { PasteOutcomeRow } from './paste-outcome-row';
 import { getCalculatorCopy } from '../../i18n/calculator-copy';
@@ -32,9 +35,14 @@ export function PasteResults({
   onAdd,
 }: PasteResultsProps) {
   const copy = getCalculatorCopy(locale);
+  const list = useRef<HTMLUListElement>(null);
+  // After «Розпізнати» focus goes to the first line that needs attention, so keyboard users land on it.
+  useEffect(() => {
+    list.current?.querySelector<HTMLElement>('[data-problem]')?.focus();
+  }, [outcomes]);
   return (
     <div className="grid min-w-0 gap-3">
-      <ul className="min-w-0">
+      <ul ref={list} className="min-w-0">
         {outcomes.map((outcome) => (
           <PasteOutcomeRow
             key={outcome.lineNumber}
