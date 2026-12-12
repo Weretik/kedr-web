@@ -1,0 +1,46 @@
+.summary {
+  position: sticky;
+  bottom: 0;
+  background: var(--pine);
+  color: #fff;
+  border-radius: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px max(14px, env(safe-area-inset-bottom));
+  font-size: 0.875rem;
+  z-index: 2;
+}
+.summary strong {
+  display: block;
+  color: #c2f59a;
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+.summary p {
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+@container sheet (min-width:1080px) {
+  .summary {
+    top: 104px;
+    bottom: auto;
+    display: grid;
+    padding: 24px;
+    gap: 22px;
+    font-size: 1rem;
+  }
+  .summary strong {
+    font-size: 2rem;
+    margin: 12px 0;
+  }
+}
+
+@container sheet (max-width:350px) {
+  .summary {
+    gap: 6px;
+    padding: 10px;
+  }
+}

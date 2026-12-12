@@ -56,6 +56,10 @@ const documentedCrossDomainFlows = new Set([
   'site-product-feature->site-catalog-data-access',
   'site-product-feature->site-catalog-ui',
   'site-cart-feature->site-product-model',
+  // Order worksheet resolves catalog hits to concrete retail variants (site/cart/002).
+  'site-cart-feature->site-catalog-model',
+  'site-cart-feature->site-catalog-data-access',
+  'site-cart-feature->site-product-data-access',
   'site-home-feature->site-catalog-ui',
   'site-content-feature->site-catalog-data-access',
   'site-content-feature->site-catalog-model',

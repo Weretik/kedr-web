@@ -7,3 +7,4 @@ export {
   renderCartBulkAddAction,
 } from './lib/purchase/render-cart-purchase-action';
 export type { CartBulkAddInput } from './lib/purchase/render-cart-purchase-action';
+export { CalculatorPage } from './lib/calculator/runtime/calculator-page';

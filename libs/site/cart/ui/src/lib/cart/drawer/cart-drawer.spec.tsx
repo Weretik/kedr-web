@@ -25,6 +25,11 @@ describe('cart drawer', () => {
     expect(within(dialog).getByText('Дверна ручка')).toBeTruthy();
     expect(dialog.textContent).toContain('5 шт.');
     expect(dialog.textContent).toContain('731');
+    expect(
+      within(dialog)
+        .getByRole('link', { name: /Калькулятор/ })
+        .getAttribute('href'),
+    ).toBe('/uk/order-calculator');
     const checkout = within(dialog).getByRole('link', { name: /Оформити замовлення/ });
     expect(checkout.getAttribute('href')).toBe('/uk/checkout');
     expect(checkout.getAttribute('rel')).toBe('nofollow');

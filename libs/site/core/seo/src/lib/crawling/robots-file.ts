@@ -5,7 +5,7 @@ import type { SiteConfig } from '@site/core/config';
 import type { MetadataRoute } from 'next';
 
 /** Locale-free paths of private pages that must never be crawled. */
-export const PRIVATE_PATHS = ['/checkout', '/cabinet', '/login'] as const;
+export const PRIVATE_PATHS = ['/order-calculator', '/checkout', '/cabinet', '/login'] as const;
 
 /** robots.txt: blocks everything until indexing is enabled, then only private pages and the API. */
 export function buildRobotsFile(

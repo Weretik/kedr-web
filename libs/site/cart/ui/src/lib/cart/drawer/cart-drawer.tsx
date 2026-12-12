@@ -45,6 +45,14 @@ export function CartDrawer(props: CartDrawerProps) {
       >
         <div className="shrink-0 border-b border-border p-5 pr-16">
           <SheetTitle className="text-2xl font-bold tracking-tight">{copy.cart}</SheetTitle>
+          <Link
+            href={localizedPath(locale, '/order-calculator')}
+            rel="nofollow"
+            className="inline-flex min-h-11 items-center font-semibold text-brand-text hover:underline"
+            onClick={() => onOpenChange(false)}
+          >
+            {locale === 'uk' ? 'Калькулятор замовлення' : 'Калькулятор заказа'}
+          </Link>
           <SheetDescription className="mt-2 block text-sm text-muted-foreground not-sr-only">
             {restoring
               ? copy.cartLoading

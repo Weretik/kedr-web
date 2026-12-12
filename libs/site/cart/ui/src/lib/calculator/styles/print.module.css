@@ -1,0 +1,51 @@
+.document time {
+  display: none;
+}
+@media print {
+  body:has(.document) {
+    display: block !important;
+    background: white !important;
+    color: black !important;
+  }
+  body:has(.document) :is(header, footer, nav),
+  body:has(.document) > a,
+  .document :is(button, input, textarea, form, a, [role='alert'], [role='search']),
+  .document fieldset > :not(table),
+  .document section {
+    display: none !important;
+  }
+  .document,
+  .document * {
+    color: black !important;
+    background: white !important;
+    box-shadow: none !important;
+  }
+  .document,
+  .document > div,
+  .document > div > div,
+  .document fieldset,
+  .document aside,
+  .document time {
+    display: block !important;
+    position: static !important;
+    container-type: normal;
+  }
+  .document {
+    padding: 0;
+  }
+  .document table {
+    font-size: 10pt;
+  }
+  .document table thead {
+    display: table-header-group;
+  }
+  .document tr,
+  .document aside {
+    break-inside: avoid;
+  }
+  .document th,
+  .document td {
+    border-bottom: 1px solid #999;
+    padding: 6pt;
+  }
+}

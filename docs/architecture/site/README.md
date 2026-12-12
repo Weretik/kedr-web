@@ -21,6 +21,8 @@ apps/site/src/app (thin routes, metadata exports)
 
 Arrows point from consumer to dependency. Routes compose implemented domain features. Catalog reads remain cacheable; the fixed anonymous order POST is a separate `no-store` path. CartRuntime wraps the shell with one browser/document owner and injects the main/compact header actions through generic slots; core does not import cart.
 
+The [order calculator](../../features/site/order-calculator.md) adds a private localized route to cart. Its server functions reuse the public model loaders and the existing anonymous order action. Only SKU and quantity persist.
+
 ## Where to read more
 
 - [Modules and dependencies](structure/modules.md) — actual projects, tags, allowed imports, and remaining planned paths.

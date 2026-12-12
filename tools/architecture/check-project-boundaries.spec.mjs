@@ -154,3 +154,11 @@ for (const targetPath of ['core/config', 'core/i18n', 'shared/ui']) {
     assert.equal(validateProjectBoundary(siteProject('core/shell'), siteProject(targetPath)), null);
   });
 }
+
+for (const path of ['catalog/model', 'catalog/data-access', 'product/data-access']) {
+  test('calculator reads ' + path + ' only through feature', () => {
+    const target = siteProject(path);
+    assert.equal(validateProjectBoundary(siteProject('cart/feature'), target), null);
+    assert.ok(validateProjectBoundary(siteProject('cart/ui'), target));
+  });
+}

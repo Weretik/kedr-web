@@ -1,6 +1,6 @@
 # Implementation sequence
 
-All work below waits for owner approval. Start with EN-01 and TS-01. Follow dependencies, then run TS-08 once after integration.
+Owner approval recorded on 2026-12-12. Start with EN-01 and TS-01. Follow dependencies, then run TS-08 once after integration.
 
 - [EN-01 · Permit the three lookup edges](EN-01.md)
 - [TS-01 · Worksheet rules](TS-01.md)

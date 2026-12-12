@@ -11,11 +11,13 @@ import type { Locale } from '@site/core/i18n';
 
 const LABELS: Record<Locale, string> = { uk: 'UA', ru: 'RU' };
 
-/** Locale links retain the route; private checkout destinations remain nofollow. */
+/** Locale links retain the route; private order destinations remain nofollow. */
 export function LocaleSwitch({ locale, label }: { locale: Locale; label: string }) {
   const pathname = usePathname() ?? `/${locale}`;
-  const checkout = LOCALES.some(
-    (supported) => pathname.replace(/\/+$/, '') === localizedPath(supported, SHELL_PATHS.cart),
+  const privateOrder = LOCALES.some((supported) =>
+    [SHELL_PATHS.cart, '/order-calculator'].some(
+      (path) => pathname.replace(/\/+$/, '') === localizedPath(supported, path),
+    ),
   );
 
   return (
@@ -28,7 +30,7 @@ export function LocaleSwitch({ locale, label }: { locale: Locale; label: string 
           key={target}
           href={switchLocalePath(pathname, target)}
           hrefLang={LOCALE_LANGUAGE_TAGS[target]}
-          rel={checkout ? 'nofollow' : undefined}
+          rel={privateOrder ? 'nofollow' : undefined}
           aria-current={target === locale ? 'true' : undefined}
           className={cn(
             'rounded px-2 py-1 transition-colors',

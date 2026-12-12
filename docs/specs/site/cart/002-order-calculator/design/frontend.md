@@ -16,9 +16,11 @@ Inspected project.json, Nx graph, tsconfig.base.json, public indexes, eslint.con
 | site-catalog-data-access and site-product-data-access | catalog and product / data-access | @site/catalog/data-access and @site/product/data-access use their own models, core i18n, shared contract and site-shared-api-client.       |
 | site-catalog-model                                    | catalog / model                   | @site/catalog/model exports DEFAULT_LISTING_QUERY.                                                                                         |
 
-**AF-01 · planned prerequisite.** The allowed cart to product model edge alone cannot resolve articles. Direct use of the existing loaders would violate the documented flow list. [EN-01](../tasks/EN-01.md) must first document and test three precise cart feature edges. Keep feature-to-feature imports, transport in UI, cross-domain model imports and shell dependencies on cart prohibited. No current violation identified in the inspected paths.
+**AF-01 · verified in EN-01.** The allowed cart to product model edge alone cannot resolve articles. Direct use of the existing loaders would violate the documented flow list. [EN-01](../tasks/EN-01.md) documents and tests three precise cart feature edges. Keep feature-to-feature imports, transport in UI, cross-domain model imports and shell dependencies on cart prohibited. No current violation identified in the inspected paths.
 
 ## Planned ownership
+
+See the [actual tree](../../../../../features/site/order-calculator.md) and [audit](../code-audit/audit.md) for delivery changes.
 
 Paths are relative to the repository. For brevity M, F, U and S expand to `libs/site/cart/model/src/lib`, `libs/site/cart/feature/src/lib`, `libs/site/cart/ui/src/lib` and `libs/site/cart/seo/src/lib`. New unless marked existing. Task files expand all paths.
 

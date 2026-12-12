@@ -17,7 +17,14 @@ describe('robots.txt', () => {
     expect(robots.sitemap).toBe('https://classkedr.com.ua/sitemap.xml');
     expect(robots.rules).toMatchObject({
       allow: '/',
-      disallow: expect.arrayContaining(['/api/', '/uk/checkout', '/ru/cabinet', '/uk/login']),
+      disallow: expect.arrayContaining([
+        '/api/',
+        '/uk/order-calculator',
+        '/ru/order-calculator',
+        '/uk/checkout',
+        '/ru/cabinet',
+        '/uk/login',
+      ]),
     });
   });
 });

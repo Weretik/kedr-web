@@ -32,3 +32,15 @@ export {
   serializeCartStorage,
 } from './lib/persistence/cart-persistence';
 export type { CartDecodeResult, CartSerializeResult } from './lib/persistence/cart-persistence';
+export { validSku, parseList } from './lib/calculator/parse-list';
+export { encodeDraft, decodeDraft, type Pair } from './lib/calculator/draft-codec';
+export {
+  mergeRows,
+  reviewRows,
+  reason,
+  totals,
+  changed,
+  type Product,
+  type Row,
+  type Review,
+} from './lib/calculator/worksheet';

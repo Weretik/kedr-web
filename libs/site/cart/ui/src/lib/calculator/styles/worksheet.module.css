@@ -1,0 +1,181 @@
+.sheet {
+  --pine: #103d35;
+  --mint: #e1f2df;
+  --ink: #20663c;
+  --wash: #f2f5f0;
+  --warn: #fff0de;
+  --rust: #944015;
+  color: var(--foreground);
+  background: var(--wash);
+  padding: clamp(12px, 2vw, 32px);
+  border-radius: 16px;
+  container: sheet / inline-size;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+:global(.dark) .sheet {
+  --pine: #21483e;
+  --mint: #283831;
+  --ink: #b4ee95;
+  --wash: #151c1b;
+  --warn: #412e23;
+  --rust: #ffbc86;
+}
+.sheet h1 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  margin: 12px 0 24px;
+}
+.sheet h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.sheet h3,
+.sheet a,
+.ok {
+  color: var(--ink);
+  font-weight: 600;
+}
+.sheet h3 {
+  margin-top: 20px;
+}
+.sheet button,
+.field,
+.sheet textarea,
+.results input,
+.tools input {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 15px;
+  background: var(--background);
+  color: var(--foreground);
+  font-weight: 600;
+}
+.sheet button:not(:disabled) {
+  cursor: pointer;
+}
+.sheet button:disabled {
+  opacity: 0.55;
+}
+.sheet button:hover:not(:disabled),
+.sheet button:focus-visible,
+.sheet input:focus-visible,
+.sheet textarea:focus-visible,
+.field:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.sheet .primary {
+  background: #c2f59a;
+  color: #12332a;
+  border-color: transparent;
+}
+.layout,
+.main,
+.main fieldset,
+.paper,
+.results {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+.layout {
+  align-items: start;
+}
+.paper,
+.results {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.paper,
+.results {
+  padding: clamp(12px, 2vw, 26px);
+}
+.sheet textarea {
+  width: 100%;
+  margin-top: 10px;
+  font-family: monospace;
+}
+.bar,
+.tools,
+.results form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.tools {
+  justify-content: flex-start;
+  font-size: 0.875rem;
+}
+.tools input,
+.tools span {
+  width: 100%;
+}
+.search {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.field {
+  width: 100%;
+}
+.field input {
+  width: 100%;
+  min-width: 0;
+  font-weight: 400;
+}
+.results {
+  margin-top: 10px;
+  max-height: 50vh;
+  overflow: auto;
+  gap: 10px;
+}
+.results span {
+  flex: 1 1 180px;
+}
+.results input {
+  width: 6rem;
+}
+.good,
+.warning {
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 8px;
+  background: var(--mint);
+  color: var(--ink);
+}
+.warning {
+  background: var(--warn);
+}
+.warning,
+.error {
+  color: var(--rust);
+}
+
+@container sheet (min-width:1080px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 318px;
+    gap: 26px;
+  }
+}
+@container sheet (max-width:1079px) {
+  .layout {
+    display: block;
+  }
+  .main {
+    margin-bottom: 18px;
+  }
+  .main :is(input, button, textarea) {
+    scroll-margin-bottom: 13rem;
+  }
+}

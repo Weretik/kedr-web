@@ -42,6 +42,7 @@ Cart/checkout source update: 2026-11-04. The private checkout and product purcha
 | Legacy article ID              | `/uk/articles/3`                                                                            | redirect                                                        | slug destination      | allow      | no             | 301 maintained app map                                          |
 | Region landing                 | `/uk/region/kyiv`                                                                           | no                                                              | —                     | —          | no             | 301 to `/uk` (SEO stage 3)                                      |
 | Admin redirect                 | any old path from «Переадресації»                                                           | no                                                              | —                     | —          | no             | 301 from the proxy, list cached 5 min                           |
+| Order calculator               | `/uk/order-calculator`, `/ru/order-calculator`                                              | no                                                              | —                     | disallow   | no             | `rel="nofollow"`                                                |
 | Cart, checkout, cabinet, login | `/uk/checkout`                                                                              | no                                                              | —                     | disallow   | no             | `rel="nofollow"`                                                |
 | Gallery and video              | /uk/galleria, /ru/galleria                                                                  | yes after existing production gate                              | self                  | allow      | yes            | shell/footer/breadcrumb; filter/viewer are local state          |
 | 404                            | any unknown                                                                                 | no                                                              | —                     | —          | no             | —                                                               |
@@ -99,7 +100,7 @@ Delivery/payment content metadata is owned by `libs/site/content/seo`; the exist
 
 - Root `sitemap.xml` retains home/catalog/migrated content. Product metadata route adds `/product/sitemap/{id}.xml`, bounded to20000 URL and a conservative40 MiB UTF8 budget; app robots supplies absolute root+product URLs through generic core input. Model cards carry `updatedAt` (`lastmod` per language) and categories carry `updatedAt` (`lastmod` in the root sitemap); entries without a date get none, and nothing triggers N detail fetches. Closed categories, their subtrees and their models are not listed.
 - `lastModified`: articles use their `updatedAt`; models and categories once the API exposes `updatedAt` for them, omitted until then.
-- `robots.txt` (indexing on): allow `/`, disallow `/api/` and `/{locale}/checkout|cabinet|login`, `Sitemap:` absolute URL.
+- `robots.txt` (indexing on): allow `/`, disallow `/api/` and `/{locale}/order-calculator|checkout|cabinet|login`, `Sitemap:` absolute URL.
 
 ## Checkout service metadata
 
