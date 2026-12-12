@@ -13,6 +13,9 @@ import { getCompanyContacts } from '@site/shared/company';
 import type { WholesaleCompanyDetails } from '@site/content/model';
 import type { Locale } from '@site/core/i18n';
 
+/** The cart domain's calculator page; content links to it by URL, not through cart code. */
+const ORDER_CALCULATOR_PATH = '/order-calculator';
+
 /** Server-rendered wholesale offer with real catalog sections and manager contact. */
 export async function WholesalePage({ locale }: { locale: Locale }) {
   const [tree, contacts, wholesale] = await Promise.all([
@@ -46,6 +49,7 @@ export async function WholesalePage({ locale }: { locale: Locale }) {
         links={{
           home: localizedPath(locale, '/'),
           catalog: localizedPath(locale, CATALOG_PATH),
+          calculator: localizedPath(locale, ORDER_CALCULATOR_PATH),
           company: `${localizedPath(locale, '/')}#about-company`,
           delivery: localizedPath(locale, '/delivery-and-payment'),
           returns: localizedPath(locale, '/returns-exchanges'),

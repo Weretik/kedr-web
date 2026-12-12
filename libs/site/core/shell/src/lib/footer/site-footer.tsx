@@ -32,7 +32,14 @@ export function SiteFooter({
   const columns: FooterColumn[] = [
     {
       title: dictionary.catalog,
-      links: [...categoryLinks],
+      links: [
+        ...categoryLinks,
+        {
+          key: 'orderCalculator',
+          path: SHELL_PATHS.orderCalculator,
+          label: dictionary.orderCalculator,
+        },
+      ],
     },
     {
       title: dictionary.footerCompany,

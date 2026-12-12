@@ -24,6 +24,7 @@ function propsFor(locale: Locale): WholesaleContentProps {
     links: {
       home: `/${locale}?from=crumb`,
       catalog: `/${locale}/catalog?from=wholesale`,
+      calculator: `/${locale}/order-calculator`,
       company: `/${locale}#about-company`,
       delivery: `/${locale}/delivery-and-payment?from=wholesale`,
       returns: `/${locale}/returns-exchanges?from=wholesale`,
@@ -116,6 +117,9 @@ describe.each(['uk', 'ru'] as const)('wholesale content: %s', (locale) => {
     expect(
       screen.getByRole('link', { name: dictionary.hero.catalogAction }).getAttribute('href'),
     ).toBe(links.catalog);
+    expect(
+      screen.getByRole('link', { name: dictionary.hero.calculatorAction }).getAttribute('href'),
+    ).toBe(links.calculator);
     expect(
       screen.getByRole('link', { name: dictionary.company.aboutLink }).getAttribute('href'),
     ).toBe(links.company);

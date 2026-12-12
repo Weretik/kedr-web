@@ -15,6 +15,7 @@ export interface WholesaleContentProps {
   links: {
     home: string;
     catalog: string;
+    calculator: string;
     company: string;
     delivery: string;
     returns: string;
@@ -34,6 +35,7 @@ export function WholesaleContent({
         details={details}
         homeHref={links.home}
         catalogHref={links.catalog}
+        calculatorHref={links.calculator}
       />
       <WholesaleAssortment
         dictionary={dictionary}

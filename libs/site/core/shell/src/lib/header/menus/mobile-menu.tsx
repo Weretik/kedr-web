@@ -61,6 +61,7 @@ export function MobileMenu({ locale, dictionary, contacts, categoryLinks }: Mobi
           {item('catalog', SHELL_PATHS.catalog, dictionary.allCategories)}
           {categoryLinks.map((link) => item(link.key, link.path, link.label))}
           {item('wholesale', SHELL_PATHS.wholesale, dictionary.wholesale)}
+          {item('orderCalculator', SHELL_PATHS.orderCalculator, dictionary.orderCalculator)}
         </ul>
         <ul className="border-t border-border pt-3">
           {INFO_LINKS.map((link) =>

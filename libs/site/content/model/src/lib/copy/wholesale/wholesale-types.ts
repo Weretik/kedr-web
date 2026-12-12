@@ -30,6 +30,7 @@ export interface WholesaleDictionary {
     lead: string;
     conditionsAction: string;
     catalogAction: string;
+    calculatorAction: string;
     contactTitle: string;
     contactNote: string;
   };

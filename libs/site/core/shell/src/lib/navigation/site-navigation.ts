@@ -42,5 +42,6 @@ export const SHELL_PATHS = {
   catalog: '/catalog',
   search: '/search',
   wholesale: '/wholesale',
+  orderCalculator: '/order-calculator',
   cart: '/checkout',
 } as const;

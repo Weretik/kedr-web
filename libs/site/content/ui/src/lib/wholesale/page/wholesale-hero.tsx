@@ -1,5 +1,12 @@
 import { Button } from '@site/shared/ui';
-import { ArrowUpRightIcon, HomeIcon, MessageCircleIcon, PhoneIcon, SendIcon } from 'lucide-react';
+import {
+  ArrowUpRightIcon,
+  CalculatorIcon,
+  HomeIcon,
+  MessageCircleIcon,
+  PhoneIcon,
+  SendIcon,
+} from 'lucide-react';
 import Link from 'next/link';
 
 import type { WholesaleCompanyDetails, WholesaleDictionary } from '@site/content/model';
@@ -9,11 +16,13 @@ export function WholesaleHero({
   details,
   homeHref,
   catalogHref,
+  calculatorHref,
 }: {
   dictionary: WholesaleDictionary;
   details: WholesaleCompanyDetails;
   homeHref: string;
   catalogHref: string;
+  calculatorHref: string;
 }) {
   const { hero } = dictionary;
 
@@ -58,6 +67,16 @@ export function WholesaleHero({
               className="h-auto min-h-11 w-full py-2.5 whitespace-normal sm:w-auto"
             >
               <Link href={catalogHref}>{hero.catalogAction}</Link>
+            </Button>
+            <Button
+              asChild
+              variant="ghost"
+              className="h-auto min-h-11 w-full py-2.5 whitespace-normal sm:w-auto"
+            >
+              <Link href={calculatorHref}>
+                <CalculatorIcon aria-hidden strokeWidth={1.75} />
+                {hero.calculatorAction}
+              </Link>
             </Button>
           </div>
         </div>

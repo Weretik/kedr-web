@@ -36,6 +36,32 @@ describe('SiteShell', () => {
     },
   );
 
+  it.each([
+    ['uk', 'Калькулятор замовлення', 'Відкрити меню'],
+    ['ru', 'Калькулятор заказа', 'Открыть меню'],
+  ] as const)(
+    'links to the order calculator from the header, phone menu and footer in %s',
+    (locale, label, openMenu) => {
+      render(
+        <SiteShell contacts={FALLBACK_COMPANY_CONTACTS} locale={locale}>
+          content
+        </SiteShell>,
+      );
+      const href = `/${locale}/order-calculator`;
+      const header = screen.getByRole('banner');
+      expect(within(header).getByRole('link', { name: label }).getAttribute('href')).toBe(href);
+      expect(
+        within(screen.getByRole('contentinfo'))
+          .getByRole('link', { name: label })
+          .getAttribute('href'),
+      ).toBe(href);
+      fireEvent.click(within(header).getByRole('button', { name: openMenu }));
+      expect(
+        within(screen.getByRole('dialog')).getByRole('link', { name: label }).getAttribute('href'),
+      ).toBe(href);
+    },
+  );
+
   it('renders the header contacts, catalog sections, and localized links', () => {
     render(
       <SiteShell contacts={FALLBACK_COMPANY_CONTACTS} locale="ru">

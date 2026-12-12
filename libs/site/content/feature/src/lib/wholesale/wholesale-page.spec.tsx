@@ -89,6 +89,7 @@ describe.each(['uk', 'ru'] as const)('wholesale server composition: %s', (locale
       contacts.links.telegram,
       contacts.links.viber,
       `/${locale}/catalog`,
+      `/${locale}/order-calculator`,
       `/${locale}#about-company`,
       `/${locale}/delivery-and-payment`,
       `/${locale}/returns-exchanges`,

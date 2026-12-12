@@ -38,6 +38,12 @@ export function CategoryBar({
         ))}
         <div className="ml-auto flex items-center gap-1">
           <Link
+            href={localizedPath(locale, SHELL_PATHS.orderCalculator)}
+            className="rounded-md px-2 py-1.5 hover:bg-muted"
+          >
+            {dictionary.orderCalculator}
+          </Link>
+          <Link
             href={localizedPath(locale, SHELL_PATHS.wholesale)}
             className="rounded-md px-2 py-1.5 font-medium text-brand-text hover:bg-muted"
           >
