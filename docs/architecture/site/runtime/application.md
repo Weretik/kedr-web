@@ -20,6 +20,7 @@
 | root layout failure           | `app/global-error.tsx`                 | app                                                   | 500, both languages, retry button                  | exists                         |
 | `/{locale}/product/{slug}`    | `app/[locale]/product/[slug]/page.tsx` | `product/feature` + injected server purchase callback | existing production gate                           | exists; cart connected locally |
 | `/{locale}/checkout`          | `app/[locale]/checkout/page.tsx`       | `cart/feature`, `cart/seo`                            | private/noindex; neutral frame + request-time leaf | exists locally                 |
+| `/{locale}/order-calculator` | `app/[locale]/order-calculator/page.tsx` | `cart/feature`, `cart/seo` | static, indexed; server H1/how-to + client island; product reads cached for hours under `catalog` tags | exists |
 | `/robots.txt`, `/sitemap.xml` | `app/robots.ts`, `app/sitemap.ts`      | `core/seo`                                            | static                                             | exists                         |
 
 `generateStaticParams` prerenders `uk` and `ru`; any other first segment never reaches the layout: `src/proxy.ts` matches only paths that do not start with a locale, `_next/`, or a file name, and rewrites them to an unmatched path, which serves `global-not-found.tsx` with 404 and keeps the requested URL. The proxy matcher repeats the locale list as a static literal; keep it in sync with `LOCALES`. Paths have no trailing slash; `/uk/` redirects to `/uk` (Next.js default).

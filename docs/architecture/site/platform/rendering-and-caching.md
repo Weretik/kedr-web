@@ -23,6 +23,7 @@
 | Search, filters, sort, view | `/{locale}/search?q=`, `?inStock=true`, … | no (`noindex, follow`) | static frame, results streamed; products cached per normalized query                                                                                              | `cacheLife('hours')`                                                                              | —                       | 200                                          | `app/[locale]/search/page.tsx`                     |
 | Product page                | `/{locale}/product/{slug}`                | production gate        | real verified seed, other slugs on first request; lookup before streaming                                                                                         | hours; catalog/catalog:products/product SKU+slug tags; failures short                             | webhook planned         | 200/308/404/500                              | implemented stage4A; cart bridge connected locally |
 | Checkout                    | `/{locale}/checkout`                      | no                     | neutral server heading/loading frame; Suspense request leaf awaits connection(); cart/contact state remains browser-owned                                         | no personal shared cache                                                                          | —                       | anonymous page; mutation outcome is separate | implemented locally: checkout route + cart feature |
+| Order calculator            | `/{locale}/order-calculator`              | yes (production gate)  | prerendered H1/how-to; client island restores the calculation after hydration; product reads through Server Functions                                             | product reads `cacheLife('hours')`, tags `catalog`, `catalog:products`; failed read never cached  | catalog import event    | 200                                          | `app/[locale]/order-calculator/page.tsx`           |
 | Cabinet, login              | `/cabinet`, `/login`                      | no                     | private, per user                                                                                                                                                 | none                                                                                              | —                       | 200 / redirect to login                      | planned, step 7                                    |
 | `robots.txt`, `sitemap.xml` | root                                      | n/a                    | static now; cached handlers later                                                                                                                                 | with catalog                                                                                      | backend event           | 200                                          | `app/robots.ts`, `app/sitemap.ts`                  |
 
@@ -58,11 +59,12 @@ Without a call, pages keep the time-based life above (hours; content ten minutes
 
 ## Performance budgets
 
-| Route type | LCP element            | LCP     | INP      | CLS   | Measured with                                  |
-| ---------- | ---------------------- | ------- | -------- | ----- | ---------------------------------------------- |
-| Home       | H1 / hero text         | ≤ 2.5 s | ≤ 200 ms | ≤ 0.1 | Lighthouse on preview, then CrUX after cutover |
-| Category   | first product photo    | ≤ 2.5 s | ≤ 200 ms | ≤ 0.1 | same                                           |
-| Product    | main photo (`preload`) | ≤ 2.5 s | ≤ 200 ms | ≤ 0.1 | same                                           |
+| Route type       | LCP element            | LCP     | INP      | CLS   | Measured with                                  |
+| ---------------- | ---------------------- | ------- | -------- | ----- | ---------------------------------------------- |
+| Home             | H1 / hero text         | ≤ 2.5 s | ≤ 200 ms | ≤ 0.1 | Lighthouse on preview, then CrUX after cutover |
+| Category         | first product photo    | ≤ 2.5 s | ≤ 200 ms | ≤ 0.1 | same                                           |
+| Product          | main photo (`preload`) | ≤ 2.5 s | ≤ 200 ms | ≤ 0.1 | same                                           |
+| Order calculator | H1 text                | ≤ 2.5 s | ≤ 200 ms | ≤ 0.1 | same; skeleton keeps the empty sheet height    |
 
 Images go through `next/image` with explicit sizes; only the LCP image uses current Next `preload`. Fonts are self-hosted by `next/font` (`display: swap`). No third-party icon CDNs (the Angular header loads Telegram and Viber icons from `cdn.simpleicons.org`; the site uses lucide icons).
 

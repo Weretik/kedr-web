@@ -40,7 +40,7 @@
 
 - [SEO stage 2: search closing, site names, article SEO, share pictures, local business, lastmod](site/migration/seo-stage-2-2026-11-26/README.md) — implemented 2026-11-26 (backend KedrStore #276); admin categories, articles and contacts plus site catalog, product, articles and contacts.
 
-- [Order calculator / Калькулятор замовлення](site/cart/002-order-calculator/README.md) — specification and design concept «Накладна» for review 2026-12-12 (stage 1); `/{locale}/order-calculator`, paste a list, share link, print, send as a quick order; no backend change, backend follow-ups BF-001…BF-005.
+- [Order calculator / Калькулятор замовлення](site/cart/002-order-calculator/README.md) — concept «Накладна» approved and implemented 2026-12-12 (stage 2, not merged); `/{locale}/order-calculator`, paste a list, share link, print, send as a quick order; no backend change, backend follow-ups BF-001…BF-005.
 
 - [Cart and quick checkout / Корзина и заказ](site/cart/001-cart-checkout/README.md) — implemented 2026-11-04 по принятому двухколоночному концепту; 16 R, 30 SC, общий owner/cart_v1/drawer/anonymous createQuickOrder; architecture audit AF-003–006 verified, fresh focused/type/lint/boundary evidence; build/HTTP/browser unrun.
 

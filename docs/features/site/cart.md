@@ -2,7 +2,7 @@
 
 **Статус:** implemented locally 2026-11-04; automated/source verified; architecture audit AF-003–006 verified. Build, HTTP, browser и live order не проверялись. Это локальная реализация, без подтверждения публикации.
 
-**Маршрут:** `/{locale}/checkout`, локали `uk` и `ru`. [Маршрут оформления](../../../apps/site/src/app/[locale]/checkout/page.tsx) делегирует представление `CheckoutPage`, metadata — `buildCheckoutMetadata`. Отдельного маршрута корзины нет: панель открывают действия основной и компактной шапки, подключённые через generic slots в [locale layout](../../../apps/site/src/app/[locale]/layout.tsx).
+**Маршрут:** `/{locale}/checkout`, локали `uk` и `ru`. Калькулятор заказа в том же домене описан отдельно: [Order calculator](order-calculator.md). [Маршрут оформления](../../../apps/site/src/app/[locale]/checkout/page.tsx) делегирует представление `CheckoutPage`, metadata — `buildCheckoutMetadata`. Отдельного маршрута корзины нет: панель открывают действия основной и компактной шапки, подключённые через generic slots в [locale layout](../../../apps/site/src/app/[locale]/layout.tsx).
 
 ## Поведение и владельцы
 
@@ -76,7 +76,7 @@ libs/site/cart/
 │   ├── checkout/                     # form, totals, confirmation, container CSS
 │   ├── purchase/cart-purchase-control.tsx
 │   └── i18n/cart-copy.ts
-├── seo/src/lib/checkout-metadata.ts
+├── seo/src/lib/metadata/checkout/checkout-metadata.ts
 └── feature/src/lib/
     ├── state/cart-client-store.ts    # cart store; snapshot types and result changes in cart-snapshot.ts
     ├── state/browser-cart-store.ts
@@ -105,7 +105,7 @@ libs/site/shared/api-client/src/lib/site-order-api.ts
 | `site-cart-ui`          | [Панель](../../../libs/site/cart/ui/src/lib/cart/drawer/cart-drawer.spec.tsx), [оформление](../../../libs/site/cart/ui/src/lib/checkout/form/checkout-view.spec.tsx), [покупка](../../../libs/site/cart/ui/src/lib/purchase/cart-purchase-control.spec.tsx)                                                                                                                 | `npx nx run site-cart-ui:vite:test -- --run`          |
 | `site-cart-data-access` | [Команда, runtime response parsing и исходы POST](../../../libs/site/cart/data-access/src/lib/orders/create-quick-order.spec.ts)                                                                                                                                                                                                                                            | `npx nx run site-cart-data-access:vite:test -- --run` |
 | `site-cart-feature`     | [Document owner](../../../libs/site/cart/feature/src/lib/state/cart-client-store.spec.ts), [гидрация](../../../libs/site/cart/feature/src/lib/runtime/cart-provider.hydration.spec.tsx), [action](../../../libs/site/cart/feature/src/lib/actions/submit-quick-order.spec.ts), [runtime composition](../../../libs/site/cart/feature/src/lib/runtime/cart-runtime.spec.tsx) | `npx nx run site-cart-feature:vite:test -- --run`     |
-| `site-cart-seo`         | [Приватные metadata](../../../libs/site/cart/seo/src/lib/checkout-metadata.spec.ts)                                                                                                                                                                                                                                                                                         | `npx nx run site-cart-seo:vite:test -- --run`         |
+| `site-cart-seo`         | [Приватные metadata](../../../libs/site/cart/seo/src/lib/metadata/checkout/checkout-metadata.spec.ts)                                                                                                                                                                                                                                                                       | `npx nx run site-cart-seo:vite:test -- --run`         |
 
 Прямые примеры с установленным Vitest, из корня репозитория:
 

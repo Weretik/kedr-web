@@ -15,7 +15,7 @@ Red → Green → Refactor → Regression: the spec files are written and fail b
 
 ## Evidence
 
-Not started (stage 2).
+Done 2026-12-12 on `feat/order-calculator-opus`; specs written before the code where the task has behavior. Fresh results: [implementation evidence](../verification/implementation.md), findings: [audit](../code-audit/audit.md).
 
 ## Checkpoint
 

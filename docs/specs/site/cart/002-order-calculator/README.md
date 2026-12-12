@@ -4,7 +4,7 @@
 - **Application:** `apps/site` with the cart domain libraries `libs/site/cart/*`
 - **Project architecture:** [Site architecture](../../../../architecture/site/README.md), [site modules](../../../../architecture/site/structure/modules.md), [rendering and caching](../../../../architecture/site/platform/rendering-and-caching.md), [SEO architecture](../../../../architecture/site/platform/seo-architecture.md); standards: [site code rules](../../../../standards/site/site-code-organization.md), [code organization](../../../../standards/shared/code-organization.md), [idempotency](../../../../standards/shared/idempotency-rules.md), [site SEO rules](../../../../standards/site/seo-rules.md)
 - **Domain:** cart (a second way to build a quick order)
-- **Status:** specification and design concept ready for the owner's review (stage 1)
+- **Status:** implemented (stage 2, PR into the stage 1 branch); concept approved by the owner 2026-12-12
 - **Owner:** Weretik
 - **Created:** 2026-12-12
 - **Updated:** 2026-12-12
@@ -13,10 +13,10 @@ A customer (a small shop, installer or builder) who arrives with a list such as 
 
 ## Status
 
-- Specification: ready for review
-- Design concept: ready for review — [visual design](design/visual.md), [screens](design/concept/README.md), [interactive mockup](design/concept.html)
-- Implementation: not started (stage 2 starts after the owner approves this concept)
-- Verification: not started
+- Specification: approved (owner defaults kept for the four open decisions)
+- Design concept: approved — [visual design](design/visual.md), [screens](design/concept/README.md), [interactive mockup](design/concept.html)
+- Implementation: done — [feature card](../../../../features/site/order-calculator.md)
+- Verification: focused tests, lint, types, structure and boundaries pass — [evidence](verification/implementation.md), [audit](code-audit/audit.md); E2E in CI, no browser check
 - Blockers: none for stage 2; backend gaps are recorded as follow-ups [BF-001…BF-005](contracts/api-contract.md#backend-follow-ups) with a workaround inside the current contract
 
 ## Requirements
