@@ -1,8 +1,7 @@
-import { localizedPath } from '@site/core/i18n';
 import { Button } from '@site/shared/ui';
 import { AlertCircleIcon, ArrowRightIcon, LoaderCircleIcon } from 'lucide-react';
-import Link from 'next/link';
 
+import { OrderLegalNote } from './order-legal-note';
 import { getCartCopy } from '../../i18n/cart-copy';
 import { formatCartCount, formatCartMoney } from '../../i18n/cart-format';
 import { cartMessage } from '../../i18n/cart-messages';
@@ -101,23 +100,7 @@ export function CheckoutSummary({
         {pending ? copy.sending : copy.send}
         {!pending && <ArrowRightIcon aria-hidden strokeWidth={1.75} />}
       </Button>
-      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        {copy.legalStart}{' '}
-        <Link
-          href={localizedPath(locale, '/public-offer')}
-          className="underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-        >
-          {copy.offer}
-        </Link>{' '}
-        {copy.legalAnd}{' '}
-        <Link
-          href={localizedPath(locale, '/privacy-policy')}
-          className="underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-        >
-          {copy.privacy}
-        </Link>
-        .
-      </p>
+      <OrderLegalNote locale={locale} />
     </div>
   );
 }

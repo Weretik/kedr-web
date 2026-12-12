@@ -51,6 +51,7 @@ export type {
   CalculatorAddResult,
   CalculatorChangeResult,
 } from './lib/calculator/lines/calculator-reducer';
+export { buildCalculatorLines } from './lib/calculator/lines/calculator-lines';
 export { getCalculatorTotals } from './lib/calculator/lines/calculator-totals';
 export { calculatorLineStatus } from './lib/calculator/lines/line-status';
 export { parsePastedList } from './lib/calculator/paste/paste-parser';

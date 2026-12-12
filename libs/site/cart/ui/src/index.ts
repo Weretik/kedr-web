@@ -18,3 +18,14 @@ export type {
   CheckoutReceipt,
   CheckoutViewProps,
 } from './lib/cart/drawer/cart-ui-props';
+export { CalculatorFrame } from './lib/calculator/frame/calculator-frame';
+export { CalculatorIntro } from './lib/calculator/frame/calculator-intro';
+export { CalculatorView } from './lib/calculator/view/calculator-view';
+export { CALCULATOR_EXAMPLE_LINES } from './lib/i18n/calculator-copy';
+export type {
+  CalculatorNotice,
+  CalculatorReceiptView,
+  CalculatorSearchState,
+  CalculatorUndo,
+  CalculatorViewProps,
+} from './lib/calculator/view/calculator-ui-props';

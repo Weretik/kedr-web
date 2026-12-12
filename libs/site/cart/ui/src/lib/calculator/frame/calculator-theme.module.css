@@ -1,0 +1,117 @@
+/* Concept «Накладна»: tokens live on the calculator root only; global.css is untouched. */
+.root {
+  --oc-desk: #eeece6;
+  --oc-paper: #fbfaf6;
+  --oc-paper-2: #f4f2ec;
+  --oc-rule: #dcd8cd;
+  --oc-rule-strong: #b9b3a4;
+  --oc-ink: #171a16;
+  --oc-ink-2: #545a50;
+  --oc-ink-3: #6f7569;
+  --oc-on-ink: #fbfaf6;
+  --oc-ok: #2a7323;
+  --oc-ok-bg: #e6f2e2;
+  --oc-warn: #8a5a08;
+  --oc-warn-bg: #f8ecd2;
+  --oc-bad: #a6281c;
+  --oc-bad-bg: #fbe8e4;
+  --oc-tape: #171a16;
+  --oc-tape-fg: #f3f1ea;
+  --oc-tape-2: #c4c7bb;
+  --oc-tape-rule: #33372f;
+  --oc-shadow: 0 1px 2px rgb(40 36 24 / 0.06), 0 8px 24px -12px rgb(40 36 24 / 0.18);
+  background: var(--oc-desk);
+  color: var(--oc-ink);
+}
+
+:global(.dark) .root {
+  --oc-desk: #0f100e;
+  --oc-paper: #171915;
+  --oc-paper-2: #1d201b;
+  --oc-rule: #2c3029;
+  --oc-rule-strong: #454a40;
+  --oc-ink: #ecebe4;
+  --oc-ink-2: #b3b6a9;
+  --oc-ink-3: #959a8c;
+  --oc-on-ink: #171915;
+  --oc-ok: #86d277;
+  --oc-ok-bg: #1b2a1a;
+  --oc-warn: #e9b357;
+  --oc-warn-bg: #2d2412;
+  --oc-bad: #ff9d8e;
+  --oc-bad-bg: #331b17;
+  --oc-tape: #ecebe4;
+  --oc-tape-fg: #171915;
+  --oc-tape-2: #4a4e44;
+  --oc-tape-rule: #c9c7bd;
+  --oc-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 30px -14px rgb(0 0 0 / 0.7);
+}
+
+/* A just added or merged line shows a short green wash. */
+.flash {
+  animation: oc-flash 1.2s ease-out;
+}
+
+@keyframes oc-flash {
+  from {
+    background-color: var(--oc-ok-bg);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash {
+    animation: none;
+  }
+}
+
+.printOnly {
+  display: none;
+}
+
+/* Print: the sheet alone on A4, black on white, no controls. */
+@media print {
+  .root {
+    --oc-desk: #fff;
+    --oc-paper: #fff;
+    --oc-paper-2: #fff;
+    --oc-ink: #000;
+    --oc-ink-2: #333;
+    --oc-ink-3: #555;
+    --oc-rule: #bbb;
+    --oc-rule-strong: #000;
+    --oc-shadow: none;
+    background: #fff;
+    color: #000;
+  }
+
+  .printOnly {
+    display: block;
+  }
+
+  .root [data-print='hide'] {
+    display: none !important;
+  }
+
+  .root [data-calculator-sheet] {
+    border: 0;
+    box-shadow: none;
+  }
+
+  .root tr {
+    break-inside: avoid;
+  }
+
+  /* The site header, footer and skip link stay off paper while the calculator is on the page. */
+  :global(body):has(.root) :is(header, footer):not(.root *),
+  :global(body):has(.root) > a {
+    display: none !important;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
