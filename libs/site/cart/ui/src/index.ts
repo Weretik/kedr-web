@@ -21,7 +21,7 @@ export type {
 export { CalculatorFrame } from './lib/calculator/frame/calculator-frame';
 export { CalculatorIntro } from './lib/calculator/frame/calculator-intro';
 export { CalculatorView } from './lib/calculator/view/calculator-view';
-export { CALCULATOR_EXAMPLE_LINES } from './lib/i18n/calculator-copy';
+export { CALCULATOR_EXAMPLE_LINES, getCalculatorCopy } from './lib/i18n/calculator-copy';
 export type {
   CalculatorNotice,
   CalculatorReceiptView,

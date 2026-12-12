@@ -1,6 +1,5 @@
 import { calculatorLineStatus } from './line-status';
 
-import type { CalculatorPriceMemory } from '../share/calculator-storage-codec';
 import type {
   CalculatorEntry,
   CalculatorLine,
@@ -8,6 +7,7 @@ import type {
   CalculatorProduct,
   CalculatorPurchaseMode,
 } from './calculator-types';
+import type { CalculatorPriceMemory } from '../share/calculator-storage-codec';
 
 /** Entries joined with their lookups; a remembered price that differs from today's becomes a note. */
 export function buildCalculatorLines(

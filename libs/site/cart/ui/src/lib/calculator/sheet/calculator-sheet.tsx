@@ -3,9 +3,9 @@
 import { CalculatorEmpty } from './calculator-empty';
 import { CalculatorRow } from './calculator-row';
 import { CalculatorSkeleton } from './calculator-skeleton';
-import { calculatorPrintOnly } from '../frame/calculator-frame';
 import { getCalculatorCopy } from '../../i18n/calculator-copy';
 import { formatCartCount, formatCartMoney } from '../../i18n/cart-format';
+import { calculatorPrintOnly } from '../frame/calculator-frame';
 
 import type { CalculatorSheetProps } from '../view/calculator-ui-props';
 

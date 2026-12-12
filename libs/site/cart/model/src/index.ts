@@ -56,6 +56,7 @@ export { getCalculatorTotals } from './lib/calculator/lines/calculator-totals';
 export { calculatorLineStatus } from './lib/calculator/lines/line-status';
 export { parsePastedList } from './lib/calculator/paste/paste-parser';
 export type { PasteLine, PastedList } from './lib/calculator/paste/paste-parser';
+export { pasteAdditions } from './lib/calculator/paste/paste-additions';
 export { MAX_PASTE_CHOICES, resolvePasteOutcomes } from './lib/calculator/paste/paste-outcomes';
 export type {
   CalculatorNameLookup,

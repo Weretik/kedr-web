@@ -4,8 +4,8 @@ import { InfoIcon, TriangleAlertIcon, XIcon } from 'lucide-react';
 
 import { getCalculatorCopy } from '../../i18n/calculator-copy';
 
-import type { CalculatorNotice, CalculatorNoticesProps } from '../view/calculator-ui-props';
 import type { CalculatorCopy } from '../../i18n/calculator-copy';
+import type { CalculatorNotice, CalculatorNoticesProps } from '../view/calculator-ui-props';
 
 const noticeText = (copy: CalculatorCopy, notice: CalculatorNotice): string => {
   switch (notice.kind) {

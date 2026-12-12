@@ -1,7 +1,7 @@
 import { siteConfig } from '@site/core/config';
 import { buildCanonicalPath } from '@site/core/seo';
 
-import { ORDER_CALCULATOR_PATH } from '../../metadata/calculator/calculator-metadata';
+import { ORDER_CALCULATOR_PATH } from '../metadata/calculator/calculator-metadata';
 
 import type { SiteConfig } from '@site/core/config';
 import type { Locale } from '@site/core/i18n';

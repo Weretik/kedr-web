@@ -33,6 +33,8 @@ export function SearchSuggestions({
       className="absolute inset-x-0 top-full z-30 mt-1 max-h-[min(24rem,60dvh)] overflow-y-auto rounded-md border border-(--oc-rule-strong) bg-(--oc-paper) py-1 shadow-(--oc-shadow)"
     >
       {products.map((product, index) => (
+        // Keyboard choice lives on the combobox input (aria-activedescendant); options take pointer input only.
+        // eslint-disable-next-line jsx-a11y/click-events-have-key-events
         <li
           key={product.code}
           id={`${id}-${index}`}

@@ -3,4 +3,4 @@ export {
   ORDER_CALCULATOR_PATH,
   buildOrderCalculatorMetadata,
 } from './lib/metadata/calculator/calculator-metadata';
-export { buildOrderCalculatorBreadcrumbJsonLd } from './lib/json-ld/calculator/calculator-breadcrumbs';
+export { buildOrderCalculatorBreadcrumbJsonLd } from './lib/json-ld/calculator-breadcrumbs';

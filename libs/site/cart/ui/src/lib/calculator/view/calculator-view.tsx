@@ -1,5 +1,6 @@
 'use client';
 
+import { getCalculatorCopy } from '../../i18n/calculator-copy';
 import { CalculatorSearch } from '../add/calculator-search';
 import { PastePanel } from '../add/paste-panel';
 import { CalculatorNotices } from '../frame/calculator-notices';
@@ -9,7 +10,6 @@ import { CalculatorSheet } from '../sheet/calculator-sheet';
 import { CalculatorBottomBar } from '../summary/calculator-bottom-bar';
 import { CalculatorReceipt } from '../summary/calculator-receipt';
 import { CalculatorTape } from '../summary/calculator-tape';
-import { getCalculatorCopy } from '../../i18n/calculator-copy';
 
 import type { CalculatorViewProps } from './calculator-ui-props';
 

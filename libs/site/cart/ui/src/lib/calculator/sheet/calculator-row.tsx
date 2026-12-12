@@ -7,9 +7,9 @@ import { useState } from 'react';
 
 import { CalculatorQuantity } from './calculator-quantity';
 import { LineStatusNote } from './line-status-note';
-import { calculatorFlash } from '../frame/calculator-frame';
 import { getCalculatorCopy } from '../../i18n/calculator-copy';
 import { formatCartMoney } from '../../i18n/cart-format';
+import { calculatorFlash } from '../frame/calculator-frame';
 
 import type { CalculatorSheetProps } from '../view/calculator-ui-props';
 import type { CalculatorLine } from '@site/cart/model';
