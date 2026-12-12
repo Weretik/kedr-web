@@ -32,3 +32,43 @@ export {
   serializeCartStorage,
 } from './lib/persistence/cart-persistence';
 export type { CartDecodeResult, CartSerializeResult } from './lib/persistence/cart-persistence';
+export {
+  MAX_CALCULATOR_LINES,
+  type CalculatorEntry,
+  type CalculatorLine,
+  type CalculatorLineStatus,
+  type CalculatorLookup,
+  type CalculatorProduct,
+  type CalculatorPurchaseMode,
+  type CalculatorTotals,
+} from './lib/calculator/lines/calculator-types';
+export {
+  addCalculatorEntries,
+  changeCalculatorQuantity,
+  removeCalculatorEntry,
+} from './lib/calculator/lines/calculator-reducer';
+export type {
+  CalculatorAddResult,
+  CalculatorChangeResult,
+} from './lib/calculator/lines/calculator-reducer';
+export { getCalculatorTotals } from './lib/calculator/lines/calculator-totals';
+export { calculatorLineStatus } from './lib/calculator/lines/line-status';
+export { parsePastedList } from './lib/calculator/paste/paste-parser';
+export type { PasteLine, PastedList } from './lib/calculator/paste/paste-parser';
+export { MAX_PASTE_CHOICES, resolvePasteOutcomes } from './lib/calculator/paste/paste-outcomes';
+export type {
+  CalculatorNameLookup,
+  PasteLookups,
+  PasteOutcome,
+} from './lib/calculator/paste/paste-outcomes';
+export { decodeShareFragment, encodeShareFragment } from './lib/calculator/share/share-link';
+export type { SharedCalculation } from './lib/calculator/share/share-link';
+export {
+  CALCULATOR_STORAGE_KEY,
+  decodeCalculatorStorage,
+  encodeCalculatorStorage,
+} from './lib/calculator/share/calculator-storage-codec';
+export type { CalculatorPriceMemory } from './lib/calculator/share/calculator-storage-codec';
+export { buildCalculatorCommand } from './lib/calculator/share/calculator-command';
+export { parseLookupInput, parseSearchInput } from './lib/calculator/validators/lookup-input';
+export type { CalculatorLookupInput } from './lib/calculator/validators/lookup-input';
