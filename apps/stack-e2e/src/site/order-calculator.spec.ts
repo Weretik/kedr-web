@@ -11,7 +11,7 @@ test('a visitor pastes a list into the calculator and sends it as an order', asy
   await page.getByRole('button', { name: 'Додати до розрахунку: 1' }).click();
 
   await expect(page.getByText('Ручка-кноб E2E Тест')).toBeVisible();
-  await expect(page.getByText(/1\s050 грн/).first()).toBeVisible();
+  await expect(page.getByText(/1\s050 грн/).filter({ visible: true }).first()).toBeVisible();
 
   const order = page.locator('aside');
   await order.getByLabel(/Ім’я/).fill('Тест E2E');
