@@ -1,1 +1,1 @@
-export { buildCheckoutMetadata } from './lib/checkout-metadata';
+export { buildCheckoutMetadata } from './lib/metadata/checkout/checkout-metadata';

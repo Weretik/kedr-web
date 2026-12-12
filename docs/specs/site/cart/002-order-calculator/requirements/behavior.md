@@ -12,7 +12,7 @@ A line is one product that the public catalog shows, identified by its 1C code (
 
 ### R-003 — Quantity
 
-Quantity is a whole number from 1 to 1000 (the cart rule). A value outside the range is not clipped silently: the field shows an error and keeps the last valid quantity. Zero does not delete a line; deleting is a separate action. A sum over 1000 after merging is reported and the line keeps 1000 only after the customer confirms.
+Quantity is a whole number from 1 to 1000 (the cart rule). A value outside the range is not clipped silently: the field shows an error and keeps the last valid quantity. Zero does not delete a line; deleting is a separate action. A merge whose sum would pass 1000 is not applied: the line keeps its quantity and the customer sees why (the cart rule: overflow is never clipped).
 
 ### R-004 — Find and add
 
