@@ -1,0 +1,2207 @@
+<!doctype html>
+<!--
+  Order calculator — design concept «Накладна» (stage 1, not production code).
+  Open with ?state=<empty|filled|paste|sending|success|error|invalid|shared|print>&theme=<light|dark>&lang=<uk|ru>
+  Demo products, codes and prices are illustrative. Screenshots of every state are in concept/.
+-->
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kedr · Калькулятор замовлення · концепт</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700;800&display=swap"
+    />
+    <style>
+      /* ---------- Site frame tokens (existing global.css, unchanged) ---------- */
+      :root {
+        --site-bg: #ffffff;
+        --site-fg: #0f110f;
+        --site-muted: #f4f5f2;
+        --site-muted-fg: #5c6459;
+        --site-border: #e3e6df;
+        --brand: #3fa435;
+        --brand-text: #2a7323;
+      }
+      .dark {
+        --site-bg: #0c0d0c;
+        --site-fg: #edefea;
+        --site-muted: #161815;
+        --site-muted-fg: #9aa296;
+        --site-border: #242823;
+        --brand-text: #7dd06f;
+      }
+
+      /* ---------- Calculator tokens: scoped to [data-calculator] only ---------- */
+      [data-calculator] {
+        --oc-desk: #eeece6; /* the table the sheet lies on */
+        --oc-paper: #fbfaf6; /* the sheet */
+        --oc-paper-2: #f4f2ec; /* zebra / input row */
+        --oc-rule: #dcd8cd; /* ruled lines */
+        --oc-rule-strong: #b9b3a4;
+        --oc-ink: #171a16;
+        --oc-ink-2: #545a50;
+        --oc-ink-3: #6f7569;
+        --oc-on-ink: #fbfaf6;
+        --oc-ok: #2a7323;
+        --oc-ok-bg: #e6f2e2;
+        --oc-warn: #8a5a08;
+        --oc-warn-bg: #f8ecd2;
+        --oc-bad: #a6281c;
+        --oc-bad-bg: #fbe8e4;
+        --oc-mark: #3fa435; /* brand green: only for "recognised / added" marks */
+        --oc-focus: rgb(63 164 53 / 0.5);
+        --oc-tape: #171a16;
+        --oc-tape-fg: #f3f1ea;
+        --oc-tape-2: #a9ad9f;
+        --oc-tape-rule: #33372f;
+        --oc-shadow: 0 1px 2px rgb(40 36 24 / 0.06), 0 8px 24px -12px rgb(40 36 24 / 0.18);
+        color: var(--oc-ink);
+        font-family: Onest, 'Segoe UI', system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.45;
+      }
+      .dark [data-calculator] {
+        --oc-desk: #0f100e;
+        --oc-paper: #171915;
+        --oc-paper-2: #1d201b;
+        --oc-rule: #2c3029;
+        --oc-rule-strong: #454a40;
+        --oc-ink: #ecebe4;
+        --oc-ink-2: #b3b6a9;
+        --oc-ink-3: #959a8c;
+        --oc-on-ink: #171915;
+        --oc-ok: #86d277;
+        --oc-ok-bg: #1b2a1a;
+        --oc-warn: #e9b357;
+        --oc-warn-bg: #2d2412;
+        --oc-bad: #ff9d8e;
+        --oc-bad-bg: #331b17;
+        --oc-tape: #ecebe4;
+        --oc-tape-fg: #171915;
+        --oc-tape-2: #5a5e52;
+        --oc-tape-rule: #c9c7bd;
+        --oc-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 30px -14px rgb(0 0 0 / 0.7);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--site-bg);
+        color: var(--site-fg);
+        font-family: Onest, system-ui, sans-serif;
+      }
+      .num,
+      .code {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      svg.i {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+      }
+
+      /* ---------- Existing site header and footer (simplified drawing, unchanged by the feature) ---------- */
+      .site-top {
+        background: var(--site-muted);
+        font-size: 13px;
+        color: var(--site-muted-fg);
+      }
+      .site-wrap {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .site-top .site-wrap {
+        display: flex;
+        justify-content: space-between;
+        height: 36px;
+        align-items: center;
+      }
+      .site-main {
+        border-bottom: 1px solid var(--site-border);
+      }
+      .site-main .site-wrap {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        height: 68px;
+      }
+      .logo {
+        height: 34px;
+      }
+      .btn-catalog {
+        background: var(--brand);
+        color: #fff;
+        border: 0;
+        border-radius: 8px;
+        padding: 9px 16px;
+        font-weight: 600;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .site-search {
+        flex: 1;
+        height: 40px;
+        border-radius: 8px;
+        background: var(--site-muted);
+        display: flex;
+        align-items: center;
+        padding: 0 12px;
+        color: var(--site-muted-fg);
+        font-size: 14px;
+        gap: 8px;
+      }
+      .site-phone {
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .site-cats .site-wrap {
+        display: flex;
+        gap: 22px;
+        height: 44px;
+        align-items: center;
+        font-size: 14px;
+        font-weight: 500;
+        border-bottom: 1px solid var(--site-border);
+      }
+      .site-cats a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .site-cats .new-link {
+        color: var(--brand-text);
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .site-cats .new-link::after {
+        content: 'нове посилання';
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--site-muted-fg);
+        border: 1px dashed var(--site-border);
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+      .site-footer {
+        border-top: 1px solid var(--site-border);
+        background: var(--site-bg);
+        color: var(--site-muted-fg);
+        font-size: 13px;
+      }
+      .site-footer .site-wrap {
+        display: flex;
+        gap: 24px;
+        padding-top: 22px;
+        padding-bottom: 22px;
+        flex-wrap: wrap;
+      }
+      .site-footer b {
+        color: var(--site-fg);
+        font-weight: 600;
+      }
+      .phone-head {
+        display: none;
+      }
+
+      /* ---------- Calculator page ---------- */
+      [data-calculator] {
+        background: var(--oc-desk);
+        padding: 28px 0 56px;
+      }
+      .oc-wrap {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .oc-crumbs {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-size: 14px;
+        color: var(--oc-ink-2);
+      }
+      .oc-crumbs a {
+        color: inherit;
+        text-decoration: none;
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        font-weight: 500;
+      }
+      .oc-crumbs a:hover {
+        color: var(--oc-ink);
+      }
+      .oc-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 24px;
+        margin: 14px 0 22px;
+      }
+      .oc-title h1 {
+        font-size: 34px;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        margin: 0;
+        font-weight: 750;
+      }
+      .oc-title p {
+        margin: 8px 0 0;
+        color: var(--oc-ink-2);
+        max-width: 62ch;
+      }
+      .oc-tools {
+        display: flex;
+        gap: 8px;
+      }
+      .tool {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        height: 40px;
+        padding: 0 14px;
+        border-radius: 8px;
+        border: 1px solid var(--oc-rule-strong);
+        background: var(--oc-paper);
+        font-weight: 500;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .tool[disabled] {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .tool.quiet {
+        border-color: transparent;
+        background: transparent;
+        color: var(--oc-ink-2);
+      }
+
+      .oc-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 372px;
+        gap: 24px;
+        align-items: start;
+      }
+
+      /* The sheet: one paper surface, ruled */
+      .sheet {
+        background: var(--oc-paper);
+        border-radius: 6px;
+        box-shadow: var(--oc-shadow);
+        position: relative;
+      }
+      .sheet-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 18px 22px 14px;
+        border-bottom: 2px solid var(--oc-ink);
+      }
+      .sheet-head h2 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .sheet-head .meta {
+        color: var(--oc-ink-3);
+        font-size: 13px;
+      }
+
+      /* Entry row: the first ruled row of the sheet is where you type */
+      .entry {
+        padding: 14px 22px 16px;
+        border-bottom: 1px solid var(--oc-rule);
+        background: var(--oc-paper-2);
+      }
+      .tabs {
+        display: flex;
+        gap: 2px;
+        margin-bottom: 10px;
+      }
+      .tab {
+        border: 0;
+        background: transparent;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--oc-ink-2);
+        display: inline-flex;
+        gap: 7px;
+        align-items: center;
+        cursor: pointer;
+      }
+      .tab[aria-selected='true'] {
+        background: var(--oc-paper);
+        color: var(--oc-ink);
+        box-shadow: inset 0 0 0 1px var(--oc-rule-strong);
+      }
+      .entry-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 128px auto;
+        gap: 10px;
+        position: relative;
+      }
+      .field {
+        height: 46px;
+        border-radius: 8px;
+        border: 1px solid var(--oc-rule-strong);
+        background: var(--oc-paper);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 14px;
+        font-size: 16px;
+        color: var(--oc-ink);
+      }
+      .field.focus {
+        border-color: var(--oc-ink);
+        box-shadow: 0 0 0 3px var(--oc-focus);
+      }
+      .field .ph {
+        color: var(--oc-ink-3);
+      }
+      .field .caret {
+        width: 1.5px;
+        height: 20px;
+        background: var(--oc-ink);
+        margin-left: -8px;
+      }
+      .qty-field {
+        justify-content: space-between;
+        padding: 0 6px;
+      }
+      .qty-field .num {
+        font-size: 16px;
+      }
+      .step {
+        width: 34px;
+        height: 34px;
+        border-radius: 6px;
+        border: 0;
+        background: transparent;
+        display: grid;
+        place-items: center;
+        color: var(--oc-ink-2);
+        cursor: pointer;
+      }
+      .primary {
+        height: 46px;
+        padding: 0 20px;
+        border-radius: 8px;
+        border: 0;
+        background: var(--oc-ink);
+        color: var(--oc-on-ink);
+        font-weight: 650;
+        font-size: 15px;
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .primary[disabled] {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      .entry-hint {
+        margin-top: 8px;
+        font-size: 13px;
+        color: var(--oc-ink-3);
+      }
+      kbd {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        border: 1px solid var(--oc-rule-strong);
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        padding: 0 4px;
+        color: var(--oc-ink-2);
+      }
+
+      .suggest {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 52px;
+        background: var(--oc-paper);
+        border-radius: 8px;
+        box-shadow:
+          var(--oc-shadow),
+          0 0 0 1px var(--oc-rule-strong);
+        z-index: 5;
+        overflow: hidden;
+      }
+      .sug {
+        display: grid;
+        grid-template-columns: 40px 86px minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+        padding: 9px 14px;
+        border-bottom: 1px solid var(--oc-rule);
+        font-size: 14px;
+      }
+      .sug:last-child {
+        border-bottom: 0;
+      }
+      .sug.active {
+        background: var(--oc-paper-2);
+        box-shadow: inset 3px 0 0 var(--oc-ink);
+      }
+      .sug .exact {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--oc-ok);
+        background: var(--oc-ok-bg);
+        padding: 2px 6px;
+        border-radius: 4px;
+        margin-left: 8px;
+      }
+      .thumb {
+        display: block;
+        width: 40px;
+        height: 40px;
+        border-radius: 6px;
+        background: #eef0eb center/cover no-repeat;
+        flex: none;
+      }
+      .dark .thumb {
+        filter: brightness(0.92);
+      }
+
+      /* Lines table */
+      table.lines {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14.5px;
+      }
+      .lines th {
+        text-align: left;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--oc-ink-3);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--oc-rule-strong);
+      }
+      .lines th.r,
+      .lines td.r {
+        text-align: right;
+      }
+      .lines td {
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--oc-rule);
+        vertical-align: middle;
+      }
+      .lines td.n {
+        color: var(--oc-ink-3);
+        width: 44px;
+        padding-left: 22px;
+        font-size: 12.5px;
+      }
+      .lines td.code {
+        width: 92px;
+        font-size: 13.5px;
+        color: var(--oc-ink-2);
+      }
+      .prod {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        min-width: 0;
+      }
+      .prod .name {
+        font-weight: 500;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+      .prod .name a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .note {
+        display: inline-flex;
+        gap: 5px;
+        align-items: center;
+        font-size: 12.5px;
+        font-weight: 600;
+        margin-top: 3px;
+      }
+      .note.warn {
+        color: var(--oc-warn);
+      }
+      .note.bad {
+        color: var(--oc-bad);
+      }
+      .note.ok {
+        color: var(--oc-ok);
+      }
+      .note .was {
+        font-weight: 400;
+        color: var(--oc-ink-3);
+        text-decoration: line-through;
+        font-family: 'JetBrains Mono', monospace;
+      }
+      .qcell {
+        width: 132px;
+      }
+      .qbox {
+        display: flex;
+        align-items: center;
+        height: 38px;
+        border: 1px solid var(--oc-rule-strong);
+        border-radius: 7px;
+        background: var(--oc-paper);
+        width: 124px;
+        justify-content: space-between;
+        padding: 0 2px;
+      }
+      .qbox .num {
+        font-size: 14.5px;
+        min-width: 36px;
+        text-align: center;
+      }
+      .qbox .step {
+        width: 32px;
+        height: 32px;
+      }
+      .qbox.err {
+        border-color: var(--oc-bad);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--oc-bad) 25%, transparent);
+      }
+      .lines td.price,
+      .lines td.sum {
+        width: 112px;
+        white-space: nowrap;
+      }
+      .lines td.sum {
+        font-weight: 600;
+      }
+      .lines td.x {
+        width: 52px;
+        padding-right: 16px;
+      }
+      .icon-btn {
+        width: 36px;
+        height: 36px;
+        border: 0;
+        background: transparent;
+        border-radius: 6px;
+        display: grid;
+        place-items: center;
+        color: var(--oc-ink-3);
+        cursor: pointer;
+      }
+      tr.blocked td:not(.x) {
+        color: var(--oc-ink-3);
+      }
+      tr.blocked .thumb {
+        opacity: 0.5;
+        filter: grayscale(1);
+      }
+      tr.blocked .sum {
+        text-decoration: none;
+        font-weight: 400;
+      }
+      tr.flash td {
+        background: color-mix(in srgb, var(--oc-mark) 8%, transparent);
+      }
+      tr.locked .qbox,
+      tr.locked .icon-btn {
+        opacity: 0.45;
+      }
+      .sheet-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 22px 16px;
+        font-size: 13.5px;
+        color: var(--oc-ink-2);
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .sheet-foot .totals-inline {
+        font-weight: 600;
+        color: var(--oc-ink);
+      }
+      .toast {
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+        background: var(--oc-ink);
+        color: var(--oc-on-ink);
+        border-radius: 8px;
+        padding: 8px 8px 8px 14px;
+        font-size: 13.5px;
+      }
+      .toast button {
+        background: transparent;
+        border: 1px solid color-mix(in srgb, var(--oc-on-ink) 35%, transparent);
+        border-radius: 6px;
+        padding: 4px 10px;
+        font-weight: 600;
+        color: inherit;
+      }
+
+      /* Empty sheet */
+      .empty {
+        padding: 40px 22px 44px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 32px;
+        align-items: start;
+      }
+      .empty h3 {
+        margin: 0 0 6px;
+        font-size: 18px;
+        letter-spacing: -0.01em;
+      }
+      .empty p {
+        margin: 0;
+        color: var(--oc-ink-2);
+        max-width: 46ch;
+      }
+      .steps {
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 12px;
+        counter-reset: s;
+      }
+      .steps li {
+        display: grid;
+        grid-template-columns: 28px 1fr;
+        gap: 10px;
+        align-items: start;
+        color: var(--oc-ink-2);
+      }
+      .steps li::before {
+        counter-increment: s;
+        content: counter(s);
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 1.5px solid var(--oc-ink);
+        color: var(--oc-ink);
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .steps b {
+        color: var(--oc-ink);
+        font-weight: 600;
+      }
+      .sample {
+        background: var(--oc-paper-2);
+        border: 1px dashed var(--oc-rule-strong);
+        border-radius: 8px;
+        padding: 14px 16px;
+        font-size: 13.5px;
+      }
+      .sample .label {
+        font-size: 12px;
+        color: var(--oc-ink-3);
+        margin-bottom: 8px;
+        font-family: Onest, sans-serif;
+      }
+      .sample pre {
+        margin: 0;
+        font-family: 'JetBrains Mono', monospace;
+        line-height: 1.75;
+        color: var(--oc-ink);
+      }
+      .sample .try {
+        margin-top: 12px;
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        font-weight: 600;
+        font-size: 13.5px;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        color: var(--oc-ink);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        font-family: Onest, sans-serif;
+      }
+
+      /* Paste panel */
+      .paste {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 16px;
+      }
+      .textarea {
+        background: var(--oc-paper);
+        border: 1px solid var(--oc-rule-strong);
+        border-radius: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 13.5px;
+        line-height: 30px;
+        padding: 6px 0;
+        min-height: 200px;
+      }
+      .textarea .ln {
+        display: grid;
+        grid-template-columns: 36px 1fr;
+      }
+      .textarea .ln span:first-child {
+        color: var(--oc-ink-3);
+        text-align: right;
+        padding-right: 12px;
+        font-size: 12px;
+      }
+      .result {
+        border: 1px solid var(--oc-rule-strong);
+        border-radius: 8px;
+        background: var(--oc-paper);
+        overflow: hidden;
+      }
+      .result-head {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--oc-rule);
+      }
+      .chip {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        height: 26px;
+        padding: 0 9px;
+        border-radius: 13px;
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+      .chip.ok {
+        background: var(--oc-ok-bg);
+        color: var(--oc-ok);
+      }
+      .chip.warn {
+        background: var(--oc-warn-bg);
+        color: var(--oc-warn);
+      }
+      .chip.bad {
+        background: var(--oc-bad-bg);
+        color: var(--oc-bad);
+      }
+      .chip.neutral {
+        background: var(--oc-paper-2);
+        color: var(--oc-ink-2);
+      }
+      .rline {
+        display: grid;
+        grid-template-columns: 26px 30px minmax(0, 1fr) auto;
+        gap: 8px;
+        align-items: start;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--oc-rule);
+        font-size: 13.5px;
+      }
+      .rline:last-child {
+        border-bottom: 0;
+      }
+      .rline .mk {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        margin-top: 1px;
+      }
+      .rline .mk svg {
+        width: 14px;
+        height: 14px;
+        stroke-width: 2.25;
+      }
+      .mk.ok {
+        background: var(--oc-ok-bg);
+        color: var(--oc-ok);
+      }
+      .mk.warn {
+        background: var(--oc-warn-bg);
+        color: var(--oc-warn);
+      }
+      .mk.bad {
+        background: var(--oc-bad-bg);
+        color: var(--oc-bad);
+      }
+      .rline .ln-no {
+        color: var(--oc-ink-3);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        padding-top: 3px;
+      }
+      .rline .what {
+        min-width: 0;
+      }
+      .rline .what .raw {
+        font-family: 'JetBrains Mono', monospace;
+        color: var(--oc-ink-2);
+        font-size: 12.5px;
+      }
+      .rline .what .t {
+        font-weight: 500;
+      }
+      .rline .reason {
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+      .rline .reason.bad {
+        color: var(--oc-bad);
+      }
+      .rline .reason.warn {
+        color: var(--oc-warn);
+      }
+      .choices {
+        display: grid;
+        gap: 4px;
+        margin-top: 6px;
+      }
+      .choice {
+        display: grid;
+        grid-template-columns: 18px 70px 1fr auto;
+        gap: 8px;
+        align-items: center;
+        padding: 6px 8px;
+        border: 1px solid var(--oc-rule);
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      .choice.on {
+        border-color: var(--oc-ink);
+      }
+      .radio {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 1.5px solid var(--oc-rule-strong);
+      }
+      .choice.on .radio {
+        border: 5px solid var(--oc-ink);
+      }
+      .inline-edit {
+        display: flex;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .inline-edit .mini {
+        height: 32px;
+        border: 1px solid var(--oc-rule-strong);
+        border-radius: 6px;
+        padding: 0 8px;
+        display: flex;
+        align-items: center;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 13px;
+        background: var(--oc-paper);
+        flex: 1;
+      }
+      .inline-edit .mini.bad {
+        border-color: var(--oc-bad);
+      }
+      .link-btn {
+        border: 0;
+        background: transparent;
+        padding: 0 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--oc-ink-2);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+      .result-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        background: var(--oc-paper-2);
+        border-top: 1px solid var(--oc-rule);
+        flex-wrap: wrap;
+      }
+      .result-foot small {
+        color: var(--oc-ink-2);
+        font-size: 13px;
+      }
+
+      /* Summary tape */
+      .tape {
+        position: sticky;
+        top: 16px;
+        background: var(--oc-tape);
+        color: var(--oc-tape-fg);
+        border-radius: 6px;
+        box-shadow: var(--oc-shadow);
+        overflow: hidden;
+      }
+      .tape-in {
+        padding: 20px 22px;
+      }
+      .tape h2 {
+        margin: 0 0 14px;
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--oc-tape-2);
+      }
+      .trow {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 7px 0;
+        border-bottom: 1px dashed var(--oc-tape-rule);
+        font-size: 14.5px;
+      }
+      .trow span:first-child {
+        color: var(--oc-tape-2);
+      }
+      .total {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-top: 16px;
+        gap: 10px;
+      }
+      .total .lbl {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .total .v {
+        font-size: 34px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+      .total .v small {
+        font-size: 16px;
+        font-weight: 500;
+        margin-left: 4px;
+        letter-spacing: 0;
+      }
+      .tape-note {
+        font-size: 12.5px;
+        color: var(--oc-tape-2);
+        margin-top: 10px;
+      }
+      .blocked-note {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: 18px 1fr;
+        gap: 8px;
+        font-size: 13px;
+        padding: 10px 12px;
+        border-radius: 6px;
+        background: color-mix(in srgb, var(--oc-tape-fg) 8%, transparent);
+      }
+      .blocked-note button {
+        background: transparent;
+        border: 0;
+        padding: 0;
+        color: inherit;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        font-size: 13px;
+      }
+      .form {
+        background: var(--oc-paper);
+        color: var(--oc-ink);
+        padding: 18px 22px 22px;
+      }
+      .form h3 {
+        margin: 0 0 4px;
+        font-size: 16px;
+      }
+      .form .sub {
+        margin: 0 0 14px;
+        font-size: 13px;
+        color: var(--oc-ink-2);
+      }
+      .fl {
+        display: grid;
+        gap: 5px;
+        margin-bottom: 12px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .fl .field {
+        height: 44px;
+        font-weight: 400;
+        font-size: 16px;
+      }
+      .fl .field.ta {
+        height: 64px;
+        align-items: start;
+        padding-top: 10px;
+        font-size: 14px;
+      }
+      .fl .err {
+        color: var(--oc-bad);
+        font-weight: 500;
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .field.bad {
+        border-color: var(--oc-bad);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--oc-bad) 22%, transparent);
+      }
+      .field.locked {
+        opacity: 0.55;
+      }
+      .send {
+        width: 100%;
+        height: 50px;
+        font-size: 16px;
+      }
+      .send.pending {
+        opacity: 1;
+        background: color-mix(in srgb, var(--oc-ink) 85%, var(--oc-paper));
+      }
+      .spin {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 2px solid color-mix(in srgb, var(--oc-on-ink) 35%, transparent);
+        border-top-color: var(--oc-on-ink);
+      }
+      .legal {
+        font-size: 12px;
+        color: var(--oc-ink-3);
+        margin-top: 10px;
+      }
+      .legal a {
+        color: inherit;
+      }
+      .banner {
+        display: grid;
+        grid-template-columns: 22px 1fr;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        font-size: 13.5px;
+        margin-bottom: 14px;
+      }
+      .banner b {
+        display: block;
+        margin-bottom: 2px;
+      }
+      .banner.warn {
+        background: var(--oc-warn-bg);
+        color: var(--oc-ink);
+      }
+      .banner.warn svg {
+        color: var(--oc-warn);
+      }
+      .banner.bad {
+        background: var(--oc-bad-bg);
+        color: var(--oc-ink);
+      }
+      .banner.bad svg {
+        color: var(--oc-bad);
+      }
+      .banner.info {
+        background: var(--oc-paper);
+        color: var(--oc-ink);
+        box-shadow: inset 0 0 0 1px var(--oc-rule-strong);
+      }
+      .banner .acts {
+        display: flex;
+        gap: 10px;
+        margin-top: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .ghost {
+        height: 36px;
+        padding: 0 12px;
+        border-radius: 7px;
+        border: 1px solid var(--oc-rule-strong);
+        background: var(--oc-paper);
+        font-weight: 600;
+        font-size: 13.5px;
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        color: var(--oc-ink);
+      }
+      .banner-wide {
+        margin-bottom: 16px;
+      }
+
+      /* Receipt (success) */
+      .receipt {
+        background: var(--oc-paper);
+        border-radius: 6px;
+        box-shadow: var(--oc-shadow);
+        max-width: 760px;
+        margin: 0 auto;
+        overflow: hidden;
+      }
+      .receipt-top {
+        padding: 28px 32px 22px;
+        border-bottom: 2px solid var(--oc-ink);
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        gap: 18px;
+      }
+      .okmark {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: var(--oc-ok-bg);
+        color: var(--oc-ok);
+        display: grid;
+        place-items: center;
+      }
+      .okmark svg {
+        width: 28px;
+        height: 28px;
+        stroke-width: 2.25;
+      }
+      .receipt-top h2 {
+        margin: 0;
+        font-size: 26px;
+        letter-spacing: -0.02em;
+      }
+      .receipt-top p {
+        margin: 6px 0 0;
+        color: var(--oc-ink-2);
+      }
+      .receipt-num {
+        display: flex;
+        gap: 28px;
+        margin-top: 16px;
+        flex-wrap: wrap;
+      }
+      .receipt-num div {
+        font-size: 13px;
+        color: var(--oc-ink-3);
+      }
+      .receipt-num div b {
+        display: block;
+        font-size: 20px;
+        color: var(--oc-ink);
+        font-weight: 600;
+        margin-top: 2px;
+      }
+      .receipt .lines td.n {
+        padding-left: 32px;
+      }
+      .receipt .next {
+        padding: 18px 32px 26px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid var(--oc-rule);
+      }
+      .receipt .next p {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--oc-ink-2);
+        max-width: 46ch;
+      }
+
+      /* Skeleton */
+      .sk {
+        height: 12px;
+        border-radius: 4px;
+        background: var(--oc-rule);
+      }
+
+      /* Phone */
+      .bar {
+        display: none;
+      }
+      @media (max-width: 1023px) {
+        .oc-grid {
+          grid-template-columns: 1fr;
+        }
+        .tape {
+          display: none;
+        }
+        .tape.open-in-sheet {
+          display: block;
+          position: static;
+        }
+      }
+      @media (max-width: 600px) {
+        .site-top,
+        .site-cats,
+        .site-main {
+          display: none;
+        }
+        .phone-head {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 10px 16px;
+          border-bottom: 1px solid var(--site-border);
+          background: var(--site-bg);
+        }
+        .phone-head .logo {
+          height: 28px;
+        }
+        .phone-head .sp {
+          flex: 1;
+        }
+        .phone-head .ib {
+          width: 40px;
+          height: 40px;
+          display: grid;
+          place-items: center;
+          border-radius: 8px;
+          color: var(--site-fg);
+        }
+        [data-calculator] {
+          padding: 14px 0 96px;
+        }
+        .oc-wrap {
+          padding: 0 12px;
+        }
+        .oc-title {
+          margin: 8px 0 12px;
+          display: block;
+        }
+        .oc-title h1 {
+          font-size: 26px;
+        }
+        .oc-title p {
+          font-size: 14px;
+        }
+        .oc-tools {
+          margin-top: 12px;
+        }
+        .oc-tools .tool span.lbl-long {
+          display: none;
+        }
+        .sheet-head {
+          padding: 14px 14px 12px;
+        }
+        .entry {
+          padding: 12px 14px 14px;
+        }
+        .entry-row {
+          grid-template-columns: minmax(0, 1fr) 112px;
+        }
+        .entry-row .primary {
+          grid-column: 1 / -1;
+        }
+        .entry-hint {
+          display: none;
+        }
+        .empty {
+          grid-template-columns: 1fr;
+          padding: 22px 14px 26px;
+          gap: 18px;
+        }
+        .paste {
+          grid-template-columns: 1fr;
+        }
+        .sheet-foot {
+          padding: 10px 14px 14px;
+        }
+        table.lines thead {
+          display: none;
+        }
+        table.lines,
+        .lines tbody,
+        .lines tr,
+        .lines td {
+          display: block;
+        }
+        .lines tr {
+          display: grid;
+          grid-template-columns: 44px minmax(0, 1fr) auto;
+          grid-template-areas: 'img prod x' 'img meta meta' 'q q sum';
+          gap: 6px 10px;
+          padding: 12px 14px;
+          border-bottom: 1px solid var(--oc-rule);
+        }
+        .lines td {
+          border: 0;
+          padding: 0;
+        }
+        .lines td.n,
+        .lines td.code.desk {
+          display: none;
+        }
+        .lines td.prodcell {
+          grid-area: prod;
+        }
+        .lines td.img {
+          grid-area: img;
+        }
+        .lines td.price {
+          grid-area: meta;
+          width: auto;
+          font-size: 13px;
+          color: var(--oc-ink-2);
+        }
+        .lines td.qcell {
+          grid-area: q;
+          width: auto;
+        }
+        .lines td.sum {
+          grid-area: sum;
+          width: auto;
+          align-self: center;
+          font-size: 16px;
+        }
+        .lines td.x {
+          grid-area: x;
+          width: auto;
+          padding: 0;
+        }
+        .lines .prod .thumb.desk {
+          display: none;
+        }
+        .qbox {
+          width: 140px;
+          height: 42px;
+        }
+        .sug {
+          grid-template-columns: 40px minmax(0, 1fr) auto;
+        }
+        .sug > .num:nth-child(2) {
+          display: none;
+        }
+        .lines td.sum {
+          text-align: right;
+        }
+        .lines tr.flash {
+          background: color-mix(in srgb, var(--oc-mark) 8%, transparent);
+        }
+        .lines tr.flash td {
+          background: transparent;
+        }
+        .bar {
+          display: flex;
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 20;
+          background: var(--oc-tape);
+          color: var(--oc-tape-fg);
+          padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+          gap: 12px;
+          align-items: center;
+          justify-content: space-between;
+          box-shadow: 0 -8px 24px -12px rgb(0 0 0 / 0.4);
+        }
+        .bar .t small {
+          display: block;
+          color: var(--oc-tape-2);
+          font-size: 12px;
+        }
+        .bar .t b {
+          font-size: 22px;
+          font-weight: 600;
+          letter-spacing: -0.02em;
+        }
+        .bar .primary {
+          background: var(--oc-tape-fg);
+          color: var(--oc-tape);
+          height: 46px;
+        }
+        .scrim {
+          position: fixed;
+          inset: 0;
+          background: rgb(0 0 0 / 0.45);
+          z-index: 30;
+        }
+        .bsheet {
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 31;
+          border-radius: 14px 14px 0 0;
+          overflow: hidden;
+          max-height: 88vh;
+          overflow-y: auto;
+        }
+        .bsheet .grab {
+          height: 18px;
+          display: grid;
+          place-items: center;
+          background: var(--oc-tape);
+        }
+        .bsheet .grab::before {
+          content: '';
+          width: 40px;
+          height: 4px;
+          border-radius: 2px;
+          background: var(--oc-tape-2);
+        }
+        .bsheet .tape {
+          display: block;
+          position: static;
+          border-radius: 0;
+          box-shadow: none;
+        }
+        .receipt-top {
+          padding: 20px 16px 16px;
+          grid-template-columns: 40px 1fr;
+          gap: 12px;
+        }
+        .okmark {
+          width: 40px;
+          height: 40px;
+        }
+        .receipt-top h2 {
+          font-size: 21px;
+        }
+        .receipt .next {
+          padding: 14px 16px 20px;
+        }
+        .site-footer .site-wrap {
+          padding: 16px;
+        }
+      }
+
+      /* ---------- Print (A4) ---------- */
+      .print-only {
+        display: none;
+      }
+      body.print-preview {
+        background: #888;
+      }
+      body.print-preview .site-top,
+      body.print-preview .site-main,
+      body.print-preview .site-cats,
+      body.print-preview .site-footer,
+      body.print-preview .phone-head {
+        display: none;
+      }
+      body.print-preview [data-calculator] {
+        background: transparent;
+        padding: 24px 0;
+        --oc-paper: #fff;
+        --oc-ink: #000;
+        --oc-ink-2: #333;
+        --oc-ink-3: #555;
+        --oc-rule: #ccc;
+        --oc-rule-strong: #999;
+      }
+      .a4 {
+        width: 794px;
+        min-height: 1123px;
+        margin: 0 auto;
+        background: #fff;
+        color: #000;
+        padding: 56px 56px;
+        font-size: 12.5px;
+        box-shadow: 0 10px 40px rgb(0 0 0 / 0.4);
+      }
+      .a4 .ph {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 2px solid #000;
+        padding-bottom: 12px;
+        margin-bottom: 18px;
+      }
+      .a4 h1 {
+        font-size: 20px;
+        margin: 0 0 2px;
+      }
+      .a4 table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .a4 th {
+        text-align: left;
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-bottom: 1px solid #000;
+        padding: 6px 6px;
+      }
+      .a4 td {
+        border-bottom: 1px solid #ccc;
+        padding: 6px 6px;
+      }
+      .a4 .r {
+        text-align: right;
+      }
+      .a4 .tot {
+        display: flex;
+        justify-content: flex-end;
+        gap: 40px;
+        margin-top: 14px;
+        font-size: 13px;
+      }
+      .a4 .tot b {
+        font-size: 18px;
+      }
+      .a4 .foot {
+        margin-top: 26px;
+        padding-top: 10px;
+        border-top: 1px solid #000;
+        font-size: 11px;
+        color: #333;
+      }
+      .a4 h3 {
+        font-size: 12px;
+        margin: 22px 0 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      const q = new URLSearchParams(location.search);
+      const STATE = q.get('state') || 'filled';
+      const THEME = q.get('theme') || 'light';
+      const LANG = q.get('lang') || 'uk';
+      if (THEME === 'dark') document.documentElement.classList.add('dark');
+      document.documentElement.lang = LANG;
+
+      const ICON = {
+        back: '<path d="M15 18l-6-6 6-6"/>',
+        share:
+          '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+        print:
+          '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+        trash: '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',
+        x: '<path d="M18 6L6 18M6 6l12 12"/>',
+        plus: '<path d="M12 5v14M5 12h14"/>',
+        minus: '<path d="M5 12h14"/>',
+        search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+        clip: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
+        check: '<path d="M20 6L9 17l-5-5"/>',
+        q: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2.2-2.4 3.7M12 17h.01"/>',
+        alert:
+          '<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+        info: '<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/>',
+        phone:
+          '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+        menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+        cart: '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6"/>',
+        grid: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
+        undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
+        arrow: '<path d="M5 12h14M13 5l7 7-7 7"/>',
+      };
+      const i = (n, extra = '') =>
+        `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" ${extra}>${ICON[n]}</svg>`;
+
+      const T = {
+        uk: {
+          crumbsHome: 'Головна',
+          crumbsHere: 'Калькулятор замовлення',
+          back: 'До каталогу',
+          h1: 'Калькулятор замовлення',
+          lead: 'Додайте товари за артикулом чи назвою або вставте готовий список — побачите роздрібні ціни й суму. Надішліть розрахунок менеджеру, він зателефонує й підтвердить замовлення.',
+          share: 'Поділитися',
+          print: 'Друк / PDF',
+          clear: 'Очистити',
+          sheet: 'Розрахунок',
+          positions: (n) => `${n} ${plural(n, 'позиція', 'позиції', 'позицій')}`,
+          tabFind: 'Знайти товар',
+          tabPaste: 'Вставити список',
+          findPh: 'Артикул або назва',
+          qty: 'Кількість',
+          add: 'Додати',
+          hint: 'Enter — додати, ↑↓ — вибрати зі списку',
+          exact: 'точний артикул',
+          th: ['№', 'Артикул', 'Товар', 'Ціна', 'Кількість', 'Сума', ''],
+          priceChanged: 'Ціна змінилась',
+          outOfStock: 'Немає в наявності',
+          noPrice: 'Ціну уточнює менеджер',
+          notPublic: 'Більше не продається',
+          merged: 'Кількість додано до наявного рядка',
+          removed: 'Рядок «Циліндр Abus D6 30/30» прибрано',
+          undo: 'Повернути',
+          foot: (a, b) => `${a}, ${b} шт. до замовлення`,
+          summary: 'Підсумок',
+          sPos: 'Позицій до замовлення',
+          sUnits: 'Одиниць',
+          sBlocked: 'Не буде надіслано',
+          total: 'Разом',
+          uah: 'грн',
+          tapeNote: 'Роздрібні ціни сайту. Доставку й оплату узгодить менеджер.',
+          blocked: (n) =>
+            `${n} ${plural(n, 'позицію', 'позиції', 'позицій')} не можна замовити зараз — їх не буде в замовленні.`,
+          removeThem: 'Прибрати їх',
+          formH: 'Надіслати менеджеру',
+          formSub: 'Менеджер зателефонує, перевірить наявність і підтвердить суму.',
+          name: "Ім'я",
+          phone: 'Телефон',
+          comment: 'Коментар (необов’язково)',
+          commentPh: 'Напр.: потрібна накладна, доставка Новою поштою',
+          send: 'Надіслати менеджеру',
+          sending: 'Надсилаємо…',
+          legal:
+            'Надсилаючи, ви погоджуєтесь з умовами <a href="#">публічної оферти</a> і <a href="#">політикою конфіденційності</a>.',
+          emptyH: 'Почніть з артикула або вставте список',
+          emptyP:
+            'Калькулятор рахує за роздрібними цінами сайту. Нічого не зберігається на сервері, поки ви не надішлете розрахунок.',
+          s1: '<b>Знайдіть товар</b> за артикулом або назвою й вкажіть кількість.',
+          s2: '<b>Або вставте список</b> з Excel, месенджера чи нотаток — по товару в рядку.',
+          s3: '<b>Надішліть менеджеру</b>, поділіться посиланням або роздрукуйте.',
+          sampleLbl: 'Так теж можна — ми розпізнаємо:',
+          tryIt: 'Вставити приклад',
+          pasteLbl: 'Вставте список: по одному товару в рядку',
+          recognise: 'Розпізнати',
+          rOk: (n) => `${n} розпізнано`,
+          rWarn: (n) => `${n} перевірте`,
+          rBad: (n) => `${n} не знайдено`,
+          ambiguous: 'Кілька товарів — виберіть один',
+          notFound: 'Артикул не знайдено',
+          badQty: 'Кількість має бути від 1 до 1000',
+          assumed: 'Кількість не вказана — поставили 1',
+          mergedLine: 'Повтор рядка 2 — кількість додано',
+          skip: 'Пропустити',
+          addN: (n) => `Додати ${n} ${plural(n, 'позицію', 'позиції', 'позицій')}`,
+          leftHint: '3 рядки залишаться тут, щоб ви їх виправили',
+          pendingNote: 'Не закривайте сторінку — це кілька секунд.',
+          errH: 'Не вдалося дізнатися, чи дійшло замовлення',
+          errP: 'Можливо, менеджер його вже отримав. Щоб не було дубля, зателефонуйте або спробуйте ще раз — повторна спроба не створить друге замовлення.',
+          retry: 'Спробувати ще раз',
+          call: '068 713 50 49',
+          nameErr: "Вкажіть ім'я — від 3 літер",
+          phoneErr: 'Номер неповний: +38 (0XX) XXX-XX-XX',
+          invalidH: 'Перевірте контакти',
+          invalidP: 'Ми нічого не надіслали. Розрахунок і введене збережено.',
+          okH: 'Замовлення надіслано',
+          okP: 'Менеджер зателефонує найближчим часом у робочі години (пн–пт 9–16), перевірить наявність і підтвердить суму.',
+          okNo: 'Номер замовлення',
+          okSum: 'Сума товарів',
+          okPos: 'Позицій',
+          okNext: 'Розрахунок очищено на цьому пристрої. Копія — у менеджера.',
+          newCalc: 'Новий розрахунок',
+          toCatalog: 'До каталогу',
+          sharedH: 'Відкрито розрахунок з посилання',
+          sharedP: 'Ціни оновлено на сьогодні. Ваш попередній розрахунок (7 позицій) збережено.',
+          restore: 'Повернути мій розрахунок',
+          barTotal: 'Разом, 23 позиції',
+          toSend: 'Оформити',
+          restoring: 'Оновлюємо ціни…',
+        },
+        ru: {
+          crumbsHome: 'Главная',
+          crumbsHere: 'Калькулятор заказа',
+          back: 'В каталог',
+          h1: 'Калькулятор заказа',
+          lead: 'Добавьте товары по артикулу или названию или вставьте готовый список — увидите розничные цены и сумму. Отправьте расчёт менеджеру, он позвонит и подтвердит заказ.',
+          share: 'Поделиться',
+          print: 'Печать / PDF',
+          clear: 'Очистить',
+          sheet: 'Расчёт',
+          positions: (n) => `${n} ${plural(n, 'позиция', 'позиции', 'позиций')}`,
+          tabFind: 'Найти товар',
+          tabPaste: 'Вставить список',
+          findPh: 'Артикул или название',
+          qty: 'Количество',
+          add: 'Добавить',
+          hint: 'Enter — добавить, ↑↓ — выбрать из списка',
+          exact: 'точный артикул',
+          th: ['№', 'Артикул', 'Товар', 'Цена', 'Количество', 'Сумма', ''],
+          priceChanged: 'Цена изменилась',
+          outOfStock: 'Нет в наличии',
+          noPrice: 'Цену уточнит менеджер',
+          notPublic: 'Больше не продаётся',
+          merged: 'Количество добавлено к строке',
+          removed: 'Строка «Цилиндр Abus D6 30/30» убрана',
+          undo: 'Вернуть',
+          foot: (a, b) => `${a}, ${b} шт. к заказу`,
+          summary: 'Итог',
+          sPos: 'Позиций к заказу',
+          sUnits: 'Единиц',
+          sBlocked: 'Не будет отправлено',
+          total: 'Итого',
+          uah: 'грн',
+          tapeNote: 'Розничные цены сайта. Доставку и оплату согласует менеджер.',
+          blocked: (n) =>
+            `${n} ${plural(n, 'позицию', 'позиции', 'позиций')} сейчас нельзя заказать — их не будет в заказе.`,
+          removeThem: 'Убрать их',
+          formH: 'Отправить менеджеру',
+          formSub: 'Менеджер позвонит, проверит наличие и подтвердит сумму.',
+          name: 'Имя',
+          phone: 'Телефон',
+          comment: 'Комментарий (необязательно)',
+          commentPh: 'Напр.: нужна накладная, доставка Новой почтой',
+          send: 'Отправить менеджеру',
+          sending: 'Отправляем…',
+          legal:
+            'Отправляя, вы соглашаетесь с условиями <a href="#">публичной оферты</a> и <a href="#">политикой конфиденциальности</a>.',
+          emptyH: 'Начните с артикула или вставьте список',
+          emptyP:
+            'Калькулятор считает по розничным ценам сайта. Ничего не сохраняется на сервере, пока вы не отправите расчёт.',
+          s1: '<b>Найдите товар</b> по артикулу или названию и укажите количество.',
+          s2: '<b>Или вставьте список</b> из Excel, мессенджера или заметок — по товару в строке.',
+          s3: '<b>Отправьте менеджеру</b>, поделитесь ссылкой или распечатайте.',
+          sampleLbl: 'Так тоже можно — мы распознаем:',
+          tryIt: 'Вставить пример',
+          pasteLbl: 'Вставьте список: по одному товару в строке',
+          recognise: 'Распознать',
+          rOk: (n) => `${n} распознано`,
+          rWarn: (n) => `${n} проверьте`,
+          rBad: (n) => `${n} не найдено`,
+          ambiguous: 'Несколько товаров — выберите один',
+          notFound: 'Артикул не найден',
+          badQty: 'Количество должно быть от 1 до 1000',
+          assumed: 'Количество не указано — поставили 1',
+          mergedLine: 'Повтор строки 2 — количество добавлено',
+          skip: 'Пропустить',
+          addN: (n) => `Добавить ${n} ${plural(n, 'позицию', 'позиции', 'позиций')}`,
+          leftHint: '3 строки останутся здесь, чтобы вы их исправили',
+          pendingNote: 'Не закрывайте страницу — это несколько секунд.',
+          errH: 'Не удалось узнать, дошёл ли заказ',
+          errP: 'Возможно, менеджер его уже получил. Чтобы не было дубля, позвоните или попробуйте ещё раз — повторная попытка не создаст второй заказ.',
+          retry: 'Попробовать ещё раз',
+          call: '068 713 50 49',
+          nameErr: 'Укажите имя — от 3 букв',
+          phoneErr: 'Номер неполный: +38 (0XX) XXX-XX-XX',
+          invalidH: 'Проверьте контакты',
+          invalidP: 'Мы ничего не отправили. Расчёт и введённое сохранены.',
+          okH: 'Заказ отправлен',
+          okP: 'Менеджер позвонит в ближайшее время в рабочие часы (пн–пт 9–16), проверит наличие и подтвердит сумму.',
+          okNo: 'Номер заказа',
+          okSum: 'Сумма товаров',
+          okPos: 'Позиций',
+          okNext: 'Расчёт очищен на этом устройстве. Копия — у менеджера.',
+          newCalc: 'Новый расчёт',
+          toCatalog: 'В каталог',
+          sharedH: 'Открыт расчёт по ссылке',
+          sharedP: 'Цены обновлены на сегодня. Ваш предыдущий расчёт (7 позиций) сохранён.',
+          restore: 'Вернуть мой расчёт',
+          barTotal: 'Итого, 23 позиции',
+          toSend: 'Оформить',
+          restoring: 'Обновляем цены…',
+        },
+      };
+      const t = T[LANG];
+      function plural(n, one, few, many) {
+        const a = n % 10,
+          b = n % 100;
+        if (a === 1 && b !== 11) return one;
+        if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few;
+        return many;
+      }
+      const money = (v) =>
+        v
+          .toLocaleString('uk-UA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          .replace(',', ',');
+      const IMG = (n) => `../../../../../../apps/site/public/assets/categories/${n}.jpg`;
+
+      /* Demo lines (illustrative) */
+      const P = [
+        [10234, 'Ручка Apecs H-0566-A-NIS/CR на розетці, нікель/хром', 'handles', 489, 20],
+        [20117, 'Циліндр Abus D6 30/30 ключ/ключ, латунь', 'cylinders', 1145, 20],
+        [30508, 'Завіса універсальна 100×75×2,5 4BB, матовий нікель', 'hinges', 96.5, 40],
+        [40112, 'Замок врізний Gerda ZW 501, міжкімнатний, хром', 'locks', 318, 10],
+        [10251, 'Ручка RDA Cosmo на розетці, чорний матовий', 'handles', 612, 12],
+        [50033, 'Механізм магнітний AGB Polaris Mediana, білий', 'interior-mechanisms', 845, 8],
+        [30511, 'Завіса прихована Krona Koblenz Kubica 6100, хром', 'hinges', 1890, 6],
+        [20122, 'Циліндр Mul-T-Lock 7×7 35/35 ключ/тумблер', 'cylinders', 1730, 4],
+        [60008, 'Обмежувач дверний Fimet 2028 підлоговий, сатин', 'other', 132, 25],
+        [40140, 'Замок Mottura 52.611 сувальдний', 'locks', 3290, 2],
+        [10277, 'Ручка Linea Cali Kick на розетці, графіт', 'handles', 1420, 6],
+        [30520, 'Завіса-метелик 100×2,5 без врізання, бронза', 'hinges', 74, 30],
+        [60015, 'Накладка WC Apecs WC-0803, хром', 'other', 168, 8],
+        [20131, 'Циліндр Kale 164 BNE 30/40 ключ/тумблер', 'cylinders', 586, 6],
+        [50041, 'Механізм засувки Morelli LH 25P, хром', 'interior-mechanisms', 205, 12],
+        [60022, 'Відбійник настінний SDH 610, нікель', 'other', 58, 20],
+        [10288, 'Ручка-скоба Apecs HM-25.0113, нержавіюча сталь', 'handles', 735, 2],
+        [30533, 'Завіса регульована Otlav 3D для вхідних дверей', 'hinges', 410, 9],
+        [40155, 'Замок навісний Abus 65/40', 'locks', 498, 5],
+        [20140, 'Циліндр Abus D6 35/45 ключ/ключ, нікель', 'cylinders', 1260, 3],
+        [60031, 'Ущільнювач дверний Q-Lon 8 мм, 100 м', 'other', 2150, 1],
+        [50052, 'Засувка торцева Apecs 1601, латунь', 'interior-mechanisms', 96, 10],
+        [10295, 'Ручка Fimet 3618 Tokyo на розетці, мат. нікель', 'handles', 920, 6],
+      ];
+      const ru = { Ручка: 'Ручка', Завіса: 'Петля', Циліндр: 'Цилиндр', Замок: 'Замок' };
+      function nameFor(s) {
+        if (LANG !== 'ru') return s;
+        return s
+          .replace('Завіса', 'Петля')
+          .replace('Циліндр', 'Цилиндр')
+          .replace('врізний', 'врезной')
+          .replace('міжкімнатний', 'межкомнатный')
+          .replace('Механізм', 'Механизм')
+          .replace('білий', 'белый')
+          .replace('прихована', 'скрытая')
+          .replace('Обмежувач дверний', 'Ограничитель дверной')
+          .replace('підлоговий', 'напольный')
+          .replace('сувальдний', 'сувальдный')
+          .replace('матовий', 'матовый')
+          .replace('чорний', 'чёрный')
+          .replace('Накладка', 'Накладка')
+          .replace('засувки', 'защёлки')
+          .replace('Відбійник настінний', 'Отбойник настенный')
+          .replace('нержавіюча сталь', 'нержавеющая сталь')
+          .replace('регульована', 'регулируемая')
+          .replace('для вхідних дверей', 'для входных дверей')
+          .replace('навісний', 'навесной')
+          .replace('Ущільнювач дверний', 'Уплотнитель дверной')
+          .replace('Засувка торцева', 'Шпингалет торцевой')
+          .replace('на розетці', 'на розетке')
+          .replace('універсальна', 'универсальная')
+          .replace('без врізання', 'без врезки')
+          .replace('ключ/ключ', 'ключ/ключ')
+          .replace('бронза', 'бронза')
+          .replace('латунь', 'латунь')
+          .replace('мат.', 'мат.');
+      }
+
+      function lineRows(list, opts = {}) {
+        return list
+          .map((p, idx) => {
+            const [code, name, img, price, qty, st, extra] = p;
+            const blocked = st === 'out' || st === 'noprice' || st === 'gone';
+            const note =
+              st === 'changed'
+                ? `<div class="note warn">${i('info')}${t.priceChanged} <span class="was">${money(extra)}</span></div>`
+                : st === 'out'
+                  ? `<div class="note bad">${i('alert')}${t.outOfStock}</div>`
+                  : st === 'noprice'
+                    ? `<div class="note warn">${i('info')}${t.noPrice}</div>`
+                    : st === 'gone'
+                      ? `<div class="note bad">${i('alert')}${t.notPublic}</div>`
+                      : st === 'merged'
+                        ? `<div class="note ok">${i('check')}${t.merged}</div>`
+                        : '';
+            const priceTxt = st === 'noprice' || st === 'gone' ? '—' : money(price);
+            const sumTxt = blocked ? '—' : money(price * qty);
+            const cls = [
+              blocked ? 'blocked' : '',
+              st === 'merged' ? 'flash' : '',
+              opts.locked ? 'locked' : '',
+            ].join(' ');
+            return `<tr class="${cls}">
+      <td class="n num">${idx + 1}</td>
+      <td class="code num desk">${code}</td>
+      <td class="img" style="display:none"></td>
+      <td class="prodcell"><div class="prod"><span class="thumb" style="background-image:url(${IMG(img)})"></span><div style="min-width:0"><div class="name"><a href="#">${nameFor(name)}</a></div>${note}</div></div></td>
+      <td class="price r num"><span class="mob-code num" style="display:none">${code} · </span>${priceTxt}</td>
+      <td class="qcell"><div class="qbox"><button class="step" aria-label="−">${i('minus')}</button><span class="num">${qty}</span><button class="step" aria-label="+">${i('plus')}</button></div></td>
+      <td class="sum r num">${sumTxt}</td>
+      <td class="x"><button class="icon-btn" aria-label="Прибрати">${i('x')}</button></td>
+    </tr>`;
+          })
+          .join('');
+      }
+
+      function sheetTable(list, opts = {}) {
+        return `<table class="lines"><thead><tr>${t.th.map((h, k) => `<th class="${[3, 5].includes(k) ? 'r' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${lineRows(list, opts)}</tbody></table>`;
+      }
+
+      function entry(mode = 'find', opts = {}) {
+        const tabs = `<div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="${mode === 'find'}">${i('search')}${t.tabFind}</button><button class="tab" role="tab" aria-selected="${mode === 'paste'}">${i('clip')}${t.tabPaste}</button></div>`;
+        if (mode === 'paste') return `<div class="entry">${tabs}${pastePanel()}</div>`;
+        const sug = opts.suggest
+          ? `<div class="suggest" role="listbox">
+      <div class="sug active"><span class="thumb" style="background-image:url(${IMG('handles')})"></span><span class="num">10236</span><span>${nameFor('Ручка Apecs H-0566-A-NIS/CR на розетці, нікель/хром')}<span class="exact">${t.exact}</span></span><span class="num">489,00</span></div>
+      <div class="sug"><span class="thumb" style="background-image:url(${IMG('handles')})"></span><span class="num">102361</span><span>${nameFor('Ручка Apecs H-0566-A-AB на розетці, бронза')}</span><span class="num">512,00</span></div>
+      <div class="sug"><span class="thumb" style="background-image:url(${IMG('hinges')})"></span><span class="num">310236</span><span>${nameFor('Завіса універсальна 120×80×3 4BB, хром')}</span><span class="num">128,00</span></div>
+    </div>`
+          : '';
+        const val = opts.suggest
+          ? `<span class="num">10236</span><span class="caret"></span>`
+          : `<span class="ph">${t.findPh}</span>`;
+        return `<div class="entry">${tabs}<div class="entry-row">
+      <div class="field ${opts.suggest ? 'focus' : ''}">${i('search')}${val}</div>
+      <div class="field qty-field" aria-label="${t.qty}"><button class="step">${i('minus')}</button><span class="num">${opts.suggest ? 20 : 1}</span><button class="step">${i('plus')}</button></div>
+      <button class="primary">${i('plus')}${t.add}</button>${sug}
+    </div><div class="entry-hint"><kbd>Enter</kbd> ${t.hint.replace('Enter — ', '— ')}</div></div>`;
+      }
+
+      function pastePanel() {
+        const raw = [
+          '10234 20',
+          '20117;20',
+          '30508\t40',
+          'арт. 40112 — 10 шт.',
+          '1) 10251 x 12',
+          '50033 8',
+          '30511 6',
+          '20122 4',
+          '60008 25',
+          'ручка Cali 6',
+          '99871 5',
+          '20117 10',
+          '30520',
+          '60015 0',
+        ];
+        const ta = raw
+          .map(
+            (r, k) =>
+              `<div class="ln"><span>${k + 1}</span><span>${r.replace('\t', '<span style="color:var(--oc-ink-3)">⇥</span>')}</span></div>`,
+          )
+          .join('');
+        const ok = (n, code, name, qty) =>
+          `<div class="rline"><span class="mk ok">${i('check')}</span><span class="ln-no">${n}</span><span class="what"><span class="t">${nameFor(name)}</span><div class="raw">${code} · ${qty} шт.</div></span><span class="num">${qty}</span></div>`;
+        return `<div class="paste">
+    <div><div style="font-size:13px;font-weight:600;margin-bottom:6px">${t.pasteLbl}</div><div class="textarea">${ta}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px"><small style="color:var(--oc-ink-3)">14 / 100</small><button class="primary" style="height:42px">${t.recognise}</button></div></div>
+    <div class="result">
+      <div class="result-head"><span class="chip ok">${i('check')}${t.rOk(10)}</span><span class="chip warn">${i('q')}${t.rWarn(2)}</span><span class="chip bad">${i('x')}${t.rBad(1)}</span><span class="chip neutral">1 ${LANG === 'ru' ? 'повтор' : 'повтор'}</span></div>
+      <div class="rline"><span class="mk warn">${i('q')}</span><span class="ln-no">10</span><span class="what"><div class="raw">ручка Cali 6</div><div class="reason warn">${t.ambiguous}</div>
+        <div class="choices">
+          <div class="choice on"><span class="radio"></span><span class="num">10277</span><span>${nameFor('Ручка Linea Cali Kick на розетці, графіт')}</span><span class="num">1 420,00</span></div>
+          <div class="choice"><span class="radio"></span><span class="num">10279</span><span>${nameFor('Ручка Linea Cali Kick на розетці, хром')}</span><span class="num">1 380,00</span></div>
+          <div class="choice"><span class="radio"></span><span class="num">10283</span><span>${nameFor('Ручка Linea Cali Sky на розетці, графіт')}</span><span class="num">1 290,00</span></div>
+        </div></span><span></span></div>
+      <div class="rline"><span class="mk bad">${i('x')}</span><span class="ln-no">11</span><span class="what"><div class="raw">99871 5</div><div class="reason bad">${t.notFound}</div><div class="inline-edit"><span class="mini bad">99871 5</span><button class="link-btn">${t.skip}</button></div></span><span></span></div>
+      <div class="rline"><span class="mk bad">${i('x')}</span><span class="ln-no">14</span><span class="what"><div class="raw">60015 0</div><div class="reason bad">${t.badQty}</div><div class="inline-edit"><span class="mini bad">60015 0</span><button class="link-btn">${t.skip}</button></div></span><span></span></div>
+      <div class="rline"><span class="mk warn">${i('q')}</span><span class="ln-no">13</span><span class="what"><span class="t">${nameFor('Завіса-метелик 100×2,5 без врізання, бронза')}</span><div class="reason warn">${t.assumed}</div></span><span class="num">1</span></div>
+      <div class="rline"><span class="mk ok">${i('check')}</span><span class="ln-no">12</span><span class="what"><span class="t">${nameFor('Циліндр Abus D6 30/30 ключ/ключ, латунь')}</span><div class="raw">${t.mergedLine}</div></span><span class="num">+10</span></div>
+      <div class="rline"><span class="mk warn">${i('alert')}</span><span class="ln-no">8</span><span class="what"><span class="t">${nameFor('Циліндр Mul-T-Lock 7×7 35/35 ключ/тумблер')}</span><div class="reason warn">${t.outOfStock} · ${LANG === 'ru' ? 'добавится, но не войдёт в заказ' : 'додасться, але не піде в замовлення'}</div></span><span class="num">4</span></div>
+      ${ok(1, 10234, 'Ручка Apecs H-0566-A-NIS/CR на розетці, нікель/хром', 20)}
+      ${ok(2, 20117, 'Циліндр Abus D6 30/30 ключ/ключ, латунь', 30)}
+      <div class="rline" style="color:var(--oc-ink-3);font-size:13px"><span></span><span></span><span>+ ${LANG === 'ru' ? 'ещё 6 распознанных строк' : 'ще 6 розпізнаних рядків'}</span><span></span></div>
+      <div class="result-foot"><small>${t.leftHint}</small><button class="primary" style="height:42px">${i('plus')}${t.addN(11)}</button></div>
+    </div>
+  </div>`;
+      }
+
+      function tape(opts = {}) {
+        const st = opts.form || 'idle';
+        const lockCls = st === 'sending' ? 'locked' : '';
+        const nameField =
+          st === 'invalid'
+            ? `<div class="field bad">Ю</div><span class="err">${i('alert')}${t.nameErr}</span>`
+            : `<div class="field ${lockCls}">Олег</div>`;
+        const phoneField =
+          st === 'invalid'
+            ? `<div class="field bad num">+38 (067) 12</div><span class="err">${i('alert')}${t.phoneErr}</span>`
+            : st === 'idle' && !opts.filledForm
+              ? `<div class="field"><span class="ph num">+38 (0__) ___-__-__</span></div>`
+              : `<div class="field num ${lockCls}">+38 (067) 123-45-67</div>`;
+        const nameF =
+          st === 'idle' && !opts.filledForm
+            ? `<div class="field"><span class="ph">${LANG === 'ru' ? 'Как к вам обращаться' : 'Як до вас звертатися'}</span></div>`
+            : nameField;
+        const banner =
+          st === 'error'
+            ? `<div class="banner bad">${i('alert')}<div><b>${t.errH}</b>${t.errP}<div class="acts"><a class="ghost" href="#">${i('phone')}${t.call}</a></div></div></div>`
+            : st === 'invalid'
+              ? `<div class="banner warn">${i('alert')}<div><b>${t.invalidH}</b>${t.invalidP}</div></div>`
+              : '';
+        const btn =
+          st === 'sending'
+            ? `<button class="primary send pending" aria-busy="true" disabled style="opacity:1"><span class="spin"></span>${t.sending}</button><div class="legal">${t.pendingNote}</div>`
+            : st === 'error'
+              ? `<button class="primary send">${i('undo')}${t.retry}</button>`
+              : `<button class="primary send" ${opts.noSend ? 'disabled' : ''}>${t.send}${i('arrow')}</button>`;
+        const v = opts.totals;
+        return `<aside class="tape ${opts.cls || ''}" aria-label="${t.summary}">
+    <div class="tape-in"><h2>${t.summary}</h2>
+      <div class="trow"><span>${t.sPos}</span><span class="num">${v.pos}</span></div>
+      <div class="trow"><span>${t.sUnits}</span><span class="num">${v.units}</span></div>
+      ${v.blocked ? `<div class="trow"><span>${t.sBlocked}</span><span class="num">${v.blocked}</span></div>` : ''}
+      <div class="total"><span class="lbl">${t.total}</span><span class="v num">${money(v.total)}<small>${t.uah}</small></span></div>
+      <div class="tape-note">${t.tapeNote}</div>
+      ${v.blocked ? `<div class="blocked-note">${i('info')}<div>${t.blocked(v.blocked)} <button>${t.removeThem}</button></div></div>` : ''}
+    </div>
+    <div class="form" ${st === 'sending' ? 'aria-busy="true"' : ''}>
+      <h3>${t.formH}</h3><p class="sub">${t.formSub}</p>${banner}
+      <label class="fl">${t.name}${nameF}</label>
+      <label class="fl">${t.phone}${phoneField}</label>
+      <label class="fl">${t.comment}<div class="field ta ${lockCls}"><span class="ph">${t.commentPh}</span></div></label>
+      ${btn}
+      ${st === 'sending' ? '' : `<div class="legal">${t.legal}</div>`}
+    </div>
+  </aside>`;
+      }
+
+      function totalsOf(list) {
+        let pos = 0,
+          units = 0,
+          total = 0,
+          blocked = 0;
+        list.forEach((p) => {
+          const st = p[5];
+          if (st === 'out' || st === 'noprice' || st === 'gone') {
+            blocked++;
+            return;
+          }
+          pos++;
+          units += p[4];
+          total += p[3] * p[4];
+        });
+        return { pos, units, total, blocked };
+      }
+
+      function siteHeader() {
+        return `<div class="site-top"><div class="site-wrap"><span>Україна, м. Харків</span><span style="display:flex;gap:22px"><span>Про компанію</span><span>Доставка й оплата</span><span>Повернення</span><span>Галерея</span><span>Статті</span><span>Контакти</span></span><span>UA · RU · ☀</span></div></div>
+  <div class="site-main"><div class="site-wrap"><img class="logo" src="../../../../../../apps/site/public/assets/logo/main-logo.svg" alt="Class Kedr" /><button class="btn-catalog">${i('grid')}Каталог</button><div class="site-search">${i('search')}Пошук за артикулом або назвою</div><span class="site-phone">(068) 713-50-49</span><span style="display:flex;gap:6px;align-items:center;font-size:14px">${i('cart')} Кошик</span></div></div>
+  <div class="site-cats"><div class="site-wrap"><a>Завіси</a><a>Замки</a><a>Ручки</a><a>Циліндри</a><a>Міжкімнатні механізми</a><a>Інше</a><a>Двері</a><span style="flex:1"></span><a style="color:var(--brand-text)">Співпраця</a><a class="new-link">${LANG === 'ru' ? 'Калькулятор заказа' : 'Калькулятор замовлення'}</a></div></div>
+  <div class="phone-head"><span class="ib">${i('menu')}</span><img class="logo" src="../../../../../../apps/site/public/assets/logo/main-logo.svg" alt="Class Kedr" /><span class="sp"></span><span class="ib">${i('search')}</span><span class="ib">${i('cart')}</span></div>`;
+      }
+      function siteFooter() {
+        return `<footer class="site-footer"><div class="site-wrap"><b>Class Kedr</b><span>Дверна фурнітура оптом і в роздріб</span><span>Співпраця</span><span style="color:var(--brand-text)">${LANG === 'ru' ? 'Калькулятор заказа' : 'Калькулятор замовлення'} · нове</span><span>Контакти</span><span>Публічна оферта</span></div></footer>`;
+      }
+
+      function pageHead(enabled = true) {
+        return `<nav class="oc-crumbs" aria-label="breadcrumbs"><a href="#">${i('back')}${t.back}</a><span style="opacity:.5">/</span><span>${t.crumbsHere}</span></nav>
+  <div class="oc-title"><div><h1>${t.h1}</h1><p>${t.lead}</p></div>
+    <div class="oc-tools"><button class="tool" ${enabled ? '' : 'disabled'}>${i('share')}<span>${t.share}</span></button><button class="tool" ${enabled ? '' : 'disabled'}>${i('print')}<span>${t.print}</span></button><button class="tool quiet" ${enabled ? '' : 'disabled'}>${i('trash')}<span class="lbl-long">${t.clear}</span></button></div></div>`;
+      }
+
+      function sheet(inner, count, foot = '') {
+        return `<section class="sheet" aria-label="${t.sheet}"><div class="sheet-head"><h2>${t.sheet}</h2><span class="meta">${count} · 12.12.2026</span></div>${inner}${foot}</section>`;
+      }
+
+      function bar(label, total, cta = t.toSend) {
+        return `<div class="bar"><div class="t"><small>${label}</small><b class="num">${money(total)} ${t.uah}</b></div><button class="primary">${cta}${i('arrow')}</button></div>`;
+      }
+
+      const LONG = P.map((p) => p.slice());
+      LONG[9][5] = 'changed';
+      LONG[9][6] = 3150;
+      LONG[7][5] = 'out';
+      LONG[13][5] = 'noprice';
+      LONG[20][5] = 'gone';
+      LONG[4][5] = 'merged';
+      const SHORT = P.slice(0, 6).map((p) => p.slice());
+      const SHARED = P.slice(0, 9).map((p) => p.slice());
+      SHARED[2][5] = 'changed';
+      SHARED[2][6] = 92;
+      SHARED[6][5] = 'out';
+
+      function render() {
+        const phone = window.innerWidth <= 600;
+        let main = '';
+        if (STATE === 'empty') {
+          const inner =
+            entry('find') +
+            `<div class="empty"><div><h3>${t.emptyH}</h3><p>${t.emptyP}</p><ol class="steps"><li><span>${t.s1}</span></li><li><span>${t.s2}</span></li><li><span>${t.s3}</span></li></ol></div>
+      <div class="sample"><div class="label">${t.sampleLbl}</div><pre>10234 20
+20117;20
+арт. 30508 — 40 шт.
+1) 40112 x 10
+ручка Cali 6</pre><button class="try">${i('clip')}${t.tryIt}</button></div></div>`;
+          main =
+            pageHead(false) +
+            `<div class="oc-grid">${sheet(inner, t.positions(0))}${tape({ totals: { pos: 0, units: 0, total: 0, blocked: 0 }, noSend: true })}</div>`;
+        } else if (STATE === 'filled' || STATE === 'shared') {
+          const list = STATE === 'shared' ? SHARED : LONG;
+          const v = totalsOf(list);
+          const banner =
+            STATE === 'shared'
+              ? `<div class="banner info banner-wide">${i('share')}<div><b>${t.sharedH}</b>${t.sharedP}<div class="acts"><button class="ghost">${i('undo')}${t.restore}</button></div></div></div>`
+              : '';
+          const foot = `<div class="sheet-foot"><span class="totals-inline">${t.foot(t.positions(v.pos), v.units)}</span>${STATE === 'filled' ? `<span class="toast">${t.removed}<button>${t.undo}</button></span>` : ''}</div>`;
+          main =
+            pageHead(true) +
+            banner +
+            `<div class="oc-grid">${sheet(entry('find', { suggest: STATE === 'filled' }) + sheetTable(list), t.positions(list.length), foot)}${tape({ totals: v })}</div>`;
+          if (phone)
+            main += bar(
+              LANG === 'ru' ? `Итого, ${t.positions(v.pos)}` : `Разом, ${t.positions(v.pos)}`,
+              v.total,
+            );
+        } else if (STATE === 'paste') {
+          const v = totalsOf(SHORT.slice(0, 3));
+          main =
+            pageHead(true) +
+            `<div class="oc-grid">${sheet(entry('paste') + sheetTable(SHORT.slice(0, 3)), t.positions(3))}${tape({ totals: v })}</div>`;
+          if (phone)
+            main += bar(
+              LANG === 'ru' ? `Итого, ${t.positions(3)}` : `Разом, ${t.positions(3)}`,
+              v.total,
+            );
+        } else if (['sending', 'error', 'invalid'].includes(STATE)) {
+          const v = totalsOf(SHORT);
+          const tp = tape({ totals: v, form: STATE, filledForm: true });
+          main =
+            pageHead(STATE !== 'sending') +
+            `<div class="oc-grid">${sheet(sheetTable(SHORT, { locked: STATE === 'sending' }), t.positions(6))}${tp}</div>`;
+          if (phone)
+            main += `<div class="scrim"></div><div class="bsheet"><div class="grab"></div>${tape({ totals: v, form: STATE, filledForm: true, cls: 'open-in-sheet' })}</div>`;
+        } else if (STATE === 'success') {
+          const v = totalsOf(SHORT);
+          main = `<nav class="oc-crumbs"><a href="#">${i('back')}${t.back}</a><span style="opacity:.5">/</span><span>${t.crumbsHere}</span></nav><div style="height:18px"></div>
+      <section class="receipt" role="status"><div class="receipt-top"><span class="okmark">${i('check')}</span><div><h2>${t.okH}</h2><p>${t.okP}</p>
+        <div class="receipt-num"><div>${t.okNo}<b class="num">3f9a2c71</b></div><div>${t.okSum}<b class="num">${money(v.total)} ${t.uah}</b></div><div>${t.okPos}<b class="num">${v.pos}</b></div></div></div></div>
+        ${sheetTable(SHORT)
+          .replace(/<td class="qcell">.*?<\/td>/gs, (m) =>
+            m.replace(
+              /<div class="qbox">.*?<\/div>/s,
+              (q) => `<span class="num">${q.match(/<span class="num">(\d+)<\/span>/)[1]}</span>`,
+            ),
+          )
+          .replace(/<td class="x">.*?<\/td>/gs, '<td class="x"></td>')}
+        <div class="next"><p>${t.okNext}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="ghost">${i('print')}${t.print}</button><button class="primary">${i('plus')}${t.newCalc}</button></div></div></section>`;
+        } else if (STATE === 'print') {
+          document.body.classList.add('print-preview');
+          const v = totalsOf(LONG);
+          const ok = LONG.filter((p) => !['out', 'noprice', 'gone'].includes(p[5]));
+          const bad = LONG.filter((p) => ['out', 'noprice', 'gone'].includes(p[5]));
+          const rows = ok
+            .slice(0, 22)
+            .map(
+              (p, k) =>
+                `<tr><td>${k + 1}</td><td class="num">${p[0]}</td><td>${nameFor(p[1])}</td><td class="r num">${money(p[3])}</td><td class="r num">${p[4]}</td><td class="r num">${money(p[3] * p[4])}</td></tr>`,
+            )
+            .join('');
+          main = `<div class="a4"><div class="ph"><div><h1>${t.h1}</h1><div>12.12.2026 · classkedr.com.ua/${LANG}/order-calculator</div></div><div style="text-align:right"><b>Class Kedr</b><br/>(068) 713-50-49<br/>вул. Ахієзерів 46, Харків</div></div>
+      <table><thead><tr><th>№</th><th>${t.th[1]}</th><th>${t.th[2]}</th><th class="r">${t.th[3]}, ${t.uah}</th><th class="r">${t.th[4]}</th><th class="r">${t.th[5]}, ${t.uah}</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="tot"><span>${t.sPos}: <b class="num">${v.pos}</b></span><span>${t.sUnits}: <b class="num">${v.units}</b></span><span>${t.total}: <b class="num">${money(v.total)} ${t.uah}</b></span></div>
+      <h3>${t.sBlocked}</h3><table><tbody>${bad.map((p) => `<tr><td class="num">${p[0]}</td><td>${nameFor(p[1])}</td><td class="r">${p[5] === 'out' ? t.outOfStock : p[5] === 'noprice' ? t.noPrice : t.notPublic}</td><td class="r num">${p[4]}</td></tr>`).join('')}</tbody></table>
+      <div class="foot">${LANG === 'ru' ? 'Розничные цены сайта на 12.12.2026. Не является счётом. Наличие и сумму подтверждает менеджер.' : 'Роздрібні ціни сайту на 12.12.2026. Не є рахунком. Наявність і суму підтверджує менеджер.'}</div></div>`;
+          document.getElementById('app').innerHTML = `<main data-calculator>${main}</main>`;
+          return;
+        }
+        document.getElementById('app').innerHTML =
+          siteHeader() +
+          `<main data-calculator><div class="oc-wrap">${main}</div></main>` +
+          siteFooter();
+        if (phone) {
+          document
+            .querySelectorAll('.lines .mob-code')
+            .forEach((e) => (e.style.display = 'inline'));
+          document.querySelectorAll('.lines td.img').forEach((e) => {
+            const th = e.parentElement.querySelector('.thumb');
+            e.style.display = 'block';
+            e.appendChild(th.cloneNode());
+            th.classList.add('desk');
+          });
+        }
+      }
+      render();
+    </script>
+  </body>
+</html>
