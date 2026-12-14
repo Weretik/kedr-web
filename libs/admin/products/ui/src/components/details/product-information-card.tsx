@@ -1,3 +1,4 @@
+import { describeSiteVisibility } from '@admin/products/model';
 import { formatMoney } from '@admin/shared/money';
 import { DetailField, DetailFieldList, SectionCard, StatusPill } from '@admin/shared/ui';
 import AddShoppingCartOutlinedIcon from '@mui/icons-material/AddShoppingCartOutlined';
@@ -19,7 +20,7 @@ export function ProductInformationCard({
   photoStorageUrl,
   onAddProduct,
 }: ProductInformationCardProps) {
-  const hasStatus = product.inStock || product.isSale || product.isNew || product.exportToSite;
+  const hasStatus = product.inStock || product.isSale || product.isNew;
 
   return (
     <SectionCard as="article" eyebrow="Основна інформація" title={product.nameUk} titleVariant="h5">
@@ -31,7 +32,6 @@ export function ProductInformationCard({
           {product.inStock && <StatusPill label="Наявність" tone="success" />}
           {product.isSale && <StatusPill label="Акція" tone="warning" />}
           {product.isNew && <StatusPill label="Новинка" tone="info" />}
-          {product.exportToSite && <StatusPill label="На сайті" tone="neutral" />}
         </Stack>
       )}
       <Box>
@@ -48,6 +48,7 @@ export function ProductInformationCard({
         <DetailField label="Залишок" value={String(product.stock)} />
         <DetailField label="Категорія" value={product.categoryName || 'Не вказано'} />
         <DetailField label="Кількість в упаковці" value={String(product.quantityInPack)} />
+        <DetailField label="На сайті" value={describeSiteVisibility(product)} />
       </DetailFieldList>
       <Stack direction={{ xs: 'column', lg: 'row' }} spacing={1.5} sx={{ pt: 1 }}>
         {onAddProduct && (

@@ -846,6 +846,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/products/{id}/site-visibility": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Choose whether a product is shown on the site
+         * @description asOneC follows the 1C flag; shown and hidden win over it, and the 1C sync keeps them. Repeating the same request changes nothing.
+         */
+        put: operations["setAdminProductSiteVisibility"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/products/{id}/group": {
         parameters: {
             query?: never;
@@ -3760,6 +3780,8 @@ export interface components {
             isSale: boolean;
             isNew: boolean;
             exportToSite: boolean;
+            exportToSiteOneC: boolean;
+            siteVisibility: string;
             /** Format: double */
             price: null | number;
             /** Format: double */
@@ -4766,6 +4788,13 @@ export interface components {
             url: string;
             fileName: string;
         };
+        ProductSiteVisibilityDto: {
+            /** Format: int32 */
+            productId: number;
+            exportToSite: boolean;
+            exportToSiteOneC: boolean;
+            siteVisibility: string;
+        };
         /** @enum {string} */
         ProductSort: "IdAsc" | "IdDesc" | "NameAsc" | "NameDesc" | "PriceAsc" | "PriceDesc" | "CategoryAsc" | "CategoryDesc" | "AvailabilityThenName";
         ProfileResponse: {
@@ -5241,6 +5270,9 @@ export interface components {
             /** Format: int64 */
             schemeId?: null | number;
         };
+        SetProductSiteVisibilityRequest: {
+            siteVisibility: string;
+        };
         SetSiteModelAxesRequest: {
             attributeIds?: number[];
         };
@@ -5372,6 +5404,7 @@ export interface components {
             retailPrice: null | number;
             inStock: boolean;
             exportToSite: boolean;
+            siteVisibility: string;
             isMain: boolean;
             values: components["schemas"]["SiteModelProductValueDto"][];
             problems: string[];
@@ -8154,6 +8187,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProductMediaDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    setAdminProductSiteVisibility: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetProductSiteVisibilityRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductSiteVisibilityDto"];
                 };
             };
             /** @description Bad Request */

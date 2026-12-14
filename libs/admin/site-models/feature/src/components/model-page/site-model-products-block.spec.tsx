@@ -30,6 +30,7 @@ const model: SiteModel = {
       retailPrice: null,
       inStock: true,
       exportToSite: true,
+      siteVisibility: 'asOneC',
       isMain: true,
       values: [],
       problems: [],

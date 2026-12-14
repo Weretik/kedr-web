@@ -27,6 +27,7 @@ const model: SiteModel = {
       retailPrice: 120,
       inStock: true,
       exportToSite: true,
+      siteVisibility: 'asOneC',
       isMain: true,
       values: [{ attributeId: 1, valueId: null, name: null, isManual: false }],
       problems: ['missing_axis_value'],

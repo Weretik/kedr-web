@@ -71,7 +71,7 @@ describe('product structured data', () => {
   });
 
   it('describes a product without a written text by its name, category and code', () => {
-    expect(buildProductJsonLd(input, config)['description']).toBe(
+    expect(buildProductJsonLd(input, config)?.['description']).toBe(
       `${input.name}. ${input.categoryName}, код ${input.sku}. Дверна фурнітура оптом і в роздріб від Class Kedr.`,
     );
   });
@@ -89,7 +89,9 @@ describe('product structured data', () => {
 
   it('keeps product names safe when passed to the existing renderer', () => {
     const payload = '</script><img src=x onerror=alert(1)>';
-    const encoded = serializeJsonLd(buildProductJsonLd({ ...input, name: payload }, config));
+    const data = buildProductJsonLd({ ...input, name: payload }, config);
+    expect(data).not.toBeNull();
+    const encoded = serializeJsonLd(data as NonNullable<typeof data>);
     expect(encoded).not.toContain('<');
     expect(JSON.parse(encoded).name).toBe(payload);
   });

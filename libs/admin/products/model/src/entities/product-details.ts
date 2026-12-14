@@ -1,3 +1,5 @@
+import type { ProductSiteVisibility } from './product-site-visibility';
+
 export interface ProductDetails {
   id: number;
   nameUk: string;
@@ -13,5 +15,8 @@ export interface ProductDetails {
   inStock: boolean;
   isSale: boolean;
   isNew: boolean;
+  /** Shown on the site: the admin's choice, else the 1C flag. */
   exportToSite: boolean;
+  exportToSiteOneC: boolean;
+  siteVisibility: ProductSiteVisibility;
 }

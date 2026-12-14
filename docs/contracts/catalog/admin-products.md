@@ -34,6 +34,8 @@ Admin opens a product detail through `GET /api/admin/products/by-slug/{productSl
 
 Admin changes a product slug with `PUT /api/admin/products/{id}/slug` (`{ slug }` or `{ regenerate: true }`); the response names the new slug and the details page moves to it. The former slug keeps resolving on the public site.
 
+Admin and SEO specialists choose «Показувати на сайті» with `PUT /api/admin/products/{id}/site-visibility` (`{ siteVisibility: 'asOneC' | 'shown' | 'hidden' }`, backend spec `catalog/014`); the answer names `exportToSite` (the result the site uses), `exportToSiteOneC` (what 1C sent) and `siteVisibility`. The detail read carries the same three fields, and a site model product row carries `siteVisibility`. A repeat changes nothing.
+
 ## Behavior and limitations
 
 - Pagination is page-based; `pageSize` must be between 1 and 100.

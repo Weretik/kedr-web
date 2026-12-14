@@ -10,6 +10,12 @@ export {
   setScheme,
   toProductMediaChange,
 } from './entities/product-media';
+export type {
+  ProductSiteVisibility,
+  ProductSiteVisibilityState,
+  SiteVisibilityOption,
+} from './entities/product-site-visibility';
+export { describeSiteVisibility, siteVisibilityOptions } from './entities/product-site-visibility';
 export type { ProductsListPage } from './queries/products-list-page';
 export type { MissingPhotoQuery } from './queries/missing-photo-query';
 export {

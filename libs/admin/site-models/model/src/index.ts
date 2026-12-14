@@ -44,6 +44,7 @@ export {
   siteModelAllProblems,
   siteModelText,
   siteModelTextLimits,
+  siteVisibilityNote,
 } from './entities/models/site-model';
 export type { SiteModelListItem, SiteModelListQuery } from './entities/models/site-model-list';
 export type {
