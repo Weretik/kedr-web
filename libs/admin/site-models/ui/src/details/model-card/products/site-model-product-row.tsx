@@ -1,3 +1,4 @@
+import { siteVisibilityNote } from '@admin/site-models/model';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import RemoveCircleOutlineOutlinedIcon from '@mui/icons-material/RemoveCircleOutlineOutlined';
 import { Box, Button, Stack, Typography } from '@mui/material';
@@ -55,7 +56,7 @@ export function SiteModelProductRow(
           <Typography color="text.secondary" variant="caption">
             Код 1С {product.productId}
             {product.isMain ? ' · головний' : ''}
-            {product.exportToSite ? '' : ' · не на сайті'}
+            {siteVisibilityNote(product)}
           </Typography>
         </Box>
         {axes.length > 0 ? (

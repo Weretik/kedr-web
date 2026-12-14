@@ -33,6 +33,10 @@ vi.mock('../components/product-media-section', () => ({
   ProductMediaSection: () => <p>Фото та схема</p>,
 }));
 
+vi.mock('../components/product-site-visibility-section', () => ({
+  ProductSiteVisibilitySection: () => <p>Показувати на сайті</p>,
+}));
+
 vi.mock('@admin/products/ui', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@admin/products/ui')>()),
   DeletedProductsDataGrid: () => <p>Видалені товари</p>,
@@ -91,6 +95,8 @@ describe('products navigation context', () => {
         isSale: false,
         isNew: false,
         exportToSite: false,
+        exportToSiteOneC: false,
+        siteVisibility: 'asOneC',
         groupId: null,
       },
       refetch: vi.fn(),
@@ -221,7 +227,7 @@ describe('products navigation context', () => {
     expect(screen.getByTestId('location').textContent).not.toContain('missingPage=3');
   });
 
-  it('edits photos for everyone and the address for administrators in the side panel', () => {
+  it('edits photos for everyone, the address and «Показувати на сайті» for administrators (spec 002 SC-004)', () => {
     const renderDetails = (canEditSlug: boolean) =>
       render(
         <MemoryRouter initialEntries={['/catalog/cable']}>
@@ -240,6 +246,7 @@ describe('products navigation context', () => {
     let panel = screen.getByRole('dialog', { name: 'Редагування товару' });
     expect(within(panel).getByText('Фото та схема')).toBeTruthy();
     expect(within(panel).queryByRole('textbox', { name: /^Адреса/ })).toBeNull();
+    expect(within(panel).queryByText('Показувати на сайті')).toBeNull();
     unmount();
 
     renderDetails(true);
@@ -248,6 +255,7 @@ describe('products navigation context', () => {
     expect(
       (within(panel).getByRole('textbox', { name: /^Адреса/ }) as HTMLInputElement).value,
     ).toBe('cable');
+    expect(within(panel).getByText('Показувати на сайті')).toBeTruthy();
   });
 
   it('shows the site model block the app gives for the product (site models spec 001 SC-011)', () => {
@@ -313,6 +321,8 @@ describe('products navigation context', () => {
         isSale: false,
         isNew: false,
         exportToSite: true,
+        exportToSiteOneC: true,
+        siteVisibility: 'asOneC',
         groupId: null,
       },
       refetch: vi.fn(),

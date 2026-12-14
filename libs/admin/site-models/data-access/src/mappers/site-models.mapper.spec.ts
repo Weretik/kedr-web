@@ -61,6 +61,7 @@ describe('site models mapper', () => {
           photo: '',
           inStock: true,
           exportToSite: true,
+          siteVisibility: 'asOneC',
           isMain: true,
           values: [{ attributeId: 1, isManual: false }],
           problems: ['missing_axis_value'],

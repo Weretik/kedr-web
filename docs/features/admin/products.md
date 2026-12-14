@@ -6,6 +6,7 @@
 - [Details](../../../libs/admin/products/feature/src/pages/product-details-page.tsx) are read-only: product data, the photo and scheme, and the public address `/uk/product/{slug}`; they return to the previous list state. «Редагувати» in the header and the pencil in the list «Дії» open the same [edit panel](../../../libs/admin/products/feature/src/components/product-edit-panel.tsx) under the [right panel rule](../../standards/admin/list-detail-pages.md#editing-in-the-right-panel). Names, prices, and stock come from 1С and are not edited. The list and details can add a product to the [current order set](orders.md) through an AppRouter callback. The details also show «Модель на сайті», a block the app passes through `renderSiteModel` from [site models](site-models.md): the product's model, or «Без моделі» with the shared «Додати в модель» and «Нова модель» panels.
 - The list header shows actions the app passes through the `listActions` route option; today it is «Завантажити роздрібні ціни» from [retail prices from a file](retail-prices.md).
 - In the panel, administrators change the address with the shared `SlugEditCard`; the details page then moves to the new address (see [categories](categories.md)).
+- «Показувати на сайті» ([SDD 002](../../specs/admin/products/002-manual-site-visibility/README.md)): the details show the result and its source («Так, як в 1С», «Ні (вручну) · в 1С: Так»); in the panel administrators and SEO specialists choose «Як в 1С» / «Так» / «Ні» in [ProductSiteVisibilitySection](../../../libs/admin/products/feature/src/components/product-site-visibility-section.tsx), saved at once with `PUT /api/admin/products/{id}/site-visibility`. The choice wins over 1C and the 1C sync keeps it; the site, the site models («на сайті вручну», «прибрано з сайту вручну» in the model's product rows) and the «На сайті» tabs use the result.
 - The [photo and scheme block](../../../libs/admin/products/feature/src/components/product-media-section.tsx) ([ProductMediaCard](../../../libs/admin/products/ui/src/components/media/product-media-card.tsx)) in the panel edits the product's gallery (up to 20 photos, order by arrows, first is the main one) and one scheme through `GET`/`PUT /api/admin/products/{id}/media`. Files are uploaded to the [media library](media.md) folders «Товари» and «Схеми» or picked there with [MediaPickerDialog](../../../libs/admin/media/ui/src/dialogs/media-picker-dialog.tsx); nothing is saved until «Зберегти». Manager, SEO specialist, and Admin can edit.
 - [Products data access](../../../libs/admin/products/data-access/src/api/admin-products.api.ts) handles requests and mapping. Operations are described in the [products contract](../../contracts/catalog/admin-products.md) and [missing-photo products contract](../../contracts/catalog/missing-photo-products.md).
 
@@ -33,14 +34,15 @@ libs/admin/products/
 ├── feature/src/products.routes.tsx               # routes and add callback
 ├── feature/src/pages/products-page.tsx           # list page composition
 ├── feature/src/pages/product-details-page.tsx    # read-only product details
-├── feature/src/components/product-edit-panel.tsx # right edit panel: photos, scheme, address
+├── feature/src/components/product-edit-panel.tsx # right edit panel: photos, scheme, site visibility, address
+├── feature/src/components/product-site-visibility-section.tsx  # «Показувати на сайті»: as 1C, yes, no
 ├── feature/src/components/product-media-section.tsx  # photo and scheme editing
 ├── feature/src/hooks/                            # list URL state, list data, slug change, media editor and picker
 ├── feature/src/model/                            # URL ↔ list query, grid filters, add-to-order notice
 ├── data-access/src/api/admin-products.api.ts     # catalog requests
 ├── data-access/src/mappers/                     # DTO → model projection
 ├── data-access/src/validators/                  # runtime schemas of media responses
-├── model/src/                                   # product types, parameters, media set rules
+├── model/src/                                   # product types, parameters, media set rules, site visibility texts
 └── ui/src/
     ├── tables/                                  # products and deleted grids, columns, sort, cells
     ├── tables/toolbar/                          # search, filter button, category tree picker
@@ -55,7 +57,8 @@ libs/admin/shared/ui/src/lib/                    # layout/, feedback/, slug/, us
 Spec files sit next to the code in each project. Focused runs:
 
 - `libs/admin/products/data-access` (4 spec files): `npx nx run admin-products-data-access:vite:test -- --run`
-- `libs/admin/products/feature` (4 spec files): `npx nx run admin-products-feature:vite:test -- --run`
+- `libs/admin/products/model` (2 spec files): `npx nx run admin-products-model:vite:test -- --run`
+- `libs/admin/products/feature` (5 spec files): `npx nx run admin-products-feature:vite:test -- --run`
 - `libs/admin/products/ui` (4 spec files): `npx nx run admin-products-ui:vite:test -- --run`
 - `libs/admin/shared/ui` (5 spec files): `npx nx run admin-shared-ui:vite:test -- --run`
 

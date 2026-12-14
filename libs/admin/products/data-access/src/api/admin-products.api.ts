@@ -15,6 +15,7 @@ import {
 
 import type {
   MissingPhotoQuery,
+  ProductSiteVisibility,
   AdminProductListItem,
   ProductDetails,
   ProductMedia,
@@ -26,6 +27,7 @@ import type { components } from '@shared/api-contracts';
 
 type ChangeSlugBody = components['schemas']['ChangeSlugRequest'];
 type ChangeSlugResult = components['schemas']['ChangeSlugResponse'];
+type SiteVisibilityResult = components['schemas']['ProductSiteVisibilityDto'];
 
 /** A typed address or a request to rebuild it from the name. */
 export type ProductSlugChange = { slug: string } | { regenerate: true };
@@ -139,6 +141,22 @@ export const productsApi = baseApi.injectEndpoints({
               { type: 'Products', id: 'LIST' },
             ],
     }),
+    /** «Показувати на сайті»; the details, the lists, and the site models follow the result. */
+    setProductSiteVisibility: build.mutation<
+      SiteVisibilityResult,
+      { id: number; siteVisibility: ProductSiteVisibility }
+    >({
+      queryFn: ({ id, siteVisibility }, { signal }) =>
+        apiCall(
+          apiClient.PUT('/api/admin/products/{id}/site-visibility', {
+            params: { path: { id } },
+            body: { siteVisibility },
+            signal,
+          }),
+        ),
+      invalidatesTags: (_result, error, { id }) =>
+        error ? [] : [{ type: 'Products', id }, { type: 'Products', id: 'LIST' }, 'SiteModels'],
+    }),
   }),
 });
 
@@ -151,4 +169,5 @@ export const {
   useGetAdminProductCategoriesQuery,
   useGetProductMediaQuery,
   useSetProductMediaMutation,
+  useSetProductSiteVisibilityMutation,
 } = productsApi;

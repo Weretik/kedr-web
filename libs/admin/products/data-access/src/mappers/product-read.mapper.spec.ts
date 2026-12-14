@@ -26,8 +26,25 @@ describe('product read mappers', () => {
         ...item,
         scheme: '/scheme.jpg',
         categoryName: 'Електрика',
+        exportToSiteOneC: false,
+        siteVisibility: 'shown',
       }),
-    ).toMatchObject({ id: 7, nameUk: 'Кабель', exportToSite: true, scheme: '/scheme.jpg' });
+    ).toMatchObject({
+      id: 7,
+      nameUk: 'Кабель',
+      exportToSite: true,
+      exportToSiteOneC: false,
+      siteVisibility: 'shown',
+      scheme: '/scheme.jpg',
+    });
+    expect(() =>
+      mapAdminProductDetailsResponse({
+        ...item,
+        scheme: '',
+        exportToSiteOneC: true,
+        siteVisibility: 'maybe',
+      }),
+    ).toThrow();
     expect(() => mapAdminProductDetailsResponse({ id: 7 })).toThrow();
   });
 });

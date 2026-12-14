@@ -51,6 +51,8 @@ export const adminProductDetailsSchema = z.object({
   isSale: z.boolean(),
   isNew: z.boolean(),
   exportToSite: z.boolean(),
+  exportToSiteOneC: z.boolean(),
+  siteVisibility: z.enum(['asOneC', 'shown', 'hidden']),
 });
 
 /** The fields of a catalog category the product filters need. */

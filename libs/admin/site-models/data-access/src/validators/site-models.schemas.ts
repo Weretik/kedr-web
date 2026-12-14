@@ -40,6 +40,7 @@ export const siteModelSchema = z.object({
       retailPrice: z.number().nullish(),
       inStock: z.boolean(),
       exportToSite: z.boolean(),
+      siteVisibility: z.enum(['asOneC', 'shown', 'hidden']),
       isMain: z.boolean(),
       values: z.array(
         z.object({

@@ -14,6 +14,7 @@ const product: SiteModelProduct = {
   retailPrice: 250,
   inStock: true,
   exportToSite: true,
+  siteVisibility: 'asOneC',
   isMain: true,
   values: [{ attributeId: 1, valueId: 5, name: 'Матовий нікель', isManual: false }],
   problems: [],

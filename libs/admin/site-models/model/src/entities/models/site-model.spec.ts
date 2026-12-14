@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { siteModelAllProblems, siteModelText } from './site-model';
+import { siteModelAllProblems, siteModelText, siteVisibilityNote } from './site-model';
 import { isHardSiteProblem, siteProblemLabel } from './site-model-problem';
 
 import type { SiteModel } from './site-model';
@@ -25,6 +25,7 @@ const model: SiteModel = {
       retailPrice: 100,
       inStock: true,
       exportToSite: true,
+      siteVisibility: 'asOneC',
       isMain: true,
       values: [],
       problems: ['missing_axis_value', 'same_combination'],
@@ -69,5 +70,18 @@ describe('site model', () => {
     expect(siteProblemLabel('future_code')).toBe('future_code');
     expect(isHardSiteProblem('no_model')).toBe(true);
     expect(isHardSiteProblem('model_no_seo')).toBe(false);
+  });
+});
+
+describe('siteVisibilityNote', () => {
+  const product = model.products[0];
+
+  it('names a manual choice and an off product that follows 1C (products spec 002 SC-005)', () => {
+    expect(siteVisibilityNote({ ...product, siteVisibility: 'shown' })).toBe(' · на сайті вручну');
+    expect(siteVisibilityNote({ ...product, exportToSite: false, siteVisibility: 'hidden' })).toBe(
+      ' · прибрано з сайту вручну',
+    );
+    expect(siteVisibilityNote({ ...product, exportToSite: false })).toBe(' · не на сайті');
+    expect(siteVisibilityNote(product)).toBe('');
   });
 });

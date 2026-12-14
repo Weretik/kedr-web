@@ -31,7 +31,10 @@ export interface SiteModelProduct {
   photo: string;
   retailPrice: number | null;
   inStock: boolean;
+  /** On the site: the admin's choice, else the 1C flag. */
   exportToSite: boolean;
+  /** The admin's «Показувати на сайті» choice (products spec 002). */
+  siteVisibility: 'asOneC' | 'shown' | 'hidden';
   isMain: boolean;
   /** One per axis, in axis order. */
   values: readonly SiteModelProductValue[];
@@ -106,4 +109,11 @@ export function siteModelAllProblems(model: SiteModel): SiteModelProblem[] {
 /** A retail price for a table cell; «—» without one. Site retail prices are always in hryvnias. */
 export function formatSitePrice(price: number | null): string {
   return price === null ? '—' : formatMoney(price, 'UAH');
+}
+
+/** The site mark of a model product row: a manual choice is named (products spec 002 R-004). */
+export function siteVisibilityNote(product: SiteModelProduct): string {
+  if (product.siteVisibility === 'shown') return ' · на сайті вручну';
+  if (product.siteVisibility === 'hidden') return ' · прибрано з сайту вручну';
+  return product.exportToSite ? '' : ' · не на сайті';
 }

@@ -1,6 +1,7 @@
 import { AdminEditPanel, SlugEditCard } from '@admin/shared/ui';
 
 import { ProductMediaSection } from './product-media-section';
+import { ProductSiteVisibilitySection } from './product-site-visibility-section';
 import { useProductSlugChange } from '../hooks/use-product-slug-change';
 
 const publicPathPrefix = '/uk/product/';
@@ -14,15 +15,15 @@ export interface EditedProduct {
 interface ProductEditPanelProps {
   product: EditedProduct | undefined;
   open: boolean;
-  /** Administrators also change the site address; managers edit photos only. */
+  /** Administrators also change the site address and «Показувати на сайті»; managers edit photos only. */
   canEditSlug: boolean;
   onClose: () => void;
   onSlugChanged: (slug: string) => void;
 }
 
 /**
- * What the admin may edit in a product: photos and scheme, and the site address. Names, prices, and
- * stock come from 1С and stay read-only.
+ * What the admin may edit in a product: photos and scheme, «Показувати на сайті», and the site address.
+ * Names, prices, and stock come from 1С and stay read-only.
  */
 export function ProductEditPanel({
   canEditSlug,
@@ -44,6 +45,12 @@ export function ProductEditPanel({
       {product ? (
         <>
           <ProductMediaSection productId={product.id} />
+          {canEditSlug ? (
+            <ProductSiteVisibilitySection
+              productId={product.id}
+              productSlug={product.productSlug}
+            />
+          ) : null}
           {canEditSlug ? (
             <SlugEditCard
               currentSlug={product.productSlug}
