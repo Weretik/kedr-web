@@ -1,3 +1,4 @@
+import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -48,6 +49,26 @@ describe('MonthTurnoverChart', () => {
     expect(screen.getByRole('figure', { name: 'Оборот по місяцях, USD' })).toBeTruthy();
     expect(charts.bar).toHaveBeenCalledWith(
       expect.objectContaining({ series: [expect.objectContaining({ data: [0, 400] })] }),
+    );
+  });
+
+  it('paints the bars in the theme primary color and keeps axis labels short', () => {
+    render(
+      <ThemeProvider theme={createTheme({ palette: { primary: { main: '#3FA435' } } })}>
+        <MonthTurnoverChart
+          months={['2026-12-01']}
+          totals={[
+            { month: '2026-12-01', quantity: 1, turnover: [{ currency: 'USD', amount: 9 }] },
+          ]}
+        />
+      </ThemeProvider>,
+    );
+
+    expect(charts.bar).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        series: [expect.objectContaining({ color: '#3FA435' })],
+        yAxis: [expect.objectContaining({ width: 64 })],
+      }),
     );
   });
 

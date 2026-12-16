@@ -3,7 +3,7 @@ import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from
 
 import { ProductNameCell } from './product-name-cell';
 import { SalesCell } from './sales-cell';
-import { SalesSparkline } from '../details/sales-sparkline';
+import { SalesSparkline } from '../components/sales-sparkline';
 
 import type { ProductSalesRow } from '@admin/reports/model';
 

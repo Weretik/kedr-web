@@ -48,7 +48,7 @@ export { describeUploadedMonth } from './mappers/upload-text';
 export { deviationThresholdIssue } from './validators/threshold-rules';
 export { deviationChartData } from './mappers/deviation-chart-data';
 export type { DeviationChartData } from './mappers/deviation-chart-data';
-export { quantityByMonth, turnoverByCurrency } from './mappers/sales-chart-data';
+export { formatAxisNumber, quantityByMonth, turnoverByCurrency } from './mappers/sales-chart-data';
 export type { CurrencySeries } from './mappers/sales-chart-data';
 export type { CreatedUploadKey, UploadKeyState } from './entities/upload-key';
 export { uploadByKeyUrl } from './entities/upload-key';
