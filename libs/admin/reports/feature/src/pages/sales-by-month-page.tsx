@@ -1,15 +1,15 @@
-import { MonthTurnoverChart, SalesByMonthTable } from '@admin/reports/ui';
+import { Appear, SalesByMonthTable, YearSalesChart } from '@admin/reports/ui';
 import { AdminPageHeader, SectionCard } from '@admin/shared/ui';
-import { Alert, Button, Pagination, Skeleton, Stack, Typography } from '@mui/material';
+import { Alert, Button, Skeleton, Stack, TablePagination, Typography } from '@mui/material';
 
 import { SalesFilters } from '../components/sales-data/sales-filters';
-import { salesPageSize, useSalesByMonth } from '../hooks/sales/use-sales-by-month';
+import { salesPageSizes, useSalesByMonth } from '../hooks/sales/use-sales-by-month';
 
-/** «Продажі по місяцях»: quantity and turnover of each product by month (spec reports/001 R-5). */
+/** «Продажі по місяцях» (concept 2026-12-16): the year next to last year, then every product. */
 export function SalesByMonthPage() {
   const view = useSalesByMonth();
   const { data, isError, isFetching, refetch } = view.sales;
-  const pages = data ? Math.ceil(data.totalProducts / salesPageSize) : 0;
+  const fading = { opacity: isFetching ? 0.6 : 1, transition: 'opacity 200ms' };
 
   return (
     <Stack component="section" spacing={3}>
@@ -19,10 +19,15 @@ export function SalesByMonthPage() {
         buyerOptions={view.buyerOptions}
         buyerSearch={view.buyerSearch}
         buyersLoading={view.buyersLoading}
+        measure={view.measure}
         onBuyerChange={view.changeBuyer}
         onBuyerSearchChange={view.setBuyerSearch}
+        onMeasureChange={view.setMeasure}
         onProductChange={view.changeProduct}
+        onYearChange={view.setYear}
         product={view.product}
+        year={view.year}
+        years={view.years}
       />
       {isError ? (
         <Alert action={<Button onClick={() => refetch()}>Повторити</Button>} severity="error">
@@ -37,30 +42,45 @@ export function SalesByMonthPage() {
       ) : (
         <>
           {data.monthTotals.length > 0 ? (
-            <SectionCard title="Оборот по місяцях" sx={{ opacity: isFetching ? 0.6 : 1 }}>
-              <MonthTurnoverChart months={data.months} totals={data.monthTotals} />
-            </SectionCard>
+            <Appear key={`chart-${view.year}-${view.measure}`}>
+              <SectionCard
+                title={
+                  view.measure === 'turnover' ? 'Оборот по місяцях, $' : 'Кількість по місяцях, шт.'
+                }
+                sx={fading}
+              >
+                <YearSalesChart data={view.chart} measure={view.measure} year={view.year} />
+              </SectionCard>
+            </Appear>
           ) : null}
-          <SectionCard
-            title={`Товарів: ${data.totalProducts}`}
-            sx={{ opacity: isFetching ? 0.6 : 1 }}
-          >
-            {data.products.length === 0 ? (
-              <Typography color="text.secondary" variant="body2">
-                За цим фільтром продажів немає.
-              </Typography>
-            ) : (
-              <SalesByMonthTable months={data.months} products={data.products} />
-            )}
-            {pages > 1 ? (
-              <Pagination
-                count={pages}
-                onChange={(_event, value) => view.setPage(value)}
-                page={view.page}
-                sx={{ mt: 2 }}
+          <Appear order={1}>
+            <SectionCard title={`Товарів: ${data.totalProducts}`} sx={fading}>
+              {data.products.length === 0 ? (
+                <Typography color="textSecondary" variant="body2">
+                  За цим фільтром продажів немає.
+                </Typography>
+              ) : (
+                <Appear
+                  key={`${view.year}-${view.measure}-${view.page}-${data.products[0]?.productKey}`}
+                >
+                  <SalesByMonthTable
+                    measure={view.measure}
+                    months={view.yearMonths}
+                    products={data.products}
+                  />
+                </Appear>
+              )}
+              <TablePagination
+                component="div"
+                count={data.totalProducts}
+                onPageChange={(_event, page) => view.setPage(page + 1)}
+                onRowsPerPageChange={(event) => view.changePageSize(Number(event.target.value))}
+                page={view.page - 1}
+                rowsPerPage={view.pageSize}
+                rowsPerPageOptions={[...salesPageSizes]}
               />
-            ) : null}
-          </SectionCard>
+            </SectionCard>
+          </Appear>
         </>
       )}
     </Stack>

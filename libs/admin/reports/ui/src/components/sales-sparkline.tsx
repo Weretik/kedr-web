@@ -4,13 +4,13 @@ import { SparkLineChart } from '@mui/x-charts/SparkLineChart';
 import { useChartColors } from './chart-colors';
 
 interface SalesSparklineProps {
-  /** Pieces sold in each stored month, oldest first. */
+  /** The chosen measure in each month of the shown year, oldest first. */
   values: readonly number[];
   /** Which product the line is for, read out instead of the drawing. */
   label: string;
 }
 
-/** A small line of pieces sold over the months, to see growth or decline at a glance (R-11). */
+/** A small line of sales over the months, to see growth or decline at a glance (R-11). */
 export function SalesSparkline({ label, values }: SalesSparklineProps) {
   const colors = useChartColors();
   if (values.length < 2) return null;

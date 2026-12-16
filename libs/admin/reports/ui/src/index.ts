@@ -13,6 +13,7 @@ export { DeviationTable } from './tables/deviation-table';
 export { NameLinksTable } from './tables/name-links-table';
 export { SalesByMonthTable } from './tables/sales-by-month-table';
 export { DeviationChart } from './components/deviation-chart';
-export { MonthTurnoverChart } from './components/month-turnover-chart';
+export { YearSalesChart } from './components/year-sales-chart';
+export { Appear } from './components/appear';
 export { OverviewTurnoverChart } from './components/overview-turnover-chart';
 export { SalesSparkline } from './components/sales-sparkline';

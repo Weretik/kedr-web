@@ -71,16 +71,13 @@ export { figureDelta, overviewSummary } from './mappers/texts/overview-summary';
 export type { SummaryLine } from './mappers/texts/overview-summary';
 export { overviewChartData } from './mappers/charts/overview-chart-data';
 export type { OverviewChartData } from './mappers/charts/overview-chart-data';
+export { monthOf, monthsOfYear, storedYears, yearCompare } from './mappers/charts/year-compare';
+export type { YearCompareData } from './mappers/charts/year-compare';
 export { itemChartData } from './mappers/charts/item-chart-data';
 export type { ItemChartData } from './mappers/charts/item-chart-data';
 export { describeUploadedMonth } from './mappers/uploads/upload-text';
 export { deviationThresholdIssue } from './validators/threshold-rules';
-export {
-  formatAxisNumber,
-  quantityByMonth,
-  turnoverByCurrency,
-} from './mappers/charts/sales-chart-data';
-export type { CurrencySeries } from './mappers/charts/sales-chart-data';
+export { formatAxisNumber, salesValue, valuesByMonth } from './mappers/charts/sales-chart-data';
 export { salesUploadRefreshMs, salesUploadStatuses } from './entities/sales-upload';
 export type { SalesUpload, SalesUploadStatus } from './entities/sales-upload';
 export {

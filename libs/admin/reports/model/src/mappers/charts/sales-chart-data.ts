@@ -1,33 +1,5 @@
+import type { DeviationMeasure } from '../../entities/sales-deviations';
 import type { MonthSales } from '../../entities/sales-by-month';
-
-/** The turnover of one currency in every month; currencies are never added together. */
-export interface CurrencySeries {
-  currency: string;
-  values: number[];
-}
-
-/**
- * One series per currency over all months, hryvnia first, zero where a month has no sales (R-11).
- * A currency with no turnover in any month gets no series: its chart would be empty.
- */
-export function turnoverByCurrency(
-  months: readonly string[],
-  sales: readonly MonthSales[],
-): CurrencySeries[] {
-  const currencies = [...new Set(sales.flatMap((month) => month.turnover.map((t) => t.currency)))];
-  currencies.sort((a, b) => (a === 'USD' ? 1 : 0) - (b === 'USD' ? 1 : 0) || a.localeCompare(b));
-  return currencies
-    .map((currency) => ({
-      currency,
-      values: months.map(
-        (month) =>
-          sales
-            .find((item) => item.month === month)
-            ?.turnover.find((amount) => amount.currency === currency)?.amount ?? 0,
-      ),
-    }))
-    .filter((series) => series.values.some((value) => value !== 0));
-}
 
 const axisFormat = new Intl.NumberFormat('uk-UA', {
   notation: 'compact',
@@ -40,7 +12,24 @@ export function formatAxisNumber(value: number): string {
   return axisFormat.format(value);
 }
 
-/** Pieces sold in each month, in the order of `months`, zero where none sold. */
-export function quantityByMonth(months: readonly string[], sales: readonly MonthSales[]): number[] {
-  return months.map((month) => sales.find((item) => item.month === month)?.quantity ?? 0);
+/** One month (or the total) of a product in the chosen measure: pieces, or dollars only (owner 2026-12-16). */
+export function salesValue(
+  quantity: number,
+  turnover: readonly { currency: string; amount: number }[],
+  measure: DeviationMeasure,
+): number {
+  if (measure === 'quantity') return quantity;
+  return turnover.find((item) => item.currency === 'USD')?.amount ?? 0;
+}
+
+/** The chosen measure in each month, in the order of `months`, zero where none sold. */
+export function valuesByMonth(
+  months: readonly string[],
+  sales: readonly MonthSales[],
+  measure: DeviationMeasure,
+): number[] {
+  return months.map((month) => {
+    const item = sales.find((entry) => entry.month === month);
+    return item ? salesValue(item.quantity, item.turnover, measure) : 0;
+  });
 }
