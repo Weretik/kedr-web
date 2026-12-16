@@ -7,6 +7,7 @@ export type {
   SalesByMonth,
   SalesByMonthFilter,
 } from './entities/sales-by-month';
+export { salesBuyersLimit } from './entities/sales-by-month';
 export {
   defaultDeviationThreshold,
   deviationKinds,
