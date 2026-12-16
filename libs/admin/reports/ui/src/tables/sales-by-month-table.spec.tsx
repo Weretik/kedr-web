@@ -1,5 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('@mui/x-charts/SparkLineChart', () => ({ SparkLineChart: () => null }));
 
 import { SalesByMonthTable } from './sales-by-month-table';
 
@@ -30,6 +32,7 @@ describe('SalesByMonthTable', () => {
     expect(screen.getByText('Не звʼязано з товаром')).toBeTruthy();
     const row = screen.getAllByRole('row')[1];
     expect(plain(row?.textContent ?? null)).toContain('330,00 USD330,00 USD');
-    expect(within(row as HTMLElement).getAllByRole('cell')).toHaveLength(4);
+    expect(within(row as HTMLElement).getAllByRole('cell')).toHaveLength(5);
+    expect(screen.getByRole('img', { name: 'Динаміка продажів, шт.: Ручка А (шт.)' })).toBeTruthy();
   });
 });

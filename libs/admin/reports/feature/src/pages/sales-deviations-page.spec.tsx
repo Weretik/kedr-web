@@ -3,11 +3,19 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { SalesDeviationsPage } from './sales-deviations-page';
 
-const api = vi.hoisted(() => ({ months: vi.fn(), deviations: vi.fn() }));
+const api = vi.hoisted(() => ({ months: vi.fn(), deviations: vi.fn(), sales: vi.fn() }));
 
 vi.mock('@admin/reports/data-access', () => ({
   useGetSalesMonthsQuery: api.months,
   useGetSalesDeviationsQuery: api.deviations,
+  useGetSalesByMonthQuery: api.sales,
+}));
+
+vi.mock('@mui/x-charts/BarChart', () => ({
+  BarChart: ({ children }: { children?: unknown }) => <div>{children as never}</div>,
+}));
+vi.mock('@mui/x-charts/ChartsReferenceLine', () => ({
+  ChartsReferenceLine: ({ label }: { label: string }) => <span>{label}</span>,
 }));
 
 const month = (value: string) => ({
@@ -52,6 +60,26 @@ describe('SalesDeviationsPage', () => {
       .mockReset()
       .mockReturnValue({ data: [month('2026-10-01'), month('2026-11-01')], isError: false });
     api.deviations.mockReset().mockReturnValue({ data: report, isError: false });
+    api.sales.mockReset().mockReturnValue({
+      data: {
+        months: ['2026-10-01', '2026-11-01'],
+        products: [
+          {
+            productKey: 'ручка',
+            productName: 'Ручка А',
+            productCode: '101',
+            months: [{ month: '2026-11-01', quantity: 40, turnover: [] }],
+            totalQuantity: 40,
+            totalTurnover: [],
+          },
+        ],
+        page: 1,
+        pageSize: 50,
+        totalProducts: 1,
+        monthTotals: [],
+      },
+      isError: false,
+    });
   });
 
   it('asks for the newest month with 30 % and shows the sections', () => {
@@ -82,5 +110,18 @@ describe('SalesDeviationsPage', () => {
       expect.objectContaining({ measure: 'turnover' }),
       { skip: false },
     );
+  });
+
+  it('opens the month chart of a product with the usual line', () => {
+    render(<SalesDeviationsPage />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Графік «Ручка А»' }));
+
+    expect(api.sales).toHaveBeenLastCalledWith(
+      { product: 'Ручка А', buyerKey: '', page: 1, pageSize: 50 },
+      { skip: false },
+    );
+    expect(screen.getByRole('dialog', { name: 'Продажі по місяцях' })).toBeTruthy();
+    expect(screen.getByText(/Зазвичай: 100/)).toBeTruthy();
   });
 });

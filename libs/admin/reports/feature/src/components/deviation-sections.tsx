@@ -2,12 +2,16 @@ import { describeUsual, formatReportPeriod } from '@admin/reports/model';
 import { DeviationTable } from '@admin/reports/ui';
 import { SectionCard } from '@admin/shared/ui';
 import { Alert, Stack, Typography } from '@mui/material';
+import { useState } from 'react';
 
-import type { SalesDeviations } from '@admin/reports/model';
+import { DeviationChartPanel } from './deviation-chart-panel';
+
+import type { DeviationRow, SalesDeviations } from '@admin/reports/model';
 
 /** Sagging, over-norm and rare products of one month, with what «зазвичай» means. */
 export function DeviationSections({ report }: { report: SalesDeviations }) {
   const compared = report.comparedMonths;
+  const [chartRow, setChartRow] = useState<DeviationRow | null>(null);
 
   return (
     <Stack spacing={3}>
@@ -29,6 +33,7 @@ export function DeviationSections({ report }: { report: SalesDeviations }) {
         <DeviationTable
           emptyText="Провисань немає."
           measure={report.measure}
+          onShowChart={setChartRow}
           rows={report.sagging}
         />
       </SectionCard>
@@ -36,6 +41,7 @@ export function DeviationSections({ report }: { report: SalesDeviations }) {
         <DeviationTable
           emptyText="Понаднормових продажів немає."
           measure={report.measure}
+          onShowChart={setChartRow}
           rows={report.overNorm}
         />
       </SectionCard>
@@ -47,9 +53,11 @@ export function DeviationSections({ report }: { report: SalesDeviations }) {
         <DeviationTable
           emptyText="Рідкісних товарів немає."
           measure={report.measure}
+          onShowChart={setChartRow}
           rows={report.rare}
         />
       </SectionCard>
+      <DeviationChartPanel onClose={() => setChartRow(null)} report={report} row={chartRow} />
     </Stack>
   );
 }

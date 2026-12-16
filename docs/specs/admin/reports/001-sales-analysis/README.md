@@ -21,6 +21,8 @@ Given the owner uploads the months of the 1C report, when they open «Прода
 - **R-5.** «Звʼязки назв»: tabs «Товари / Покупці», «Лише не звʼязані» (on), name search, pages of 50; the right panel searches candidates from the name without the unit, saves one link, shows «… звʼязано.». For a buyer the panel also has «Немає на сайті» (backend R-10, owner 2026-12-16): the buyer is not in the admin because 1C does not send it over SOAP; the row then reads «Немає на сайті — 1С не передає» (grey, not a warning), and a later upload links it once 1C sends the client.
 - **R-6.** No "all OK" badges: only unlinked names and a running month are marked. Plain MUI tables inside `TableContainer`; no height limits on other blocks.
 - **R-7.** Repeats: upload and link are locked while pending; no request key (the backend replaces the month and sets the link).
+- **R-8 (charts, owner 2026-12-16).** «Продажі по місяцях»: above the table, «Оборот по місяцях» — bars per month of every filtered product (backend `monthTotals`), one chart per currency, never added; each product row has a column «Динаміка, шт.» with a small line of pieces over the stored months. «Провисання»: every row has «Графік», which opens the right panel with that product's months as bars (this month dark) and a dashed «Зазвичай» line in the row's measure and currency; the months come from «Продажі по місяцях» searched by the product name. Charts are `@mui/x-charts` (`BarChart`, `SparkLineChart`, `ChartsReferenceLine`); specs mock them, as jsdom cannot measure SVG.
+- **R-9 (upload key, owner 2026-12-16).** «Завантаження продажів» has «Завантаження зі скрипту (PowerShell)»: «Створити ключ» / «Новий ключ» shows the whole key once in a read-only field with a warning to copy it now; the line below shows «Ключ діє: prefix… · створено … · востаннє …» or «Ключа немає…»; «Відкликати» stops it. The upload result also counts rows that could not be read and lists the first of them (backend R-2).
 
 ## Scenarios
 
@@ -51,7 +53,9 @@ libs/admin/reports/
 ├── ui/src/panels/link-name-panel.tsx
 └── feature/src/
     ├── pages/{sales-uploads,sales-by-month,sales-deviations,name-links}-page.tsx
-    ├── hooks/{use-sales-upload,use-sales-by-month,use-sales-deviations,use-name-links,use-link-name,use-delayed-value}.ts
+    ├── hooks/sales/{use-sales-by-month,use-sales-deviations,use-delayed-value}.ts
+    ├── hooks/uploads/{use-sales-upload,use-upload-key}.ts
+    ├── hooks/links/{use-name-links,use-link-name}.ts
     ├── components/{upload-result,sales-filters,deviation-filters,deviation-sections,name-links-filters}.tsx
     ├── errors/report-error-message.ts
     ├── model/link-search.ts

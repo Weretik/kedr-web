@@ -1,9 +1,9 @@
-import { SalesByMonthTable } from '@admin/reports/ui';
+import { MonthTurnoverChart, SalesByMonthTable } from '@admin/reports/ui';
 import { AdminPageHeader, SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Pagination, Skeleton, Stack, Typography } from '@mui/material';
 
 import { SalesFilters } from '../components/sales-filters';
-import { salesPageSize, useSalesByMonth } from '../hooks/use-sales-by-month';
+import { salesPageSize, useSalesByMonth } from '../hooks/sales/use-sales-by-month';
 
 /** «Продажі по місяцях»: quantity and turnover of each product by month (spec reports/001 R-5). */
 export function SalesByMonthPage() {
@@ -35,26 +35,33 @@ export function SalesByMonthPage() {
           Ще немає жодного місяця. Завантажте звіт 1С у «Завантаження продажів».
         </Alert>
       ) : (
-        <SectionCard
-          title={`Товарів: ${data.totalProducts}`}
-          sx={{ opacity: isFetching ? 0.6 : 1 }}
-        >
-          {data.products.length === 0 ? (
-            <Typography color="text.secondary" variant="body2">
-              За цим фільтром продажів немає.
-            </Typography>
-          ) : (
-            <SalesByMonthTable months={data.months} products={data.products} />
-          )}
-          {pages > 1 ? (
-            <Pagination
-              count={pages}
-              onChange={(_event, value) => view.setPage(value)}
-              page={view.page}
-              sx={{ mt: 2 }}
-            />
+        <>
+          {data.monthTotals.length > 0 ? (
+            <SectionCard title="Оборот по місяцях" sx={{ opacity: isFetching ? 0.6 : 1 }}>
+              <MonthTurnoverChart months={data.months} totals={data.monthTotals} />
+            </SectionCard>
           ) : null}
-        </SectionCard>
+          <SectionCard
+            title={`Товарів: ${data.totalProducts}`}
+            sx={{ opacity: isFetching ? 0.6 : 1 }}
+          >
+            {data.products.length === 0 ? (
+              <Typography color="text.secondary" variant="body2">
+                За цим фільтром продажів немає.
+              </Typography>
+            ) : (
+              <SalesByMonthTable months={data.months} products={data.products} />
+            )}
+            {pages > 1 ? (
+              <Pagination
+                count={pages}
+                onChange={(_event, value) => view.setPage(value)}
+                page={view.page}
+                sx={{ mt: 2 }}
+              />
+            ) : null}
+          </SectionCard>
+        </>
       )}
     </Stack>
   );

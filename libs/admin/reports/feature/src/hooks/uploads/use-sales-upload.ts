@@ -1,7 +1,7 @@
 import { useUploadSalesMonthMutation } from '@admin/reports/data-access';
 import { useState } from 'react';
 
-import { reportErrorMessage } from '../errors/report-error-message';
+import { reportErrorMessage } from '../../errors/report-error-message';
 
 import type { SalesUploadResult } from '@admin/reports/model';
 
