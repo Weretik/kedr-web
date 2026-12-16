@@ -8,6 +8,7 @@ export type SalesDeviationsDto = components['schemas']['SalesDeviationsDto'];
 export type NameLinksPageDto = components['schemas']['NameLinksPageDto'];
 export type LinkCandidateDto = components['schemas']['LinkCandidateDto'];
 export type LinkNameBody = components['schemas']['LinkAdminNameRequest'];
+export type MarkNotInAdminBody = components['schemas']['MarkAdminNameNotInAdminRequest'];
 export type SalesByMonthQuery = NonNullable<
   operations['getAdminSalesByMonth']['parameters']['query']
 >;

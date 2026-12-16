@@ -3407,8 +3407,8 @@ export interface paths {
         get: operations["getAdminSalesMonths"];
         put?: never;
         /**
-         * Store one month of the 1C sales report «Покупатель - Товар»
-         * @description Multipart `file` (.xlsx up to 10 MB): the 1C report or a tab of the «Sale Kedr» spreadsheet downloaded as .xlsx. The period in the first rows gives the month; a month already stored is replaced. New product and buyer names are linked with the Admin products and clients whose name matches.
+         * Store the months of the 1C sales report «Покупатель - Товар»
+         * @description Multipart `file` (.xlsx up to 20 MB): the 1C report or the whole «Sale Kedr» spreadsheet downloaded as .xlsx. Every non-empty tab is one month, given by the period in its first rows; a month already stored is replaced, and one month on two tabs is refused. New product and buyer names are linked with the Admin products and clients whose name matches.
          */
         post: operations["uploadAdminSalesMonth"];
         delete?: never;
@@ -3511,6 +3511,26 @@ export interface paths {
          */
         get: operations["getAdminLinkCandidates"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/sales/name-links/not-in-admin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Mark a report buyer as missing from the Admin
+         * @description For a buyer that 1C does not send to the site yet: the buyer is no longer counted as unlinked, and an earlier link is dropped. A later upload links the buyer automatically once a client with the same name appears. A repeat changes nothing. 404 when the buyer is not in the reports.
+         */
+        put: operations["markAdminNameNotInAdmin"];
         post?: never;
         delete?: never;
         options?: never;
@@ -4743,6 +4763,12 @@ export interface components {
             targetCode: string;
             targetName: string;
         };
+        MarkAdminNameNotInAdminRequest: {
+            name: null | string;
+        };
+        MarkNameNotInAdminResponse: {
+            nameKey: string;
+        };
         MediaFileItem: {
             /** Format: int64 */
             id: number;
@@ -4828,6 +4854,7 @@ export interface components {
             targetCode: null | string;
             targetName: null | string;
             isManual: boolean;
+            notInAdmin: boolean;
         };
         NameLinksPageDto: {
             items: components["schemas"]["NameLinkRowDto"][];
@@ -5786,7 +5813,7 @@ export interface components {
             /** Format: int64 */
             folderId: null | number;
         };
-        UploadSalesMonthResponse: {
+        UploadedSalesMonth: {
             /** Format: date */
             month: string;
             /** Format: date */
@@ -5794,6 +5821,11 @@ export interface components {
             /** Format: date */
             periodTo: string;
             replaced: boolean;
+            /** Format: int32 */
+            lines: number;
+        };
+        UploadSalesMonthResponse: {
+            months: components["schemas"]["UploadedSalesMonth"][];
             /** Format: int32 */
             lines: number;
             /** Format: int32 */
@@ -15179,6 +15211,57 @@ export interface operations {
             };
             /** @description Bad Request */
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    markAdminNameNotInAdmin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MarkAdminNameNotInAdminRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarkNameNotInAdminResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -10,6 +10,8 @@ export interface NameLinkRow {
   targetCode: string | null;
   targetName: string | null;
   isManual: boolean;
+  /** A buyer marked as missing from the admin: 1C does not send it to the site (spec reports/001 R-10). */
+  notInAdmin: boolean;
 }
 
 export interface NameLinksPage {
@@ -38,6 +40,13 @@ export interface LinkNameInput {
   name: string;
   targetCode: string;
 }
+
+export interface MarkNotInAdminInput {
+  name: string;
+}
+
+/** How a buyer marked as missing from the admin reads in the link list. */
+export const notInAdminLabel = 'Немає на сайті — 1С не передає';
 
 export const nameLinkKindLabels: Record<NameLinkKind, string> = {
   product: 'Товари',

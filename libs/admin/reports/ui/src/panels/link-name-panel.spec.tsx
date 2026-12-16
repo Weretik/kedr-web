@@ -10,6 +10,7 @@ const row = {
   targetCode: null,
   targetName: null,
   isManual: false,
+  notInAdmin: false,
 };
 
 const props = {
@@ -26,6 +27,7 @@ const props = {
   onSelect: vi.fn(),
   onSave: vi.fn(),
   onClose: vi.fn(),
+  onMarkNotInAdmin: vi.fn(),
   saving: false,
   error: null,
 };
@@ -50,5 +52,15 @@ describe('LinkNamePanel', () => {
 
     expect(screen.getByText('Нічого не знайдено. Змініть пошук.')).toBeTruthy();
     expect(screen.getByText('Товар не знайдено.')).toBeTruthy();
+  });
+
+  it('offers «not on the site» only for a buyer', () => {
+    const onMarkNotInAdmin = vi.fn();
+    const { rerender } = render(<LinkNamePanel {...props} onMarkNotInAdmin={onMarkNotInAdmin} />);
+    expect(screen.queryByRole('button', { name: 'Немає на сайті' })).toBeNull();
+
+    rerender(<LinkNamePanel {...props} kind="buyer" onMarkNotInAdmin={onMarkNotInAdmin} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Немає на сайті' }));
+    expect(onMarkNotInAdmin).toHaveBeenCalledOnce();
   });
 });

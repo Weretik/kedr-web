@@ -34,10 +34,15 @@ describe('reports mapper', () => {
 
   it('reads an upload answer', () => {
     const answer = {
-      month: '2026-12-01',
-      periodFrom: '2026-12-01',
-      periodTo: '2026-12-16',
-      replaced: true,
+      months: [
+        {
+          month: '2026-12-01',
+          periodFrom: '2026-12-01',
+          periodTo: '2026-12-16',
+          replaced: true,
+          lines: 120,
+        },
+      ],
       lines: 120,
       buyers: 14,
       products: 80,

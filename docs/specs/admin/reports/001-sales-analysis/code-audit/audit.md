@@ -31,4 +31,6 @@ The client depends on the API read P95 targets of KedrStore; the two heavy reads
 | AF-003 | Low      | `navigation-groups.tsx` grew past 150 lines with the new block.                                                                                                          | Fixed and verified: `navigation/blocks/{business,staff}-blocks.tsx`, structure check passes.       |
 | AF-004 | Info     | No end-to-end journey for upload → deviations.                                                                                                                           | Accepted: scenarios are covered by component and page specs; an E2E run needs the owner's consent. |
 
+Re-audit 2026-12-16 of the change (whole Google sheet in one upload, «Немає на сайті» for buyers): the per-month line text is a pure function `model/src/mappers/upload-text.ts` with a spec; the mark is one mutation in `data-access` through the typed client, its submit shares the panel's pending lock (`saving` covers linking and marking), the button shows only for buyers, the row label is grey (not a warning, R-6); hook 75 lines, panel 112, API slice 152; structure and boundary checks pass, no new baseline entry. No new finding.
+
 No open finding blocks delivery.

@@ -11,12 +11,18 @@ export interface SalesMonth {
   lines: number;
 }
 
-/** What one upload stored; a month uploaded again replaces the earlier file. */
-export interface SalesUploadResult {
+/** One month stored by an upload; a month uploaded again replaces the earlier file. */
+export interface UploadedSalesMonth {
   month: string;
   periodFrom: string;
   periodTo: string;
   replaced: boolean;
+  lines: number;
+}
+
+/** What one upload stored: a month per tab of the file, and the names still waiting for a link. */
+export interface SalesUploadResult {
+  months: UploadedSalesMonth[];
   lines: number;
   buyers: number;
   products: number;

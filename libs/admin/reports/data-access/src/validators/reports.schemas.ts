@@ -17,10 +17,15 @@ export const salesMonthSchema = z.object({
 export const salesMonthListSchema = z.array(salesMonthSchema);
 
 export const salesUploadSchema = z.object({
-  month: z.string(),
-  periodFrom: z.string(),
-  periodTo: z.string(),
-  replaced: z.boolean(),
+  months: z.array(
+    z.object({
+      month: z.string(),
+      periodFrom: z.string(),
+      periodTo: z.string(),
+      replaced: z.boolean(),
+      lines: z.number(),
+    }),
+  ),
   lines: z.number(),
   buyers: z.number(),
   products: z.number(),
@@ -82,6 +87,7 @@ export const nameLinksPageSchema = z.object({
       targetCode: code,
       targetName: code,
       isManual: z.boolean(),
+      notInAdmin: z.boolean(),
     }),
   ),
   page: z.number(),

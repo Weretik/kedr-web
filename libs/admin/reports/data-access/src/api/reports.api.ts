@@ -12,11 +12,12 @@ import {
   toSalesByMonthQuery,
 } from '../mappers/reports.mapper';
 
-import type { LinkNameBody } from '../contracts/reports.contract';
+import type { LinkNameBody, MarkNotInAdminBody } from '../contracts/reports.contract';
 import type {
   DeviationsFilter,
   LinkCandidate,
   LinkNameInput,
+  MarkNotInAdminInput,
   NameLinkKind,
   NameLinksFilter,
   NameLinksPage,
@@ -123,6 +124,18 @@ export const reportsApi = baseApi
           ),
         invalidatesTags: (_result, error) => (error ? [] : [linksTag]),
       }),
+      /** R-10: the buyer counts as decided until 1C sends the client; a later upload links it. */
+      markNameNotInAdmin: build.mutation<void, MarkNotInAdminInput>({
+        queryFn: (input, { signal }) =>
+          apiCall(
+            apiClient.PUT('/api/admin/reports/sales/name-links/not-in-admin', {
+              body: { name: input.name } satisfies MarkNotInAdminBody,
+              signal,
+            }),
+            () => undefined,
+          ),
+        invalidatesTags: (_result, error) => (error ? [] : [linksTag]),
+      }),
     }),
   });
 
@@ -134,5 +147,6 @@ export const {
   useGetSalesDeviationsQuery,
   useGetSalesMonthsQuery,
   useLinkNameMutation,
+  useMarkNameNotInAdminMutation,
   useUploadSalesMonthMutation,
 } = reportsApi;
