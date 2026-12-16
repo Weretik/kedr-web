@@ -9,7 +9,6 @@ const upload = (patch: Partial<SalesUpload>): SalesUpload => ({
   id: 'a',
   fileName: 'Sale Kedr.xlsx',
   size: 1024,
-  source: 'admin',
   status: 'queued',
   receivedAt: '2026-12-16T18:00:00Z',
   finishedAt: null,
@@ -19,18 +18,17 @@ const upload = (patch: Partial<SalesUpload>): SalesUpload => ({
 });
 
 describe('SalesUploadsList', () => {
-  it('shows a waiting file, the reason of a refused one and a file from the script', () => {
+  it('shows a waiting file, the reason of a refused one', () => {
     render(
       <SalesUploadsList
         uploads={[
-          upload({ id: 'a', status: 'processing', source: 'key' }),
+          upload({ id: 'a', status: 'processing' }),
           upload({ id: 'b', status: 'failed', error: 'У звіті немає періоду.' }),
         ]}
       />,
     );
 
     expect(screen.getByText('Обробляється')).toBeTruthy();
-    expect(screen.getByText('зі скрипта')).toBeTruthy();
     expect(screen.getByText('У звіті немає періоду.')).toBeTruthy();
   });
 

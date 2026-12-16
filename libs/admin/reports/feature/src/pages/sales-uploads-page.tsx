@@ -1,10 +1,5 @@
 import { useGetSalesMonthsQuery } from '@admin/reports/data-access';
-import {
-  SalesMonthsList,
-  SalesUploadCard,
-  SalesUploadsList,
-  UploadKeyCard,
-} from '@admin/reports/ui';
+import { SalesMonthsList, SalesUploadCard, SalesUploadsList } from '@admin/reports/ui';
 import { CanEdit } from '@admin/shared/access';
 import { AdminPageHeader, SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Skeleton, Stack } from '@mui/material';
@@ -12,17 +7,15 @@ import { Alert, Button, Skeleton, Stack } from '@mui/material';
 import { UploadResult } from '../components/upload-result';
 import { useSalesUpload } from '../hooks/uploads/use-sales-upload';
 import { useSalesUploads } from '../hooks/uploads/use-sales-uploads';
-import { useUploadKey } from '../hooks/uploads/use-upload-key';
 
 /**
  * «Завантаження продажів»: send the 1C report, watch the background task read it (R-13), see the
- * stored months, manage the script's key (R-12).
+ * stored months.
  */
 export function SalesUploadsPage() {
   const upload = useSalesUpload();
   const uploads = useSalesUploads();
   const months = useGetSalesMonthsQuery();
-  const key = useUploadKey();
   const newest = uploads.newest;
 
   return (
@@ -74,16 +67,6 @@ export function SalesUploadsPage() {
           <Skeleton height={160} variant="rounded" />
         )}
       </SectionCard>
-      <CanEdit>
-        <UploadKeyCard
-          busy={key.busy}
-          createdKey={key.createdKey}
-          error={key.loadError ? 'Не вдалося прочитати стан ключа.' : key.error}
-          onCreate={key.create}
-          onRevoke={key.revoke}
-          state={key.state}
-        />
-      </CanEdit>
     </Stack>
   );
 }

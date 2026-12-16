@@ -8,7 +8,6 @@ const upload = (patch: Partial<SalesUpload>): SalesUpload => ({
   id: 'a',
   fileName: 'Sale Kedr.xlsx',
   size: 1024,
-  source: 'admin',
   status: 'queued',
   receivedAt: '2026-12-16T18:00:00Z',
   finishedAt: null,

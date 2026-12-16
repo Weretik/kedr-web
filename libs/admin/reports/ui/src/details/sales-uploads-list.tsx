@@ -42,14 +42,7 @@ export function SalesUploadsList({ uploads }: SalesUploadsListProps) {
         <TableBody>
           {uploads.map((upload) => (
             <TableRow key={upload.id}>
-              <TableCell sx={{ overflowWrap: 'anywhere' }}>
-                {upload.fileName}
-                {upload.source === 'key' ? (
-                  <Typography color="text.secondary" component="div" variant="caption">
-                    зі скрипта
-                  </Typography>
-                ) : null}
-              </TableCell>
+              <TableCell sx={{ overflowWrap: 'anywhere' }}>{upload.fileName}</TableCell>
               <TableCell sx={{ whiteSpace: 'nowrap' }}>
                 {formatUploadedAt(upload.receivedAt)}
               </TableCell>

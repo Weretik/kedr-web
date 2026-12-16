@@ -10,8 +10,6 @@ export interface SalesUpload {
   fileName: string;
   /** Bytes of the file. */
   size: number;
-  /** `admin` for the page, `key` for the PowerShell script. */
-  source: string;
   status: SalesUploadStatus;
   receivedAt: string;
   finishedAt: string | null;

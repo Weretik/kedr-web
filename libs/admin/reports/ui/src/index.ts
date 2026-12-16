@@ -7,5 +7,4 @@ export { SalesByMonthTable } from './tables/sales-by-month-table';
 export { DeviationChart } from './components/deviation-chart';
 export { MonthTurnoverChart } from './components/month-turnover-chart';
 export { SalesSparkline } from './components/sales-sparkline';
-export { UploadKeyCard } from './details/upload-key-card';
 export { SalesUploadsList } from './details/sales-uploads-list';

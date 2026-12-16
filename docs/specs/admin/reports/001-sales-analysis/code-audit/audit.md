@@ -40,3 +40,5 @@ Re-audit 2026-12-16 of the background upload (R-10): the queued file and its sta
 Re-audit 2026-12-16 of R-11 (theme colors, clear deviation texts): chart colors come from one hook `ui/src/components/chart-colors.ts` reading the theme (`theme.vars` when CSS variables are on), no hard-coded hex left in the charts; the charts moved from `details/` to the `components/` role folder (details back to 6 files); the empty-currency rule and the short axis number are pure functions in `model/src/mappers/sales-chart-data.ts` with specs; the explanation lines are `describeUsual` in `model/src/mappers/deviation-text.ts` with a spec. Structure check 0 deviations. No new finding.
 
 No open finding blocks delivery.
+
+Re-audit 2026-12-16 of the removal of the upload key (owner: upload only with the button): `UploadKeyCard`, `useUploadKey`, `upload-key.api`, its schema and `uploadByKeyUrl` are deleted with their specs; `SalesUpload` has no `source` and the list no «зі скрипта». No new findings; structure check and the four projects' lint, typecheck and tests pass.
