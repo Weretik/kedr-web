@@ -32,6 +32,9 @@ export interface SalesByMonth {
   monthTotals: MonthSales[];
 }
 
+/** The buyer filter lists at most this many names (the API maximum); typing searches the rest. */
+export const salesBuyersLimit = 100;
+
 /** A buyer from the stored reports, for the buyer filter. */
 export interface SalesBuyer {
   key: string;

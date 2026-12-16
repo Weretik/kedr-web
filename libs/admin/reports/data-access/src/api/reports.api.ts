@@ -1,3 +1,4 @@
+import { salesBuyersLimit } from '@admin/reports/model';
 import { apiCall, apiClient, baseApi } from '@admin/shared/api-client';
 
 import {
@@ -61,7 +62,7 @@ export const reportsApi = baseApi
         queryFn: (search, { signal }) =>
           apiCall(
             apiClient.GET('/api/admin/reports/sales/buyers', {
-              params: { query: { search: search.trim() || undefined, limit: 50 } },
+              params: { query: { search: search.trim() || undefined, limit: salesBuyersLimit } },
               signal,
             }),
             mapSalesBuyers,

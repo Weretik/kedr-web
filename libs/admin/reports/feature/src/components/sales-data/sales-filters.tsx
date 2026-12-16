@@ -1,6 +1,8 @@
-import { Autocomplete, MenuItem, Stack, TextField } from '@mui/material';
+import { salesBuyersLimit } from '@admin/reports/model';
+import { Autocomplete, MenuItem, Paper, Stack, TextField, Typography } from '@mui/material';
 
 import type { DeviationMeasure, SalesBuyer } from '@admin/reports/model';
+import type { PaperProps } from '@mui/material';
 
 interface SalesFiltersProps {
   years: readonly number[];
@@ -16,6 +18,23 @@ interface SalesFiltersProps {
   onBuyerSearchChange: (value: string) => void;
   buyerOptions: readonly SalesBuyer[];
   buyersLoading: boolean;
+}
+
+/** The list holds only the first names: say so, the search finds the others (owner 2026-12-17). */
+function FirstBuyersPaper({ children, ...rest }: PaperProps) {
+  return (
+    <Paper {...rest}>
+      {children}
+      <Typography
+        color="textSecondary"
+        component="div"
+        sx={{ borderTop: 1, borderColor: 'divider', px: 2, py: 1 }}
+        variant="caption"
+      >
+        Показано перші {salesBuyersLimit}. Почніть вводити назву, щоб знайти інших.
+      </Typography>
+    </Paper>
+  );
 }
 
 /** One row of small fields (concept 2026-12-16): «Рік», «Показувати», «Товар», «Покупець». */
@@ -69,6 +88,7 @@ export function SalesFilters(props: SalesFiltersProps) {
           <TextField {...params} label="Покупець" placeholder="Усі покупці" />
         )}
         size="small"
+        slots={props.buyerOptions.length >= salesBuyersLimit ? { paper: FirstBuyersPaper } : {}}
         sx={{ flex: 1 }}
         value={props.buyer}
       />
