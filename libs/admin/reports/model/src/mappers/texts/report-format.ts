@@ -47,6 +47,11 @@ export function formatSalesMonth(month: string): string {
   return `${monthNames[number - 1] ?? ''} ${year}`;
 }
 
+/** «Листопад»: the chosen month as a column or card title. */
+export function formatMonthTitle(month: string): string {
+  return monthNames[partsOf(month).month - 1] ?? '';
+}
+
 /** «гру»: a column heading when the year is chosen above the table. */
 export function formatMonthName(month: string): string {
   return shortMonthNames[partsOf(month).month - 1] ?? '';

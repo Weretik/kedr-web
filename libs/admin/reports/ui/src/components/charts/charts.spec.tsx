@@ -117,6 +117,7 @@ describe('DeviationChart', () => {
             selected: 'лис',
             lowest: 'гру',
             highest: 'жов',
+            running: '',
             usual: 12,
             values: [20, 10, 3],
             manyYears: false,
@@ -127,8 +128,8 @@ describe('DeviationChart', () => {
     );
 
     const axis = charts.bar.mock.lastCall?.[0].xAxis[0];
-    expect(axis.colorMap.values).toEqual(['гру', 'жов', 'лис']);
-    expect(axis.colorMap.colors.slice(0, 2)).toEqual(['#B42318', '#3FA435']);
+    expect(axis.colorMap.values).toEqual(['', 'гру', 'жов', 'лис']);
+    expect(axis.colorMap.colors.slice(1, 3)).toEqual(['#B42318', '#3FA435']);
     expect(axis.tickLabelInterval()).toBe(true);
 
     expect(screen.getByText('зазвичай 12 шт')).toBeTruthy();

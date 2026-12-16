@@ -25,6 +25,8 @@ interface DeviationTableProps {
   rows: readonly DeviationRow[];
   measure: DeviationMeasure;
   subject: DeviationSubject;
+  /** The analysed month, «За листопад»: the column of its sales (owner 2026-12-17, not «Зараз»). */
+  monthTitle: string;
   /** Shown instead of an empty table. */
   emptyText: string;
   /** Opens the panel «Графік» of the row. */
@@ -40,6 +42,7 @@ export function DeviationTable({
   emptyText,
   initialRows = 10,
   measure,
+  monthTitle,
   onShowChart,
   rows,
   subject,
@@ -62,7 +65,9 @@ export function DeviationTable({
             <TableRow>
               <TableCell>{subject === 'products' ? 'Товар' : 'Покупець'}</TableCell>
               <TableCell align="right">Зазвичай</TableCell>
-              <TableCell align="right">Зараз</TableCell>
+              <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
+                {monthTitle}
+              </TableCell>
               <TableCell align="right">Різниця</TableCell>
               <TableCell />
             </TableRow>

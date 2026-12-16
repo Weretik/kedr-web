@@ -36,4 +36,20 @@ describe('itemChartData', () => {
     expect(data.lowest).toBe('січ 26');
     expect(data.highest).toBe('лют 26');
   });
+
+  it('keeps the running month out of the lowest and the highest', () => {
+    const data = itemChartData({
+      month: '2026-12-01',
+      usualWholeMonth: 12,
+      months: [
+        { month: '2026-10-01', amount: 10, wholeMonthAmount: 10, isWholeMonth: true },
+        { month: '2026-11-01', amount: 20, wholeMonthAmount: 20, isWholeMonth: true },
+        { month: '2026-12-01', amount: 1, wholeMonthAmount: 2, isWholeMonth: false },
+      ],
+    } as DeviationItem);
+
+    expect(data.lowest).toBe('жов');
+    expect(data.highest).toBe('лис');
+    expect(data.running).toBe('гру');
+  });
 });
