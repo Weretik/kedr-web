@@ -1,4 +1,8 @@
-import { useGetLinkCandidatesQuery, useLinkNameMutation } from '@admin/reports/data-access';
+import {
+  useGetLinkCandidatesQuery,
+  useLinkNameMutation,
+  useMarkNameNotInAdminMutation,
+} from '@admin/reports/data-access';
 import { useState } from 'react';
 
 import { useDelayedValue } from './use-delayed-value';
@@ -15,6 +19,8 @@ export function useLinkName(kind: NameLinkKind) {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [link, linking] = useLinkNameMutation();
+  const [mark, marking] = useMarkNameNotInAdminMutation();
+  const busy = linking.isLoading || marking.isLoading;
   const delayedSearch = useDelayedValue(search);
   const candidates = useGetLinkCandidatesQuery({ kind, search: delayedSearch }, { skip: !row });
 
@@ -26,7 +32,7 @@ export function useLinkName(kind: NameLinkKind) {
   };
 
   const save = async () => {
-    if (!row || !selected || linking.isLoading) return;
+    if (!row || !selected || busy) return;
     setError(null);
     try {
       await link({ kind, name: row.name, targetCode: selected }).unwrap();
@@ -34,6 +40,18 @@ export function useLinkName(kind: NameLinkKind) {
       setRow(null);
     } catch (cause) {
       setError(reportErrorMessage(cause, 'Назву або ціль не знайдено. Оновіть сторінку.'));
+    }
+  };
+
+  const markNotInAdmin = async () => {
+    if (!row || busy) return;
+    setError(null);
+    try {
+      await mark({ name: row.name }).unwrap();
+      setNotice(`«${row.name}» позначено: немає на сайті, 1С не передає.`);
+      setRow(null);
+    } catch (cause) {
+      setError(reportErrorMessage(cause, 'Покупця не знайдено у звітах. Оновіть сторінку.'));
     }
   };
 
@@ -48,7 +66,8 @@ export function useLinkName(kind: NameLinkKind) {
     selected,
     setSelected,
     save,
-    saving: linking.isLoading,
+    markNotInAdmin,
+    saving: busy,
     error,
     notice,
     clearNotice: () => setNotice(null),

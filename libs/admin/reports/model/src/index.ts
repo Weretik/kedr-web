@@ -1,4 +1,4 @@
-export type { SalesMonth, SalesUploadResult } from './entities/sales-month';
+export type { SalesMonth, SalesUploadResult, UploadedSalesMonth } from './entities/sales-month';
 export type {
   CurrencyAmount,
   MonthSales,
@@ -19,10 +19,11 @@ export type {
   DeviationsFilter,
   SalesDeviations,
 } from './entities/sales-deviations';
-export { nameLinkKindLabels } from './entities/name-links';
+export { nameLinkKindLabels, notInAdminLabel } from './entities/name-links';
 export type {
   LinkCandidate,
   LinkNameInput,
+  MarkNotInAdminInput,
   NameLinkKind,
   NameLinkRow,
   NameLinksFilter,
@@ -43,4 +44,5 @@ export {
   formatDeviationDifference,
   formatDeviationValue,
 } from './mappers/deviation-text';
+export { describeUploadedMonth } from './mappers/upload-text';
 export { deviationThresholdIssue } from './validators/threshold-rules';

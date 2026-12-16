@@ -45,10 +45,15 @@ const deviations = {
 };
 
 const uploaded = {
-  month: '2026-12-01',
-  periodFrom: '2026-12-01',
-  periodTo: '2026-12-16',
-  replaced: false,
+  months: [
+    {
+      month: '2026-12-01',
+      periodFrom: '2026-12-01',
+      periodTo: '2026-12-16',
+      replaced: false,
+      lines: 2,
+    },
+  ],
   lines: 2,
   buyers: 1,
   products: 2,
@@ -124,6 +129,22 @@ describe('reportsApi', () => {
         method: 'PUT',
         path: '/api/admin/reports/sales/name-links',
         body: { kind: 'buyer', name: 'Оріон  ТОВ', targetCode: '000001' },
+      },
+    ]);
+  });
+
+  it('marks a buyer that 1C does not send with one PUT', async () => {
+    const requests = stubApiFetch({ nameKey: 'чп сидоренко' });
+
+    await createStore().dispatch(
+      reportsApi.endpoints.markNameNotInAdmin.initiate({ name: 'ЧП Сидоренко' }),
+    );
+
+    expect(requests).toEqual([
+      {
+        method: 'PUT',
+        path: '/api/admin/reports/sales/name-links/not-in-admin',
+        body: { name: 'ЧП Сидоренко' },
       },
     ]);
   });

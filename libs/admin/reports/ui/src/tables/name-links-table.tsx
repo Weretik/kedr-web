@@ -1,3 +1,4 @@
+import { notInAdminLabel } from '@admin/reports/model';
 import { RowEditAction } from '@admin/shared/ui';
 import {
   Table,
@@ -43,6 +44,10 @@ export function NameLinksTable({ kind, onLink, rows }: NameLinksTableProps) {
                 {row.targetCode ? (
                   <Typography variant="body2">
                     {row.targetName} · {row.targetCode}
+                  </Typography>
+                ) : row.notInAdmin ? (
+                  <Typography color="text.secondary" variant="body2">
+                    {notInAdminLabel}
                   </Typography>
                 ) : (
                   <Typography color="warning.main" variant="body2">

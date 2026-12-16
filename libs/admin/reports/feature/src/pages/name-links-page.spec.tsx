@@ -3,12 +3,18 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { NameLinksPage } from './name-links-page';
 
-const api = vi.hoisted(() => ({ links: vi.fn(), candidates: vi.fn(), link: vi.fn() }));
+const api = vi.hoisted(() => ({
+  links: vi.fn(),
+  candidates: vi.fn(),
+  link: vi.fn(),
+  mark: vi.fn(),
+}));
 
 vi.mock('@admin/reports/data-access', () => ({
   useGetNameLinksQuery: api.links,
   useGetLinkCandidatesQuery: api.candidates,
   useLinkNameMutation: () => [api.link, { isLoading: false }],
+  useMarkNameNotInAdminMutation: () => [api.mark, { isLoading: false }],
 }));
 
 const row = {
@@ -18,6 +24,7 @@ const row = {
   targetCode: null,
   targetName: null,
   isManual: false,
+  notInAdmin: false,
 };
 
 describe('NameLinksPage', () => {
@@ -29,6 +36,7 @@ describe('NameLinksPage', () => {
       .mockReset()
       .mockReturnValue({ data: [{ code: '101', name: 'Ручка А' }], isFetching: false });
     api.link.mockReset().mockReturnValue({ unwrap: () => Promise.resolve() });
+    api.mark.mockReset().mockReturnValue({ unwrap: () => Promise.resolve() });
   });
 
   it('lists unlinked products first', () => {
@@ -66,5 +74,18 @@ describe('NameLinksPage', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'Покупці' }));
 
     expect(api.links).toHaveBeenLastCalledWith(expect.objectContaining({ kind: 'buyer' }));
+  });
+
+  it('marks a buyer that 1C does not send', async () => {
+    render(<NameLinksPage />);
+    fireEvent.click(screen.getByRole('tab', { name: 'Покупці' }));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Звʼязати «Ручка А (шт.)»' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Немає на сайті' }));
+
+    await waitFor(() => expect(api.mark).toHaveBeenCalledWith({ name: 'Ручка А (шт.)' }));
+    expect(
+      await screen.findByText('«Ручка А (шт.)» позначено: немає на сайті, 1С не передає.'),
+    ).toBeTruthy();
   });
 });

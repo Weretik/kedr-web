@@ -59,6 +59,7 @@ export function NameLinksPage() {
         kind={view.kind}
         loading={panel.loading}
         onClose={panel.close}
+        onMarkNotInAdmin={() => void panel.markNotInAdmin()}
         onSave={() => void panel.save()}
         onSearchChange={panel.setSearch}
         onSelect={panel.setSelected}

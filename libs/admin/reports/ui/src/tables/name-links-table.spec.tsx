@@ -13,6 +13,7 @@ describe('NameLinksTable', () => {
       targetCode: null,
       targetName: null,
       isManual: false,
+      notInAdmin: false,
     };
     render(<NameLinksTable kind="buyer" onLink={onLink} rows={[row]} />);
 
@@ -35,11 +36,35 @@ describe('NameLinksTable', () => {
             targetCode: '101',
             targetName: 'Ручка А',
             isManual: true,
+            notInAdmin: false,
           },
         ]}
       />,
     );
 
     expect(screen.getByText('Ручка А · 101')).toBeTruthy();
+  });
+
+  it('shows a buyer marked as missing from the site', () => {
+    render(
+      <NameLinksTable
+        kind="buyer"
+        onLink={vi.fn()}
+        rows={[
+          {
+            key: 'чп сидоренко',
+            name: 'ЧП Сидоренко',
+            lines: 3,
+            targetCode: null,
+            targetName: null,
+            isManual: true,
+            notInAdmin: true,
+          },
+        ]}
+      />,
+    );
+
+    expect(screen.getByText('Немає на сайті — 1С не передає')).toBeTruthy();
+    expect(screen.queryByText('Не звʼязано')).toBeNull();
   });
 });

@@ -35,10 +35,15 @@ describe('SalesUploadsPage', () => {
     api.upload.mockReturnValue({
       unwrap: () =>
         Promise.resolve({
-          month: '2026-12-01',
-          periodFrom: '2026-12-01',
-          periodTo: '2026-12-16',
-          replaced: true,
+          months: [
+            {
+              month: '2026-12-01',
+              periodFrom: '2026-12-01',
+              periodTo: '2026-12-16',
+              replaced: true,
+              lines: 120,
+            },
+          ],
           lines: 120,
           buyers: 14,
           products: 80,
@@ -50,8 +55,10 @@ describe('SalesUploadsPage', () => {
 
     chooseAndUpload();
 
-    expect(await screen.findByText(/Грудень 2026/)).toBeTruthy();
-    expect(screen.getByText(/замінено: рядків 120/)).toBeTruthy();
+    expect(
+      await screen.findByText('Грудень 2026 (01.12.2026 – 16.12.2026): замінено, рядків 120'),
+    ).toBeTruthy();
+    expect(screen.getByText(/Усього: рядків 120/)).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Звʼязати назви' }).getAttribute('href')).toBe(
       '/reports/name-links',
     );

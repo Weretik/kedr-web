@@ -6,5 +6,6 @@ export {
   useGetSalesDeviationsQuery,
   useGetSalesMonthsQuery,
   useLinkNameMutation,
+  useMarkNameNotInAdminMutation,
   useUploadSalesMonthMutation,
 } from './api/reports.api';

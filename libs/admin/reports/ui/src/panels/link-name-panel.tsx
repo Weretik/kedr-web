@@ -24,6 +24,8 @@ interface LinkNamePanelProps {
   onSelect: (code: string) => void;
   onSave: () => void;
   onClose: () => void;
+  /** R-10, buyers only: 1C does not send this client to the site yet. */
+  onMarkNotInAdmin: () => void;
   saving: boolean;
   error: string | null;
 }
@@ -35,6 +37,7 @@ export function LinkNamePanel({
   kind,
   loading,
   onClose,
+  onMarkNotInAdmin,
   onSave,
   onSearchChange,
   onSelect,
@@ -52,6 +55,11 @@ export function LinkNamePanel({
           <Button disabled={saving} onClick={onClose}>
             Скасувати
           </Button>
+          {kind === 'buyer' ? (
+            <Button disabled={saving} onClick={onMarkNotInAdmin}>
+              Немає на сайті
+            </Button>
+          ) : null}
           <Button disabled={!selected || saving} type="submit" variant="contained">
             Зберегти
           </Button>
@@ -69,6 +77,9 @@ export function LinkNamePanel({
     >
       <Typography color="text.secondary" variant="body2">
         Виберіть {what} в адмінці. Звʼязок запамʼятається і діятиме для наступних звітів.
+        {kind === 'buyer'
+          ? ' Якщо клієнта немає, бо 1С його не передає, натисніть «Немає на сайті»: коли 1С почне передавати, звʼязок зробиться сам.'
+          : null}
       </Typography>
       <TextField
         label={kind === 'product' ? 'Пошук товару за назвою або кодом' : 'Пошук клієнта'}

@@ -13,7 +13,7 @@ interface SalesUploadCardProps {
   uploading: boolean;
 }
 
-/** One month of the 1C report «Покупатель - Товар» as .xlsx (spec reports/001 R-1). */
+/** The 1C report «Покупатель - Товар» as .xlsx, a tab per month (spec reports/001 R-1). */
 export function SalesUploadCard({ file, onChooseFile, onUpload, uploading }: SalesUploadCardProps) {
   const choose = (event: ChangeEvent<HTMLInputElement>) => {
     onChooseFile(event.target.files?.[0] ?? null);
@@ -21,11 +21,12 @@ export function SalesUploadCard({ file, onChooseFile, onUpload, uploading }: Sal
   };
 
   return (
-    <SectionCard title="Завантажити місяць">
+    <SectionCard title="Завантажити продажі">
       <Stack spacing={2}>
         <Typography color="text.secondary" variant="body2">
-          Звіт 1С «Покупатель - Товар» за один місяць. Місяць береться з рядка «За период с … по …»;
-          якщо цей місяць уже є, він заміниться новим файлом.
+          Звіт 1С «Покупатель - Товар» або вся Google-таблиця «Sale Kedr» (Файл → Завантажити →
+          .xlsx): кожна вкладка — окремий місяць з рядка «За период с … по …». Місяць, який уже є,
+          заміниться.
         </Typography>
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
