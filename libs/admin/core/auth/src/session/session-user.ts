@@ -35,3 +35,5 @@ export const canManageRequisites = (user: SessionUser): boolean => user.roles.in
 /** «Фонові задачі» start 1С imports and site jobs: administrators only, as RequireAdminRole. */
 export const canManageBackgroundTasks = (user: SessionUser): boolean =>
   user.roles.includes('Admin');
+/** «Звіти» show turnover and buyers from 1C: administrators only, as the backend policy RequireAdminRole. */
+export const canViewReports = (user: SessionUser): boolean => user.roles.includes('Admin');

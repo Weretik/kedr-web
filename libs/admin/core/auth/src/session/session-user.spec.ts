@@ -7,6 +7,7 @@ import {
   canManageBackgroundTasks,
   canManageRequisites,
   canManageUsers,
+  canViewReports,
   isStaff,
   toSessionRoles,
 } from './session-user';
@@ -36,6 +37,12 @@ describe('session user rules', () => {
     expect(canManageRequisites(seo)).toBe(false);
     expect(canManageBackgroundTasks(seo)).toBe(false);
     expect(canDeleteMedia(seo)).toBe(false);
+  });
+
+  it('opens sales reports to administrators only', () => {
+    expect(canViewReports(userWith(['Admin']))).toBe(true);
+    expect(canViewReports(userWith(['Manager']))).toBe(false);
+    expect(canViewReports(userWith(['Seo']))).toBe(false);
   });
 
   it('keeps catalog structure closed to a manager', () => {

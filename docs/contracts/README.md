@@ -68,6 +68,8 @@ To consume a new or changed operation: merge the backend change, run `contracts:
   - [Mobile manager order](sales/manager-order.md)
   - [Admin customers](sales/admin-customers.md)
   - [Admin site orders](sales/admin-site-orders.md)
+- Reports:
+  - [Admin sales reports](reports/admin-sales-reports.md)
   - [Admin order workspace](sales/admin-order-workspace.md)
 
 A detailed consumer projection is needed only for operations with status `used`, `planned`, or `blocked`. For `not consumed`, OpenAPI and the registry row are sufficient; do not create a manual copy of a request/response schema without a frontend decision.

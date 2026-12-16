@@ -3396,6 +3396,128 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/reports/sales/months": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Uploaded months of the sales report, newest first */
+        get: operations["getAdminSalesMonths"];
+        put?: never;
+        /**
+         * Store one month of the 1C sales report «Покупатель - Товар»
+         * @description Multipart `file` (.xlsx up to 10 MB): the 1C report or a tab of the «Sale Kedr» spreadsheet downloaded as .xlsx. The period in the first rows gives the month; a month already stored is replaced. New product and buyer names are linked with the Admin products and clients whose name matches.
+         */
+        post: operations["uploadAdminSalesMonth"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/sales/by-month": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Quantity and turnover of products by month
+         * @description `product`: words of the product name, all must match. `buyer`: a buyer key from `GET buyers`. Products by total turnover, `pageSize` up to 100 (default 50). Turnover is summed per currency.
+         */
+        get: operations["getAdminSalesByMonth"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/sales/buyers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Buyers of the uploaded reports, for the buyer filter */
+        get: operations["getAdminSalesBuyers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/sales/deviations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Products that sag or sell over the norm in a month
+         * @description `month`: any day of a stored month. `threshold`: percent, 5–300 (default 30). `measure`: `quantity` (default) or `turnover`. «Usual» is the average of up to 12 stored months before it, scaled to the month's period; new and rare products are listed apart.
+         */
+        get: operations["getAdminSalesDeviations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/sales/name-links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Product or buyer names of the reports with their links
+         * @description `kind`: `product` or `buyer`. `onlyUnlinked` (default true) lists names without a link. Names used in more lines first; `pageSize` up to 100.
+         */
+        get: operations["getAdminNameLinks"];
+        /**
+         * Link a report name with an Admin product or client
+         * @description Kept for every month and wins over the automatic link; the same call changes a link. 404 when the name is not in the reports or no record has the code.
+         */
+        put: operations["linkAdminName"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/sales/name-links/candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Admin products or clients a report name can be linked with
+         * @description `kind`: `product` or `buyer`; `search`: words of the name or the 1C code.
+         */
+        get: operations["getAdminLinkCandidates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -4318,6 +4440,11 @@ export interface components {
             dueDate?: null | string;
             steps?: null | components["schemas"]["WorkTaskStepInput"][];
         };
+        CurrencyAmountDto: {
+            currency: string;
+            /** Format: double */
+            amount: number;
+        };
         CustomerSnapshotDto: {
             counterpartyId: string;
             name: string;
@@ -4362,6 +4489,22 @@ export interface components {
             code: components["schemas"]["AdminUnresolvedCodeDto"];
             /** Format: int32 */
             valuesConfirmed: number;
+        };
+        DeviationRowDto: {
+            productKey: string;
+            productName: string;
+            productCode: null | string;
+            currency: null | string;
+            /** Format: double */
+            usual: number;
+            /** Format: double */
+            current: number;
+            /** Format: double */
+            difference: number;
+            /** Format: double */
+            differencePercent: null | number;
+            /** Format: int32 */
+            monthsSold: number;
         };
         EntityTagHeaderValue: {
             tag: components["schemas"]["StringSegment"];
@@ -4585,6 +4728,21 @@ export interface components {
             publishedAt: null | string;
             publishedBy: null | string;
         };
+        LinkAdminNameRequest: {
+            kind: null | string;
+            name: null | string;
+            targetCode: null | string;
+        };
+        LinkCandidateDto: {
+            code: string;
+            name: string;
+        };
+        LinkNameResponse: {
+            kind: string;
+            nameKey: string;
+            targetCode: string;
+            targetName: string;
+        };
         MediaFileItem: {
             /** Format: int64 */
             id: number;
@@ -4642,6 +4800,13 @@ export interface components {
             expiresIn: number;
             refreshToken: string;
         };
+        MonthSalesDto: {
+            /** Format: date */
+            month: string;
+            /** Format: double */
+            quantity: number;
+            turnover: components["schemas"]["CurrencyAmountDto"][];
+        };
         MoveCategoryRequest: {
             /** Format: int32 */
             parentId: null | number;
@@ -4654,6 +4819,24 @@ export interface components {
         MoveMediaFilesResponse: {
             /** Format: int32 */
             moved: number;
+        };
+        NameLinkRowDto: {
+            key: string;
+            name: string;
+            /** Format: int32 */
+            lines: number;
+            targetCode: null | string;
+            targetName: null | string;
+            isManual: boolean;
+        };
+        NameLinksPageDto: {
+            items: components["schemas"]["NameLinkRowDto"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            total: number;
         };
         PagedInfo: {
             /** Format: int64 */
@@ -4787,6 +4970,15 @@ export interface components {
             id: number;
             url: string;
             fileName: string;
+        };
+        ProductSalesRowDto: {
+            productKey: string;
+            productName: string;
+            productCode: null | string;
+            months: components["schemas"]["MonthSalesDto"][];
+            /** Format: double */
+            totalQuantity: number;
+            totalTurnover: components["schemas"]["CurrencyAmountDto"][];
         };
         ProductSiteVisibilityDto: {
             /** Format: int32 */
@@ -5066,6 +5258,52 @@ export interface components {
             orderId: number;
             orderNumber: string;
             syncStatus: string;
+        };
+        SalesBuyerDto: {
+            key: string;
+            name: string;
+        };
+        SalesByMonthDto: {
+            months: string[];
+            products: components["schemas"]["ProductSalesRowDto"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalProducts: number;
+        };
+        SalesDeviationsDto: {
+            /** Format: date */
+            month: string;
+            /** Format: date */
+            periodFrom: string;
+            /** Format: date */
+            periodTo: string;
+            isWholeMonth: boolean;
+            comparedMonths: string[];
+            /** Format: int32 */
+            threshold: number;
+            measure: string;
+            sagging: components["schemas"]["DeviationRowDto"][];
+            overNorm: components["schemas"]["DeviationRowDto"][];
+            rare: components["schemas"]["DeviationRowDto"][];
+            /** Format: int32 */
+            rareTotal: number;
+        };
+        SalesMonthDto: {
+            /** Format: date */
+            month: string;
+            /** Format: date */
+            periodFrom: string;
+            /** Format: date */
+            periodTo: string;
+            isWholeMonth: boolean;
+            sourceName: string;
+            /** Format: date-time */
+            uploadedAt: string;
+            /** Format: int32 */
+            lines: number;
         };
         SaveArticleRequest: {
             slug: null | string;
@@ -5547,6 +5785,25 @@ export interface components {
             fileName: string;
             /** Format: int64 */
             folderId: null | number;
+        };
+        UploadSalesMonthResponse: {
+            /** Format: date */
+            month: string;
+            /** Format: date */
+            periodFrom: string;
+            /** Format: date */
+            periodTo: string;
+            replaced: boolean;
+            /** Format: int32 */
+            lines: number;
+            /** Format: int32 */
+            buyers: number;
+            /** Format: int32 */
+            products: number;
+            /** Format: int32 */
+            unlinkedProducts: number;
+            /** Format: int32 */
+            unlinkedBuyers: number;
         };
         ValidationError: {
             identifier: null | string;
@@ -14613,6 +14870,315 @@ export interface operations {
             };
             /** @description Conflict */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminSalesMonths: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesMonthDto"][];
+                };
+            };
+        };
+    };
+    uploadAdminSalesMonth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    file?: components["schemas"]["IFormFile"];
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadSalesMonthResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Payload Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminSalesByMonth: {
+        parameters: {
+            query?: {
+                product?: string;
+                buyer?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesByMonthDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminSalesBuyers: {
+        parameters: {
+            query?: {
+                search?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesBuyerDto"][];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminSalesDeviations: {
+        parameters: {
+            query?: {
+                month?: string;
+                threshold?: number;
+                measure?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesDeviationsDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminNameLinks: {
+        parameters: {
+            query?: {
+                kind?: string;
+                onlyUnlinked?: boolean;
+                search?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NameLinksPageDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    linkAdminName: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkAdminNameRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LinkNameResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminLinkCandidates: {
+        parameters: {
+            query?: {
+                kind?: string;
+                search?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LinkCandidateDto"][];
+                };
+            };
+            /** @description Bad Request */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -196,7 +196,11 @@
       "@admin/price-types/model": ["./libs/admin/price-types/model/src/index.ts"],
       "@admin/price-types/data-access": ["./libs/admin/price-types/data-access/src/index.ts"],
       "@admin/price-types/ui": ["./libs/admin/price-types/ui/src/index.ts"],
-      "@admin/price-types/feature": ["./libs/admin/price-types/feature/src/index.ts"]
+      "@admin/price-types/feature": ["./libs/admin/price-types/feature/src/index.ts"],
+      "@admin/reports/model": ["./libs/admin/reports/model/src/index.ts"],
+      "@admin/reports/data-access": ["./libs/admin/reports/data-access/src/index.ts"],
+      "@admin/reports/ui": ["./libs/admin/reports/ui/src/index.ts"],
+      "@admin/reports/feature": ["./libs/admin/reports/feature/src/index.ts"]
     }
   }
 }

@@ -11,6 +11,7 @@ export {
   canManageBackgroundTasks,
   canManageRequisites,
   canManageUsers,
+  canViewReports,
   isStaff,
 } from './session/session-user';
 export { useAdminSession } from './session/use-admin-session';

@@ -7,6 +7,7 @@ import {
   canManageBackgroundTasks,
   canManageRequisites,
   canManageUsers,
+  canViewReports,
   LoginPage,
   loginPath,
   refreshSession,
@@ -27,6 +28,7 @@ import {
 import { pageSeoRoutes } from '@admin/page-seo/feature';
 import { createPriceTypesRoutes } from '@admin/price-types/feature';
 import { createProductsRoutes } from '@admin/products/feature';
+import { reportsRoutes } from '@admin/reports/feature';
 import { RetailPricesButton } from '@admin/retail-prices/feature';
 import { backgroundTasksRoutes } from '@admin/scheduling/feature';
 import { createSeoReviewRoutes } from '@admin/seo-review/feature';
@@ -114,6 +116,7 @@ export function AppRouter() {
         { element: <RequireRole allow={canManageRequisites} />, children: companyAdminRoutes },
         { element: <RequireRole allow={canManageUsers} />, children: usersRoutes },
         { element: <RequireRole allow={canManageUsers} />, children: workReportRoutes },
+        { element: <RequireRole allow={canViewReports} />, children: reportsRoutes },
         {
           element: <RequireRole allow={canManageBackgroundTasks} />,
           children: backgroundTasksRoutes,
