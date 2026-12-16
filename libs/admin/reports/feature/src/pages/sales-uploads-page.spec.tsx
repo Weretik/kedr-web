@@ -4,11 +4,20 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { SalesUploadsPage } from './sales-uploads-page';
 
-const api = vi.hoisted(() => ({ upload: vi.fn(), months: vi.fn() }));
+const api = vi.hoisted(() => ({
+  upload: vi.fn(),
+  months: vi.fn(),
+  key: vi.fn(),
+  createKey: vi.fn(),
+  revokeKey: vi.fn(),
+}));
 
 vi.mock('@admin/reports/data-access', () => ({
   useGetSalesMonthsQuery: api.months,
   useUploadSalesMonthMutation: () => [api.upload, { isLoading: false }],
+  useGetUploadKeyQuery: api.key,
+  useCreateUploadKeyMutation: () => [api.createKey, { isLoading: false }],
+  useRevokeUploadKeyMutation: () => [api.revokeKey, { isLoading: false }],
 }));
 
 const renderPage = () =>
@@ -29,6 +38,18 @@ describe('SalesUploadsPage', () => {
   beforeEach(() => {
     api.months.mockReset().mockReturnValue({ data: [], isError: false });
     api.upload.mockReset();
+    api.key.mockReset().mockReturnValue({
+      data: { active: false, prefix: null, createdAt: null, lastUsedAt: null },
+      isError: false,
+    });
+    api.createKey.mockReset().mockReturnValue({
+      unwrap: () =>
+        Promise.resolve({
+          key: 'kedr_rep_AbCdEf',
+          prefix: 'kedr_rep_AbCd',
+          createdAt: '2026-12-16T15:00:00Z',
+        }),
+    });
   });
 
   it('reports what the upload stored and links to the unlinked names', async () => {
@@ -49,6 +70,8 @@ describe('SalesUploadsPage', () => {
           products: 80,
           unlinkedProducts: 3,
           unlinkedBuyers: 2,
+          skippedRows: 1,
+          skippedExamples: ['Вкладка «Грудень»: Рядок 9: не вдалося прочитати кількість «багато».'],
         }),
     });
     renderPage();
@@ -61,6 +84,17 @@ describe('SalesUploadsPage', () => {
     expect(screen.getByText(/Усього: рядків 120/)).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Звʼязати назви' }).getAttribute('href')).toBe(
       '/reports/name-links',
+    );
+    expect(screen.getByText('Пропущено рядків, які не вдалося прочитати: 1.')).toBeTruthy();
+  });
+
+  it('makes a script key and shows it once', async () => {
+    renderPage();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Створити ключ' }));
+
+    await waitFor(() =>
+      expect((screen.getByLabelText('Ключ') as HTMLInputElement).value).toBe('kedr_rep_AbCdEf'),
     );
   });
 

@@ -31,7 +31,11 @@ export const salesUploadSchema = z.object({
   products: z.number(),
   unlinkedProducts: z.number(),
   unlinkedBuyers: z.number(),
+  skippedRows: z.number(),
+  skippedExamples: z.array(z.string()),
 });
+
+const monthSalesSchema = z.object({ month: z.string(), quantity: z.number(), turnover: amounts });
 
 export const salesByMonthSchema = z.object({
   months: z.array(z.string()),
@@ -40,7 +44,7 @@ export const salesByMonthSchema = z.object({
       productKey: z.string(),
       productName: z.string(),
       productCode: code,
-      months: z.array(z.object({ month: z.string(), quantity: z.number(), turnover: amounts })),
+      months: z.array(monthSalesSchema),
       totalQuantity: z.number(),
       totalTurnover: amounts,
     }),
@@ -48,6 +52,7 @@ export const salesByMonthSchema = z.object({
   page: z.number(),
   pageSize: z.number(),
   totalProducts: z.number(),
+  monthTotals: z.array(monthSalesSchema),
 });
 
 export const salesBuyerListSchema = z.array(z.object({ key: z.string(), name: z.string() }));

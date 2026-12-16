@@ -59,6 +59,8 @@ const uploaded = {
   products: 2,
   unlinkedProducts: 0,
   unlinkedBuyers: 1,
+  skippedRows: 0,
+  skippedExamples: [],
 };
 
 describe('reportsApi', () => {

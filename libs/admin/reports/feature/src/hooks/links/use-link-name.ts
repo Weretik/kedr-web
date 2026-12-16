@@ -5,9 +5,9 @@ import {
 } from '@admin/reports/data-access';
 import { useState } from 'react';
 
-import { useDelayedValue } from './use-delayed-value';
-import { reportErrorMessage } from '../errors/report-error-message';
-import { initialLinkSearch } from '../model/link-search';
+import { reportErrorMessage } from '../../errors/report-error-message';
+import { initialLinkSearch } from '../../model/link-search';
+import { useDelayedValue } from '../sales/use-delayed-value';
 
 import type { NameLinkKind, NameLinkRow } from '@admin/reports/model';
 

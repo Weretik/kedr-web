@@ -9,3 +9,8 @@ export {
   useMarkNameNotInAdminMutation,
   useUploadSalesMonthMutation,
 } from './api/reports.api';
+export {
+  useCreateUploadKeyMutation,
+  useGetUploadKeyQuery,
+  useRevokeUploadKeyMutation,
+} from './api/upload-key.api';

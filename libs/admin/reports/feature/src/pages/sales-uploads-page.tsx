@@ -1,15 +1,17 @@
 import { useGetSalesMonthsQuery } from '@admin/reports/data-access';
-import { SalesMonthsList, SalesUploadCard } from '@admin/reports/ui';
+import { SalesMonthsList, SalesUploadCard, UploadKeyCard } from '@admin/reports/ui';
 import { AdminPageHeader, SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Skeleton, Stack } from '@mui/material';
 
 import { UploadResult } from '../components/upload-result';
-import { useSalesUpload } from '../hooks/use-sales-upload';
+import { useSalesUpload } from '../hooks/uploads/use-sales-upload';
+import { useUploadKey } from '../hooks/uploads/use-upload-key';
 
-/** «Завантаження продажів»: upload a month of the 1C report and see which months are stored. */
+/** «Завантаження продажів»: upload the 1C report, see the stored months, manage the script's key (R-12). */
 export function SalesUploadsPage() {
   const upload = useSalesUpload();
   const months = useGetSalesMonthsQuery();
+  const key = useUploadKey();
 
   return (
     <Stack component="section" spacing={3}>
@@ -36,6 +38,14 @@ export function SalesUploadsPage() {
           <Skeleton height={160} variant="rounded" />
         )}
       </SectionCard>
+      <UploadKeyCard
+        busy={key.busy}
+        createdKey={key.createdKey}
+        error={key.loadError ? 'Не вдалося прочитати стан ключа.' : key.error}
+        onCreate={key.create}
+        onRevoke={key.revoke}
+        state={key.state}
+      />
     </Stack>
   );
 }

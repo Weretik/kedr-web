@@ -28,4 +28,8 @@ export interface SalesUploadResult {
   products: number;
   unlinkedProducts: number;
   unlinkedBuyers: number;
+  /** Product rows whose numbers could not be read; the rest of the file is stored. */
+  skippedRows: number;
+  /** The first skipped rows, «Вкладка «…»: Рядок N: …». */
+  skippedExamples: string[];
 }

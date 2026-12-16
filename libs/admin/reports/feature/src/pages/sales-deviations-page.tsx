@@ -4,7 +4,7 @@ import { Alert, Button, Skeleton, Stack } from '@mui/material';
 import { DeviationFilters } from '../components/deviation-filters';
 import { DeviationSections } from '../components/deviation-sections';
 import { reportErrorMessage } from '../errors/report-error-message';
-import { useSalesDeviations } from '../hooks/use-sales-deviations';
+import { useSalesDeviations } from '../hooks/sales/use-sales-deviations';
 
 /** «Провисання та понаднормові продажі» of one month (spec reports/001 R-6, R-7). */
 export function SalesDeviationsPage() {

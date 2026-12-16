@@ -33,4 +33,6 @@ The client depends on the API read P95 targets of KedrStore; the two heavy reads
 
 Re-audit 2026-12-16 of the change (whole Google sheet in one upload, «Немає на сайті» for buyers): the per-month line text is a pure function `model/src/mappers/upload-text.ts` with a spec; the mark is one mutation in `data-access` through the typed client, its submit shares the panel's pending lock (`saving` covers linking and marking), the button shows only for buyers, the row label is grey (not a warning, R-6); hook 75 lines, panel 112, API slice 152; structure and boundary checks pass, no new baseline entry. No new finding.
 
+Re-audit 2026-12-16 of charts and the upload key: chart data are pure functions in `model/src/mappers/{sales-chart-data,deviation-chart-data}.ts` with specs; chart components sit in `ui/src/details` (read-only views), the deviation chart panel in `feature/src/components`; the feature hooks folder grew to seven files and was split by meaning into `hooks/{sales,uploads,links}`; key mutations share one pending lock; a new key repeats harmlessly (it replaces the key), so no idempotency key. Structure and boundary checks pass. No new finding.
+
 No open finding blocks delivery.

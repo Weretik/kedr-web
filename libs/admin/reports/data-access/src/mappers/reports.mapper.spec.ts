@@ -48,6 +48,8 @@ describe('reports mapper', () => {
       products: 80,
       unlinkedProducts: 3,
       unlinkedBuyers: 2,
+      skippedRows: 0,
+      skippedExamples: [],
     };
 
     expect(mapSalesUpload(answer)).toEqual(answer);

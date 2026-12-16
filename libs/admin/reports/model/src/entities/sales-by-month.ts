@@ -28,6 +28,8 @@ export interface SalesByMonth {
   page: number;
   pageSize: number;
   totalProducts: number;
+  /** Every product the filters keep, summed by month, for the chart (R-11). */
+  monthTotals: MonthSales[];
 }
 
 /** A buyer from the stored reports, for the buyer filter. */

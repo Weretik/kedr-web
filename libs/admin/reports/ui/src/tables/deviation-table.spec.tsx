@@ -1,5 +1,5 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 
 import { DeviationTable } from './deviation-table';
 
@@ -21,7 +21,9 @@ const row: DeviationRow = {
 
 describe('DeviationTable', () => {
   it('writes turnover in the row currency and signs the difference', () => {
-    render(<DeviationTable emptyText="Немає" measure="turnover" rows={[row]} />);
+    render(
+      <DeviationTable emptyText="Немає" measure="turnover" onShowChart={vi.fn()} rows={[row]} />,
+    );
 
     const cells = screen.getAllByRole('cell').map((cell) => plain(cell.textContent));
     expect(cells).toEqual([
@@ -31,11 +33,34 @@ describe('DeviationTable', () => {
       '−60,00 USD',
       '−60 %',
       '5',
+      '',
     ]);
   });
 
+  it('opens the chart of a row', () => {
+    const onShowChart = vi.fn();
+    render(
+      <DeviationTable
+        emptyText="Немає"
+        measure="turnover"
+        onShowChart={onShowChart}
+        rows={[row]}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Графік «Ручка А (шт.)»' }));
+    expect(onShowChart).toHaveBeenCalledWith(row);
+  });
+
   it('says so when no product falls into the section', () => {
-    render(<DeviationTable emptyText="Провисань немає." measure="quantity" rows={[]} />);
+    render(
+      <DeviationTable
+        emptyText="Провисань немає."
+        measure="quantity"
+        onShowChart={vi.fn()}
+        rows={[]}
+      />,
+    );
 
     expect(screen.getByText('Провисань немає.')).toBeTruthy();
     expect(screen.queryByRole('table')).toBeNull();

@@ -3,8 +3,8 @@ import { AdminPageHeader, NoticeSnackbar, SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Pagination, Skeleton, Stack, Typography } from '@mui/material';
 
 import { NameLinksFilters } from '../components/name-links-filters';
-import { useLinkName } from '../hooks/use-link-name';
-import { nameLinksPageSize, useNameLinks } from '../hooks/use-name-links';
+import { useLinkName } from '../hooks/links/use-link-name';
+import { nameLinksPageSize, useNameLinks } from '../hooks/links/use-name-links';
 
 /** «Звʼязки назв»: report names that found no admin product or client, linked by hand once (R-8). */
 export function NameLinksPage() {
