@@ -1,6 +1,22 @@
 import { type Components, type Theme } from '@mui/material/styles';
 
-/** Page baseline, alerts, badges, chips and tooltips. */
+/**
+ * MUI's `Typography` `color` takes only palette names (`error`, `textSecondary`); a path such as
+ * `error.main` or `text.secondary` was silently ignored and the text stayed black. Resolve the path
+ * from the palette so every `color="group.shade"` in the admin works.
+ */
+export function typographyPathColor(theme: Theme, color: unknown): { color?: string } {
+  if (typeof color !== 'string' || !color.includes('.')) return {};
+  const [group, shade] = color.split('.');
+  const palette = (theme.vars ?? theme).palette as unknown as Record<
+    string,
+    Record<string, unknown>
+  >;
+  const value = palette[group ?? '']?.[shade ?? ''];
+  return typeof value === 'string' ? { color: value } : {};
+}
+
+/** Page baseline, text colors, alerts, badges, chips and tooltips. */
 export const adminBaseComponents = {
   MuiCssBaseline: {
     styleOverrides: {
@@ -13,6 +29,11 @@ export const adminBaseComponents = {
           transitionDuration: '0.01ms !important',
         },
       },
+    },
+  },
+  MuiTypography: {
+    styleOverrides: {
+      root: ({ ownerState, theme }) => typographyPathColor(theme, ownerState.color),
     },
   },
   MuiAlert: {
