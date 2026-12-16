@@ -68,9 +68,10 @@ export function DeviationItemView({ actions, item }: DeviationItemViewProps) {
       <Typography color="text.secondary" variant="body2">
         Стовпчики — продажі по місяцях
         {item.isWholeMonth ? '' : ' (неповний місяць перераховано на повний)'}, пунктир — «
-        {usualLabel.toLowerCase()}».
+        {usualLabel.toLowerCase()}». Червоний — найменший місяць, зелений — найбільший, темно-сірий
+        — обраний.
       </Typography>
-      <DeviationChart data={itemChartData(item)} fell={fell} format={format} />
+      <DeviationChart data={itemChartData(item)} format={format} />
       <DeviationPartsList item={item} />
       {actions ? <Stack spacing={1}>{actions}</Stack> : null}
     </Stack>
