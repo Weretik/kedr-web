@@ -6,12 +6,14 @@ import { setSessionState } from '../session/session-store';
 
 import type { SessionUser } from '../session/session-user';
 
-const staff = (roles: SessionUser['roles']): SessionUser => ({
+const staff = (roles: string[], permissions: string[] = []): SessionUser => ({
   id: 'u-1',
   email: 'staff@kedr.ua',
   fullName: 'Олена',
   avatarUrl: null,
   roles,
+  permissions: new Set(permissions),
+  roleTitle: null,
 });
 
 function LoginProbe() {
@@ -50,7 +52,7 @@ describe('RequireAdminSession', () => {
   });
 
   it('renders the admin for a manager', () => {
-    setSessionState({ status: 'authenticated', user: staff(['Manager']) });
+    setSessionState({ status: 'authenticated', user: staff(['Manager'], ['overview:view']) });
     renderAt('/dashboard');
 
     expect(screen.getByText('Кабінет Олена')).toBeTruthy();

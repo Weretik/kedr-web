@@ -35,11 +35,9 @@ export function AdminNavigation({
 }: AdminNavigationProps) {
   const { pathname } = useLocation();
   const user = useAdminShellUser();
-  const isAllowed = (item: NavigationItem) =>
-    item.access === undefined ||
-    (item.access === 'admin' ? user?.isAdmin === true : user?.canManageUsers === true);
+  const isAllowed = (item: NavigationItem) => user?.permissions.has(item.permission) === true;
 
-  // A block with no items for this role (for example «Система» for a manager) is hidden.
+  // A block with no items the role may view (for example «Система» for a manager) is hidden.
   const groups = navigationGroups
     .map((group): NavigationGroup => ({
       ...group,
@@ -70,9 +68,11 @@ export function AdminNavigation({
 
   return (
     <Box aria-label="Основна навігація" component="nav" sx={{ px: 2 }}>
-      <Box component="ul" sx={listSx}>
-        <NavigationLink item={overviewItem} {...linkProps} />
-      </Box>
+      {isAllowed(overviewItem) && (
+        <Box component="ul" sx={listSx}>
+          <NavigationLink item={overviewItem} {...linkProps} />
+        </Box>
+      )}
 
       {groups.map((group) => {
         const isOpen = openGroupIds.includes(group.id);

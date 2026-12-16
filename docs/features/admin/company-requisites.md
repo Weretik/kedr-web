@@ -7,13 +7,13 @@
 - The [history](../../../libs/admin/company/ui/src/details/company-requisites-history.tsx) beside the form lists the 50 latest saves: when (Kyiv time), who (email), and each field old → new, the IBAN grouped by four. A save with the same values adds nothing.
 - A line «Змінено: дата · email» under the description repeats the newest history entry.
 - After a save the site shows the new values within ten minutes (its cache life).
-- Admins only, as the backend policy `RequireAdminRole`: the menu item is hidden from Managers and the route sits under `RequireRole allow={canManageRequisites}`.
+- Admins only, as the backend policy `RequireAdminRole`: the menu item and the route need `system.requisites:view` (`guardSection('system.requisites')`).
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    App[AppRouter] --> Guard["RequireRole canManageRequisites"]
+    App[AppRouter] --> Guard["guardSection system.requisites"]
     Guard --> Routes[companyAdminRoutes]
     Routes --> Page[CompanyRequisitesPage]
     Page --> Draft[useCompanyRequisitesEditor]

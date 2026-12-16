@@ -4,6 +4,7 @@ import {
   mapStaffAccount,
   mapStaffAccounts,
   mapStaffCandidates,
+  mapStaffRoleOptions,
 } from '../mappers/staff-account.mapper';
 import { mapAvatarUrl } from '../mappers/staff-profile.mapper';
 
@@ -19,6 +20,7 @@ import type {
   StaffAccount,
   StaffCandidate,
   StaffRole,
+  StaffRoleOption,
 } from '@admin/users/model';
 
 export const adminUsersApi = baseApi.injectEndpoints({
@@ -27,6 +29,11 @@ export const adminUsersApi = baseApi.injectEndpoints({
       queryFn: (_arg, { signal }) =>
         apiCall(apiClient.GET('/api/admin/users', { signal }), mapStaffAccounts),
       providesTags: ['StaffAccounts'],
+    }),
+    getStaffRoleOptions: build.query<StaffRoleOption[], void>({
+      queryFn: (_arg, { signal }) =>
+        apiCall(apiClient.GET('/api/admin/roles', { signal }), mapStaffRoleOptions),
+      providesTags: ['StaffRoles'],
     }),
     createStaffAccount: build.mutation<StaffAccount, CreateStaffAccountInput>({
       queryFn: (input, { signal }) =>
@@ -153,6 +160,7 @@ export const {
   useChangeStaffRoleMutation,
   useCreateStaffAccountMutation,
   useGetStaffAccountsQuery,
+  useGetStaffRoleOptionsQuery,
   useGrantStaffAccessMutation,
   useRemoveStaffAvatarMutation,
   useSearchStaffCandidatesQuery,

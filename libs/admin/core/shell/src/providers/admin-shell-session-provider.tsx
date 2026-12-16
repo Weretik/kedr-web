@@ -13,10 +13,11 @@ export interface AdminShellUser {
   roleBadge: string;
   /** Top bar title, for example "Кабінет адміністратора". */
   cabinetTitle: string;
-  /** Opens menu items marked `access: 'admin'`. */
+  /** Holds the locked Admin role; only changes the tone of the role mark. */
   isAdmin: boolean;
   avatarUrl: string | null;
-  canManageUsers: boolean;
+  /** Permission codes of the user's role; a menu item shows only when its code is here. */
+  permissions: ReadonlySet<string>;
 }
 
 interface AdminShellSession {

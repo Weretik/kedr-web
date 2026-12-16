@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { mapStaffAccount, mapStaffCandidates } from './staff-account.mapper';
+import { mapStaffAccount, mapStaffCandidates, mapStaffRoleOptions } from './staff-account.mapper';
 
 import type {
   StaffAccountResponse,
@@ -14,6 +14,7 @@ describe('staff account mapper', () => {
       email: 'manager@kedr.ua',
       fullName: 'Менеджер',
       role: 'Manager',
+      roleTitle: 'Менеджер',
       isBlocked: false,
     } as StaffAccountResponse;
     expect(mapStaffAccount(response)).toEqual({ ...response, avatarUrl: null });
@@ -42,5 +43,12 @@ describe('staff account mapper', () => {
         isBlocked: false,
       }),
     ).toThrow();
+  });
+
+  it('keeps the key and title of each role for the role choice', () => {
+    const roles = [
+      { id: 'r-1', key: 'warehouse', title: 'Склад', description: '', isLocked: false },
+    ];
+    expect(mapStaffRoleOptions(roles)).toEqual([{ key: 'warehouse', title: 'Склад' }]);
   });
 });

@@ -1,5 +1,4 @@
 import { StatusPill, UserAvatar } from '@admin/shared/ui';
-import { staffRoleLabels } from '@admin/users/model';
 import {
   Alert,
   Button,
@@ -16,7 +15,7 @@ import {
 import { StaffAccountActionsMenu } from './staff-account-actions-menu';
 
 import type { StaffAccountAction } from './staff-account-actions-menu';
-import type { StaffAccount } from '@admin/users/model';
+import type { StaffAccount, StaffRoleOption } from '@admin/users/model';
 
 interface StaffAccountsTableProps {
   accounts: readonly StaffAccount[];
@@ -25,6 +24,7 @@ interface StaffAccountsTableProps {
   loading: boolean;
   onAction: (account: StaffAccount, action: StaffAccountAction) => void;
   onRetry: () => void;
+  roles: readonly StaffRoleOption[];
 }
 
 export function StaffAccountsTable({
@@ -34,6 +34,7 @@ export function StaffAccountsTable({
   loading,
   onAction,
   onRetry,
+  roles,
 }: StaffAccountsTableProps) {
   if (error) {
     return (
@@ -89,7 +90,7 @@ export function StaffAccountsTable({
                   </Stack>
                 </TableCell>
                 <TableCell>{account.email}</TableCell>
-                <TableCell>{staffRoleLabels[account.role]}</TableCell>
+                <TableCell>{account.roleTitle}</TableCell>
                 <TableCell>
                   <StatusPill
                     label={account.isBlocked ? 'Заблокований' : 'Активний'}
@@ -101,6 +102,7 @@ export function StaffAccountsTable({
                     account={account}
                     isCurrentUser={isCurrentUser}
                     onAction={onAction}
+                    roles={roles}
                   />
                 </TableCell>
               </TableRow>

@@ -1,4 +1,5 @@
 import AccountBalanceOutlinedIcon from '@mui/icons-material/AccountBalanceOutlined';
+import AdminPanelSettingsOutlinedIcon from '@mui/icons-material/AdminPanelSettingsOutlined';
 import AssessmentOutlinedIcon from '@mui/icons-material/AssessmentOutlined';
 import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
 import BarChartOutlinedIcon from '@mui/icons-material/BarChartOutlined';
@@ -18,7 +19,14 @@ export const staffBlocks: NavigationGroup[] = [
     icon: <AssignmentOutlinedIcon />,
     id: 'work',
     label: 'Робота',
-    items: [{ icon: <TaskAltOutlinedIcon />, label: 'Мої задачі', to: '/my-tasks' }],
+    items: [
+      {
+        icon: <TaskAltOutlinedIcon />,
+        label: 'Мої задачі',
+        permission: 'work.tasks:view',
+        to: '/my-tasks',
+      },
+    ],
   },
   {
     icon: <BarChartOutlinedIcon />,
@@ -26,27 +34,27 @@ export const staffBlocks: NavigationGroup[] = [
     label: 'Звіти',
     items: [
       {
-        access: 'admin',
         icon: <BarChartOutlinedIcon />,
         label: 'Продажі по місяцях',
+        permission: 'reports.sales:view',
         to: '/reports/sales-by-month',
       },
       {
-        access: 'admin',
         icon: <TrendingDownOutlinedIcon />,
         label: 'Провисання та понаднорма',
+        permission: 'reports.sales:view',
         to: '/reports/sales-deviations',
       },
       {
-        access: 'admin',
         icon: <UploadFileOutlinedIcon />,
         label: 'Завантаження продажів',
+        permission: 'reports.sales:view',
         to: '/reports/sales-uploads',
       },
       {
-        access: 'admin',
         icon: <LinkOutlinedIcon />,
         label: 'Звʼязки назв',
+        permission: 'reports.sales:view',
         to: '/reports/name-links',
       },
     ],
@@ -57,27 +65,33 @@ export const staffBlocks: NavigationGroup[] = [
     label: 'Система',
     items: [
       {
-        access: 'admin',
         icon: <AccountBalanceOutlinedIcon />,
         label: 'Реквізити',
+        permission: 'system.requisites:view',
         to: '/company-requisites',
       },
       {
-        access: 'userManagement',
         icon: <ManageAccountsOutlinedIcon />,
         label: 'Користувачі',
+        permission: 'system.users:view',
         to: '/users',
       },
       {
-        access: 'userManagement',
+        icon: <AdminPanelSettingsOutlinedIcon />,
+        label: 'Ролі та доступ',
+        permission: 'system.roles:view',
+        to: '/roles',
+      },
+      {
         icon: <AssessmentOutlinedIcon />,
         label: 'Звіт роботи',
+        permission: 'system.work-report:view',
         to: '/work-report',
       },
       {
-        access: 'admin',
         icon: <ScheduleOutlinedIcon />,
         label: 'Фонові задачі',
+        permission: 'system.background-tasks:view',
         to: '/background-tasks',
       },
     ],

@@ -9,7 +9,7 @@ import type { AdminShellUser } from '../providers/admin-shell-session-provider';
 
 const manager: AdminShellUser = {
   avatarUrl: null,
-  canManageUsers: false,
+  permissions: new Set(['overview:view']),
   email: 'olena@kedr.ua',
   fullName: 'Олена Коваль',
   roleLabel: 'Менеджер',

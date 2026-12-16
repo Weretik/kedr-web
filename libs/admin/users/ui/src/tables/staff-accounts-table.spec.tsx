@@ -3,7 +3,7 @@ import { vi } from 'vitest';
 
 import { StaffAccountsTable } from './staff-accounts-table';
 
-import type { StaffAccount } from '@admin/users/model';
+import type { StaffAccount, StaffRoleOption } from '@admin/users/model';
 
 const accounts: StaffAccount[] = [
   {
@@ -11,6 +11,7 @@ const accounts: StaffAccount[] = [
     email: 'admin@kedr.ua',
     fullName: 'Адмін',
     role: 'Admin',
+    roleTitle: 'Адміністратор',
     isBlocked: false,
     avatarUrl: null,
   },
@@ -19,9 +20,16 @@ const accounts: StaffAccount[] = [
     email: 'manager@kedr.ua',
     fullName: 'Олена',
     role: 'Manager',
+    roleTitle: 'Менеджер',
     isBlocked: true,
     avatarUrl: 'https://cdn.test/olena.webp',
   },
+];
+
+const roles: StaffRoleOption[] = [
+  { key: 'Admin', title: 'Адміністратор' },
+  { key: 'Manager', title: 'Менеджер' },
+  { key: 'warehouse', title: 'Склад' },
 ];
 
 const renderTable = (onAction = vi.fn()) =>
@@ -33,6 +41,7 @@ const renderTable = (onAction = vi.fn()) =>
       loading={false}
       onAction={onAction}
       onRetry={vi.fn()}
+      roles={roles}
     />,
   );
 
@@ -49,12 +58,25 @@ describe('StaffAccountsTable', () => {
     renderTable();
     fireEvent.click(screen.getByRole('button', { name: 'Дії для admin@kedr.ua' }));
 
-    expect(screen.getByRole('menuitem', { name: /менеджер/ }).getAttribute('aria-disabled')).toBe(
-      'true',
-    );
+    expect(
+      screen.getByRole('menuitem', { name: 'Роль: Менеджер' }).getAttribute('aria-disabled'),
+    ).toBe('true');
     expect(
       screen.getByRole('menuitem', { name: 'Заблокувати' }).getAttribute('aria-disabled'),
     ).toBe('true');
+  });
+
+  it('offers every other role from «Ролі та доступ»', () => {
+    const onAction = vi.fn();
+    renderTable(onAction);
+    fireEvent.click(screen.getByRole('button', { name: 'Дії для manager@kedr.ua' }));
+
+    expect(screen.queryByRole('menuitem', { name: 'Роль: Менеджер' })).toBeNull();
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Роль: Склад' }));
+    expect(onAction).toHaveBeenCalledWith(accounts[1], {
+      type: 'changeRole',
+      role: { key: 'warehouse', title: 'Склад' },
+    });
   });
 
   it('asks to unblock a blocked manager', () => {

@@ -6,15 +6,13 @@ export { RequireRole } from './routes/require-role';
 export { initializeAdminAuth, login, logout, refreshSession } from './session/auth-session';
 export {
   canDeleteMedia,
+  canDeleteRoles,
   canEditCatalog,
   canEditPriceTypes,
-  canManageBackgroundTasks,
-  canManageRequisites,
-  canManageUsers,
-  canViewReports,
-  isStaff,
-} from './session/session-user';
+  canEditRoles,
+} from './session/permission-rules';
+export { canView, hasPermission, isAdministrator, isStaff } from './session/session-user';
 export { useAdminSession } from './session/use-admin-session';
 
 export type { LoginRequest } from './session/session-transport';
-export type { SessionRole, SessionUser } from './session/session-user';
+export type { SessionUser } from './session/session-user';

@@ -1,7 +1,9 @@
 import {
   canDeleteMedia,
+  canDeleteRoles,
   canEditCatalog,
   canEditPriceTypes,
+  canEditRoles,
   useAdminSession,
 } from '@admin/core/auth';
 
@@ -21,6 +23,17 @@ export function useCanEditPriceTypes(): boolean {
 export function useCanDeleteMedia(): boolean {
   const session = useAdminSession();
   return session.status === 'authenticated' && canDeleteMedia(session.user);
+}
+
+/** Whether the signed-in user may create and change roles on «Ролі та доступ». */
+export function useCanEditRoles(): boolean {
+  const session = useAdminSession();
+  return session.status === 'authenticated' && canEditRoles(session.user);
+}
+
+export function useCanDeleteRoles(): boolean {
+  const session = useAdminSession();
+  return session.status === 'authenticated' && canDeleteRoles(session.user);
 }
 
 export function useSignedInUserName(): string | null {

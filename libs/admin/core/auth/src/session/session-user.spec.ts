@@ -4,61 +4,55 @@ import {
   canDeleteMedia,
   canEditCatalog,
   canEditPriceTypes,
-  canManageBackgroundTasks,
-  canManageRequisites,
-  canManageUsers,
-  canViewReports,
-  isStaff,
-  toSessionRoles,
-} from './session-user';
+  canDeleteRoles,
+  canEditRoles,
+} from './permission-rules';
+import { canView, hasPermission, isAdministrator, isStaff } from './session-user';
 
-import type { SessionRole, SessionUser } from './session-user';
+import type { SessionUser } from './session-user';
 
-const userWith = (roles: SessionRole[]): SessionUser => ({
+const userWith = (permissions: string[], roles: string[] = ['role-1']): SessionUser => ({
   avatarUrl: null,
   email: 'staff@kedr.ua',
   fullName: 'Staff',
   id: '1',
+  permissions: new Set(permissions),
+  roleTitle: null,
   roles,
 });
 
-describe('session user rules', () => {
-  it('lets an SEO specialist into the admin and edit the site catalog', () => {
-    const seo = userWith(['Seo']);
+describe('session user permissions', () => {
+  it('opens a section by its view permission', () => {
+    const user = userWith(['catalog.products:view']);
 
-    expect(isStaff(seo)).toBe(true);
-    expect(canEditCatalog(seo)).toBe(true);
+    expect(canView(user, 'catalog.products')).toBe(true);
+    expect(canView(user, 'catalog.categories')).toBe(false);
+    expect(hasPermission(user, 'catalog.products:edit')).toBe(false);
   });
 
-  it('keeps users, requisites, and media deletion for administrators', () => {
-    const seo = userWith(['Seo']);
-
-    expect(canManageUsers(seo)).toBe(false);
-    expect(canManageRequisites(seo)).toBe(false);
-    expect(canManageBackgroundTasks(seo)).toBe(false);
-    expect(canDeleteMedia(seo)).toBe(false);
+  it('treats a role without rights and a customer as no staff', () => {
+    expect(isStaff(userWith([]))).toBe(false);
+    expect(isStaff(userWith(['overview:view']))).toBe(true);
   });
 
-  it('opens sales reports to administrators only', () => {
-    expect(canViewReports(userWith(['Admin']))).toBe(true);
-    expect(canViewReports(userWith(['Manager']))).toBe(false);
-    expect(canViewReports(userWith(['Seo']))).toBe(false);
+  it('knows the locked administrator role by its key', () => {
+    expect(isAdministrator(userWith([], ['Admin']))).toBe(true);
+    expect(isAdministrator(userWith([], ['Seo']))).toBe(false);
   });
 
-  it('keeps catalog structure closed to a manager', () => {
-    expect(canEditCatalog(userWith(['Manager']))).toBe(false);
-  });
+  it('maps the old role rules to permission codes', () => {
+    const user = userWith([
+      'system.users:view',
+      'extra.site-structure',
+      'catalog.price-types:edit',
+      'system.roles:edit',
+    ]);
 
-  it('lets every product manager role, not a customer, set the currency of a price type', () => {
-    expect(canEditPriceTypes(userWith(['Manager']))).toBe(true);
-    expect(canEditPriceTypes(userWith(['Admin']))).toBe(true);
-    expect(canEditPriceTypes(userWith(['Seo']))).toBe(true);
-    expect(canEditPriceTypes(userWith(['User']))).toBe(false);
-  });
-});
-
-describe('toSessionRoles', () => {
-  it('keeps the roles this app knows and drops the rest', () => {
-    expect(toSessionRoles(['Admin', 'Accountant', 'Seo'])).toEqual(['Admin', 'Seo']);
+    expect(canView(user, 'system.users')).toBe(true);
+    expect(canEditCatalog(user)).toBe(true);
+    expect(canEditPriceTypes(user)).toBe(true);
+    expect(canEditRoles(user)).toBe(true);
+    expect(canDeleteRoles(user)).toBe(false);
+    expect(canDeleteMedia(user)).toBe(false);
   });
 });

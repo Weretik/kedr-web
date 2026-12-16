@@ -9,6 +9,7 @@ export const mapStaffProfile = (data: unknown): StaffProfile => {
     email: response.email,
     fullName: response.fullName,
     role: response.role,
+    roleTitle: response.roleTitle,
     avatarUrl: response.avatarUrl ?? null,
   };
 };

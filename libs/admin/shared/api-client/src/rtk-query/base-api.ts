@@ -13,6 +13,7 @@ export const baseApi = createApi({
     'AdminOrderDrafts',
     'StaffAccounts',
     'StaffProfile',
+    'StaffRoles',
     'Categories',
     'CatalogAttributes',
     'SiteModels',

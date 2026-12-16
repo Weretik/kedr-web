@@ -557,7 +557,7 @@ export interface paths {
         };
         /**
          * Products, prices, categories and price types for offline work
-         * @description Requires `CanManageOrders` (Manager, Seo, or Admin); the app sends its bearer token. Deleted products and categories are left out. Responses carry a strong `ETag` (the same value as `version`) and are gzip or Brotli compressed when the client accepts it.
+         * @description Needs `extra.mobile-app`; the app sends its bearer token. Deleted products and categories are left out. Responses carry a strong `ETag` (the same value as `version`) and are gzip or Brotli compressed when the client accepts it.
          */
         get: operations["getMobileCatalogSnapshot"];
         put?: never;
@@ -577,7 +577,7 @@ export interface paths {
         };
         /**
          * Products without a photo and categories without site text
-         * @description Requires `CanManageProducts` (Manager, Seo, or Admin). Deleted products and categories are not counted.
+         * @description Deleted products and categories are not counted.
          */
         get: operations["getAdminCatalogOverview"];
         put?: never;
@@ -597,7 +597,7 @@ export interface paths {
         };
         /**
          * Category and model pages whose search texts need work
-         * @description Requires `CanManageSiteCatalog` (Seo or Admin). Spec platform/010: categories shown on the site and open to search engines, and accepted models in them, per language; only pages with an issue are listed. Read-only.
+         * @description Spec platform/010: categories shown on the site and open to search engines, and accepted models in them, per language; only pages with an issue are listed. Read-only.
          */
         get: operations["getAdminCatalogSeoReview"];
         put?: never;
@@ -617,7 +617,7 @@ export interface paths {
         };
         /**
          * List the 1C price types with their currencies
-         * @description Spec sales/010. Policy CanManageProducts (Manager, Seo, and Admin). Every price type by code with its currency, `UAH` or `USD`; about fifteen rows, no paging.
+         * @description Spec sales/010. Every price type by code with its currency, `UAH` or `USD`; about fifteen rows, no paging.
          */
         get: operations["getAdminPriceTypes"];
         put?: never;
@@ -638,7 +638,7 @@ export interface paths {
         get?: never;
         /**
          * Set a price type's currency and re-stamp its prices
-         * @description Spec sales/010 R-02. Policy CanManageProducts (Manager, Seo, and Admin). Sets the currency (`UAH` or `USD`) and moves every price of the type to it in the same transaction; nothing is converted. The 1C sync never changes it. 409 for the site's retail price type (`Catalog:Pricing:RetailPriceTypeId`), which stays UAH. Setting the same currency again changes nothing.
+         * @description Spec sales/010 R-02. Sets the currency (`UAH` or `USD`) and moves every price of the type to it in the same transaction; nothing is converted. The 1C sync never changes it. 409 for the site's retail price type (`Catalog:Pricing:RetailPriceTypeId`), which stays UAH. Setting the same currency again changes nothing.
          */
         put: operations["setAdminPriceTypeCurrency"];
         post?: never;
@@ -751,7 +751,7 @@ export interface paths {
         };
         /**
          * List admin product rows
-         * @description Policy CanManageProducts (Manager, Seo, and Admin).
+         * @description Access by the section permission (spec identity/003).
          */
         get: operations["getAdminProducts"];
         put?: never;
@@ -771,7 +771,7 @@ export interface paths {
         };
         /**
          * List all admin product rows
-         * @description Policy CanManageProducts (Manager, Seo, and Admin). Returns the unpaged admin row model.
+         * @description Returns the unpaged admin row model.
          */
         get: operations["getAllAdminProducts"];
         put?: never;
@@ -791,7 +791,7 @@ export interface paths {
         };
         /**
          * Get one admin product by slug
-         * @description Policy CanManageProducts (Manager, Seo, and Admin).
+         * @description Access by the section permission (spec identity/003).
          */
         get: operations["getAdminProductBySlug"];
         put?: never;
@@ -831,7 +831,7 @@ export interface paths {
         };
         /**
          * Get the photos and the scheme linked to a product
-         * @description Policies CanManageProducts and CanManageMedia (Manager, Seo, and Admin). Photos come in gallery order; file names are read from the media library.
+         * @description Photos come in gallery order; file names are read from the media library.
          */
         get: operations["getAdminProductMedia"];
         /**
@@ -956,7 +956,7 @@ export interface paths {
         };
         /**
          * Get the retail price type and how many of its prices the price file keeps from 1C
-         * @description Policy CanManageProducts (Manager, Seo, and Admin). The retail price type is the one the site shows (`Catalog:Pricing:RetailPriceTypeId`); its name is the price column the file must have.
+         * @description The retail price type is the one the site shows (`Catalog:Pricing:RetailPriceTypeId`); its name is the price column the file must have.
          */
         get: operations["getAdminRetailPriceStatus"];
         put?: never;
@@ -978,7 +978,7 @@ export interface paths {
         put?: never;
         /**
          * Set the site's retail prices from the 1C price list in Excel
-         * @description Policy CanManageProducts (Manager, Seo, and Admin). Multipart `file` (.xlsx up to 10 MB) with a header row holding «Код» and the retail price type's name; only that price type changes, by product code. `protectFromOneC` (default true) keeps the prices from the file from the 1C sync; false gives them back to it. The product list is rebuilt before the answer. 409 when a 1C sync changed the same prices meanwhile.
+         * @description Multipart `file` (.xlsx up to 10 MB) with a header row holding «Код» and the retail price type's name; only that price type changes, by product code. `protectFromOneC` (default true) keeps the prices from the file from the 1C sync; false gives them back to it. The product list is rebuilt before the answer. 409 when a 1C sync changed the same prices meanwhile.
          */
         post: operations["importAdminRetailPrices"];
         delete?: never;
@@ -998,7 +998,7 @@ export interface paths {
         put?: never;
         /**
          * Give the retail prices from the price file back to the 1C sync
-         * @description Policy CanManageProducts (Manager, Seo, and Admin). Removes the lock from every retail price; the amounts stay until the next 1C price sync. A repeat changes nothing. 409 when a 1C sync changed the same prices meanwhile.
+         * @description Removes the lock from every retail price; the amounts stay until the next 1C price sync. A repeat changes nothing. 409 when a 1C sync changed the same prices meanwhile.
          */
         post: operations["unlockAdminRetailPrices"];
         delete?: never;
@@ -1501,12 +1501,12 @@ export interface paths {
         };
         /**
          * Get the company contacts for editing
-         * @description Requires `CanManageContent` (Manager, Seo, or Admin).
+         * @description Access by the section permission (spec identity/003).
          */
         get: operations["getAdminCompanyContacts"];
         /**
          * Replace all company contacts
-         * @description Requires `CanManageContent` (Manager, Seo, or Admin). All fields are required and replaced at once.
+         * @description All fields are required and replaced at once.
          */
         put: operations["updateAdminCompanyContacts"];
         post?: never;
@@ -1545,7 +1545,7 @@ export interface paths {
         };
         /**
          * List the documents with their published edition and waiting draft
-         * @description Requires `CanManageContent` (Manager, Seo, or Admin). Always four items, in a fixed order.
+         * @description Always four items, in a fixed order.
          */
         get: operations["getAdminLegalDocuments"];
         put?: never;
@@ -1565,13 +1565,13 @@ export interface paths {
         };
         /**
          * List all editions of a document
-         * @description Requires `CanManageContent`. The draft first, then editions by number, newest first.
+         * @description The draft first, then editions by number, newest first.
          */
         get: operations["getAdminLegalDocumentVersions"];
         put?: never;
         /**
          * Start a draft
-         * @description Requires `CanManageContent`. Without a body (or without `texts`) the draft copies the published texts; with `texts` it starts from them (sanitized).
+         * @description Without a body (or without `texts`) the draft copies the published texts; with `texts` it starts from them (sanitized).
          */
         post: operations["createAdminLegalDocumentDraft"];
         delete?: never;
@@ -1589,18 +1589,18 @@ export interface paths {
         };
         /**
          * Get one edition with both texts
-         * @description Requires `CanManageContent`.
+         * @description Access by the section permission (spec identity/003).
          */
         get: operations["getAdminLegalDocumentVersion"];
         /**
          * Replace both texts of a draft
-         * @description Requires `CanManageContent`. The HTML is sanitized on save.
+         * @description The HTML is sanitized on save.
          */
         put: operations["updateAdminLegalDocumentDraft"];
         post?: never;
         /**
          * Delete a draft
-         * @description Requires `CanManageContent`. Published and archived editions cannot be deleted.
+         * @description Published and archived editions cannot be deleted.
          */
         delete: operations["deleteAdminLegalDocumentDraft"];
         options?: never;
@@ -1619,7 +1619,7 @@ export interface paths {
         put?: never;
         /**
          * Publish a draft
-         * @description Requires `CanManageContent`. The draft gets the next number and the given «Редакція від» date and goes on the site; the edition it replaces becomes archived. Both changes are saved together.
+         * @description The draft gets the next number and the given «Редакція від» date and goes on the site; the edition it replaces becomes archived. Both changes are saved together.
          */
         post: operations["publishAdminLegalDocumentDraft"];
         delete?: never;
@@ -1657,7 +1657,7 @@ export interface paths {
         };
         /**
          * List the gallery cards with previews
-         * @description Requires `CanManageContent` (Manager, Seo, or Admin).
+         * @description Access by the section permission (spec identity/003).
          */
         get: operations["getAdminGallery"];
         put?: never;
@@ -1679,7 +1679,7 @@ export interface paths {
         put?: never;
         /**
          * Add media-library photos to the end of the gallery
-         * @description Requires `CanManageContent`. Up to 100 file IDs in the order to add; a photo already in the gallery is skipped. A file that is not in the library answers 400 and nothing is added.
+         * @description Up to 100 file IDs in the order to add; a photo already in the gallery is skipped. A file that is not in the library answers 400 and nothing is added.
          */
         post: operations["addAdminGalleryPhotos"];
         delete?: never;
@@ -1699,7 +1699,7 @@ export interface paths {
         put?: never;
         /**
          * Add a YouTube video by its link to the end of the gallery
-         * @description Requires `CanManageContent`. `url` may be a watch, youtu.be, shorts, embed or live link, or the bare 11-character ID.
+         * @description `url` may be a watch, youtu.be, shorts, embed or live link, or the bare 11-character ID.
          */
         post: operations["addAdminGalleryVideo"];
         delete?: never;
@@ -1717,7 +1717,7 @@ export interface paths {
         };
         /**
          * Resolve a pasted YouTube link before adding it
-         * @description Requires `CanManageContent`. `title` is what YouTube's public oEmbed gives, or `null` when it does not answer (private or deleted video, network error).
+         * @description `title` is what YouTube's public oEmbed gives, or `null` when it does not answer (private or deleted video, network error).
          */
         get: operations["previewAdminGalleryYoutubeVideo"];
         put?: never;
@@ -1738,13 +1738,13 @@ export interface paths {
         get?: never;
         /**
          * Replace the title and caption of a card
-         * @description Requires `CanManageContent`. Empty or missing values are stored as none.
+         * @description Empty or missing values are stored as none.
          */
         put: operations["updateAdminGalleryItem"];
         post?: never;
         /**
          * Remove a card from the gallery
-         * @description Requires `CanManageContent`. The picture stays in the media library.
+         * @description The picture stays in the media library.
          */
         delete: operations["deleteAdminGalleryItem"];
         options?: never;
@@ -1762,7 +1762,7 @@ export interface paths {
         get?: never;
         /**
          * Save the order of all cards
-         * @description Requires `CanManageContent`. `ids` must hold every current card exactly once, first shown first; a list built from a stale page answers 409.
+         * @description `ids` must hold every current card exactly once, first shown first; a list built from a stale page answers 409.
          */
         put: operations["reorderAdminGallery"];
         post?: never;
@@ -1801,7 +1801,7 @@ export interface paths {
         };
         /**
          * List the home page FAQ and brands
-         * @description Requires `CanManageContent` (Manager, Seo, or Admin).
+         * @description Access by the section permission (spec identity/003).
          */
         get: operations["getAdminHomeBlocks"];
         put?: never;
@@ -1823,7 +1823,7 @@ export interface paths {
         put?: never;
         /**
          * Add a question to the end of the FAQ
-         * @description Requires `CanManageContent`. All four texts are required.
+         * @description All four texts are required.
          */
         post: operations["createAdminHomeFaqItem"];
         delete?: never;
@@ -1842,13 +1842,13 @@ export interface paths {
         get?: never;
         /**
          * Replace the texts of a question
-         * @description Requires `CanManageContent`.
+         * @description Access by the section permission (spec identity/003).
          */
         put: operations["updateAdminHomeFaqItem"];
         post?: never;
         /**
          * Remove a question
-         * @description Requires `CanManageContent`.
+         * @description Access by the section permission (spec identity/003).
          */
         delete: operations["deleteAdminHomeFaqItem"];
         options?: never;
@@ -1866,7 +1866,7 @@ export interface paths {
         get?: never;
         /**
          * Save the order of all questions
-         * @description Requires `CanManageContent`. `ids` must hold every current question exactly once, first shown first; a list built from a stale page answers 409.
+         * @description `ids` must hold every current question exactly once, first shown first; a list built from a stale page answers 409.
          */
         put: operations["reorderAdminHomeFaq"];
         post?: never;
@@ -1887,7 +1887,7 @@ export interface paths {
         put?: never;
         /**
          * Add a brand to the end of the list
-         * @description Requires `CanManageContent`. The logo must be a media library file.
+         * @description The logo must be a media library file.
          */
         post: operations["createAdminHomeBrand"];
         delete?: never;
@@ -1906,13 +1906,13 @@ export interface paths {
         get?: never;
         /**
          * Change a brand's name or logo
-         * @description Requires `CanManageContent`.
+         * @description Access by the section permission (spec identity/003).
          */
         put: operations["updateAdminHomeBrand"];
         post?: never;
         /**
          * Remove a brand
-         * @description Requires `CanManageContent`. The logo stays in the media library.
+         * @description The logo stays in the media library.
          */
         delete: operations["deleteAdminHomeBrand"];
         options?: never;
@@ -1930,7 +1930,7 @@ export interface paths {
         get?: never;
         /**
          * Save the order of all brands
-         * @description Requires `CanManageContent`. `ids` must hold every current brand exactly once; a stale list answers 409.
+         * @description `ids` must hold every current brand exactly once; a stale list answers 409.
          */
         put: operations["reorderAdminHomeBrands"];
         post?: never;
@@ -1969,7 +1969,7 @@ export interface paths {
         };
         /**
          * Article drafts, legacy covers and document drafts
-         * @description Requires `CanManageContent` (Manager, Seo, or Admin).
+         * @description Access by the section permission (spec identity/003).
          */
         get: operations["getAdminContentOverview"];
         put?: never;
@@ -1989,7 +1989,7 @@ export interface paths {
         };
         /**
          * Article pages whose search texts need work
-         * @description Requires `CanManageContent` (Manager, Seo, or Admin). Spec platform/010: published articles per language; `kind` is `article`; `issues` holds `noDescription`, `longTitle`, `duplicateTitle`. Only articles with an issue are listed. Read-only.
+         * @description Spec platform/010: published articles per language; `kind` is `article`; `issues` holds `noDescription`, `longTitle`, `duplicateTitle`. Only articles with an issue are listed. Read-only.
          */
         get: operations["getAdminContentSeoReview"];
         put?: never;
@@ -2073,12 +2073,12 @@ export interface paths {
         };
         /**
          * Read the settings for editing
-         * @description Requires `CanManageContent` (Manager, Seo, or Admin).
+         * @description Access by the section permission (spec identity/003).
          */
         get: operations["getAdminSiteSeoSettings"];
         /**
          * Replace all settings
-         * @description Requires `CanManageContent` (Manager, Seo, or Admin). Ids are trimmed and upper-cased; for a verification code the whole meta tag may be sent and its `content` is kept. A blank or missing value removes that code or picture. A new picture must be in the media library. Repeating it is safe.
+         * @description Ids are trimmed and upper-cased; for a verification code the whole meta tag may be sent and its `content` is kept. A blank or missing value removes that code or picture. A new picture must be in the media library. Repeating it is safe.
          */
         put: operations["updateAdminSiteSeoSettings"];
         post?: never;
@@ -2119,7 +2119,7 @@ export interface paths {
         put?: never;
         /**
          * Ask the public site to drop its cached content and catalog
-         * @description Requires `CanManageContent` (Manager, Seo, or Admin). No request body.
+         * @description No request body.
          */
         post: operations["refreshSite"];
         delete?: never;
@@ -2137,7 +2137,7 @@ export interface paths {
         };
         /**
          * List every site page with its texts
-         * @description Requires `CanManageContent` (Manager, Seo, or Admin). Pages never saved have empty values.
+         * @description Pages never saved have empty values.
          */
         get: operations["listAdminPageSeo"];
         put?: never;
@@ -2158,7 +2158,7 @@ export interface paths {
         get?: never;
         /**
          * Replace the texts of one page
-         * @description Requires `CanManageContent` (Manager, Seo, or Admin). Values are trimmed; an empty or missing value returns that text to the site default. The first save creates the page row. Repeating it is safe.
+         * @description Values are trimmed; an empty or missing value returns that text to the site default. The first save creates the page row. Repeating it is safe.
          */
         put: operations["updateAdminPageSeo"];
         post?: never;
@@ -2197,13 +2197,13 @@ export interface paths {
         };
         /**
          * List site redirects
-         * @description Requires `CanManageContent` (Manager, Seo, or Admin). Newest change first; every word of `search` must appear in the old or the new address. `pageSize` is 1–100.
+         * @description Newest change first; every word of `search` must appear in the old or the new address. `pageSize` is 1–100.
          */
         get: operations["listAdminSiteRedirects"];
         put?: never;
         /**
          * Add a site redirect
-         * @description Requires `CanManageContent`. The old address is stored as the site matches it (path only, decoded, lower case, no trailing slash). 409 when that address already has a redirect, so repeating the request is safe; 400 for a chain (the new address is redirected itself, or another redirect leads to the old one).
+         * @description The old address is stored as the site matches it (path only, decoded, lower case, no trailing slash). 409 when that address already has a redirect, so repeating the request is safe; 400 for a chain (the new address is redirected itself, or another redirect leads to the old one).
          */
         post: operations["createAdminSiteRedirect"];
         delete?: never;
@@ -2222,13 +2222,13 @@ export interface paths {
         get?: never;
         /**
          * Change a site redirect
-         * @description Requires `CanManageContent`. Replaces both addresses under the same rules as the create; a `version` older than the stored one answers 409. Repeating it is safe.
+         * @description Replaces both addresses under the same rules as the create; a `version` older than the stored one answers 409. Repeating it is safe.
          */
         put: operations["updateAdminSiteRedirect"];
         post?: never;
         /**
          * Remove a site redirect
-         * @description Requires `CanManageContent`. A repeat answers 404.
+         * @description A repeat answers 404.
          */
         delete: operations["deleteAdminSiteRedirect"];
         options?: never;
@@ -2265,12 +2265,12 @@ export interface paths {
         };
         /**
          * Get both languages for editing
-         * @description Requires `CanManageContent` (Manager, Seo, or Admin).
+         * @description Access by the section permission (spec identity/003).
          */
         get: operations["getAdminWholesalePage"];
         /**
          * Replace both languages at once
-         * @description Requires `CanManageContent` (Manager, Seo, or Admin). Every text is required. Repeating it is safe.
+         * @description Every text is required. Repeating it is safe.
          */
         put: operations["updateAdminWholesalePage"];
         post?: never;
@@ -2426,7 +2426,7 @@ export interface paths {
         };
         /**
          * The signed-in staff account's profile
-         * @description Policy `RequireManagerRole` (Manager, Seo, or Admin). Customers get 403.
+         * @description Customers get 403.
          */
         get: operations["getMyProfile"];
         put?: never;
@@ -2524,7 +2524,7 @@ export interface paths {
         };
         /**
          * List administrators, SEO specialists, and managers
-         * @description Policy `CanManageUsers` (role Admin). Customers are not listed.
+         * @description Customers are not listed.
          */
         get: operations["getStaffAccounts"];
         put?: never;
@@ -2697,6 +2697,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List staff roles with their permissions
+         * @description Permission `system.roles:view`. The administrator role comes first, then by title.
+         */
+        get: operations["getStaffRoles"];
+        put?: never;
+        /**
+         * Create a staff role
+         * @description Permission `system.roles:edit`. A title another role has answers 409, so a repeat creates nothing.
+         */
+        post: operations["createStaffRole"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/roles/catalog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the sections and special actions a role can be given
+         * @description Permission `system.roles:view`. Fixed in code, in the order of the Admin menu.
+         */
+        get: operations["getPermissionCatalog"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/roles/{roleId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Change a staff role's title, description and permissions
+         * @description Permission `system.roles:edit`. Sets the whole permission set. The administrator role answers 403; a stale version 409. Users get the change within a minute.
+         */
+        put: operations["updateStaffRole"];
+        post?: never;
+        /**
+         * Delete a staff role, moving its users to another role
+         * @description Permission `system.roles:delete`. A role with users needs `replacementRoleId` (400 without it). The administrator role answers 403.
+         */
+        delete: operations["deleteStaffRole"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/media/files": {
         parameters: {
             query?: never;
@@ -2735,7 +2803,7 @@ export interface paths {
         post?: never;
         /**
          * Delete a file from the CDN and the library
-         * @description Admin only.
+         * @description Needs the media library delete permission (spec identity/003).
          */
         delete: operations["deleteAdminMediaFile"];
         options?: never;
@@ -2820,7 +2888,7 @@ export interface paths {
         post?: never;
         /**
          * Delete an empty folder
-         * @description Admin only.
+         * @description Needs the media library delete permission (spec identity/003).
          */
         delete: operations["deleteAdminMediaFolder"];
         options?: never;
@@ -2857,7 +2925,7 @@ export interface paths {
         };
         /**
          * Customers and their price rules for offline work
-         * @description Requires `CanManageOrders` (Manager, Seo, or Admin); the app sends its bearer token. Deleted customers are left out. Responses carry a strong `ETag` (the same value as `version`) and are gzip or Brotli compressed when the client accepts it.
+         * @description Needs `extra.mobile-app`; the app sends its bearer token. Deleted customers are left out. Responses carry a strong `ETag` (the same value as `version`) and are gzip or Brotli compressed when the client accepts it.
          */
         get: operations["getMobileCustomersSnapshot"];
         put?: never;
@@ -2929,7 +2997,7 @@ export interface paths {
         };
         /**
          * Get the current 1C delivery status for an admin order
-         * @description Policy CanManageOrders (Manager, Seo, and Admin).
+         * @description Access by the section permission (spec identity/003).
          */
         get: operations["getAdminOrderSyncStatus"];
         put?: never;
@@ -2951,7 +3019,7 @@ export interface paths {
         put?: never;
         /**
          * Schedule a failed order for another 1C delivery cycle
-         * @description Allowed for BusinessError and DeadLetter (back in the outbox queue, state Pending, attempts from zero) and for RetryScheduled («Надіслати зараз»: the waiting attempt is due now, attempts kept). The request records an audit entry; it does not call 1C synchronously. Policy CanManageOrders (Manager, Seo, and Admin).
+         * @description Allowed for BusinessError and DeadLetter (back in the outbox queue, state Pending, attempts from zero) and for RetryScheduled («Надіслати зараз»: the waiting attempt is due now, attempts kept). The request records an audit entry; it does not call 1C synchronously.
          */
         post: operations["retryAdminOrderSync"];
         delete?: never;
@@ -2977,26 +3045,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/order-workspace/overview": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Orders today, drafts, 1C problems and the newest orders
-         * @description Requires `CanManageOrders` (Manager, Seo, or Admin). Lists hold at most 5 rows, newest first.
-         */
-        get: operations["getAdminWorkspaceOverview"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/admin/order-workspace/orders": {
         parameters: {
             query?: never;
@@ -3009,7 +3057,7 @@ export interface paths {
         put?: never;
         /**
          * Create the priced orders of a checkout, one per currency, each with a pending 1C sync
-         * @description Spec sales/010 R-04. Policy CanManageOrders. Header `Idempotency-Key` (UUID). Lines priced in hryvnias and in dollars become two orders in one transaction, hryvnias first, each sent to 1C on its own; `orders` lists them and the top-level fields describe the first. The same key with the same data returns every order of the checkout (200); with other data 409 `idempotency_conflict`; a changed quote 409 `quote_changed` with the fresh `quote`.
+         * @description Spec sales/010 R-04. Header `Idempotency-Key` (UUID). Lines priced in hryvnias and in dollars become two orders in one transaction, hryvnias first, each sent to 1C on its own; `orders` lists them and the top-level fields describe the first. The same key with the same data returns every order of the checkout (200); with other data 409 `idempotency_conflict`; a changed quote 409 `quote_changed` with the fresh `quote`.
          */
         post: operations["createAdminWorkspaceOrder"];
         delete?: never;
@@ -3109,6 +3157,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/order-workspace/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Orders today, drafts, 1C problems and the newest orders
+         * @description Lists hold at most 5 rows, newest first.
+         */
+        get: operations["getAdminWorkspaceOverview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/orders": {
         parameters: {
             query?: never;
@@ -3138,7 +3206,7 @@ export interface paths {
         };
         /**
          * Browse orders sent from the site
-         * @description Newest first. Search by the words of a name or phone, or by an order number (the first 8 hex digits of the id, as on the site and in Telegram) or a whole id; delivery=problem keeps the orders Telegram has not got. Policy CanManageOrders.
+         * @description Newest first. Search by the words of a name or phone, or by an order number (the first 8 hex digits of the id, as on the site and in Telegram) or a whole id; delivery=problem keeps the orders Telegram has not got.
          */
         get: operations["getAdminQuickOrders"];
         put?: never;
@@ -3158,7 +3226,7 @@ export interface paths {
         };
         /**
          * Get one order sent from the site
-         * @description The buyer, the cart lines and how the delivery to Telegram went. Policy CanManageOrders.
+         * @description The buyer, the cart lines and how the delivery to Telegram went.
          */
         get: operations["getAdminQuickOrderById"];
         put?: never;
@@ -3180,7 +3248,7 @@ export interface paths {
         put?: never;
         /**
          * Send a site order to Telegram again after its delivery failed
-         * @description Allowed only when the delivery failed (telegramStatus failed): the order goes back in the outbox queue with attempts from zero; Telegram is not called in the request. A sent order answers 409 already_sent, an order still being sent 409 delivery_in_progress, so a repeat sends nothing twice. Policy CanManageOrders.
+         * @description Allowed only when the delivery failed (telegramStatus failed): the order goes back in the outbox queue with attempts from zero; Telegram is not called in the request. A sent order answers 409 already_sent, an order still being sent 409 delivery_in_progress, so a repeat sends nothing twice.
          */
         post: operations["resendAdminQuickOrderToTelegram"];
         delete?: never;
@@ -4384,6 +4452,13 @@ export interface components {
             currentPassword: string;
             newPassword: string;
         };
+        ChangeRoleRequest: {
+            title: string;
+            description: null | string;
+            permissions: string[];
+            /** Format: uint32 */
+            version: null | number;
+        };
         ChangeSiteModelCategoryRequest: {
             /** Format: int32 */
             categoryId?: number;
@@ -4540,6 +4615,12 @@ export interface components {
             categoryId?: number;
             name?: string;
             productIds?: number[];
+        };
+        CreateRoleRequest: {
+            title: string;
+            description: null | string;
+            /** Format: uuid */
+            copyFromRoleId: null | string;
         };
         CreateSiteModelRequest: {
             /** Format: int32 */
@@ -5043,6 +5124,19 @@ export interface components {
             errors: null | string[];
             validationErrors: null | components["schemas"]["ValidationError"][];
         };
+        PermissionCatalogResponse: {
+            groups: components["schemas"]["PermissionGroupResponse"][];
+            specials: components["schemas"]["SpecialPermissionResponse"][];
+        };
+        PermissionGroupResponse: {
+            title: string;
+            sections: components["schemas"]["PermissionSectionResponse"][];
+        };
+        PermissionSectionResponse: {
+            code: string;
+            title: string;
+            actions: string[];
+        };
         ProblemDetails: {
             type: null | string;
             title: null | string;
@@ -5124,6 +5218,7 @@ export interface components {
             email: string;
             fullName: string;
             role: string;
+            roleTitle: string;
             avatarUrl: null | string;
         };
         PublicGalleryItemResponse: {
@@ -5623,7 +5718,9 @@ export interface components {
             email: string;
             fullName: string;
             roles: string[];
+            permissions: string[];
             avatarUrl: null | string;
+            roleTitle: null | string;
         };
         SetAdminPriceTypeCurrencyRequest: {
             currency: string;
@@ -5897,12 +5994,17 @@ export interface components {
             attributeName: string;
             value: string;
         };
+        SpecialPermissionResponse: {
+            code: string;
+            title: string;
+        };
         StaffAccountResponse: {
             /** Format: uuid */
             id: string;
             email: string;
             fullName: string;
             role: string;
+            roleTitle: string;
             isBlocked: boolean;
             avatarUrl: null | string;
         };
@@ -5912,6 +6014,19 @@ export interface components {
             email: string;
             fullName: string;
             isCustomer: boolean;
+        };
+        StaffRoleResponse: {
+            /** Format: uuid */
+            id: string;
+            key: string;
+            title: string;
+            description: string;
+            isLocked: boolean;
+            /** Format: int32 */
+            userCount: number;
+            permissions: string[];
+            /** Format: uint32 */
+            version: number;
         };
         StringSegment: {
             buffer: null | string;
@@ -13224,6 +13339,289 @@ export interface operations {
             };
         };
     };
+    getStaffRoles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffRoleResponse"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    createStaffRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateRoleRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffRoleResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getPermissionCatalog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PermissionCatalogResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    updateStaffRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                roleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangeRoleRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffRoleResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    deleteStaffRole: {
+        parameters: {
+            query?: {
+                replacementRoleId?: string;
+            };
+            header?: never;
+            path: {
+                roleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
     getAdminMediaFiles: {
         parameters: {
             query?: {
@@ -14123,26 +14521,6 @@ export interface operations {
             };
         };
     };
-    getAdminWorkspaceOverview: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["WorkspaceOverview"];
-                };
-            };
-        };
-    };
     getAdminWorkspaceOrders: {
         parameters: {
             query?: {
@@ -14408,6 +14786,26 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    getAdminWorkspaceOverview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkspaceOverview"];
+                };
             };
         };
     };

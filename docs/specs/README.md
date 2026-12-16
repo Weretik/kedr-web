@@ -12,6 +12,7 @@
 - [Product browsing and “Without photo” mode](admin/products/001-read-only-product-browsing/README.md)
 - [Admin customer browsing](admin/clients/001-read-only-customers/README.md)
 - [Staff profile, avatars and header menu](admin/users/001-staff-profile-and-avatars/README.md)
+- [«Ролі та доступ» and the menu by permissions](admin/users/002-role-permissions/README.md)
 - [Media library «Медіа»](admin/media/001-media-library/README.md)
 - [Categories: stable addresses, SEO text and FAQ](admin/categories/001-slugs-seo-content/README.md)
 - [Admin orders and drafts](admin/orders/001-order-workspace/README.md)

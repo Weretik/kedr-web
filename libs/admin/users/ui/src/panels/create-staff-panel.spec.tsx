@@ -3,6 +3,11 @@ import { vi } from 'vitest';
 
 import { CreateStaffPanel } from './create-staff-panel';
 
+const roles = [
+  { key: 'Manager', title: 'Менеджер' },
+  { key: 'Admin', title: 'Адміністратор' },
+];
+
 describe('CreateStaffPanel', () => {
   it('checks the fields before sending', () => {
     const onSubmit = vi.fn();
@@ -12,6 +17,7 @@ describe('CreateStaffPanel', () => {
         onClose={vi.fn()}
         onSubmit={onSubmit}
         open
+        roles={roles}
         submitting={false}
       />,
     );
@@ -31,6 +37,7 @@ describe('CreateStaffPanel', () => {
         onClose={onClose}
         onSubmit={onSubmit}
         open
+        roles={roles}
         submitting={false}
       />,
     );
@@ -66,6 +73,7 @@ describe('CreateStaffPanel', () => {
         onGrant={onGrant}
         onSubmit={vi.fn()}
         open
+        roles={roles}
         submitting={false}
       />,
     );

@@ -11,7 +11,8 @@ describe('staff profile mapper', () => {
       email: 'admin@kedr.ua',
       fullName: 'Адмін',
       role: 'Admin',
-    } as ProfileResponse;
+      roleTitle: 'Адміністратор',
+    } as ProfileResponse & { roleTitle: string };
     expect(mapStaffProfile(response)).toEqual({ ...response, avatarUrl: null });
   });
 });
