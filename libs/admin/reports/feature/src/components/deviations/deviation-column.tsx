@@ -1,4 +1,4 @@
-import { searchDeviationRows } from '@admin/reports/model';
+import { formatMonthTitle, searchDeviationRows } from '@admin/reports/model';
 import { Appear, DeviationTable } from '@admin/reports/ui';
 import { SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Skeleton, TextField, Typography } from '@mui/material';
@@ -85,6 +85,7 @@ export function DeviationColumn({
               emptyText={search.trim() ? 'Нічого не знайдено.' : empty[tab]}
               key={search}
               measure={measure}
+              monthTitle={`За ${formatMonthTitle(report.data.month).toLowerCase()}`}
               onShowChart={(row) => onShowChart(row, subject)}
               rows={rows}
               subject={subject}

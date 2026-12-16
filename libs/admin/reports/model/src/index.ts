@@ -58,6 +58,7 @@ export {
   formatSignedDollars,
   formatSalesMonth,
   formatMonthName,
+  formatMonthTitle,
   formatShortMonth,
   formatUploadedAt,
 } from './mappers/texts/report-format';
@@ -73,6 +74,7 @@ export {
   deviationTabTotals,
   formatPositions,
 } from './mappers/deviations/deviation-totals';
+export { analysisMonths, chosenAnalysisMonth } from './mappers/deviations/analysis-months';
 export type { DeviationTabTotal } from './mappers/deviations/deviation-totals';
 export { figureDelta, overviewSummary } from './mappers/texts/overview-summary';
 export type { SummaryLine } from './mappers/texts/overview-summary';

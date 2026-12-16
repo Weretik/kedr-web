@@ -30,6 +30,7 @@ describe('DeviationTable', () => {
   it('writes turnover in dollars and signs the difference', () => {
     render(
       <DeviationTable
+        monthTitle="Листопад"
         emptyText="Немає"
         measure="turnover"
         onShowChart={vi.fn()}
@@ -46,6 +47,7 @@ describe('DeviationTable', () => {
     const onShowChart = vi.fn();
     render(
       <DeviationTable
+        monthTitle="Листопад"
         emptyText="Немає"
         measure="turnover"
         onShowChart={onShowChart}
@@ -61,6 +63,7 @@ describe('DeviationTable', () => {
   it('shows ten rows and the rest after «Показати всі»', () => {
     render(
       <DeviationTable
+        monthTitle="Листопад"
         emptyText="Немає"
         measure="quantity"
         onShowChart={vi.fn()}
@@ -78,6 +81,7 @@ describe('DeviationTable', () => {
   it('says so when nothing falls into the tab', () => {
     render(
       <DeviationTable
+        monthTitle="Листопад"
         emptyText="Провисань немає."
         measure="quantity"
         onShowChart={vi.fn()}

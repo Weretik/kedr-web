@@ -13,8 +13,8 @@ interface DeviationChartProps {
 }
 
 /**
- * Every stored month as a grey bar, the lowest red and the highest green (owner 2026-12-17), the
- * chosen month darker grey, every month labeled, and the dashed «зазвичай» line.
+ * Every stored month as a grey bar, the lowest red and the highest green of the whole months, the
+ * running month pale (owner 2026-12-17), the chosen month darker grey, every month labeled, and the dashed «зазвичай» line.
  */
 export function DeviationChart({ data, format }: DeviationChartProps) {
   const colors = useChartColors();
@@ -35,8 +35,13 @@ export function DeviationChart({ data, format }: DeviationChartProps) {
           colorMap: {
             type: 'ordinal',
             // The first match wins: a chosen month that is also the lowest stays red.
-            values: [data.lowest, data.highest, data.selected],
-            colors: [colors.bad, colors.main, colors.reference],
+            values: [data.running, data.lowest, data.highest, data.selected],
+            colors: [
+              `color-mix(in srgb, ${colors.main} 35%, transparent)`,
+              colors.bad,
+              colors.main,
+              colors.reference,
+            ],
             unknownColor: colors.muted,
           },
           data: data.labels,

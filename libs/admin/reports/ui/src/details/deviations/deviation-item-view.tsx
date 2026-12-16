@@ -2,6 +2,7 @@ import {
   describeItem,
   formatDeviationDifference,
   formatDeviationValue,
+  formatMonthTitle,
   formatPercent,
   itemChartData,
 } from '@admin/reports/model';
@@ -33,7 +34,7 @@ export function DeviationItemView({ actions, item }: DeviationItemViewProps) {
       <Stack direction="row" spacing={1.5}>
         <Box sx={statBox}>
           <Typography color="text.secondary" variant="caption">
-            Цей місяць
+            За {formatMonthTitle(item.month).toLowerCase()}
           </Typography>
           <Typography sx={{ fontWeight: 800 }} variant="h6">
             {format(item.current)}
@@ -66,10 +67,9 @@ export function DeviationItemView({ actions, item }: DeviationItemViewProps) {
         </Box>
       </Stack>
       <Typography color="text.secondary" variant="body2">
-        Стовпчики — продажі по місяцях
-        {item.isWholeMonth ? '' : ' (неповний місяць перераховано на повний)'}, пунктир — «
-        {usualLabel.toLowerCase()}». Червоний — найменший місяць, зелений — найбільший, темно-сірий
-        — обраний.
+        Стовпчики — продажі по місяцях, пунктир — «{usualLabel.toLowerCase()}». Червоний —
+        найменший, зелений — найбільший, темно-сірий — обраний
+        {item.months.some((month) => !month.isWholeMonth) ? ', блідий — місяць ще йде.' : '.'}
       </Typography>
       <DeviationChart data={itemChartData(item)} format={format} />
       <DeviationPartsList item={item} />

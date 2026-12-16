@@ -55,3 +55,10 @@ describe('report format', () => {
     expect(spaces(formatUploadedAt('2026-12-16T10:00:00Z'))).toContain('12:00');
   });
 });
+
+describe('formatMonthTitle', () => {
+  it('names the month', async () => {
+    const { formatMonthTitle } = await import('./report-format');
+    expect(formatMonthTitle('2026-11-01')).toBe('Листопад');
+  });
+});

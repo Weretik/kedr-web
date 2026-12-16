@@ -14,6 +14,8 @@ export interface ItemChartData {
   selected: string;
   lowest: string;
   highest: string;
+  /** The month that still runs: pale, never the lowest or the highest (owner 2026-12-17). */
+  running: string;
   usual: number;
   /** More than one year: the axis labels are turned to fit. */
   manyYears: boolean;
@@ -27,13 +29,22 @@ export function itemChartData(item: DeviationItem): ItemChartData {
   );
   const values = item.months.map((month) => month.wholeMonthAmount);
   const index = item.months.findIndex((month) => month.month === item.month);
-  const at = (value: number) => labels[values.indexOf(value)] ?? '';
+  // Only whole months compete for the lowest and the highest.
+  const whole = item.months.flatMap((month, i) => (month.isWholeMonth ? [i] : []));
+  const pick = (better: (a: number, b: number) => boolean) =>
+    whole.length > 1
+      ? (labels[
+          whole.reduce((best, i) => (better(values[i] ?? 0, values[best] ?? 0) ? i : best))
+        ] ?? '')
+      : '';
+  const runningIndex = item.months.findIndex((month) => !month.isWholeMonth);
   return {
     labels,
     values,
     selected: labels[index] ?? '',
-    lowest: values.length > 1 ? at(Math.min(...values)) : '',
-    highest: values.length > 1 ? at(Math.max(...values)) : '',
+    lowest: pick((a, b) => a < b),
+    highest: pick((a, b) => a > b),
+    running: labels[runningIndex] ?? '',
     usual: item.usualWholeMonth,
     manyYears,
   };

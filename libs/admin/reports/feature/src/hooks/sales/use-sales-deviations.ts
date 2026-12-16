@@ -1,12 +1,17 @@
 import { useGetSalesDeviationsQuery, useGetSalesMonthsQuery } from '@admin/reports/data-access';
-import { defaultDeviationThreshold, deviationThresholdIssue } from '@admin/reports/model';
+import {
+  analysisMonths,
+  chosenAnalysisMonth,
+  defaultDeviationThreshold,
+  deviationThresholdIssue,
+} from '@admin/reports/model';
 import { useState } from 'react';
 
 import { useDelayedValue } from './use-delayed-value';
 import { useReportParams } from './use-report-params';
 
 /**
- * «Провисання»: month (the newest by default), base, threshold, measure and tab from the address;
+ * «Провисання»: month (the newest whole one by default), base, threshold, measure and tab from the address;
  * products and buyers are two reports shown side by side (owner 2026-12-16, concept B columns).
  */
 export function useSalesDeviations() {
@@ -17,8 +22,9 @@ export function useSalesDeviations() {
   );
   const delayedThreshold = useDelayedValue(threshold);
 
-  const stored = months.data ?? [];
-  const month = params.month || stored[stored.length - 1]?.month || '';
+  // Whole months only: the running month is not analysed (owner 2026-12-17).
+  const stored = analysisMonths(months.data ?? []);
+  const month = chosenAnalysisMonth(params.month, stored);
   const thresholdIssue = deviationThresholdIssue(Number(threshold.replace(',', '.')));
   const value = Number(delayedThreshold.replace(',', '.'));
   const skip = !month || deviationThresholdIssue(value) !== null;
