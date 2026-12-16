@@ -4,6 +4,7 @@ export {
   useChangeStaffRoleMutation,
   useCreateStaffAccountMutation,
   useGetStaffAccountsQuery,
+  useGetStaffRoleOptionsQuery,
   useGrantStaffAccessMutation,
   useRemoveStaffAvatarMutation,
   useSearchStaffCandidatesQuery,

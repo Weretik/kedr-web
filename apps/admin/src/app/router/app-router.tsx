@@ -3,18 +3,8 @@ import { CatalogDictionaryTab, useUnresolvedCodesCount } from '@admin/catalog-at
 import { createCategoriesRoutes } from '@admin/categories/feature';
 import { createClientsRoutes } from '@admin/clients/feature';
 import { companyAdminRoutes, companyRoutes } from '@admin/company/feature';
-import {
-  canManageBackgroundTasks,
-  canManageRequisites,
-  canManageUsers,
-  canViewReports,
-  LoginPage,
-  loginPath,
-  refreshSession,
-  RequireAdminSession,
-  RequireRole,
-} from '@admin/core/auth';
-import { NotFoundPage } from '@admin/core/shell';
+import { LoginPage, loginPath, refreshSession, RequireAdminSession } from '@admin/core/auth';
+import { HomeRedirect, NotFoundPage } from '@admin/core/shell';
 import { createDashboardRoutes } from '@admin/dashboard/feature';
 import { documentsRoutes } from '@admin/documents/feature';
 import { galleryRoutes } from '@admin/gallery/feature';
@@ -30,6 +20,7 @@ import { createPriceTypesRoutes } from '@admin/price-types/feature';
 import { createProductsRoutes } from '@admin/products/feature';
 import { reportsRoutes } from '@admin/reports/feature';
 import { RetailPricesButton } from '@admin/retail-prices/feature';
+import { createRolesRoutes } from '@admin/roles/feature';
 import { backgroundTasksRoutes } from '@admin/scheduling/feature';
 import { createSeoReviewRoutes } from '@admin/seo-review/feature';
 import { seoSettingsRoutes } from '@admin/seo-settings/feature';
@@ -40,15 +31,18 @@ import { SiteRefreshButton } from '@admin/site-refresh/feature';
 import { createProfileRoutes, createUsersRoutes } from '@admin/users/feature';
 import { wholesaleContentRoutes } from '@admin/wholesale-content/feature';
 import { createMyTasksRoutes, createWorkReportRoutes, MyTasksOverview } from '@admin/work/feature';
-import { Navigate, useRoutes } from 'react-router-dom';
+import { useRoutes } from 'react-router-dom';
 
 import { AdminShellRoute } from './admin-shell-route';
+import { guardSection } from './section-guard';
 import { CustomerPicker } from '../slots/customer-picker/customer-picker';
 import { CustomerPriceTypes } from '../slots/customer-price-types/customer-price-types';
 import {
   useCanDeleteMedia,
+  useCanDeleteRoles,
   useCanEditCatalog,
   useCanEditPriceTypes,
+  useCanEditRoles,
   useSignedInUserId,
   useSignedInUserName,
 } from '../slots/session/use-session-permissions';
@@ -71,6 +65,12 @@ const dashboardRoutes = createDashboardRoutes({
   workTasksCard: <MyTasksOverview />,
 });
 
+const clientsRoutes = createClientsRoutes({
+  renderOrdersPanel: (counterpartyId, returnTo) => (
+    <CustomerOrdersPanel counterpartyId={counterpartyId} returnTo={returnTo} />
+  ),
+});
+const rolesRoutes = createRolesRoutes({ useCanDeleteRoles, useCanEditRoles });
 const workReportRoutes = createWorkReportRoutes({ useStaffMembers });
 const myTasksRoutes = createMyTasksRoutes({ useAssignees: useWorkAssignees });
 
@@ -82,45 +82,45 @@ export function AppRouter() {
         <RequireAdminSession>{(user) => <AdminShellRoute user={user} />}</RequireAdminSession>
       ),
       children: [
-        { index: true, element: <Navigate replace to="/dashboard" /> },
-        ...dashboardRoutes,
-        ...createProductsRoutes({
-          onAddProduct: (productId) => addProductToCurrentOrder(String(productId)),
-          renderSiteModel: (productId) => <ProductSiteModelSection productId={productId} />,
-          listActions: <RetailPricesButton />,
-          useCanEditCatalog,
-        }),
-        ...categoriesRoutes,
-        ...siteModelsRoutes,
-        ...priceTypesRoutes,
-        ...createOrdersRoutes({ CustomerPicker, CustomerPriceTypes }),
-        ...siteOrdersRoutes,
-        ...createClientsRoutes({
-          renderOrdersPanel: (counterpartyId, returnTo) => (
-            <CustomerOrdersPanel counterpartyId={counterpartyId} returnTo={returnTo} />
-          ),
-        }),
-        ...mediaRoutes,
-        ...articlesRoutes,
-        ...companyRoutes,
-        ...documentsRoutes,
-        ...galleryRoutes,
-        ...homeContentRoutes,
-        ...wholesaleContentRoutes,
-        ...pageSeoRoutes,
-        ...seoSettingsRoutes,
-        ...siteRedirectsRoutes,
-        ...seoReviewRoutes,
+        { index: true, element: <HomeRedirect /> },
+        guardSection('overview', dashboardRoutes),
+        guardSection(
+          'catalog.products',
+          createProductsRoutes({
+            onAddProduct: (productId) => addProductToCurrentOrder(String(productId)),
+            renderSiteModel: (productId) => <ProductSiteModelSection productId={productId} />,
+            listActions: <RetailPricesButton />,
+            useCanEditCatalog,
+          }),
+        ),
+        guardSection('catalog.categories', categoriesRoutes),
+        guardSection('catalog.showcase', siteModelsRoutes),
+        guardSection('catalog.price-types', priceTypesRoutes),
+        guardSection('catalog.media', mediaRoutes),
+        guardSection(
+          ['sales.orders', 'sales.history'],
+          createOrdersRoutes({ CustomerPicker, CustomerPriceTypes }),
+        ),
+        guardSection('sales.site-orders', siteOrdersRoutes),
+        guardSection('sales.customers', clientsRoutes),
+        guardSection('site.articles', articlesRoutes),
+        guardSection('site.contacts', companyRoutes),
+        guardSection('site.documents', documentsRoutes),
+        guardSection('site.gallery', galleryRoutes),
+        guardSection('site.home', homeContentRoutes),
+        guardSection('site.wholesale', wholesaleContentRoutes),
+        guardSection('site.page-seo', pageSeoRoutes),
+        guardSection('site.seo-settings', seoSettingsRoutes),
+        guardSection('site.redirects', siteRedirectsRoutes),
+        guardSection('site.seo-review', seoReviewRoutes),
+        guardSection('work.tasks', myTasksRoutes),
+        guardSection('reports.sales', reportsRoutes),
+        guardSection('system.requisites', companyAdminRoutes),
+        guardSection('system.users', usersRoutes),
+        guardSection('system.roles', rolesRoutes),
+        guardSection('system.work-report', workReportRoutes),
+        guardSection('system.background-tasks', backgroundTasksRoutes),
         ...profileRoutes,
-        ...myTasksRoutes,
-        { element: <RequireRole allow={canManageRequisites} />, children: companyAdminRoutes },
-        { element: <RequireRole allow={canManageUsers} />, children: usersRoutes },
-        { element: <RequireRole allow={canManageUsers} />, children: workReportRoutes },
-        { element: <RequireRole allow={canViewReports} />, children: reportsRoutes },
-        {
-          element: <RequireRole allow={canManageBackgroundTasks} />,
-          children: backgroundTasksRoutes,
-        },
         { path: '*', element: <NotFoundPage /> },
       ],
     },

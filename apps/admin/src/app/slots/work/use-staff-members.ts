@@ -1,12 +1,11 @@
-import { canManageUsers, useAdminSession } from '@admin/core/auth';
+import { hasPermission, useAdminSession } from '@admin/core/auth';
 import { useGetStaffAccountsQuery } from '@admin/users/data-access';
-import { staffRoleLabels } from '@admin/users/model';
 import { useMemo } from 'react';
 
 import type { WorkAssignees } from '@admin/work/feature';
 import type { WorkPerson } from '@admin/work/model';
 
-/** People for «Звіт роботи» and «Для кого»: the staff list the admin manages on «Користувачі». */
+/** People for «Звіт роботи» and «Для кого»: the staff list of «Користувачі» (the work report reads it too). */
 export function useStaffMembers(skip = false): { staff: readonly WorkPerson[]; loading: boolean } {
   const { data, isLoading } = useGetStaffAccountsQuery(undefined, { skip });
   const staff = useMemo(
@@ -14,19 +13,20 @@ export function useStaffMembers(skip = false): { staff: readonly WorkPerson[]; l
       (data ?? []).map((account) => ({
         id: account.id,
         name: account.fullName || account.email,
-        roleLabel: staffRoleLabels[account.role],
+        roleLabel: account.roleTitle,
       })),
     [data],
   );
   return { staff, loading: isLoading };
 }
 
-/** An administrator may give a new task to anyone on «Мої задачі»; others only to themselves. */
+/** A role that may edit «Звіт роботи» gives a new task to anyone on «Мої задачі»; others only to themselves. */
 export function useWorkAssignees(): WorkAssignees | null {
   const session = useAdminSession();
-  const admin = session.status === 'authenticated' && canManageUsers(session.user);
-  const { staff } = useStaffMembers(!admin);
-  if (session.status !== 'authenticated' || !admin) return null;
+  const assigns =
+    session.status === 'authenticated' && hasPermission(session.user, 'system.work-report:edit');
+  const { staff } = useStaffMembers(!assigns);
+  if (session.status !== 'authenticated' || !assigns) return null;
   const selfId = session.user.id;
   return staff.some((person) => person.id === selfId) ? { people: staff, selfId } : null;
 }

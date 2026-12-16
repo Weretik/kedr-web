@@ -3,11 +3,22 @@ import { MemoryRouter } from 'react-router-dom';
 
 import { AdminNavigation } from './admin-navigation';
 import { AdminShellSessionProvider } from '../../providers/admin-shell-session-provider';
+import { navigationGroups, overviewItem } from '../menu/navigation-groups';
+
+const everyMenuPermission = [
+  overviewItem.permission,
+  ...navigationGroups.flatMap((group) => group.items.map((item) => item.permission)),
+];
+const adminPermissions = new Set(everyMenuPermission);
+const managerPermissions = new Set(
+  everyMenuPermission.filter((code) => !/^(reports|system)\./.test(code)),
+);
 
 const renderNavigation = (
-  canManageUsers: boolean,
+  isAdmin: boolean,
   path = '/',
   groupCounts?: Record<string, number>,
+  permissions: ReadonlySet<string> = isAdmin ? adminPermissions : managerPermissions,
 ) =>
   render(
     <MemoryRouter initialEntries={[path]}>
@@ -16,8 +27,8 @@ const renderNavigation = (
         profileHref="/profile"
         user={{
           avatarUrl: null,
-          canManageUsers,
-          isAdmin: canManageUsers,
+          isAdmin,
+          permissions,
           email: 'staff@kedr.ua',
           fullName: 'Staff',
           roleLabel: 'Роль',
@@ -31,6 +42,24 @@ const renderNavigation = (
   );
 
 describe('AdminNavigation by role', () => {
+  it('shows «Ролі та доступ» in «Система» to a role that may view roles', () => {
+    renderNavigation(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Система' }));
+
+    expect(screen.getByRole('link', { name: 'Ролі та доступ' }).getAttribute('href')).toBe(
+      '/roles',
+    );
+  });
+
+  it('shows a custom role only the sections it may view, without «Огляд»', () => {
+    renderNavigation(false, '/catalog', undefined, new Set(['catalog.products:view']));
+
+    expect(screen.getByRole('link', { name: 'Товари' })).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Огляд' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Категорії' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Продаж' })).toBeNull();
+  });
+
   it('shows the users section to an admin', () => {
     renderNavigation(true);
     fireEvent.click(screen.getByRole('button', { name: 'Система' }));

@@ -1,6 +1,6 @@
 # Admin «Фонові задачі»
 
-**Status:** implemented. Routes: `/background-tasks` and `/background-tasks/:key` (menu «Система» → «Фонові задачі», Admin only). Backend: KedrStore Scheduling module, spec `platform/007-background-tasks`, contract [scheduling](../../contracts/openapi/openapi.json).
+**Status:** implemented. Routes: `/background-tasks` and `/background-tasks/:key` (menu «Система» → «Фонові задачі», `system.background-tasks:view`). Backend: KedrStore Scheduling module, spec `platform/007-background-tasks`, contract [scheduling](../../contracts/openapi/openapi.json).
 
 - One Cloud Scheduler entry calls the backend tick every minute. The task list is code (stocks, prices, catalogue, customers, orders, media, full sync, product list, outbox); the admin cannot add or rename a task.
 - The list shows each task with a «Що робить?» button (opens the full description in a dialog), schedule in words, next run, one «Останній запуск» column: the time and summary of a success, or, when the last run failed, the failure time with a «Помилка» mark and a «Детальніше» button that opens the reason in a dialog («—» if it never ran). Only problems are marked (last attempt failed, missed run, running, run requested, disabled); a healthy task has no mark. The list refreshes every 30 seconds. All times are Kyiv time.
@@ -21,7 +21,7 @@ libs/admin/scheduling/
 └── feature/src/                              # backgroundTasksRoutes, list and task pages, schedule editor, hooks, error message
 ```
 
-The app router wraps the routes in `RequireRole allow={canManageBackgroundTasks}` (`@admin/core/auth`).
+The app router opens the routes with `guardSection('system.background-tasks')`.
 
 ## Tests
 

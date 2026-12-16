@@ -6,6 +6,22 @@ import {
   navigationCollapsedStorageKey,
   useNavigationCollapsed,
 } from '../navigation/drawer/use-navigation-collapsed';
+import { navigationGroups, overviewItem } from '../navigation/menu/navigation-groups';
+import { AdminShellSessionProvider } from '../providers/admin-shell-session-provider';
+
+const staff = {
+  avatarUrl: null,
+  cabinetTitle: 'Кабінет менеджера',
+  email: 'olena@kedr.ua',
+  fullName: 'Олена',
+  isAdmin: false,
+  permissions: new Set([
+    overviewItem.permission,
+    ...navigationGroups.flatMap((group) => group.items.map((item) => item.permission)),
+  ]),
+  roleBadge: 'Manager',
+  roleLabel: 'Менеджер',
+};
 
 function CollapsibleSidebar() {
   const { isCollapsed, toggleCollapsed } = useNavigationCollapsed();
@@ -22,7 +38,13 @@ function CollapsibleSidebar() {
 function renderSidebar() {
   return render(
     <MemoryRouter initialEntries={['/catalog/oliya']}>
-      <CollapsibleSidebar />
+      <AdminShellSessionProvider
+        onLogout={async () => undefined}
+        profileHref="/profile"
+        user={staff}
+      >
+        <CollapsibleSidebar />
+      </AdminShellSessionProvider>
     </MemoryRouter>,
   );
 }

@@ -81,7 +81,7 @@ export function useStaffAccountActions(onSuccess: (message: string) => void) {
 
     try {
       if (action.type === 'changeRole') {
-        await changeRole({ userId: account.id, role: action.role }).unwrap();
+        await changeRole({ userId: account.id, role: action.role.key }).unwrap();
       } else {
         await setBlocked({ userId: account.id, blocked: action.blocked }).unwrap();
       }

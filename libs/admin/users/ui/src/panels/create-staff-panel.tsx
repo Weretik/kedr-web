@@ -1,5 +1,4 @@
 import { AdminEditPanel } from '@admin/shared/ui';
-import { staffRoleLabels, staffRoles } from '@admin/users/model';
 import { Alert, Button, MenuItem, TextField } from '@mui/material';
 
 import { StaffCandidatePicker } from '../components/staff-candidate-picker';
@@ -11,7 +10,7 @@ import type {
   CreateStaffAccountInput,
   GrantStaffAccessInput,
   StaffCandidate,
-  StaffRole,
+  StaffRoleOption,
 } from '@admin/users/model';
 
 interface CreateStaffPanelProps {
@@ -30,6 +29,8 @@ interface CreateStaffPanelProps {
   onGrant?: (input: GrantStaffAccessInput) => Promise<boolean>;
   /** Called when the admin switches between «Новий» and «З бази», so an old error can go. */
   onModeChange?: (mode: CreateStaffMode) => void;
+  /** Roles from «Ролі та доступ». */
+  roles: readonly StaffRoleOption[];
 }
 
 export function CreateStaffPanel({
@@ -42,6 +43,7 @@ export function CreateStaffPanel({
   onModeChange,
   onSubmit,
   open,
+  roles,
   submitting,
 }: CreateStaffPanelProps) {
   const { candidate, changeMode, close, fieldErrors, input, mode, pickCandidate, submit, update } =
@@ -111,13 +113,13 @@ export function CreateStaffPanel({
       ) : null}
       <TextField
         label="Роль"
-        onChange={(event) => update({ role: event.target.value as StaffRole })}
+        onChange={(event) => update({ role: event.target.value })}
         select
         value={input.role}
       >
-        {staffRoles.map((role) => (
-          <MenuItem key={role} value={role}>
-            {staffRoleLabels[role]}
+        {roles.map((role) => (
+          <MenuItem key={role.key} value={role.key}>
+            {role.title}
           </MenuItem>
         ))}
       </TextField>

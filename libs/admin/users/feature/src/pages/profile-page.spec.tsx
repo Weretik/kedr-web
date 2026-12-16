@@ -30,6 +30,7 @@ const manager: StaffProfile = {
   email: 'olena@kedr.ua',
   fullName: 'Олена',
   role: 'Manager',
+  roleTitle: 'Менеджер',
   avatarUrl: null,
 };
 
@@ -49,7 +50,7 @@ describe('ProfilePage', () => {
   });
 
   it('gives an admin email and password editing', () => {
-    state.profile = { ...manager, role: 'Admin' };
+    state.profile = { ...manager, role: 'Admin', roleTitle: 'Адміністратор' };
     render(<ProfilePage onProfileChanged={vi.fn().mockResolvedValue(undefined)} />);
 
     expect(screen.getAllByRole('button', { name: 'Змінити' })).toHaveLength(3);

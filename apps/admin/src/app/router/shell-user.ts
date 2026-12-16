@@ -1,4 +1,4 @@
-import { canManageUsers } from '@admin/core/auth';
+import { isAdministrator } from '@admin/core/auth';
 
 import type { SessionUser } from '@admin/core/auth';
 import type { AdminShellUser } from '@admin/core/shell';
@@ -20,16 +20,27 @@ const managerTexts: ShellRoleTexts = {
   roleBadge: 'Manager',
   roleLabel: 'Менеджер',
 };
+/** A role made in «Ролі та доступ»; its title from the session replaces the label. */
+const staffTexts: ShellRoleTexts = {
+  cabinetTitle: 'Кабінет співробітника',
+  roleBadge: 'Staff',
+  roleLabel: 'Співробітник',
+};
+
+const textsFor = (roles: readonly string[]): ShellRoleTexts => {
+  if (roles.includes('Admin')) return adminTexts;
+  if (roles.includes('Seo')) return seoTexts;
+  return roles.includes('Manager') ? managerTexts : staffTexts;
+};
 
 export const toShellUser = (user: SessionUser): AdminShellUser => {
-  const isAdmin = user.roles.includes('Admin');
-  const texts = isAdmin ? adminTexts : user.roles.includes('Seo') ? seoTexts : managerTexts;
   return {
-    ...texts,
-    canManageUsers: canManageUsers(user),
+    ...textsFor(user.roles),
+    roleLabel: user.roleTitle ?? textsFor(user.roles).roleLabel,
     email: user.email,
     fullName: user.fullName,
-    isAdmin,
+    isAdmin: isAdministrator(user),
+    permissions: user.permissions,
     avatarUrl: user.avatarUrl,
   };
 };

@@ -3,7 +3,11 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 
 import { RequireRole } from './require-role';
 import { setSessionState } from '../session/session-store';
-import { canManageUsers } from '../session/session-user';
+import { canView } from '../session/session-user';
+
+import type { SessionUser } from '../session/session-user';
+
+const canManageUsers = (user: SessionUser) => canView(user, 'system.users');
 
 const renderUsersRoute = () =>
   render(
@@ -17,20 +21,36 @@ const renderUsersRoute = () =>
   );
 
 describe('RequireRole', () => {
-  it('opens the section for an admin', () => {
+  it('opens the section for a role with its view permission', () => {
     setSessionState({
       status: 'authenticated',
-      user: { id: '1', email: 'a@kedr.ua', fullName: 'A', roles: ['Admin'], avatarUrl: null },
+      user: {
+        id: '1',
+        email: 'a@kedr.ua',
+        fullName: 'A',
+        roles: ['Admin'],
+        permissions: new Set(['system.users:view']),
+        roleTitle: null,
+        avatarUrl: null,
+      },
     });
     renderUsersRoute();
 
     expect(screen.getByText('Сторінка користувачів')).toBeTruthy();
   });
 
-  it('shows "no access" to a manager', () => {
+  it('shows "no access" without the permission', () => {
     setSessionState({
       status: 'authenticated',
-      user: { id: '2', email: 'm@kedr.ua', fullName: 'M', roles: ['Manager'], avatarUrl: null },
+      user: {
+        id: '2',
+        email: 'm@kedr.ua',
+        fullName: 'M',
+        roles: ['Manager'],
+        permissions: new Set(['overview:view']),
+        roleTitle: null,
+        avatarUrl: null,
+      },
     });
     renderUsersRoute();
 

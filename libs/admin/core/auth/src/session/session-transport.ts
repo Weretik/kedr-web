@@ -1,7 +1,5 @@
 import { apiClient, apiRequest, toApiError } from '@admin/shared/api-client';
 
-import { toSessionRoles } from './session-user';
-
 import type { SessionUser } from './session-user';
 import type { components } from '@shared/api-contracts';
 
@@ -12,7 +10,9 @@ const toSessionUser = (response: SessionUserResponse): SessionUser => ({
   id: response.userId,
   email: response.email,
   fullName: response.fullName,
-  roles: toSessionRoles(response.roles),
+  roles: response.roles,
+  permissions: new Set(response.permissions),
+  roleTitle: response.roleTitle ?? null,
   avatarUrl: response.avatarUrl ?? null,
 });
 

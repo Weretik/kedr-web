@@ -1,8 +1,12 @@
 import { z } from 'zod';
 
-import { staffAccountSchema, staffCandidateSchema } from '../validators/staff.schemas';
+import {
+  staffAccountSchema,
+  staffCandidateSchema,
+  staffRoleOptionsSchema,
+} from '../validators/staff.schemas';
 
-import type { StaffAccount, StaffCandidate } from '@admin/users/model';
+import type { StaffAccount, StaffCandidate, StaffRoleOption } from '@admin/users/model';
 
 export const mapStaffAccount = (data: unknown): StaffAccount => {
   const response = staffAccountSchema.parse(data);
@@ -11,6 +15,7 @@ export const mapStaffAccount = (data: unknown): StaffAccount => {
     email: response.email,
     fullName: response.fullName,
     role: response.role,
+    roleTitle: response.roleTitle,
     isBlocked: response.isBlocked,
     avatarUrl: response.avatarUrl ?? null,
   };
@@ -29,3 +34,7 @@ export const mapStaffCandidates = (data: unknown): StaffCandidate[] =>
       fullName: candidate.fullName,
       isCustomer: candidate.isCustomer,
     }));
+
+/** Role keys and titles for the role choice, in the order «Ролі та доступ» lists them. */
+export const mapStaffRoleOptions = (data: unknown): StaffRoleOption[] =>
+  staffRoleOptionsSchema.parse(data).map((role) => ({ key: role.key, title: role.title }));

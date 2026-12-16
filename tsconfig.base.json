@@ -200,7 +200,11 @@
       "@admin/reports/model": ["./libs/admin/reports/model/src/index.ts"],
       "@admin/reports/data-access": ["./libs/admin/reports/data-access/src/index.ts"],
       "@admin/reports/ui": ["./libs/admin/reports/ui/src/index.ts"],
-      "@admin/reports/feature": ["./libs/admin/reports/feature/src/index.ts"]
+      "@admin/reports/feature": ["./libs/admin/reports/feature/src/index.ts"],
+      "@admin/roles/model": ["./libs/admin/roles/model/src/index.ts"],
+      "@admin/roles/data-access": ["./libs/admin/roles/data-access/src/index.ts"],
+      "@admin/roles/ui": ["./libs/admin/roles/ui/src/index.ts"],
+      "@admin/roles/feature": ["./libs/admin/roles/feature/src/index.ts"]
     }
   }
 }
