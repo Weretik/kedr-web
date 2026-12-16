@@ -1,17 +1,28 @@
 import { useGetSalesMonthsQuery } from '@admin/reports/data-access';
-import { SalesMonthsList, SalesUploadCard, UploadKeyCard } from '@admin/reports/ui';
+import {
+  SalesMonthsList,
+  SalesUploadCard,
+  SalesUploadsList,
+  UploadKeyCard,
+} from '@admin/reports/ui';
 import { AdminPageHeader, SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Skeleton, Stack } from '@mui/material';
 
 import { UploadResult } from '../components/upload-result';
 import { useSalesUpload } from '../hooks/uploads/use-sales-upload';
+import { useSalesUploads } from '../hooks/uploads/use-sales-uploads';
 import { useUploadKey } from '../hooks/uploads/use-upload-key';
 
-/** «Завантаження продажів»: upload the 1C report, see the stored months, manage the script's key (R-12). */
+/**
+ * «Завантаження продажів»: send the 1C report, watch the background task read it (R-13), see the
+ * stored months, manage the script's key (R-12).
+ */
 export function SalesUploadsPage() {
   const upload = useSalesUpload();
+  const uploads = useSalesUploads();
   const months = useGetSalesMonthsQuery();
   const key = useUploadKey();
+  const newest = uploads.newest;
 
   return (
     <Stack component="section" spacing={3}>
@@ -23,7 +34,29 @@ export function SalesUploadsPage() {
         uploading={upload.uploading}
       />
       {upload.error ? <Alert severity="error">{upload.error}</Alert> : null}
-      {upload.result ? <UploadResult result={upload.result} /> : null}
+      {upload.accepted && uploads.pending ? (
+        <Alert severity="info">Файл прийнято. Він обробляється у фоні, стан оновиться сам.</Alert>
+      ) : null}
+      {newest?.status === 'failed' ? (
+        <Alert severity="error">
+          Файл «{newest.fileName}» не збережено: {newest.error}
+        </Alert>
+      ) : null}
+      {newest?.status === 'done' && newest.result ? <UploadResult result={newest.result} /> : null}
+      <SectionCard title="Останні завантаження">
+        {uploads.isError ? (
+          <Alert
+            action={<Button onClick={() => uploads.refetch()}>Повторити</Button>}
+            severity="error"
+          >
+            Не вдалося прочитати стан завантажень.
+          </Alert>
+        ) : uploads.uploads ? (
+          <SalesUploadsList uploads={uploads.uploads} />
+        ) : (
+          <Skeleton height={80} variant="rounded" />
+        )}
+      </SectionCard>
       <SectionCard title="Завантажені місяці">
         {months.isError ? (
           <Alert

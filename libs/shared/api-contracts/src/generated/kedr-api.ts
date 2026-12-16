@@ -3406,10 +3406,30 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Store the months of the 1C sales report with the upload key
-         * @description Header `X-Reports-Key` (made in the admin «Звіти → Завантаження продажів»), multipart `file` (.xlsx up to 20 MB). The same work and answer as `uploadAdminSalesMonth`. 401 for a missing, unknown or revoked key.
+         * Queue the 1C sales report with the upload key
+         * @description Header `X-Reports-Key` (made in the admin «Звіти → Завантаження продажів»), multipart `file` (.xlsx up to 20 MB). The same work and answer as `uploadAdminSalesFile`: 202 with the upload «в черзі»; follow it with `getSalesUploadByKey`. 401 for a missing, unknown or revoked key.
          */
-        post: operations["uploadSalesMonthsByKey"];
+        post: operations["uploadSalesFileByKey"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/reports/sales/uploads/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Status of a sales upload, with the upload key
+         * @description Header `X-Reports-Key`. The upload with its status (queued, processing, done, failed), its result when done and the reason when failed. 401 for a missing, unknown or revoked key; 404 for an unknown upload.
+         */
+        get: operations["getSalesUploadByKey"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3427,10 +3447,10 @@ export interface paths {
         get: operations["getAdminSalesMonths"];
         put?: never;
         /**
-         * Store the months of the 1C sales report «Покупатель - Товар»
-         * @description Multipart `file` (.xlsx up to 20 MB): the 1C report or the whole «Sale Kedr» spreadsheet downloaded as .xlsx. Every non-empty tab is one month, given by the period in its first rows; a month already stored is replaced, and one month on two tabs is refused. New product and buyer names are linked with the Admin products and clients whose name matches.
+         * Queue the 1C sales report «Покупатель - Товар» for processing
+         * @description Multipart `file` (.xlsx up to 20 MB): the 1C report or the whole «Sale Kedr» spreadsheet downloaded as .xlsx. Answers 202 at once with the upload «в черзі»; the background task «Обробка завантажень продажів» stores every non-empty tab as one month (a stored month is replaced) and links the names. Follow it with `getAdminSalesUpload`.
          */
-        post: operations["uploadAdminSalesMonth"];
+        post: operations["uploadAdminSalesFile"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3466,6 +3486,40 @@ export interface paths {
         };
         /** Buyers of the uploaded reports, for the buyer filter */
         get: operations["getAdminSalesBuyers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/sales/uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The last 20 sales uploads, newest first, with their status */
+        get: operations["getAdminSalesUploads"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/sales/uploads/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One sales upload with its status, result or reason */
+        get: operations["getAdminSalesUpload"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5381,6 +5435,41 @@ export interface components {
             /** Format: int32 */
             lines: number;
         };
+        SalesUploadDto: {
+            /** Format: uuid */
+            id: string;
+            fileName: string;
+            /** Format: int64 */
+            size: number;
+            source: string;
+            status: string;
+            /** Format: int32 */
+            attempts: number;
+            /** Format: date-time */
+            receivedAt: string;
+            /** Format: date-time */
+            startedAt: null | string;
+            /** Format: date-time */
+            finishedAt: null | string;
+            error: null | string;
+            result: null | components["schemas"]["SalesUploadResultDto"];
+        };
+        SalesUploadResultDto: {
+            months: components["schemas"]["UploadedSalesMonthDto"][];
+            /** Format: int32 */
+            lines: number;
+            /** Format: int32 */
+            buyers: number;
+            /** Format: int32 */
+            products: number;
+            /** Format: int32 */
+            unlinkedProducts: number;
+            /** Format: int32 */
+            unlinkedBuyers: number;
+            /** Format: int32 */
+            skippedRows: number;
+            skippedExamples: string[];
+        };
         SaveArticleRequest: {
             slug: null | string;
             /** Format: date */
@@ -5862,7 +5951,7 @@ export interface components {
             /** Format: int64 */
             folderId: null | number;
         };
-        UploadedSalesMonth: {
+        UploadedSalesMonthDto: {
             /** Format: date */
             month: string;
             /** Format: date */
@@ -5880,22 +5969,6 @@ export interface components {
             createdAt: null | string;
             /** Format: date-time */
             lastUsedAt: null | string;
-        };
-        UploadSalesMonthResponse: {
-            months: components["schemas"]["UploadedSalesMonth"][];
-            /** Format: int32 */
-            lines: number;
-            /** Format: int32 */
-            buyers: number;
-            /** Format: int32 */
-            products: number;
-            /** Format: int32 */
-            unlinkedProducts: number;
-            /** Format: int32 */
-            unlinkedBuyers: number;
-            /** Format: int32 */
-            skippedRows: number;
-            skippedExamples: string[];
         };
         ValidationError: {
             identifier: null | string;
@@ -14971,7 +15044,7 @@ export interface operations {
             };
         };
     };
-    uploadSalesMonthsByKey: {
+    uploadSalesFileByKey: {
         parameters: {
             query?: never;
             header?: {
@@ -14988,13 +15061,13 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Accepted */
+            202: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["UploadSalesMonthResponse"];
+                    "application/json": components["schemas"]["SalesUploadDto"];
                 };
             };
             /** @description Bad Request */
@@ -15015,8 +15088,8 @@ export interface operations {
                     "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
-            /** @description Conflict */
-            409: {
+            /** @description Payload Too Large */
+            413: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -15024,8 +15097,41 @@ export interface operations {
                     "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
-            /** @description Payload Too Large */
-            413: {
+        };
+    };
+    getSalesUploadByKey: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Reports-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesUploadDto"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -15055,7 +15161,7 @@ export interface operations {
             };
         };
     };
-    uploadAdminSalesMonth: {
+    uploadAdminSalesFile: {
         parameters: {
             query?: never;
             header?: never;
@@ -15070,13 +15176,13 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Accepted */
+            202: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["UploadSalesMonthResponse"];
+                    "application/json": components["schemas"]["SalesUploadDto"];
                 };
             };
             /** @description Bad Request */
@@ -15090,15 +15196,6 @@ export interface operations {
             };
             /** @description Forbidden */
             403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Conflict */
-            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -15174,6 +15271,57 @@ export interface operations {
             };
             /** @description Bad Request */
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminSalesUploads: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesUploadDto"][];
+                };
+            };
+        };
+    };
+    getAdminSalesUpload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesUploadDto"];
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -26,7 +26,7 @@ export function SalesUploadCard({ file, onChooseFile, onUpload, uploading }: Sal
         <Typography color="text.secondary" variant="body2">
           Звіт 1С «Покупатель - Товар» або вся Google-таблиця «Sale Kedr» (Файл → Завантажити →
           .xlsx): кожна вкладка — окремий місяць з рядка «За период с … по …». Місяць, який уже є,
-          заміниться.
+          заміниться. Файл обробляється у фоні кілька хвилин, сторінку можна закрити.
         </Typography>
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
