@@ -1,3 +1,4 @@
+import { SectionAccessProvider } from '@admin/shared/access';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -52,5 +53,26 @@ describe('AdminEditPanel', () => {
     expect(screen.getByRole('button', { name: 'Закрити панель' }).hasAttribute('disabled')).toBe(
       true,
     );
+  });
+});
+
+describe('AdminEditPanel for a role that may only view the section', () => {
+  it('hides the save buttons', () => {
+    render(
+      <SectionAccessProvider value={{ canEdit: false, canDelete: false }}>
+        <AdminEditPanel
+          actions={<button type="submit">Зберегти</button>}
+          onClose={vi.fn()}
+          onSubmit={vi.fn()}
+          open
+          title="Редагування"
+        >
+          <input aria-label="Назва" />
+        </AdminEditPanel>
+      </SectionAccessProvider>,
+    );
+
+    expect(screen.getByRole('dialog', { name: 'Редагування' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Зберегти' })).toBeNull();
   });
 });

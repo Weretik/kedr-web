@@ -5,6 +5,7 @@ import {
   GalleryGrid,
   RemoveGalleryItemDialog,
 } from '@admin/gallery/ui';
+import { CanEdit } from '@admin/shared/access';
 import { AdminPageHeader, NoticeSnackbar } from '@admin/shared/ui';
 import AddPhotoAlternateOutlinedIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
 import SmartDisplayOutlinedIcon from '@mui/icons-material/SmartDisplayOutlined';
@@ -53,7 +54,7 @@ export function GalleryPage() {
     <Stack component="section" spacing={3}>
       <AdminPageHeader
         actions={
-          <>
+          <CanEdit>
             <Button
               onClick={() => open({ kind: 'photos' })}
               startIcon={<AddPhotoAlternateOutlinedIcon />}
@@ -68,7 +69,7 @@ export function GalleryPage() {
             >
               Додати відео
             </Button>
-          </>
+          </CanEdit>
         }
         title="Галерея"
       />

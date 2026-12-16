@@ -1,4 +1,5 @@
 import { articleLanguages } from '@admin/articles/model';
+import { CanEdit } from '@admin/shared/access';
 import { SectionCard } from '@admin/shared/ui';
 import { Alert, Box, Button, Stack, Tab, Tabs } from '@mui/material';
 import { useState } from 'react';
@@ -88,16 +89,18 @@ export function ArticleForm({
         ))}
       </SectionCard>
       {saveError ? <Alert severity="error">{saveError}</Alert> : null}
-      <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end' }}>
-        {isNew ? null : (
-          <Button disabled={!dirty || saving} onClick={onReset}>
-            Скасувати зміни
+      <CanEdit>
+        <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end' }}>
+          {isNew ? null : (
+            <Button disabled={!dirty || saving} onClick={onReset}>
+              Скасувати зміни
+            </Button>
+          )}
+          <Button disabled={(!isNew && !dirty) || saving} type="submit" variant="contained">
+            {saving ? 'Збереження…' : isNew ? 'Створити статтю' : 'Зберегти'}
           </Button>
-        )}
-        <Button disabled={(!isNew && !dirty) || saving} type="submit" variant="contained">
-          {saving ? 'Збереження…' : isNew ? 'Створити статтю' : 'Зберегти'}
-        </Button>
-      </Stack>
+        </Stack>
+      </CanEdit>
     </Stack>
   );
 }

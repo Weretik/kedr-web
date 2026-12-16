@@ -1,4 +1,5 @@
 import { canRunNow, describeSchedule, formatKyivDateTime } from '@admin/scheduling/model';
+import { CanEdit } from '@admin/shared/access';
 import { RowEditAction } from '@admin/shared/ui';
 import PlayArrowOutlinedIcon from '@mui/icons-material/PlayArrowOutlined';
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
@@ -101,18 +102,20 @@ export function BackgroundTasksTable({
                   </IconButton>
                 </Tooltip>
                 {canRunNow(task) ? (
-                  <Tooltip title="Запустити зараз">
-                    <span>
-                      <IconButton
-                        aria-label={`Запустити зараз задачу ${task.name}`}
-                        disabled={runBusy}
-                        onClick={() => onRun(task)}
-                        size="small"
-                      >
-                        <PlayArrowOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    </span>
-                  </Tooltip>
+                  <CanEdit>
+                    <Tooltip title="Запустити зараз">
+                      <span>
+                        <IconButton
+                          aria-label={`Запустити зараз задачу ${task.name}`}
+                          disabled={runBusy}
+                          onClick={() => onRun(task)}
+                          size="small"
+                        >
+                          <PlayArrowOutlinedIcon fontSize="small" />
+                        </IconButton>
+                      </span>
+                    </Tooltip>
+                  </CanEdit>
                 ) : null}
                 {task.editable ? (
                   <RowEditAction

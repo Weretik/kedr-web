@@ -1,3 +1,4 @@
+import { CanEdit } from '@admin/shared/access';
 import { SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Stack, TextField } from '@mui/material';
 
@@ -63,14 +64,21 @@ export function CheckoutSummary({
         value={comment}
       />
       {blocker && <CheckoutBlockerNote calculating={calculating} reason={blocker} />}
-      <Stack spacing={1}>
-        <Button disabled={locked} fullWidth onClick={onSubmit} variant="contained">
-          {submitting ? 'Відправляємо…' : split ? 'Оформити 2 замовлення' : 'Оформити замовлення'}
-        </Button>
-        <Button disabled={locked || savingDraft} fullWidth onClick={onSaveDraft} variant="outlined">
-          Зберегти як чернетку
-        </Button>
-      </Stack>
+      <CanEdit>
+        <Stack spacing={1}>
+          <Button disabled={locked} fullWidth onClick={onSubmit} variant="contained">
+            {submitting ? 'Відправляємо…' : split ? 'Оформити 2 замовлення' : 'Оформити замовлення'}
+          </Button>
+          <Button
+            disabled={locked || savingDraft}
+            fullWidth
+            onClick={onSaveDraft}
+            variant="outlined"
+          >
+            Зберегти як чернетку
+          </Button>
+        </Stack>
+      </CanEdit>
     </SectionCard>
   );
 }

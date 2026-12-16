@@ -1,6 +1,7 @@
 import { useGetAdminArticleQuery } from '@admin/articles/data-access';
 import { ArticleCoverCard, ArticleForm, DeleteArticleDialog } from '@admin/articles/ui';
 import { MediaPickerDialog } from '@admin/media/ui';
+import { CanDelete } from '@admin/shared/access';
 import { useRouteNotice, withNotice } from '@admin/shared/routing';
 import { AdminDetailHeader, ChangedNote, NoticeSnackbar, PageLoader } from '@admin/shared/ui';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
@@ -50,9 +51,11 @@ export function ArticleEditorPage() {
       <AdminDetailHeader
         actions={
           article ? (
-            <Button color="error" onClick={deletion.ask} startIcon={<DeleteOutlinedIcon />}>
-              Видалити
-            </Button>
+            <CanDelete>
+              <Button color="error" onClick={deletion.ask} startIcon={<DeleteOutlinedIcon />}>
+                Видалити
+              </Button>
+            </CanDelete>
           ) : undefined
         }
         backLabel="Назад до статей"

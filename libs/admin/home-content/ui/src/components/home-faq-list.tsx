@@ -1,3 +1,4 @@
+import { CanDelete, CanEdit } from '@admin/shared/access';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import { Box, Button, Card, IconButton, Skeleton, Stack, Tooltip, Typography } from '@mui/material';
@@ -50,9 +51,11 @@ export function HomeFaqList({
         <Typography color="text.secondary" sx={{ mb: 2, mt: 0.5 }} variant="body2">
           Поки список порожній, блок «Часті запитання» на головній не показується.
         </Typography>
-        <Button onClick={onAdd} variant="outlined">
-          Додати питання
-        </Button>
+        <CanEdit>
+          <Button onClick={onAdd} variant="outlined">
+            Додати питання
+          </Button>
+        </CanEdit>
       </Card>
     );
 
@@ -91,24 +94,28 @@ export function HomeFaqList({
               name={item.texts.questionUk}
               onMove={(to) => onMove(item, to)}
             />
-            <Tooltip title="Редагувати">
-              <IconButton
-                aria-label={`Редагувати «${item.texts.questionUk}»`}
-                onClick={() => onEdit(item)}
-                size="small"
-              >
-                <EditOutlinedIcon fontSize="small" />
-              </IconButton>
-            </Tooltip>
-            <Tooltip title="Видалити">
-              <IconButton
-                aria-label={`Видалити «${item.texts.questionUk}»`}
-                onClick={() => onRemove(item)}
-                size="small"
-              >
-                <DeleteOutlineIcon fontSize="small" />
-              </IconButton>
-            </Tooltip>
+            <CanEdit>
+              <Tooltip title="Редагувати">
+                <IconButton
+                  aria-label={`Редагувати «${item.texts.questionUk}»`}
+                  onClick={() => onEdit(item)}
+                  size="small"
+                >
+                  <EditOutlinedIcon fontSize="small" />
+                </IconButton>
+              </Tooltip>
+            </CanEdit>
+            <CanDelete>
+              <Tooltip title="Видалити">
+                <IconButton
+                  aria-label={`Видалити «${item.texts.questionUk}»`}
+                  onClick={() => onRemove(item)}
+                  size="small"
+                >
+                  <DeleteOutlineIcon fontSize="small" />
+                </IconButton>
+              </Tooltip>
+            </CanDelete>
           </Stack>
         </Stack>
       ))}

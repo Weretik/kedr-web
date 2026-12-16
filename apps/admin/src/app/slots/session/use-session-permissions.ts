@@ -1,39 +1,19 @@
-import {
-  canDeleteMedia,
-  canDeleteRoles,
-  canEditCatalog,
-  canEditPriceTypes,
-  canEditRoles,
-  useAdminSession,
-} from '@admin/core/auth';
+import { canEditCatalog, hasPermission, useAdminSession } from '@admin/core/auth';
 
-/** Whether the signed-in user may change the catalog. */
+import type { DashboardQuickActions } from '@admin/dashboard/feature';
+
+/** Whether the signed-in user may change the catalog structure: the special action `extra.site-structure`. */
 export function useCanEditCatalog(): boolean {
   const session = useAdminSession();
   return session.status === 'authenticated' && canEditCatalog(session.user);
 }
 
-/** Whether the signed-in user may change the currency of a price type. */
-export function useCanEditPriceTypes(): boolean {
+/** «Нове замовлення» and «Нова стаття» on «Огляд» open pages of other sections, so they take those edits. */
+export function useDashboardQuickActions(): DashboardQuickActions {
   const session = useAdminSession();
-  return session.status === 'authenticated' && canEditPriceTypes(session.user);
-}
-
-/** Whether the signed-in user may delete media files. */
-export function useCanDeleteMedia(): boolean {
-  const session = useAdminSession();
-  return session.status === 'authenticated' && canDeleteMedia(session.user);
-}
-
-/** Whether the signed-in user may create and change roles on «Ролі та доступ». */
-export function useCanEditRoles(): boolean {
-  const session = useAdminSession();
-  return session.status === 'authenticated' && canEditRoles(session.user);
-}
-
-export function useCanDeleteRoles(): boolean {
-  const session = useAdminSession();
-  return session.status === 'authenticated' && canDeleteRoles(session.user);
+  const can = (code: string) =>
+    session.status === 'authenticated' && hasPermission(session.user, code);
+  return { newOrder: can('sales.orders:edit'), newArticle: can('site.articles:edit') };
 }
 
 export function useSignedInUserName(): string | null {

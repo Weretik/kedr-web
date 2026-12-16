@@ -1,3 +1,4 @@
+import { CanEdit, useSectionAccess } from '@admin/shared/access';
 import AddPhotoAlternateOutlinedIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
 import YouTubeIcon from '@mui/icons-material/YouTube';
 import { Box, Button, Card, Skeleton, Stack, Typography } from '@mui/material';
@@ -38,6 +39,7 @@ export function GalleryGrid({
 }: GalleryGridProps) {
   const [draggedId, setDraggedId] = useState<number | null>(null);
   const [overId, setOverId] = useState<number | null>(null);
+  const { canEdit } = useSectionAccess();
 
   if (loading && items.length === 0)
     return (
@@ -59,18 +61,20 @@ export function GalleryGrid({
         <Typography color="text.secondary" sx={{ mb: 2, mt: 0.5 }} variant="body2">
           Додайте фото з медіатеки або відео за посиланням на YouTube.
         </Typography>
-        <Stack direction="row" spacing={1} sx={{ justifyContent: 'center' }}>
-          <Button
-            onClick={onAddPhotos}
-            startIcon={<AddPhotoAlternateOutlinedIcon />}
-            variant="outlined"
-          >
-            Додати фото
-          </Button>
-          <Button onClick={onAddVideo} startIcon={<YouTubeIcon />} variant="outlined">
-            Додати відео
-          </Button>
-        </Stack>
+        <CanEdit>
+          <Stack direction="row" spacing={1} sx={{ justifyContent: 'center' }}>
+            <Button
+              onClick={onAddPhotos}
+              startIcon={<AddPhotoAlternateOutlinedIcon />}
+              variant="outlined"
+            >
+              Додати фото
+            </Button>
+            <Button onClick={onAddVideo} startIcon={<YouTubeIcon />} variant="outlined">
+              Додати відео
+            </Button>
+          </Stack>
+        </CanEdit>
       </Card>
     );
 
@@ -84,7 +88,7 @@ export function GalleryGrid({
       {items.map((item, index) => (
         <GalleryItemCard
           count={items.length}
-          disabled={reordering}
+          disabled={reordering || !canEdit}
           drag={{
             dragging: draggedId === item.id,
             over: overId === item.id && draggedId !== item.id,

@@ -5,6 +5,7 @@ import {
   CategoryProblemsCard,
   CategorySiteVisibilityDialog,
 } from '@admin/categories/ui';
+import { useSectionAccess } from '@admin/shared/access';
 import { appConfig } from '@admin/shared/config';
 import { NoticeSnackbar } from '@admin/shared/ui';
 import { Stack } from '@mui/material';
@@ -43,6 +44,7 @@ export function CategoryPageBody({ page, ...props }: CategoryPageBodyProps) {
   const placement = useCategoryPlacement(category, props.categories, props.onNotice);
   const visibility = useCategorySiteVisibility(props.onNotice);
   const removal = useCategoryDelete(category, props.onDeleted);
+  const section = useSectionAccess();
   const byId = useMemo(
     () => new Map(props.categories.map((row) => [row.id, row])),
     [props.categories],
@@ -55,7 +57,7 @@ export function CategoryPageBody({ page, ...props }: CategoryPageBodyProps) {
         ancestors={page.ancestors}
         category={category}
         headingRef={props.headingRef}
-        onDelete={props.canEdit && removal.canDelete ? removal.ask : undefined}
+        onDelete={props.canEdit && section.canDelete && removal.canDelete ? removal.ask : undefined}
         onMove={props.canEdit ? placement.startMove : undefined}
         onToggleSite={props.canEdit ? () => visibility.ask(category) : undefined}
         siteHref={siteHref}

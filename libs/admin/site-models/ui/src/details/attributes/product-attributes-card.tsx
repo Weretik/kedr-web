@@ -1,3 +1,4 @@
+import { CanEdit } from '@admin/shared/access';
 import { SectionCard, StatusPill } from '@admin/shared/ui';
 import { attributeValueText, isManualAttribute } from '@admin/site-models/model';
 import AddIcon from '@mui/icons-material/Add';
@@ -31,9 +32,11 @@ export function ProductAttributesCard({
   return (
     <SectionCard
       action={
-        <Button disabled={busy} onClick={onAdd} size="small" startIcon={<AddIcon />}>
-          Додати
-        </Button>
+        <CanEdit>
+          <Button disabled={busy} onClick={onAdd} size="small" startIcon={<AddIcon />}>
+            Додати
+          </Button>
+        </CanEdit>
       }
       title="Ознаки"
     >

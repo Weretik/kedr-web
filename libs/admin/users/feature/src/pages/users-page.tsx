@@ -1,3 +1,4 @@
+import { CanEdit } from '@admin/shared/access';
 import { AdminPageHeader } from '@admin/shared/ui';
 import { useGetStaffAccountsQuery, useGetStaffRoleOptionsQuery } from '@admin/users/data-access';
 import { ConfirmActionDialog, CreateStaffPanel, StaffAccountsTable } from '@admin/users/ui';
@@ -42,9 +43,11 @@ export default function UsersPage({ currentUserId }: UsersPageProps) {
     <Stack component="section" spacing={3}>
       <AdminPageHeader
         actions={
-          <Button onClick={actions.openCreate} startIcon={<AddIcon />} variant="contained">
-            Додати користувача
-          </Button>
+          <CanEdit>
+            <Button onClick={actions.openCreate} startIcon={<AddIcon />} variant="contained">
+              Додати користувача
+            </Button>
+          </CanEdit>
         }
         title="Користувачі"
       />

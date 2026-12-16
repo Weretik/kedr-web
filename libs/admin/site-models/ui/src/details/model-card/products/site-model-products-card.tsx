@@ -1,3 +1,4 @@
+import { CanEdit } from '@admin/shared/access';
 import { SectionCard } from '@admin/shared/ui';
 import AddIcon from '@mui/icons-material/Add';
 import AutoFixHighOutlinedIcon from '@mui/icons-material/AutoFixHighOutlined';
@@ -17,19 +18,21 @@ export function SiteModelProductsCard(props: SiteModelProductsCardProps) {
   return (
     <SectionCard
       action={
-        <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 1 }} useFlexGap>
-          <Button
-            disabled={busy || axes.length === 0}
-            onClick={props.onFillFromNames}
-            size="small"
-            startIcon={<AutoFixHighOutlinedIcon />}
-          >
-            Заповнити з назв
-          </Button>
-          <Button disabled={busy} onClick={props.onAdd} size="small" startIcon={<AddIcon />}>
-            Додати товар
-          </Button>
-        </Stack>
+        <CanEdit>
+          <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 1 }} useFlexGap>
+            <Button
+              disabled={busy || axes.length === 0}
+              onClick={props.onFillFromNames}
+              size="small"
+              startIcon={<AutoFixHighOutlinedIcon />}
+            >
+              Заповнити з назв
+            </Button>
+            <Button disabled={busy} onClick={props.onAdd} size="small" startIcon={<AddIcon />}>
+              Додати товар
+            </Button>
+          </Stack>
+        </CanEdit>
       }
       title={`Товари моделі (${products.length})`}
     >

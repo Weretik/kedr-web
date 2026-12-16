@@ -4,6 +4,7 @@ import {
 } from '@admin/scheduling/data-access';
 import { canRunNow } from '@admin/scheduling/model';
 import { TaskDetails, TaskRunHistory } from '@admin/scheduling/ui';
+import { CanEdit } from '@admin/shared/access';
 import { AdminDetailHeader, NoticeSnackbar, PageLoader } from '@admin/shared/ui';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import PlayArrowOutlinedIcon from '@mui/icons-material/PlayArrowOutlined';
@@ -28,27 +29,29 @@ export function BackgroundTaskPage() {
   const task = tasks.data?.find((item) => item.key === key) ?? null;
 
   const actions = task ? (
-    <Stack direction="row" spacing={1}>
-      {canRunNow(task) ? (
-        <Button
-          disabled={runNow.running}
-          onClick={() => void runNow.run(task)}
-          startIcon={<PlayArrowOutlinedIcon />}
-          variant="outlined"
-        >
-          Запустити зараз
-        </Button>
-      ) : null}
-      {task.editable ? (
-        <Button
-          onClick={() => setEditing(true)}
-          startIcon={<EditOutlinedIcon />}
-          variant="contained"
-        >
-          Редагувати
-        </Button>
-      ) : null}
-    </Stack>
+    <CanEdit>
+      <Stack direction="row" spacing={1}>
+        {canRunNow(task) ? (
+          <Button
+            disabled={runNow.running}
+            onClick={() => void runNow.run(task)}
+            startIcon={<PlayArrowOutlinedIcon />}
+            variant="outlined"
+          >
+            Запустити зараз
+          </Button>
+        ) : null}
+        {task.editable ? (
+          <Button
+            onClick={() => setEditing(true)}
+            startIcon={<EditOutlinedIcon />}
+            variant="contained"
+          >
+            Редагувати
+          </Button>
+        ) : null}
+      </Stack>
+    </CanEdit>
   ) : null;
 
   return (

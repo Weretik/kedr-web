@@ -1,3 +1,4 @@
+import { CanEdit } from '@admin/shared/access';
 import { wholesaleLanguages } from '@admin/wholesale-content/model';
 import { Alert, Box, Button, Stack, Tab, Tabs } from '@mui/material';
 import { useState } from 'react';
@@ -80,24 +81,26 @@ export function WholesaleForm({
         </Box>
       ))}
       {saveError ? <Alert severity="error">{saveError}</Alert> : null}
-      <Stack
-        direction="row"
-        spacing={1}
-        sx={{
-          bgcolor: 'background.default',
-          bottom: 0,
-          justifyContent: 'flex-end',
-          py: 1,
-          position: 'sticky',
-        }}
-      >
-        <Button disabled={!dirty || saving} onClick={onReset}>
-          Скасувати зміни
-        </Button>
-        <Button disabled={!dirty || saving} type="submit" variant="contained">
-          {saving ? 'Збереження…' : 'Зберегти'}
-        </Button>
-      </Stack>
+      <CanEdit>
+        <Stack
+          direction="row"
+          spacing={1}
+          sx={{
+            bgcolor: 'background.default',
+            bottom: 0,
+            justifyContent: 'flex-end',
+            py: 1,
+            position: 'sticky',
+          }}
+        >
+          <Button disabled={!dirty || saving} onClick={onReset}>
+            Скасувати зміни
+          </Button>
+          <Button disabled={!dirty || saving} type="submit" variant="contained">
+            {saving ? 'Збереження…' : 'Зберегти'}
+          </Button>
+        </Stack>
+      </CanEdit>
     </Stack>
   );
 }

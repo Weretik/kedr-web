@@ -9,13 +9,13 @@
 - Upload: the «Завантажити» button or files dragged onto the grid go to the selected folder (the root when «Усі файли» or «Без папки» is selected). JPEG, PNG, or WebP up to 15 MB; a wrong file is listed with its reason and the rest upload one by one with progress.
 - A file opens in the side panel: preview, «Відкрити», «Копіювати посилання», name and folder, type, size, resolution (unknown for files registered from the CDN), dates, «Замінити файл» (same ID, new URL).
 - Several files are selected with the card checkbox and moved together.
-- Manager and Admin manage the library (backend policy `CanManageMedia`); only an Admin sees «Видалити» for files and folders (`canDeleteMedia`, backend `RequireAdminRole`). Deleting asks first; a file is removed from the CDN for good, a folder only when empty.
+- A role with `catalog.media:edit` uploads, renames and moves; only a role with `catalog.media:delete` sees «Видалити» for files and folders (`useSectionAccess`, spec [002 role permissions](../../specs/admin/users/002-role-permissions/README.md)). Deleting asks first; a file is removed from the CDN for good, a folder only when empty.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    App[AppRouter] --> Routes[createMediaRoutes]
+    App[AppRouter] --> Routes[mediaRoutes]
     Routes --> Page[MediaPage]
     Page --> Hooks[useMediaFilesQuery, useMediaFolderExpansion, useMediaUploads, useMediaFolderActions, useMediaFileActions, useMediaSelection]
     Page --> Parts[MediaFoldersCard, MediaScopeBar, MediaFilesToolbar]

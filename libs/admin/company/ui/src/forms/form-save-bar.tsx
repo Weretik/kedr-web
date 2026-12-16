@@ -1,3 +1,4 @@
+import { CanEdit } from '@admin/shared/access';
 import { Alert, Button, Stack } from '@mui/material';
 
 interface FormSaveBarProps {
@@ -13,14 +14,16 @@ export function FormSaveBar({ dirty, onReset, saveError, saving }: FormSaveBarPr
   return (
     <>
       {saveError ? <Alert severity="error">{saveError}</Alert> : null}
-      <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end' }}>
-        <Button disabled={!dirty || saving} onClick={onReset}>
-          Скасувати зміни
-        </Button>
-        <Button disabled={!dirty || saving} type="submit" variant="contained">
-          {saving ? 'Збереження…' : 'Зберегти'}
-        </Button>
-      </Stack>
+      <CanEdit>
+        <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end' }}>
+          <Button disabled={!dirty || saving} onClick={onReset}>
+            Скасувати зміни
+          </Button>
+          <Button disabled={!dirty || saving} type="submit" variant="contained">
+            {saving ? 'Збереження…' : 'Зберегти'}
+          </Button>
+        </Stack>
+      </CanEdit>
     </>
   );
 }
