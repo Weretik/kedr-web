@@ -14,6 +14,10 @@ const api = vi.hoisted(() => ({
   save: vi.fn(),
 }));
 
+vi.mock('@admin/site-refresh/data-access', () => ({
+  useRefreshSiteMutation: () => [vi.fn(), {}],
+}));
+
 vi.mock('@admin/categories/data-access', () => ({
   useGetAdminCategoriesQuery: api.list,
   useGetAdminCategoryQuery: api.one,

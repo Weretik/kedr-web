@@ -1,4 +1,5 @@
 import { useSetCategorySiteVisibilityMutation } from '@admin/categories/data-access';
+import { useRefreshSiteMutation } from '@admin/site-refresh/data-access';
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -11,11 +12,16 @@ vi.mock('@admin/categories/data-access', () => ({
 }));
 
 const shown = { id: 4, isShownOnSite: true } as AdminCategory;
+vi.mock('@admin/site-refresh/data-access', () => ({ useRefreshSiteMutation: vi.fn() }));
+
 const trigger = vi.fn();
+const refresh = vi.fn();
 
 describe('useCategorySiteVisibility', () => {
   beforeEach(() => {
     trigger.mockReset();
+    refresh.mockReset();
+    vi.mocked(useRefreshSiteMutation).mockReturnValue([refresh, {}] as never);
     vi.mocked(useSetCategorySiteVisibilityMutation).mockReturnValue([
       trigger,
       { isLoading: false },
@@ -34,6 +40,7 @@ describe('useCategorySiteVisibility', () => {
     expect(trigger).toHaveBeenCalledWith({ id: 4, isShownOnSite: false });
     expect(result.current.target).toBeNull();
     expect(onNotice).toHaveBeenCalledWith('Категорію сховано з сайту.');
+    expect(refresh).toHaveBeenCalledTimes(1);
   });
 
   it('keeps the dialog open with an error when the change fails', async () => {
@@ -45,5 +52,6 @@ describe('useCategorySiteVisibility', () => {
 
     expect(result.current.target).toBe(shown);
     expect(result.current.error).toBe('Не вдалося змінити показ на сайті. Спробуйте ще раз.');
+    expect(refresh).not.toHaveBeenCalled();
   });
 });
