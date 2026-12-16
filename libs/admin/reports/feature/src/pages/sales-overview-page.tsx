@@ -6,7 +6,7 @@ import { Alert, Button, Skeleton, Stack } from '@mui/material';
 import { OverviewBuyers } from '../components/overview/overview-buyers';
 import { OverviewDrivers } from '../components/overview/overview-drivers';
 import { OverviewTrend } from '../components/overview/overview-trend';
-import { BaseToggle } from '../components/period/base-toggle';
+import { BaseSelect } from '../components/period/base-select';
 import { MonthPicker } from '../components/period/month-picker';
 import { reportErrorMessage } from '../errors/report-error-message';
 import { useSalesOverview } from '../hooks/overview/use-sales-overview';
@@ -31,7 +31,7 @@ export function SalesOverviewPage() {
           sx={{ alignItems: { md: 'center' } }}
         >
           <MonthPicker month={view.month} months={view.months} onChange={view.setMonth} />
-          <BaseToggle onChange={view.setBase} value={view.base} />
+          <BaseSelect onChange={view.setBase} value={view.base} />
         </Stack>
       )}
       {view.monthsError ? (

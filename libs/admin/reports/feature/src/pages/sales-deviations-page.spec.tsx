@@ -126,7 +126,7 @@ describe('SalesDeviationsPage', () => {
   it('explains a threshold out of range', () => {
     show();
 
-    fireEvent.change(screen.getByLabelText('Поріг, %'), { target: { value: '2' } });
+    fireEvent.change(screen.getByLabelText('Поріг'), { target: { value: '2' } });
 
     expect(screen.getByText('Поріг — від 5 до 300 %.')).toBeTruthy();
   });
