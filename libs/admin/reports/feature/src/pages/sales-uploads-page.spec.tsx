@@ -10,18 +10,12 @@ const api = vi.hoisted(() => ({
   upload: vi.fn(),
   uploads: vi.fn(),
   months: vi.fn(),
-  key: vi.fn(),
-  createKey: vi.fn(),
-  revokeKey: vi.fn(),
 }));
 
 vi.mock('@admin/reports/data-access', () => ({
   useGetSalesMonthsQuery: api.months,
   useGetSalesUploadsQuery: api.uploads,
   useUploadSalesFileMutation: () => [api.upload, { isLoading: false }],
-  useGetUploadKeyQuery: api.key,
-  useCreateUploadKeyMutation: () => [api.createKey, { isLoading: false }],
-  useRevokeUploadKeyMutation: () => [api.revokeKey, { isLoading: false }],
 }));
 
 const renderPage = () =>
@@ -42,7 +36,6 @@ const upload = (patch: Partial<SalesUpload>): SalesUpload => ({
   id: 'u1',
   fileName: 'Грудень.xlsx',
   size: 1024,
-  source: 'admin',
   status: 'queued',
   receivedAt: '2026-12-16T18:00:00Z',
   finishedAt: null,
@@ -56,18 +49,6 @@ describe('SalesUploadsPage', () => {
     api.months.mockReset().mockReturnValue({ data: [], isError: false });
     api.upload.mockReset();
     api.uploads.mockReset().mockReturnValue({ data: [], isError: false });
-    api.key.mockReset().mockReturnValue({
-      data: { active: false, prefix: null, createdAt: null, lastUsedAt: null },
-      isError: false,
-    });
-    api.createKey.mockReset().mockReturnValue({
-      unwrap: () =>
-        Promise.resolve({
-          key: 'kedr_rep_AbCdEf',
-          prefix: 'kedr_rep_AbCd',
-          createdAt: '2026-12-16T15:00:00Z',
-        }),
-    });
   });
 
   it('says the file is accepted while the background task reads it', async () => {
@@ -139,16 +120,6 @@ describe('SalesUploadsPage', () => {
     expect(
       screen.getByText('Файл «Грудень.xlsx» не збережено: Не знайдено рядок «За период с … по …».'),
     ).toBeTruthy();
-  });
-
-  it('makes a script key and shows it once', async () => {
-    renderPage();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Створити ключ' }));
-
-    await waitFor(() =>
-      expect((screen.getByLabelText('Ключ') as HTMLInputElement).value).toBe('kedr_rep_AbCdEf'),
-    );
   });
 
   it('shows why the backend refused the file', async () => {

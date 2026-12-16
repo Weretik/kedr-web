@@ -50,8 +50,6 @@ export { deviationChartData } from './mappers/deviation-chart-data';
 export type { DeviationChartData } from './mappers/deviation-chart-data';
 export { quantityByMonth, turnoverByCurrency } from './mappers/sales-chart-data';
 export type { CurrencySeries } from './mappers/sales-chart-data';
-export type { CreatedUploadKey, UploadKeyState } from './entities/upload-key';
-export { uploadByKeyUrl } from './entities/upload-key';
 export { salesUploadRefreshMs, salesUploadStatuses } from './entities/sales-upload';
 export type { SalesUpload, SalesUploadStatus } from './entities/sales-upload';
 export {

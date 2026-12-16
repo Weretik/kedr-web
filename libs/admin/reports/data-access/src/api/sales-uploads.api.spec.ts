@@ -34,7 +34,6 @@ const queued = {
   id: '019b2c51-0000-7000-8000-000000000001',
   fileName: 'Sale Kedr.xlsx',
   size: 2_400_000,
-  source: 'admin',
   status: 'queued',
   attempts: 0,
   receivedAt: '2026-12-16T18:00:00Z',
