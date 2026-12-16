@@ -1,5 +1,6 @@
 const documentedCrossDomainFlows = new Set([
   'admin-orders-feature->admin-products-data-access',
+  'admin-products-feature->admin-site-refresh-data-access',
   'admin-gallery-feature->admin-media-data-access',
   'admin-gallery-feature->admin-media-model',
   'admin-gallery-feature->admin-media-ui',
