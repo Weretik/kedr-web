@@ -1,13 +1,13 @@
-import { avatarAcceptedTypes, staffRoleLabels, staffRoles } from '@admin/users/model';
+import { administratorRole, avatarAcceptedTypes } from '@admin/users/model';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { Divider, IconButton, Menu, MenuItem } from '@mui/material';
 import { useState } from 'react';
 
-import type { StaffAccount, StaffRole } from '@admin/users/model';
+import type { StaffAccount, StaffRoleOption } from '@admin/users/model';
 import type { ChangeEvent, MouseEvent } from 'react';
 
 export type StaffAccountAction =
-  | { type: 'changeRole'; role: StaffRole }
+  | { type: 'changeRole'; role: StaffRoleOption }
   | { type: 'setBlocked'; blocked: boolean }
   | { type: 'setPassword' }
   | { type: 'changeName' }
@@ -20,18 +20,21 @@ interface StaffAccountActionsMenuProps {
   /** The signed-in admin cannot demote or block themselves. */
   isCurrentUser: boolean;
   onAction: (account: StaffAccount, action: StaffAccountAction) => void;
+  /** Roles from «Ролі та доступ»; the account's own role is left out. */
+  roles: readonly StaffRoleOption[];
 }
 
 export function StaffAccountActionsMenu({
   account,
   isCurrentUser,
   onAction,
+  roles,
 }: StaffAccountActionsMenuProps) {
   const [anchorElement, setAnchorElement] = useState<HTMLElement | null>(null);
-  const otherRoles = staffRoles.filter((role) => role !== account.role);
+  const otherRoles = roles.filter((role) => role.key !== account.role);
   const menuId = `staff-actions-${account.id}`;
-  // Profile data and passwords are edited for managers and SEO specialists; an admin edits their own in the cabinet.
-  const canEditProfile = account.role !== 'Admin';
+  // Profile data and passwords are edited here for every role but Admin; an admin edits their own in the cabinet.
+  const canEditProfile = account.role !== administratorRole;
 
   const run = (action: StaffAccountAction) => {
     setAnchorElement(null);
@@ -93,10 +96,10 @@ export function StaffAccountActionsMenu({
         {otherRoles.map((role) => (
           <MenuItem
             disabled={isCurrentUser}
-            key={role}
+            key={role.key}
             onClick={() => run({ type: 'changeRole', role })}
           >
-            Зробити: {staffRoleLabels[role].toLowerCase()}
+            Роль: {role.title}
           </MenuItem>
         ))}
         <MenuItem

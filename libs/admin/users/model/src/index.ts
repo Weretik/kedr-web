@@ -1,5 +1,10 @@
-export { staffRoleLabels, staffRoles } from './entities/staff-account';
-export type { CreateStaffAccountInput, StaffAccount, StaffRole } from './entities/staff-account';
+export { administratorRole } from './entities/staff-account';
+export type {
+  CreateStaffAccountInput,
+  StaffAccount,
+  StaffRole,
+  StaffRoleOption,
+} from './entities/staff-account';
 export { minCandidateSearchLength } from './entities/staff-candidate';
 export type { GrantStaffAccessInput, StaffCandidate } from './entities/staff-candidate';
 export { canChangeOwnCredentials } from './entities/staff-profile';
@@ -30,7 +35,4 @@ export {
   hasOwnPasswordErrors,
   ownPasswordChangeErrors,
 } from './validators/own-password-change-rules';
-export type {
-  OwnPasswordErrors,
-  OwnPasswordValues,
-} from './validators/own-password-change-rules';
+export type { OwnPasswordErrors, OwnPasswordValues } from './validators/own-password-change-rules';

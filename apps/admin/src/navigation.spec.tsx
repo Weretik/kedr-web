@@ -1,4 +1,4 @@
-import { AdminLayout } from '@admin/core/shell';
+import { AdminLayout, AdminShellSessionProvider } from '@admin/core/shell';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 
@@ -6,11 +6,26 @@ describe('Admin navigation', () => {
   it('shows read-only catalog and customer sections and keeps the nested section active', () => {
     render(
       <MemoryRouter initialEntries={['/customers/example-id']}>
-        <Routes>
-          <Route element={<AdminLayout />}>
-            <Route path="customers/:counterpartyId" element={<p>Картка клієнта</p>} />
-          </Route>
-        </Routes>
+        <AdminShellSessionProvider
+          onLogout={async () => undefined}
+          profileHref="/profile"
+          user={{
+            avatarUrl: null,
+            cabinetTitle: 'Кабінет менеджера',
+            email: 'olena@kedr.ua',
+            fullName: 'Олена',
+            isAdmin: false,
+            permissions: new Set(['catalog.products:view', 'sales.customers:view']),
+            roleBadge: 'Manager',
+            roleLabel: 'Менеджер',
+          }}
+        >
+          <Routes>
+            <Route element={<AdminLayout />}>
+              <Route path="customers/:counterpartyId" element={<p>Картка клієнта</p>} />
+            </Route>
+          </Routes>
+        </AdminShellSessionProvider>
       </MemoryRouter>,
     );
 

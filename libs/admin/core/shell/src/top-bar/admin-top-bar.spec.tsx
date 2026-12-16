@@ -43,7 +43,7 @@ describe('AdminTopBar and sidebar role labels', () => {
           profileHref="/profile"
           user={{
             avatarUrl: null,
-            canManageUsers: isAdmin,
+            permissions: new Set(['overview:view']),
             email: 'staff@kedr.ua',
             fullName: 'Олена',
             isAdmin,

@@ -1,5 +1,5 @@
 import { AdminPageHeader } from '@admin/shared/ui';
-import { useGetStaffAccountsQuery } from '@admin/users/data-access';
+import { useGetStaffAccountsQuery, useGetStaffRoleOptionsQuery } from '@admin/users/data-access';
 import { ConfirmActionDialog, CreateStaffPanel, StaffAccountsTable } from '@admin/users/ui';
 import AddIcon from '@mui/icons-material/Add';
 import { Alert, Button, Card, Stack, Typography } from '@mui/material';
@@ -24,6 +24,7 @@ interface UsersPageProps {
 
 export default function UsersPage({ currentUserId }: UsersPageProps) {
   const accountsQuery = useGetStaffAccountsQuery();
+  const roles = useGetStaffRoleOptionsQuery().currentData ?? [];
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const actions = useStaffAccountActions(setSuccessMessage);
   const profileActions = useStaffProfileActions(setSuccessMessage);
@@ -48,10 +49,9 @@ export default function UsersPage({ currentUserId }: UsersPageProps) {
         title="Користувачі"
       />
       <Typography color="text.secondary">
-        Адміністратори керують користувачами та бачать усі розділи. SEO-спеціалісти бачать усе, крім
-        розділу «Система», і змінюють адреси, тексти категорій та ознаки. Менеджери працюють із
-        товарами, клієнтами та замовленнями. Імʼя, email, пароль і фото тут змінюються для
-        менеджерів і SEO-спеціалістів; свої дані адміністратор змінює в «Моєму кабінеті».
+        Що бачить і змінює кожна роль, налаштовується в «Ролі та доступ». Імʼя, email, пароль і фото
+        тут змінюються для всіх, крім адміністраторів; свої дані адміністратор змінює в «Моєму
+        кабінеті».
       </Typography>
       {profileActions.fileError ? (
         <Alert onClose={profileActions.clearFileError} severity="warning">
@@ -66,6 +66,7 @@ export default function UsersPage({ currentUserId }: UsersPageProps) {
           loading={accountsQuery.isFetching}
           onAction={handleAction}
           onRetry={() => void accountsQuery.refetch()}
+          roles={roles}
         />
       </Card>
       <CreateStaffPanel
@@ -78,6 +79,7 @@ export default function UsersPage({ currentUserId }: UsersPageProps) {
         onModeChange={actions.clearError}
         onSubmit={actions.submitCreate}
         open={actions.isCreateOpen}
+        roles={roles}
         submitting={actions.creating}
       />
       <StaffEditPanels

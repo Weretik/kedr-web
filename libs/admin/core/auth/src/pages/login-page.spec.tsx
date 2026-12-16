@@ -42,6 +42,8 @@ describe('LoginPage', () => {
       email: 'm@kedr.ua',
       fullName: 'M',
       roles: ['Manager'],
+      permissions: new Set(['overview:view']),
+      roleTitle: null,
       avatarUrl: null,
     });
     renderLogin();

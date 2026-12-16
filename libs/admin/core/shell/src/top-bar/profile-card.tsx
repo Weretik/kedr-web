@@ -16,7 +16,7 @@ export function ProfileCard({ user }: { user: AdminShellUser }) {
           {user.email}
         </Typography>
         <Box sx={{ mt: 0.75 }}>
-          <StatusPill label={user.roleLabel} tone={user.canManageUsers ? 'info' : 'success'} />
+          <StatusPill label={user.roleLabel} tone={user.isAdmin ? 'info' : 'success'} />
         </Box>
       </Box>
     </Stack>

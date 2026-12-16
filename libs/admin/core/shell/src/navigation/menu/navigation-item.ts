@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 
 export interface NavigationItem {
-  /** `admin`: only the Admin role; `userManagement`: whoever may manage users. Omitted: everyone. */
-  access?: 'admin' | 'userManagement';
+  /** Permission code that opens the item (spec identity/003), for example `catalog.products:view`. */
+  permission: string;
   /** Paths inside `to` that belong to another item, so this one is not highlighted there. */
   activeExcept?: string[];
   icon: ReactNode;
