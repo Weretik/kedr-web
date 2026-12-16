@@ -2,8 +2,8 @@
 
 - Repository: `Weretik/KedrStore`
 - Source: `docs/sdd/contracts/openapi.json` (generated from the backend code on every build)
-- Ref: `feat/reports-charts-upload-key`
-- Commit: `5a4ed35aade75c70b213322e84d26a0985abdbf5`
+- Ref: `master`
+- Commit: `7a84600ee8b3a11a97fdfa24eab1298b524fc5ad`
 
 This directory is machine-managed; do not edit it by hand. Refresh it from the backend default branch with:
 
