@@ -1,4 +1,6 @@
+import { salesOverviewSchema } from '../validators/overview.schemas';
 import {
+  deviationItemSchema,
   linkCandidateListSchema,
   nameLinksPageSchema,
   salesBuyerListSchema,
@@ -9,6 +11,7 @@ import {
 
 import type { NameLinksQuery, SalesByMonthQuery } from '../contracts/reports.contract';
 import type {
+  DeviationItem,
   LinkCandidate,
   NameLinksFilter,
   NameLinksPage,
@@ -17,6 +20,7 @@ import type {
   SalesByMonthFilter,
   SalesDeviations,
   SalesMonth,
+  SalesOverview,
 } from '@admin/reports/model';
 
 export const mapSalesMonths = (value: unknown): SalesMonth[] => salesMonthListSchema.parse(value);
@@ -27,6 +31,10 @@ export const mapSalesBuyers = (value: unknown): SalesBuyer[] => salesBuyerListSc
 
 export const mapSalesDeviations = (value: unknown): SalesDeviations =>
   salesDeviationsSchema.parse(value);
+
+export const mapDeviationItem = (value: unknown): DeviationItem => deviationItemSchema.parse(value);
+
+export const mapSalesOverview = (value: unknown): SalesOverview => salesOverviewSchema.parse(value);
 
 export const mapNameLinksPage = (value: unknown): NameLinksPage => nameLinksPageSchema.parse(value);
 

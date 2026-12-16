@@ -26,7 +26,6 @@ export const salesUploadSchema = z.object({
   id: z.string(),
   fileName: z.string(),
   size: z.number(),
-  source: z.string(),
   status: z.enum(salesUploadStatuses),
   receivedAt: z.string(),
   finishedAt: z.string().nullable(),

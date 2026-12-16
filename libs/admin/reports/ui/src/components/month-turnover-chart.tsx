@@ -1,6 +1,6 @@
 import {
-  formatAmount,
   formatAxisNumber,
+  formatDollars,
   formatShortMonth,
   turnoverByCurrency,
 } from '@admin/reports/model';
@@ -18,28 +18,26 @@ interface MonthTurnoverChartProps {
   totals: readonly MonthSales[];
 }
 
-const currencyTitle = (currency: string) => (currency === 'UAH' ? 'грн' : currency);
-
 /**
- * Turnover by month, one chart per currency, so hryvnias and dollars are never added (R-11); a
- * currency without turnover gets no chart. Axis labels are short, the tooltip shows the amount.
+ * Dollar turnover by month (owner 2026-12-16: no hryvnia chart in «Звіти»); no chart without dollar
+ * sales. Axis labels are short, the tooltip shows the amount.
  */
 export function MonthTurnoverChart({ months, totals }: MonthTurnoverChartProps) {
   const colors = useChartColors();
-  const series = turnoverByCurrency(months, totals);
+  const series = turnoverByCurrency(months, totals).filter((item) => item.currency === 'USD');
   if (series.length === 0) return null;
   const labels = months.map(formatShortMonth);
 
   return (
-    <Stack direction={{ xs: 'column', lg: 'row' }} spacing={2}>
+    <Stack spacing={2}>
       {series.map(({ currency, values }) => (
         <Stack
-          aria-label={`Оборот по місяцях, ${currencyTitle(currency)}`}
+          aria-label={'Оборот по місяцях, $'}
           key={currency}
           role="figure"
           sx={{ flex: 1, minWidth: 0 }}
         >
-          <Typography variant="subtitle2">Оборот, {currencyTitle(currency)}</Typography>
+          <Typography variant="subtitle2">Оборот, $</Typography>
           <BarChart
             height={240}
             hideLegend
@@ -47,8 +45,8 @@ export function MonthTurnoverChart({ months, totals }: MonthTurnoverChartProps) 
               {
                 color: colors.main,
                 data: values,
-                label: `Оборот, ${currencyTitle(currency)}`,
-                valueFormatter: (value) => (value === null ? '' : formatAmount(value, currency)),
+                label: 'Оборот, $',
+                valueFormatter: (value) => (value === null ? '' : formatDollars(value)),
               },
             ]}
             xAxis={[{ data: labels, height: 32, scaleType: 'band' }]}

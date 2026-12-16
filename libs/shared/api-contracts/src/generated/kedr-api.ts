@@ -3464,46 +3464,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/reports/sales/months": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Queue the 1C sales report with the upload key
-         * @description Header `X-Reports-Key` (made in the admin «Звіти → Завантаження продажів»), multipart `file` (.xlsx up to 20 MB). The same work and answer as `uploadAdminSalesFile`: 202 with the upload «в черзі»; follow it with `getSalesUploadByKey`. 401 for a missing, unknown or revoked key.
-         */
-        post: operations["uploadSalesFileByKey"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/reports/sales/uploads/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Status of a sales upload, with the upload key
-         * @description Header `X-Reports-Key`. The upload with its status (queued, processing, done, failed), its result when done and the reason when failed. 401 for a missing, unknown or revoked key; 404 for an unknown upload.
-         */
-        get: operations["getSalesUploadByKey"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/admin/reports/sales/months": {
         parameters: {
             query?: never;
@@ -3604,10 +3564,50 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Products that sag or sell over the norm in a month
-         * @description `month`: any day of a stored month. `threshold`: percent, 5–300 (default 30). `measure`: `quantity` (default) or `turnover`. «Usual» is the average of up to 12 stored months before it, scaled to the month's period; new and rare products are listed apart.
+         * Products or buyers that sag or sell over the norm in a month
+         * @description `month`: any day of a stored month. `threshold`: percent, 5–300 (default 30). `measure`: `quantity` (default) or `turnover` (dollars only). `subject`: `products` (default) or `buyers`. `base`: `usual` (default: the average of up to 12 other stored months, the nearest first) or `lastYear` (the same month a year earlier; 404 when it is not stored). «Usual» is scaled to the month's period; new and rare ones are listed apart.
          */
         get: operations["getAdminSalesDeviations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/sales/deviations/item": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One product or buyer of the deviation report by month
+         * @description `key`: the name key of a row of `getAdminSalesDeviations`; `month`, `subject`, `measure` and `base` as there. Its amount in every stored month, «зазвичай» for a whole month, and the buyers of a product (or the products of a buyer) that made the difference this month, the biggest first.
+         */
+        get: operations["getAdminSalesDeviationItem"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/sales/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The month at a glance in dollars
+         * @description `month`: any day of a stored month. `base`: `usual` (default) or `lastYear`: what the growth and decline are measured against. Turnover, buyers, products and the average check against «зазвичай» and the same month last year; the dollar turnover of every stored month; the products and buyers that gave the most growth and decline; regular buyers who bought nothing this month; new buyers.
+         */
+        get: operations["getAdminSalesOverview"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3675,28 +3675,6 @@ export interface paths {
         put: operations["markAdminNameNotInAdmin"];
         post?: never;
         delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/reports/upload-key": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Whether an upload key works now, with its prefix and dates */
-        get: operations["getAdminUploadKey"];
-        put?: never;
-        /**
-         * Make a new upload key; the earlier key stops working
-         * @description The answer holds the whole key once; only its hash is stored. Each call makes another key, so a repeat only replaces the key again.
-         */
-        post: operations["createAdminUploadKey"];
-        /** Revoke the upload key; a repeat changes nothing */
-        delete: operations["revokeAdminUploadKey"];
         options?: never;
         head?: never;
         patch?: never;
@@ -4590,12 +4568,6 @@ export interface components {
             parentId: null | number;
             isShownOnSite: null | boolean;
         };
-        CreatedUploadKeyDto: {
-            key: string;
-            prefix: string;
-            /** Format: date-time */
-            createdAt: string;
-        };
         CreateOrderLineRequest: {
             productId: string;
             title: string;
@@ -4694,9 +4666,9 @@ export interface components {
             valuesConfirmed: number;
         };
         DeviationRowDto: {
-            productKey: string;
-            productName: string;
-            productCode: null | string;
+            key: string;
+            name: string;
+            code: null | string;
             currency: null | string;
             /** Format: double */
             usual: number;
@@ -4708,6 +4680,17 @@ export interface components {
             differencePercent: null | number;
             /** Format: int32 */
             monthsSold: number;
+        };
+        DriverDto: {
+            key: string;
+            name: string;
+            code: null | string;
+            /** Format: double */
+            base: number;
+            /** Format: double */
+            current: number;
+            /** Format: double */
+            difference: number;
         };
         EntityTagHeaderValue: {
             tag: components["schemas"]["StringSegment"];
@@ -4885,6 +4868,25 @@ export interface components {
         };
         /** Format: binary */
         IFormFile: string;
+        ItemMonthDto: {
+            /** Format: date */
+            month: string;
+            /** Format: double */
+            amount: number;
+            /** Format: double */
+            wholeMonthAmount: number;
+            isWholeMonth: boolean;
+        };
+        ItemPartDto: {
+            key: string;
+            name: string;
+            /** Format: double */
+            usual: number;
+            /** Format: double */
+            current: number;
+            /** Format: double */
+            difference: number;
+        };
         LegacyArticleCoversMovedResponse: {
             /** Format: int32 */
             moved: number;
@@ -4945,6 +4947,14 @@ export interface components {
             nameKey: string;
             targetCode: string;
             targetName: string;
+        };
+        LostBuyerDto: {
+            key: string;
+            name: string;
+            code: null | string;
+            /** Format: double */
+            usual: number;
+            monthsBought: string[];
         };
         MarkAdminNameNotInAdminRequest: {
             name: null | string;
@@ -5047,6 +5057,38 @@ export interface components {
             pageSize: number;
             /** Format: int32 */
             total: number;
+        };
+        NewBuyerDto: {
+            key: string;
+            name: string;
+            code: null | string;
+            /** Format: double */
+            turnover: number;
+        };
+        OverviewDriversDto: {
+            /** Format: double */
+            base: number;
+            /** Format: double */
+            current: number;
+            growth: components["schemas"]["DriverDto"][];
+            decline: components["schemas"]["DriverDto"][];
+        };
+        OverviewFigureDto: {
+            /** Format: double */
+            current: number;
+            /** Format: double */
+            usual: number;
+            /** Format: double */
+            lastYear: null | number;
+        };
+        OverviewMonthDto: {
+            /** Format: date */
+            month: string;
+            /** Format: double */
+            turnover: number;
+            /** Format: double */
+            wholeMonthTurnover: number;
+            isWholeMonth: boolean;
         };
         PagedInfo: {
             /** Format: int64 */
@@ -5498,6 +5540,33 @@ export interface components {
             totalProducts: number;
             monthTotals: components["schemas"]["MonthSalesDto"][];
         };
+        SalesDeviationItemDto: {
+            key: string;
+            name: string;
+            code: null | string;
+            subject: string;
+            measure: string;
+            base: string;
+            /** Format: date */
+            month: string;
+            isWholeMonth: boolean;
+            /** Format: double */
+            usual: number;
+            /** Format: double */
+            current: number;
+            /** Format: double */
+            difference: number;
+            /** Format: double */
+            differencePercent: null | number;
+            /** Format: double */
+            usualWholeMonth: number;
+            months: components["schemas"]["ItemMonthDto"][];
+            parts: components["schemas"]["ItemPartDto"][];
+            /** Format: int32 */
+            othersCount: number;
+            /** Format: double */
+            othersDifference: number;
+        };
         SalesDeviationsDto: {
             /** Format: date */
             month: string;
@@ -5510,6 +5579,8 @@ export interface components {
             /** Format: int32 */
             threshold: number;
             measure: string;
+            subject: string;
+            base: string;
             sagging: components["schemas"]["DeviationRowDto"][];
             overNorm: components["schemas"]["DeviationRowDto"][];
             rare: components["schemas"]["DeviationRowDto"][];
@@ -5530,13 +5601,40 @@ export interface components {
             /** Format: int32 */
             lines: number;
         };
+        SalesOverviewDto: {
+            /** Format: date */
+            month: string;
+            /** Format: date */
+            periodFrom: string;
+            /** Format: date */
+            periodTo: string;
+            isWholeMonth: boolean;
+            comparedMonths: string[];
+            /** Format: date */
+            lastYearMonth: null | string;
+            base: string;
+            turnover: components["schemas"]["OverviewFigureDto"];
+            buyers: components["schemas"]["OverviewFigureDto"];
+            products: components["schemas"]["OverviewFigureDto"];
+            averageCheck: components["schemas"]["OverviewFigureDto"];
+            /** Format: double */
+            usualMonthTurnover: number;
+            months: components["schemas"]["OverviewMonthDto"][];
+            productDrivers: components["schemas"]["OverviewDriversDto"];
+            buyerDrivers: components["schemas"]["OverviewDriversDto"];
+            lostBuyers: components["schemas"]["LostBuyerDto"][];
+            /** Format: int32 */
+            lostBuyersTotal: number;
+            newBuyers: components["schemas"]["NewBuyerDto"][];
+            /** Format: int32 */
+            newBuyersTotal: number;
+        };
         SalesUploadDto: {
             /** Format: uuid */
             id: string;
             fileName: string;
             /** Format: int64 */
             size: number;
-            source: string;
             status: string;
             /** Format: int32 */
             attempts: number;
@@ -6076,14 +6174,6 @@ export interface components {
             replaced: boolean;
             /** Format: int32 */
             lines: number;
-        };
-        UploadKeyDto: {
-            active: boolean;
-            prefix: null | string;
-            /** Format: date-time */
-            createdAt: null | string;
-            /** Format: date-time */
-            lastUsedAt: null | string;
         };
         ValidationError: {
             identifier: null | string;
@@ -15442,103 +15532,6 @@ export interface operations {
             };
         };
     };
-    uploadSalesFileByKey: {
-        parameters: {
-            query?: never;
-            header?: {
-                "X-Reports-Key"?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    file?: components["schemas"]["IFormFile"];
-                };
-            };
-        };
-        responses: {
-            /** @description Accepted */
-            202: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SalesUploadDto"];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Payload Too Large */
-            413: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    getSalesUploadByKey: {
-        parameters: {
-            query?: never;
-            header?: {
-                "X-Reports-Key"?: string;
-            };
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SalesUploadDto"];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
     getAdminSalesMonths: {
         parameters: {
             query?: never;
@@ -15735,6 +15728,8 @@ export interface operations {
                 month?: string;
                 threshold?: number;
                 measure?: string;
+                subject?: string;
+                base?: string;
             };
             header?: never;
             path?: never;
@@ -15749,6 +15744,91 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SalesDeviationsDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminSalesDeviationItem: {
+        parameters: {
+            query?: {
+                month?: string;
+                key?: string;
+                subject?: string;
+                measure?: string;
+                base?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesDeviationItemDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminSalesOverview: {
+        parameters: {
+            query?: {
+                month?: string;
+                base?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesOverviewDto"];
                 };
             };
             /** @description Bad Request */
@@ -15938,64 +16018,6 @@ export interface operations {
                 content: {
                     "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
-            };
-        };
-    };
-    getAdminUploadKey: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UploadKeyDto"];
-                };
-            };
-        };
-    };
-    createAdminUploadKey: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CreatedUploadKeyDto"];
-                };
-            };
-        };
-    };
-    revokeAdminUploadKey: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };

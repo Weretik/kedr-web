@@ -9,16 +9,34 @@ export type {
 } from './entities/sales-by-month';
 export {
   defaultDeviationThreshold,
+  deviationKinds,
   deviationMeasures,
   maxDeviationThreshold,
   minDeviationThreshold,
 } from './entities/sales-deviations';
 export type {
+  ComparisonBase,
+  DeviationItem,
+  DeviationItemFilter,
+  DeviationItemMonth,
+  DeviationItemPart,
+  DeviationKind,
   DeviationMeasure,
   DeviationRow,
   DeviationsFilter,
+  DeviationSubject,
   SalesDeviations,
 } from './entities/sales-deviations';
+export type {
+  LostBuyer,
+  NewBuyer,
+  OverviewDriver,
+  OverviewDrivers,
+  OverviewFigure,
+  OverviewFilter,
+  OverviewMonth,
+  SalesOverview,
+} from './entities/sales-overview';
 export { nameLinkKindLabels, notInAdminLabel } from './entities/name-links';
 export type {
   LinkCandidate,
@@ -32,30 +50,41 @@ export type {
 export {
   formatAmount,
   formatAmounts,
+  formatDollars,
   formatPercent,
   formatQuantity,
   formatReportPeriod,
+  formatSignedDollars,
   formatSalesMonth,
   formatShortMonth,
   formatUploadedAt,
-} from './mappers/report-format';
+} from './mappers/texts/report-format';
 export {
+  describeItem,
   describeUsual,
   formatDeviationDifference,
   formatDeviationValue,
-} from './mappers/deviation-text';
-export { describeUploadedMonth } from './mappers/upload-text';
+} from './mappers/deviations/deviation-text';
+export { deviationKindLabels, deviationTabTotals } from './mappers/deviations/deviation-totals';
+export type { DeviationTabTotal } from './mappers/deviations/deviation-totals';
+export { figureDelta, overviewSummary } from './mappers/texts/overview-summary';
+export type { SummaryLine } from './mappers/texts/overview-summary';
+export { overviewChartData } from './mappers/charts/overview-chart-data';
+export type { OverviewChartData } from './mappers/charts/overview-chart-data';
+export { itemChartData } from './mappers/charts/item-chart-data';
+export type { ItemChartData } from './mappers/charts/item-chart-data';
+export { describeUploadedMonth } from './mappers/uploads/upload-text';
 export { deviationThresholdIssue } from './validators/threshold-rules';
-export { deviationChartData } from './mappers/deviation-chart-data';
-export type { DeviationChartData } from './mappers/deviation-chart-data';
-export { formatAxisNumber, quantityByMonth, turnoverByCurrency } from './mappers/sales-chart-data';
-export type { CurrencySeries } from './mappers/sales-chart-data';
-export type { CreatedUploadKey, UploadKeyState } from './entities/upload-key';
-export { uploadByKeyUrl } from './entities/upload-key';
+export {
+  formatAxisNumber,
+  quantityByMonth,
+  turnoverByCurrency,
+} from './mappers/charts/sales-chart-data';
+export type { CurrencySeries } from './mappers/charts/sales-chart-data';
 export { salesUploadRefreshMs, salesUploadStatuses } from './entities/sales-upload';
 export type { SalesUpload, SalesUploadStatus } from './entities/sales-upload';
 export {
   describeUploadStatus,
   isUploadPending,
   uploadsFinishedSince,
-} from './mappers/upload-status';
+} from './mappers/uploads/upload-status';

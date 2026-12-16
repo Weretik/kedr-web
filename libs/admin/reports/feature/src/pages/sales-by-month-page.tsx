@@ -2,7 +2,7 @@ import { MonthTurnoverChart, SalesByMonthTable } from '@admin/reports/ui';
 import { AdminPageHeader, SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Pagination, Skeleton, Stack, Typography } from '@mui/material';
 
-import { SalesFilters } from '../components/sales-filters';
+import { SalesFilters } from '../components/sales-data/sales-filters';
 import { salesPageSize, useSalesByMonth } from '../hooks/sales/use-sales-by-month';
 
 /** «Продажі по місяцях»: quantity and turnover of each product by month (spec reports/001 R-5). */

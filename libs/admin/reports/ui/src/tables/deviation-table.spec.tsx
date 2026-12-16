@@ -8,9 +8,9 @@ import type { DeviationRow } from '@admin/reports/model';
 const plain = (text: string | null | undefined) => (text ?? '').replace(/[  ]/g, ' ');
 
 const row: DeviationRow = {
-  productKey: 'ручка',
-  productName: 'Ручка А (шт.)',
-  productCode: '101',
+  key: 'ручка',
+  name: 'Ручка А (шт.)',
+  code: '101',
   currency: 'USD',
   usual: 100,
   current: 40,
@@ -19,22 +19,27 @@ const row: DeviationRow = {
   monthsSold: 5,
 };
 
+const rows = (count: number): DeviationRow[] =>
+  Array.from({ length: count }, (_, index) => ({
+    ...row,
+    key: `k${index}`,
+    name: `Товар ${index}`,
+  }));
+
 describe('DeviationTable', () => {
-  it('writes turnover in the row currency and signs the difference', () => {
+  it('writes turnover in dollars and signs the difference', () => {
     render(
-      <DeviationTable emptyText="Немає" measure="turnover" onShowChart={vi.fn()} rows={[row]} />,
+      <DeviationTable
+        emptyText="Немає"
+        measure="turnover"
+        onShowChart={vi.fn()}
+        rows={[row]}
+        subject="products"
+      />,
     );
 
     const cells = screen.getAllByRole('cell').map((cell) => plain(cell.textContent));
-    expect(cells).toEqual([
-      'Ручка А (шт.)Код 101',
-      '100,00 USD',
-      '40,00 USD',
-      '−60,00 USD',
-      '−60 %',
-      '5',
-      '',
-    ]);
+    expect(cells).toEqual(['Ручка А (шт.)Код 101', '100 $', '40 $', '−60 $−60 %', 'Графік']);
   });
 
   it('opens the chart of a row', () => {
@@ -45,6 +50,7 @@ describe('DeviationTable', () => {
         measure="turnover"
         onShowChart={onShowChart}
         rows={[row]}
+        subject="products"
       />,
     );
 
@@ -52,17 +58,34 @@ describe('DeviationTable', () => {
     expect(onShowChart).toHaveBeenCalledWith(row);
   });
 
-  it('says so when no product falls into the section', () => {
+  it('shows ten rows and the rest after «Показати всі»', () => {
+    render(
+      <DeviationTable
+        emptyText="Немає"
+        measure="quantity"
+        onShowChart={vi.fn()}
+        rows={rows(12)}
+        subject="buyers"
+      />,
+    );
+
+    expect(screen.getAllByRole('button', { name: /^Графік/ })).toHaveLength(10);
+    expect(screen.getByRole('columnheader', { name: 'Покупець' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Показати всі 12' }));
+    expect(screen.getAllByRole('button', { name: /^Графік/ })).toHaveLength(12);
+  });
+
+  it('says so when nothing falls into the tab', () => {
     render(
       <DeviationTable
         emptyText="Провисань немає."
         measure="quantity"
         onShowChart={vi.fn()}
         rows={[]}
+        subject="products"
       />,
     );
 
     expect(screen.getByText('Провисань немає.')).toBeTruthy();
-    expect(screen.queryByRole('table')).toBeNull();
   });
 });

@@ -2,7 +2,7 @@ import { LinkNamePanel, NameLinksTable } from '@admin/reports/ui';
 import { AdminPageHeader, NoticeSnackbar, SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Pagination, Skeleton, Stack, Typography } from '@mui/material';
 
-import { NameLinksFilters } from '../components/name-links-filters';
+import { NameLinksFilters } from '../components/sales-data/name-links-filters';
 import { useLinkName } from '../hooks/links/use-link-name';
 import { nameLinksPageSize, useNameLinks } from '../hooks/links/use-name-links';
 

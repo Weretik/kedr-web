@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { mapSalesDeviations, toNameLinksQuery, toSalesByMonthQuery } from './reports.mapper';
+import {
+  mapSalesDeviations,
+  mapSalesOverview,
+  toNameLinksQuery,
+  toSalesByMonthQuery,
+} from './reports.mapper';
 
 describe('reports mapper', () => {
   it('leaves empty filters out of the sales query', () => {
@@ -37,11 +42,17 @@ describe('reports mapper', () => {
         comparedMonths: [],
         threshold: 30,
         measure: 'weight',
+        subject: 'products',
+        base: 'usual',
         sagging: [],
         overNorm: [],
         rare: [],
         rareTotal: 0,
       }),
     ).toThrow();
+  });
+
+  it('refuses an overview without the dollar figures', () => {
+    expect(() => mapSalesOverview({ month: '2026-11-01', base: 'usual' })).toThrow();
   });
 });
