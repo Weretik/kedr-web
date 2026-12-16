@@ -31,3 +31,15 @@ export const deviationKindLabels: Record<DeviationKind, string> = {
   overNorm: 'Понаднорма',
   rare: 'Рідкісні',
 };
+
+const plural = new Intl.PluralRules('uk-UA');
+const positionWords: Partial<Record<Intl.LDMLPluralRule, string>> = {
+  one: 'позиція',
+  few: 'позиції',
+  many: 'позицій',
+};
+
+/** «1 позиція», «284 позиції», «58 позицій»: the small count on a tab card. */
+export function formatPositions(count: number): string {
+  return `${count} ${positionWords[plural.select(count)] ?? 'позицій'}`;
+}

@@ -8,7 +8,7 @@ import {
 import { Box, Stack, Typography } from '@mui/material';
 
 import { DeviationPartsList } from './deviation-parts-list';
-import { DeviationChart } from '../../components/deviation-chart';
+import { DeviationChart } from '../../components/charts/deviation-chart';
 
 import type { DeviationItem } from '@admin/reports/model';
 import type { ReactNode } from 'react';

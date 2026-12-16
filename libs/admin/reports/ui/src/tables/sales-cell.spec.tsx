@@ -14,16 +14,24 @@ const inRow = (cell: ReactElement) =>
     </table>,
   );
 
+const plain = () => screen.getByRole('cell').textContent?.replace(/\s/g, ' ');
+
 describe('SalesCell', () => {
   it('stays empty for a month without sales', () => {
-    inRow(<SalesCell />);
+    inRow(<SalesCell measure="turnover" />);
 
-    expect(screen.getByRole('cell').textContent).toBe('');
+    expect(plain()).toBe('');
   });
 
-  it('shows quantity over turnover', () => {
-    inRow(<SalesCell quantity={2} turnover={[{ currency: 'UAH', amount: 10 }]} />);
+  it('shows whole dollars, never hryvnia', () => {
+    inRow(<SalesCell measure="turnover" value={9614.4} />);
 
-    expect(screen.getByRole('cell').textContent?.replace(/[  ]/g, ' ')).toBe('210,00 грн');
+    expect(plain()).toBe('9 614 $');
+  });
+
+  it('shows pieces when the quantity is chosen', () => {
+    inRow(<SalesCell measure="quantity" value={12} />);
+
+    expect(plain()).toBe('12');
   });
 });

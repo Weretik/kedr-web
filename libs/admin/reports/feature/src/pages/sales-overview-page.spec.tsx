@@ -100,7 +100,8 @@ describe('SalesOverviewPage', () => {
     show();
 
     fireEvent.click(screen.getByRole('button', { name: 'Попередній місяць' }));
-    fireEvent.click(screen.getByRole('button', { name: 'З минулим роком' }));
+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Порівнювати з' }));
+    fireEvent.click(screen.getByRole('option', { name: 'Минулим роком' }));
 
     expect(api.overview).toHaveBeenLastCalledWith(
       { month: '2026-10-01', base: 'lastYear' },

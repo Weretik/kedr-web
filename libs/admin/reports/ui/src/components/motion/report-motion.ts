@@ -1,0 +1,31 @@
+import { keyframes } from '@mui/material/styles';
+
+/**
+ * The motion of «Звіти» (owner 2026-12-17: light, clear animations everywhere, «живі» marks on the
+ * running month). Reduced motion is honored by the admin theme baseline.
+ */
+export const reportEase = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+
+/** A block fades in and rises 8 px, once. */
+export const riseIn = keyframes`
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+`;
+
+/** The pale bar of the running month breathes. */
+export const breathe = keyframes`
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+`;
+
+/** A ring grows from the point of the running month and fades. */
+export const pulseRing = keyframes`
+  from { opacity: 0.6; transform: scale(1); }
+  to { opacity: 0; transform: scale(3); }
+`;
+
+/** The dashed «на повний місяць» tail flows forward (dash 4 + gap 4). */
+export const flowDash = keyframes`
+  from { stroke-dashoffset: 16; }
+  to { stroke-dashoffset: 0; }
+`;

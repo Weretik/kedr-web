@@ -6,7 +6,7 @@ const pick = <T extends string>(value: string | null, allowed: readonly T[], fal
   allowed.includes(value as T) ? (value as T) : fallback;
 
 /**
- * Month, base, measure, tab and threshold of «Огляд» and «Провисання» kept in the address, so a
+ * Month, year, base, measure, tab and threshold of the report pages kept in the address, so a
  * reload or a shared link opens the same view (UX review: filters in the URL).
  */
 export function useReportParams() {
@@ -24,6 +24,8 @@ export function useReportParams() {
 
   return {
     month: params.get('month') ?? '',
+    year: params.get('year') ?? '',
+    setYear: (value: string) => set('year', value),
     setMonth: (value: string) => set('month', value),
     base: pick<ComparisonBase>(params.get('base'), ['usual', 'lastYear'], 'usual'),
     setBase: (value: ComparisonBase) => set('base', value === 'usual' ? '' : value),

@@ -1,53 +1,80 @@
-import { formatShortMonth, quantityByMonth } from '@admin/reports/model';
+import { formatMonthName, salesValue, valuesByMonth } from '@admin/reports/model';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
 
 import { ProductNameCell } from './product-name-cell';
 import { SalesCell } from './sales-cell';
-import { SalesSparkline } from '../components/sales-sparkline';
+import { SalesSparkline } from '../components/charts/sales-sparkline';
 
-import type { ProductSalesRow } from '@admin/reports/model';
+import type { DeviationMeasure, ProductSalesRow } from '@admin/reports/model';
 
 interface SalesByMonthTableProps {
-  /** Every stored month, oldest first. */
+  /** The months of the chosen year, oldest first. */
   months: readonly string[];
   products: readonly ProductSalesRow[];
+  measure: DeviationMeasure;
 }
 
-/** «Продажі по місяцях»: a row per product, quantity over turnover in each month, total at the end. */
-export function SalesByMonthTable({ months, products }: SalesByMonthTableProps) {
+const unit = (measure: DeviationMeasure) => (measure === 'turnover' ? '$' : 'шт.');
+
+/**
+ * «Продажі по місяцях» (concept 2026-12-16): a row per product, one number per month of the chosen
+ * year in the chosen measure, «Разом» for that year. No inner scroll: the page scrolls.
+ */
+export function SalesByMonthTable({ measure, months, products }: SalesByMonthTableProps) {
   return (
-    <TableContainer>
-      <Table size="small" sx={{ minWidth: 560 + months.length * 120 }}>
+    // The admin theme caps table height for long lists; this one pages instead.
+    <TableContainer sx={{ maxHeight: 'none' }}>
+      <Table size="small" sx={{ '& td, & th': { px: 1 } }}>
         <TableHead>
           <TableRow>
             <TableCell>Товар</TableCell>
-            <TableCell>Динаміка, шт.</TableCell>
+            <TableCell>Динаміка</TableCell>
             {months.map((month) => (
               <TableCell align="right" key={month}>
-                {formatShortMonth(month)}
+                {formatMonthName(month)}
               </TableCell>
             ))}
-            <TableCell align="right">Разом</TableCell>
+            <TableCell align="right">Разом, {unit(measure)}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
-          {products.map((product) => (
-            <TableRow key={product.productKey}>
-              <TableCell>
-                <ProductNameCell code={product.productCode} name={product.productName} />
-              </TableCell>
-              <TableCell>
-                <SalesSparkline
-                  label={`Динаміка продажів, шт.: ${product.productName}`}
-                  values={quantityByMonth(months, product.months)}
+          {products.map((product) => {
+            const values = valuesByMonth(months, product.months, measure);
+            return (
+              <TableRow key={product.productKey}>
+                <TableCell>
+                  <ProductNameCell
+                    code={product.productCode}
+                    minWidth={200}
+                    name={product.productName}
+                  />
+                </TableCell>
+                <TableCell>
+                  <SalesSparkline
+                    label={`Динаміка продажів, ${unit(measure)}: ${product.productName}`}
+                    values={values}
+                  />
+                </TableCell>
+                {months.map((month) => {
+                  const sales = product.months.find((item) => item.month === month);
+                  return (
+                    <SalesCell
+                      key={month}
+                      measure={measure}
+                      value={
+                        sales ? salesValue(sales.quantity, sales.turnover, measure) : undefined
+                      }
+                    />
+                  );
+                })}
+                <SalesCell
+                  measure={measure}
+                  strong
+                  value={values.reduce((sum, value) => sum + value, 0)}
                 />
-              </TableCell>
-              {months.map((month) => (
-                <SalesCell key={month} {...product.months.find((sales) => sales.month === month)} />
-              ))}
-              <SalesCell quantity={product.totalQuantity} turnover={product.totalTurnover} />
-            </TableRow>
-          ))}
+              </TableRow>
+            );
+          })}
         </TableBody>
       </Table>
     </TableContainer>

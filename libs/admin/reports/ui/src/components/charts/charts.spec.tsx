@@ -3,9 +3,9 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { DeviationChart } from './deviation-chart';
-import { MonthTurnoverChart } from './month-turnover-chart';
 import { OverviewTurnoverChart } from './overview-turnover-chart';
 import { SalesSparkline } from './sales-sparkline';
+import { YearSalesChart } from './year-sales-chart';
 
 const charts = vi.hoisted(() => ({
   bar: vi.fn(),
@@ -32,6 +32,10 @@ vi.mock('@mui/x-charts/SparkLineChart', () => ({
     return null;
   },
 }));
+vi.mock('@mui/x-charts/hooks', () => ({
+  useXScale: () => (label: string) => (label === 'лют' ? 40 : 0),
+  useYScale: () => (value: number) => 100 - value,
+}));
 vi.mock('@mui/x-charts/ChartsReferenceLine', () => ({
   ChartsReferenceLine: (props: { label: string }) => {
     charts.line(props);
@@ -39,54 +43,54 @@ vi.mock('@mui/x-charts/ChartsReferenceLine', () => ({
   },
 }));
 
-describe('MonthTurnoverChart', () => {
-  it('draws only the dollar turnover', () => {
-    render(
-      <MonthTurnoverChart
-        months={['2026-11-01', '2026-12-01']}
-        totals={[
-          {
-            month: '2026-12-01',
-            quantity: 3,
-            turnover: [
-              { currency: 'USD', amount: 7 },
-              { currency: 'UAH', amount: 400 },
-            ],
-          },
-        ]}
-      />,
-    );
+const data = {
+  labels: ['лис', 'гру'],
+  current: [70, 12],
+  lastYear: [50, null],
+  hasLastYear: true,
+  running: 1,
+};
 
-    expect(screen.getByRole('figure', { name: 'Оборот по місяцях, $' })).toBeTruthy();
-    expect(screen.queryByText(/грн/)).toBeNull();
-    expect(charts.bar).toHaveBeenCalledWith(
-      expect.objectContaining({ series: [expect.objectContaining({ data: [0, 7] })] }),
-    );
-  });
-
-  it('paints the bars in the theme primary color and keeps axis labels short', () => {
+describe('YearSalesChart', () => {
+  it('puts last year in grey next to this year in the theme green, the running month apart', () => {
     render(
-      <ThemeProvider theme={createTheme({ palette: { primary: { main: '#3FA435' } } })}>
-        <MonthTurnoverChart
-          months={['2026-12-01']}
-          totals={[
-            { month: '2026-12-01', quantity: 1, turnover: [{ currency: 'USD', amount: 9 }] },
-          ]}
-        />
+      <ThemeProvider
+        theme={createTheme({
+          palette: { primary: { main: '#3FA435' }, text: { disabled: '#999' } },
+        })}
+      >
+        <YearSalesChart data={data} measure="turnover" year={2026} />
       </ThemeProvider>,
     );
 
     expect(charts.bar).toHaveBeenLastCalledWith(
       expect.objectContaining({
-        series: [expect.objectContaining({ color: '#3FA435' })],
+        'aria-label': 'Оборот по місяцях, $',
+        series: [
+          expect.objectContaining({ color: '#999', data: [50, null], label: '2025' }),
+          expect.objectContaining({ color: '#3FA435', data: [70, null], label: '2026' }),
+          expect.objectContaining({ data: [null, 12], id: 'running', stack: 'current' }),
+        ],
         yAxis: [expect.objectContaining({ width: 64 })],
       }),
     );
   });
 
-  it('draws nothing without sales', () => {
-    const { container } = render(<MonthTurnoverChart months={['2026-12-01']} totals={[]} />);
-    expect(container.innerHTML).toBe('');
+  it('draws only this year when last year is not stored and every month is whole', () => {
+    render(
+      <YearSalesChart
+        data={{ ...data, lastYear: [null, null], hasLastYear: false, running: -1 }}
+        measure="quantity"
+        year={2026}
+      />,
+    );
+
+    expect(charts.bar).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        'aria-label': 'Кількість по місяцях, шт.',
+        series: [expect.objectContaining({ data: [70, 12], label: '2026' })],
+      }),
+    );
   });
 });
 
@@ -141,5 +145,9 @@ describe('OverviewTurnoverChart', () => {
       }),
     );
     expect(screen.getByText(/зазвичай 11/)).toBeTruthy();
+    const points = document.querySelectorAll('circle');
+    expect(points).toHaveLength(2);
+    expect(points[1]?.getAttribute('cx')).toBe('40');
+    expect(points[1]?.getAttribute('cy')).toBe('88');
   });
 });
