@@ -8,6 +8,10 @@ import type { AdminCategory } from '@admin/categories/model';
 
 const api = vi.hoisted(() => ({ list: vi.fn(), visibility: vi.fn() }));
 
+vi.mock('@admin/site-refresh/data-access', () => ({
+  useRefreshSiteMutation: () => [vi.fn(), {}],
+}));
+
 vi.mock('@admin/categories/data-access', () => ({
   useGetAdminCategoriesQuery: api.list,
   useSetCategorySiteVisibilityMutation: () => [api.visibility, { isLoading: false }],
