@@ -1,3 +1,4 @@
+import { useSectionAccess } from '@admin/shared/access';
 import { SiteModelProductsCard } from '@admin/site-models/ui';
 
 import { useAxisValueOptions } from '../../hooks/model-editor/use-axis-value-options';
@@ -24,11 +25,12 @@ export function SiteModelProductsBlock({
   onEditAttributes,
 }: SiteModelProductsBlockProps) {
   const axisValues = useAxisValueOptions(model.axes);
+  const { canEdit } = useSectionAccess();
   return (
     <SiteModelProductsCard
       axes={model.axes}
       axisValues={axisValues}
-      busy={editor.productsBusy}
+      busy={editor.productsBusy || !canEdit}
       error={editor.errors.products ?? null}
       onAdd={onAdd}
       onCreateValue={editor.createValue}

@@ -2,6 +2,7 @@ import { homeBrandDraftFrom } from '@admin/home-content/model';
 import { HomeBrandGrid, HomeBrandPanel, RemoveHomeItemDialog } from '@admin/home-content/ui';
 import { mediaAcceptedTypes } from '@admin/media/model';
 import { MediaPickerDialog } from '@admin/media/ui';
+import { CanEdit } from '@admin/shared/access';
 import AddIcon from '@mui/icons-material/Add';
 import { Alert, Button, Stack, Typography } from '@mui/material';
 import { useState } from 'react';
@@ -49,14 +50,16 @@ export function HomeBrandsSection({ brands, loading, onNotice }: HomeBrandsSecti
         <Typography color="text.secondary" variant="body2">
           Логотипи беруться з медіатеки. Порядок тут такий самий, як у ряду на сайті.
         </Typography>
-        <Button
-          onClick={() => open({ kind: 'edit', brand: null })}
-          startIcon={<AddIcon />}
-          sx={{ flexShrink: 0 }}
-          variant="contained"
-        >
-          Додати бренд
-        </Button>
+        <CanEdit>
+          <Button
+            onClick={() => open({ kind: 'edit', brand: null })}
+            startIcon={<AddIcon />}
+            sx={{ flexShrink: 0 }}
+            variant="contained"
+          >
+            Додати бренд
+          </Button>
+        </CanEdit>
       </Stack>
       {actions.orderError ? (
         <Alert onClose={actions.clearOrderError} severity="error">

@@ -1,3 +1,4 @@
+import { CanEdit } from '@admin/shared/access';
 import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
 import {
   Button,
@@ -57,9 +58,11 @@ export function MediaFilesToolbar({
         {selectedCount > 0 ? (
           <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
             <Typography variant="subtitle2">Вибрано: {selectedCount}</Typography>
-            <Button onClick={onMove} size="small" variant="outlined">
-              Перемістити
-            </Button>
+            <CanEdit>
+              <Button onClick={onMove} size="small" variant="outlined">
+                Перемістити
+              </Button>
+            </CanEdit>
             <Button onClick={onClearSelection} size="small">
               Скасувати
             </Button>

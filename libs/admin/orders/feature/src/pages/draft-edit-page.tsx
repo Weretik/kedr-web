@@ -1,5 +1,6 @@
 import { priceTypeUsage } from '@admin/orders/model';
 import { CurrencyTotals, OrderLineEditor } from '@admin/orders/ui';
+import { CanEdit } from '@admin/shared/access';
 import { PageIssues, PageLoader, SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Stack, TextField } from '@mui/material';
 import { Link as RouterLink, useParams } from 'react-router-dom';
@@ -103,13 +104,15 @@ export function DraftEditPage({ CustomerPicker, CustomerPriceTypes }: OrderCusto
             <Button component={RouterLink} to={pickerPath} variant="outlined">
               Додати з каталогу
             </Button>
-            <Button
-              disabled={!title.trim() || !customerId || !lines.length || !quote.quote || saving}
-              onClick={() => void save()}
-              variant="contained"
-            >
-              Зберегти зміни
-            </Button>
+            <CanEdit>
+              <Button
+                disabled={!title.trim() || !customerId || !lines.length || !quote.quote || saving}
+                onClick={() => void save()}
+                variant="contained"
+              >
+                Зберегти зміни
+              </Button>
+            </CanEdit>
           </Stack>
           {customerId && lines.length > 0 && quote.loading && (
             <Alert severity="info">Розраховуємо актуальну суму…</Alert>

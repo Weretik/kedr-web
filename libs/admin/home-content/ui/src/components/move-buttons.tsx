@@ -1,3 +1,4 @@
+import { CanEdit } from '@admin/shared/access';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
@@ -38,7 +39,7 @@ export function MoveButtons({
 }: MoveButtonsProps) {
   const { Back, Forward, back, forward } = labels[orientation];
   return (
-    <>
+    <CanEdit>
       <Tooltip title={capitalize(back)}>
         <span>
           <IconButton
@@ -63,6 +64,6 @@ export function MoveButtons({
           </IconButton>
         </span>
       </Tooltip>
-    </>
+    </CanEdit>
   );
 }

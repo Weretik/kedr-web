@@ -4,6 +4,7 @@ import {
 } from '@admin/articles/data-access';
 import { filterArticlesByPublication } from '@admin/articles/model';
 import { ArticlePublicationToggle, ArticlesDataGrid } from '@admin/articles/ui';
+import { CanEdit } from '@admin/shared/access';
 import { useRouteNotice } from '@admin/shared/routing';
 import { AdminPageHeader, NoticeSnackbar } from '@admin/shared/ui';
 import AddOutlinedIcon from '@mui/icons-material/AddOutlined';
@@ -47,14 +48,16 @@ export function ArticlesPage() {
     <Stack component="section" spacing={3}>
       <AdminPageHeader
         actions={
-          <Button
-            component={RouterLink}
-            startIcon={<AddOutlinedIcon />}
-            to="/articles/new"
-            variant="contained"
-          >
-            Нова стаття
-          </Button>
+          <CanEdit>
+            <Button
+              component={RouterLink}
+              startIcon={<AddOutlinedIcon />}
+              to="/articles/new"
+              variant="contained"
+            >
+              Нова стаття
+            </Button>
+          </CanEdit>
         }
         title="Статті"
       />
@@ -64,9 +67,11 @@ export function ArticlesPage() {
       {legacyCount > 0 && (
         <Alert
           action={
-            <Button color="inherit" disabled={moving.isLoading} onClick={moveCovers} size="small">
-              {moving.isLoading ? 'Переносимо…' : 'Перенести в CDN'}
-            </Button>
+            <CanEdit>
+              <Button color="inherit" disabled={moving.isLoading} onClick={moveCovers} size="small">
+                {moving.isLoading ? 'Переносимо…' : 'Перенести в CDN'}
+              </Button>
+            </CanEdit>
           }
           severity="warning"
         >

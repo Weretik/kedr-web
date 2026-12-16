@@ -1,4 +1,5 @@
 import { MediaDropZone, MediaFileGrid } from '@admin/media/ui';
+import { useSectionAccess } from '@admin/shared/access';
 import { Card, Pagination, Stack } from '@mui/material';
 
 import { MediaFilesToolbar } from './media-files-toolbar';
@@ -38,11 +39,12 @@ export function MediaFilesCard({
   targetLabel,
   uploads,
 }: MediaFilesCardProps) {
+  const { canEdit } = useSectionAccess();
   const pageCount = page ? Math.ceil(page.totalCount / page.pageSize) : 0;
   return (
     <Card sx={{ p: 2 }} variant="outlined">
       <MediaDropZone
-        disabled={uploads.progress !== null}
+        disabled={!canEdit || uploads.progress !== null}
         onFiles={onUpload}
         targetLabel={targetLabel}
       >

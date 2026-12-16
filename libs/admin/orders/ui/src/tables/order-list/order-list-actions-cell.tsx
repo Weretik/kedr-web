@@ -1,3 +1,4 @@
+import { CanDelete, CanEdit } from '@admin/shared/access';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
@@ -32,22 +33,30 @@ export function OrderListActionsCell({
         </IconButton>
       </Tooltip>
       {!orders && onEdit && (
-        <Tooltip title="Редагувати">
-          <IconButton aria-label={`Редагувати ${label}`} onClick={() => onEdit?.(id)} size="small">
-            <EditOutlinedIcon fontSize="small" />
-          </IconButton>
-        </Tooltip>
+        <CanEdit>
+          <Tooltip title="Редагувати">
+            <IconButton
+              aria-label={`Редагувати ${label}`}
+              onClick={() => onEdit?.(id)}
+              size="small"
+            >
+              <EditOutlinedIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
+        </CanEdit>
       )}
       {!orders && onDelete && (
-        <Tooltip title="Видалити">
-          <IconButton
-            aria-label={`Видалити ${label}`}
-            onClick={() => onDelete?.(row as DraftSummary)}
-            size="small"
-          >
-            <DeleteOutlineIcon fontSize="small" />
-          </IconButton>
-        </Tooltip>
+        <CanDelete>
+          <Tooltip title="Видалити">
+            <IconButton
+              aria-label={`Видалити ${label}`}
+              onClick={() => onDelete?.(row as DraftSummary)}
+              size="small"
+            >
+              <DeleteOutlineIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
+        </CanDelete>
       )}
     </Stack>
   );

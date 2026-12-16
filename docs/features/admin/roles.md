@@ -14,7 +14,7 @@
 
 ```mermaid
 flowchart LR
-    App[AppRouter] -->|guardSection system.roles, useCanEditRoles, useCanDeleteRoles| Routes[createRolesRoutes]
+    App[AppRouter] -->|guardSection system.roles: RequireSection gives edit and delete| Routes[rolesRoutes]
     Routes --> Page[RolesPage]
     Page --> Hook[useRolePanel]
     Page --> Grid[RolesDataGrid]

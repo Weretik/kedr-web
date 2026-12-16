@@ -1,3 +1,4 @@
+import { CanEdit } from '@admin/shared/access';
 import { AdminPageHeader, NoticeSnackbar } from '@admin/shared/ui';
 import { useGetAdminWorkReportQuery } from '@admin/work/data-access';
 import { emptyWorkTaskInput, lastDaysPeriod, workPeriodIssue } from '@admin/work/model';
@@ -41,14 +42,16 @@ export function WorkReportPage({ staff, staffLoading }: WorkReportPageProps) {
     <Stack component="section" spacing={3}>
       <AdminPageHeader
         actions={
-          <Button
-            disabled={!person}
-            onClick={() => giving.start(selected)}
-            startIcon={<AddIcon />}
-            variant="contained"
-          >
-            Дати задачу
-          </Button>
+          <CanEdit>
+            <Button
+              disabled={!person}
+              onClick={() => giving.start(selected)}
+              startIcon={<AddIcon />}
+              variant="contained"
+            >
+              Дати задачу
+            </Button>
+          </CanEdit>
         }
         title="Звіт роботи"
       />

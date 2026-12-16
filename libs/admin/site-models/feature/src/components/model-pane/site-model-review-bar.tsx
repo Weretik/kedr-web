@@ -1,3 +1,4 @@
+import { CanEdit } from '@admin/shared/access';
 import ArrowForwardOutlinedIcon from '@mui/icons-material/ArrowForwardOutlined';
 import { Button, Stack } from '@mui/material';
 
@@ -40,14 +41,16 @@ export function SiteModelReviewBar({
           <Button disabled={!hasNext || busy} onClick={onNext}>
             Пропустити
           </Button>
-          <Button
-            disabled={busy}
-            endIcon={<ArrowForwardOutlinedIcon />}
-            onClick={onAccept}
-            variant="contained"
-          >
-            Погодити і далі
-          </Button>
+          <CanEdit>
+            <Button
+              disabled={busy}
+              endIcon={<ArrowForwardOutlinedIcon />}
+              onClick={onAccept}
+              variant="contained"
+            >
+              Погодити і далі
+            </Button>
+          </CanEdit>
         </>
       ) : (
         <Button disabled={!hasNext} endIcon={<ArrowForwardOutlinedIcon />} onClick={onNext}>

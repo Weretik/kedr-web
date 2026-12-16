@@ -9,25 +9,23 @@ import { createDashboardRoutes } from '@admin/dashboard/feature';
 import { documentsRoutes } from '@admin/documents/feature';
 import { galleryRoutes } from '@admin/gallery/feature';
 import { homeContentRoutes } from '@admin/home-content/feature';
-import { createMediaRoutes } from '@admin/media/feature';
+import { mediaRoutes } from '@admin/media/feature';
 import {
   addProductToCurrentOrder,
   createOrdersRoutes,
   CustomerOrdersPanel,
 } from '@admin/orders/feature';
 import { pageSeoRoutes } from '@admin/page-seo/feature';
-import { createPriceTypesRoutes } from '@admin/price-types/feature';
+import { priceTypesRoutes } from '@admin/price-types/feature';
 import { createProductsRoutes } from '@admin/products/feature';
 import { reportsRoutes } from '@admin/reports/feature';
-import { RetailPricesButton } from '@admin/retail-prices/feature';
-import { createRolesRoutes } from '@admin/roles/feature';
+import { rolesRoutes } from '@admin/roles/feature';
 import { backgroundTasksRoutes } from '@admin/scheduling/feature';
 import { createSeoReviewRoutes } from '@admin/seo-review/feature';
 import { seoSettingsRoutes } from '@admin/seo-settings/feature';
 import { createSiteModelsRoutes, ProductSiteModelSection } from '@admin/site-models/feature';
 import { siteOrdersRoutes } from '@admin/site-orders/feature';
 import { siteRedirectsRoutes } from '@admin/site-redirects/feature';
-import { SiteRefreshButton } from '@admin/site-refresh/feature';
 import { createProfileRoutes, createUsersRoutes } from '@admin/users/feature';
 import { wholesaleContentRoutes } from '@admin/wholesale-content/feature';
 import { createMyTasksRoutes, createWorkReportRoutes, MyTasksOverview } from '@admin/work/feature';
@@ -37,12 +35,10 @@ import { AdminShellRoute } from './admin-shell-route';
 import { guardSection } from './section-guard';
 import { CustomerPicker } from '../slots/customer-picker/customer-picker';
 import { CustomerPriceTypes } from '../slots/customer-price-types/customer-price-types';
+import { RetailPricesAction, SiteRefreshAction } from '../slots/session/permission-actions';
 import {
-  useCanDeleteMedia,
-  useCanDeleteRoles,
   useCanEditCatalog,
-  useCanEditPriceTypes,
-  useCanEditRoles,
+  useDashboardQuickActions,
   useSignedInUserId,
   useSignedInUserName,
 } from '../slots/session/use-session-permissions';
@@ -56,11 +52,10 @@ const siteModelsRoutes = createSiteModelsRoutes({
   renderDictionaryTab: (props) => <CatalogDictionaryTab {...props} />,
   useUnresolvedCodesCount,
 });
-const priceTypesRoutes = createPriceTypesRoutes({ useCanEditPriceTypes });
 const seoReviewRoutes = createSeoReviewRoutes({ useCanEditCatalog });
-const mediaRoutes = createMediaRoutes({ useCanDelete: useCanDeleteMedia });
 const dashboardRoutes = createDashboardRoutes({
-  siteRefreshAction: <SiteRefreshButton variant="text" />,
+  siteRefreshAction: <SiteRefreshAction variant="text" />,
+  useQuickActions: useDashboardQuickActions,
   useViewerName: useSignedInUserName,
   workTasksCard: <MyTasksOverview />,
 });
@@ -70,7 +65,6 @@ const clientsRoutes = createClientsRoutes({
     <CustomerOrdersPanel counterpartyId={counterpartyId} returnTo={returnTo} />
   ),
 });
-const rolesRoutes = createRolesRoutes({ useCanDeleteRoles, useCanEditRoles });
 const workReportRoutes = createWorkReportRoutes({ useStaffMembers });
 const myTasksRoutes = createMyTasksRoutes({ useAssignees: useWorkAssignees });
 
@@ -89,7 +83,7 @@ export function AppRouter() {
           createProductsRoutes({
             onAddProduct: (productId) => addProductToCurrentOrder(String(productId)),
             renderSiteModel: (productId) => <ProductSiteModelSection productId={productId} />,
-            listActions: <RetailPricesButton />,
+            listActions: <RetailPricesAction />,
             useCanEditCatalog,
           }),
         ),

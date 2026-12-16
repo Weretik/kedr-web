@@ -1,10 +1,10 @@
 import { logout } from '@admin/core/auth';
 import { AdminLayout, AdminShellSessionProvider } from '@admin/core/shell';
 import { clearCurrentOrder, useCurrentOrderSet } from '@admin/orders/feature';
-import { SiteRefreshButton } from '@admin/site-refresh/feature';
 import { profilePath } from '@admin/users/feature';
 
 import { toShellUser } from './shell-user';
+import { SiteRefreshAction } from '../slots/session/permission-actions';
 
 import type { SessionUser } from '@admin/core/auth';
 
@@ -20,7 +20,7 @@ export function AdminShellRoute({ user }: { user: SessionUser }) {
       profileHref={profilePath}
       user={toShellUser(user)}
     >
-      <AdminLayout currentOrderPositionCount={lines.length} topBarActions={<SiteRefreshButton />} />
+      <AdminLayout currentOrderPositionCount={lines.length} topBarActions={<SiteRefreshAction />} />
     </AdminShellSessionProvider>
   );
 }

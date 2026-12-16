@@ -1,5 +1,6 @@
 import { useGetAdminProductDetailsQuery } from '@admin/products/data-access';
 import { ProductDetailsContent } from '@admin/products/ui';
+import { CanEdit } from '@admin/shared/access';
 import { appConfig } from '@admin/shared/config';
 import { AdminDetailHeader, NoticeSnackbar, PageLoader, PublicAddressCard } from '@admin/shared/ui';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
@@ -59,13 +60,15 @@ export function ProductDetailsPage({
         backTo={`/catalog${location.search}`}
         actions={
           query.data ? (
-            <Button
-              onClick={() => setEditing(true)}
-              startIcon={<EditOutlinedIcon />}
-              variant="contained"
-            >
-              Редагувати
-            </Button>
+            <CanEdit>
+              <Button
+                onClick={() => setEditing(true)}
+                startIcon={<EditOutlinedIcon />}
+                variant="contained"
+              >
+                Редагувати
+              </Button>
+            </CanEdit>
           ) : undefined
         }
         headingRef={headingRef}

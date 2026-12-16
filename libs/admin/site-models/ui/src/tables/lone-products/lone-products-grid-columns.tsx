@@ -1,3 +1,4 @@
+import { CanEdit } from '@admin/shared/access';
 import AddOutlined from '@mui/icons-material/AddOutlined';
 import { Button, Stack, Typography } from '@mui/material';
 
@@ -58,9 +59,11 @@ export function loneProductsGridColumns({
       headerName: 'Дії',
       width: 168,
       renderCell: ({ row }) => (
-        <Button onClick={() => onNewModel(row)} size="small" startIcon={<AddOutlined />}>
-          Нова модель
-        </Button>
+        <CanEdit>
+          <Button onClick={() => onNewModel(row)} size="small" startIcon={<AddOutlined />}>
+            Нова модель
+          </Button>
+        </CanEdit>
       ),
     },
   ];

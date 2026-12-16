@@ -1,4 +1,5 @@
 import { articleCoverAcceptedTypes, articleCoverRulesHint } from '@admin/articles/model';
+import { CanEdit } from '@admin/shared/access';
 import { SectionCard } from '@admin/shared/ui';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
@@ -66,34 +67,36 @@ export function ArticleCoverCard({
             <ImageOutlinedIcon aria-label="Обкладинки немає" sx={{ fontSize: 48 }} />
           )}
         </Box>
-        <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 1 }} useFlexGap>
-          <Button component="label" disabled={busy} variant="outlined">
-            {busy ? 'Завантаження…' : hasCover ? 'Замінити' : 'Завантажити'}
-            <input
-              accept={articleCoverAcceptedTypes.join(',')}
-              hidden
-              onChange={handleChange}
-              type="file"
-            />
-          </Button>
-          <Button
-            disabled={busy}
-            onClick={onPickFromLibrary}
-            startIcon={<PhotoLibraryOutlinedIcon />}
-          >
-            З медіатеки
-          </Button>
-          {hasCover ? (
-            <Button
-              color="error"
-              disabled={busy}
-              onClick={onRemove}
-              startIcon={<DeleteOutlinedIcon />}
-            >
-              Прибрати
+        <CanEdit>
+          <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 1 }} useFlexGap>
+            <Button component="label" disabled={busy} variant="outlined">
+              {busy ? 'Завантаження…' : hasCover ? 'Замінити' : 'Завантажити'}
+              <input
+                accept={articleCoverAcceptedTypes.join(',')}
+                hidden
+                onChange={handleChange}
+                type="file"
+              />
             </Button>
-          ) : null}
-        </Stack>
+            <Button
+              disabled={busy}
+              onClick={onPickFromLibrary}
+              startIcon={<PhotoLibraryOutlinedIcon />}
+            >
+              З медіатеки
+            </Button>
+            {hasCover ? (
+              <Button
+                color="error"
+                disabled={busy}
+                onClick={onRemove}
+                startIcon={<DeleteOutlinedIcon />}
+              >
+                Прибрати
+              </Button>
+            ) : null}
+          </Stack>
+        </CanEdit>
         <Typography color="text.secondary" variant="caption">
           {articleCoverRulesHint} Файл стає WebP шириною до 1600 px і потрапляє в медіатеку, папка
           «Статті». Обкладинка збережеться разом зі статтею.

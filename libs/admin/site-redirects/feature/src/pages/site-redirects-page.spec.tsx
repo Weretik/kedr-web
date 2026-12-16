@@ -1,3 +1,4 @@
+import { SectionAccessProvider } from '@admin/shared/access';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -107,5 +108,34 @@ describe('SiteRedirectsPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Видалити' }));
 
     await waitFor(() => expect(api.remove).toHaveBeenCalledWith(7));
+  });
+
+  it('shows a role that may only view no add, edit or delete', () => {
+    render(
+      <SectionAccessProvider value={{ canEdit: false, canDelete: false }}>
+        <MemoryRouter initialEntries={['/site-redirects']}>
+          <SiteRedirectsPage />
+        </MemoryRouter>
+      </SectionAccessProvider>,
+    );
+
+    expect(screen.getByText('/uk/old')).toBeDefined();
+    expect(screen.queryByRole('button', { name: 'Додати переадресацію' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Редагувати переадресацію /uk/old' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Видалити переадресацію /uk/old' })).toBeNull();
+  });
+
+  it('keeps edit but hides delete for a role without delete', () => {
+    render(
+      <SectionAccessProvider value={{ canEdit: true, canDelete: false }}>
+        <MemoryRouter initialEntries={['/site-redirects']}>
+          <SiteRedirectsPage />
+        </MemoryRouter>
+      </SectionAccessProvider>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Додати переадресацію' })).toBeDefined();
+    expect(screen.getByRole('button', { name: 'Редагувати переадресацію /uk/old' })).toBeDefined();
+    expect(screen.queryByRole('button', { name: 'Видалити переадресацію /uk/old' })).toBeNull();
   });
 });

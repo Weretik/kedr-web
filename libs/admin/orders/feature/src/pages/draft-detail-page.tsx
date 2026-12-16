@@ -5,14 +5,12 @@ import {
 import { OrderDocumentView } from '@admin/orders/ui';
 import { useRouteNotice } from '@admin/shared/routing';
 import { NoticeSnackbar, PageLoader } from '@admin/shared/ui';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineOutlined';
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
-import ShoppingCartCheckoutIcon from '@mui/icons-material/ShoppingCartCheckout';
 import { Alert, Button, Stack } from '@mui/material';
 import { useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
 import { DetailHeader, safeReturnTo } from '../components/detail-header';
+import { DraftDetailActions } from '../components/draft-detail-actions';
 import { DraftDeleteDialog } from '../dialogs/draft-delete-dialog';
 import { DraftReuseDialog } from '../dialogs/draft-reuse-dialog';
 import { mergeDraftIntoCurrentOrder, useCurrentOrderSet } from '../state/current-order-set';
@@ -72,33 +70,13 @@ export function DraftDetailPage() {
       <NoticeSnackbar message={notice} onClose={closeNotice} />
       <DetailHeader title="Деталі чернетки">
         {draft && (
-          <>
-            <Button
-              onClick={() =>
-                navigate(`/orders/drafts/${id}/edit?from=${encodeURIComponent(detailPath)}`)
-              }
-              startIcon={<EditOutlinedIcon />}
-              variant="outlined"
-            >
-              Редагувати
-            </Button>
-            <Button
-              onClick={() => setConfirm('reuse')}
-              startIcon={<ShoppingCartCheckoutIcon />}
-              variant="contained"
-              sx={{ color: 'common.white' }}
-            >
-              Оформити на основі
-            </Button>
-            <Button
-              color="error"
-              onClick={() => setConfirm('delete')}
-              startIcon={<DeleteOutlineIcon />}
-              variant="outlined"
-            >
-              Видалити
-            </Button>
-          </>
+          <DraftDetailActions
+            onDelete={() => setConfirm('delete')}
+            onEdit={() =>
+              navigate(`/orders/drafts/${id}/edit?from=${encodeURIComponent(detailPath)}`)
+            }
+            onReuse={() => setConfirm('reuse')}
+          />
         )}
       </DetailHeader>
       {error && <Alert severity="error">{error}</Alert>}

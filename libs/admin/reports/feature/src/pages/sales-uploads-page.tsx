@@ -5,6 +5,7 @@ import {
   SalesUploadsList,
   UploadKeyCard,
 } from '@admin/reports/ui';
+import { CanEdit } from '@admin/shared/access';
 import { AdminPageHeader, SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Skeleton, Stack } from '@mui/material';
 
@@ -27,12 +28,14 @@ export function SalesUploadsPage() {
   return (
     <Stack component="section" spacing={3}>
       <AdminPageHeader title="Завантаження продажів" />
-      <SalesUploadCard
-        file={upload.file}
-        onChooseFile={upload.chooseFile}
-        onUpload={() => void upload.send()}
-        uploading={upload.uploading}
-      />
+      <CanEdit>
+        <SalesUploadCard
+          file={upload.file}
+          onChooseFile={upload.chooseFile}
+          onUpload={() => void upload.send()}
+          uploading={upload.uploading}
+        />
+      </CanEdit>
       {upload.error ? <Alert severity="error">{upload.error}</Alert> : null}
       {upload.accepted && uploads.pending ? (
         <Alert severity="info">Файл прийнято. Він обробляється у фоні, стан оновиться сам.</Alert>
@@ -71,14 +74,16 @@ export function SalesUploadsPage() {
           <Skeleton height={160} variant="rounded" />
         )}
       </SectionCard>
-      <UploadKeyCard
-        busy={key.busy}
-        createdKey={key.createdKey}
-        error={key.loadError ? 'Не вдалося прочитати стан ключа.' : key.error}
-        onCreate={key.create}
-        onRevoke={key.revoke}
-        state={key.state}
-      />
+      <CanEdit>
+        <UploadKeyCard
+          busy={key.busy}
+          createdKey={key.createdKey}
+          error={key.loadError ? 'Не вдалося прочитати стан ключа.' : key.error}
+          onCreate={key.create}
+          onRevoke={key.revoke}
+          state={key.state}
+        />
+      </CanEdit>
     </Stack>
   );
 }

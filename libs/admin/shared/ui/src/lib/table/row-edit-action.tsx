@@ -1,3 +1,4 @@
+import { useSectionAccess } from '@admin/shared/access';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import { IconButton, Tooltip } from '@mui/material';
 
@@ -9,8 +10,12 @@ interface RowEditActionProps {
   onEdit: () => void;
 }
 
-/** Pencil in a table «Дії» column; it opens the same edit panel as «Редагувати» on the detail page. */
+/**
+ * Pencil in a table «Дії» column; it opens the same edit panel as «Редагувати» on the detail page.
+ * A role that may not change the section does not see it.
+ */
 export function RowEditAction({ label, onEdit, title }: RowEditActionProps) {
+  if (!useSectionAccess().canEdit) return null;
   return (
     <Tooltip title={title}>
       <IconButton

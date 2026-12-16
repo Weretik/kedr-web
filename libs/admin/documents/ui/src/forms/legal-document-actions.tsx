@@ -1,3 +1,4 @@
+import { CanDelete, CanEdit } from '@admin/shared/access';
 import { Button, Stack } from '@mui/material';
 
 interface LegalDocumentActionsProps {
@@ -25,29 +26,33 @@ export function LegalDocumentActions({
   saving,
 }: LegalDocumentActionsProps) {
   return (
-    <Stack
-      direction="row"
-      spacing={1}
-      sx={{ flexWrap: 'wrap', justifyContent: 'flex-end', rowGap: 1 }}
-    >
-      {hasDraft ? (
-        <Button color="error" disabled={discarding} onClick={onDiscard}>
-          Видалити чернетку
-        </Button>
-      ) : null}
-      <Button disabled={!dirty || saving} onClick={onReset}>
-        Скасувати зміни
-      </Button>
-      <Button disabled={!dirty || saving} onClick={onSave} variant="outlined">
-        {saving ? 'Збереження…' : 'Зберегти чернетку'}
-      </Button>
-      <Button
-        disabled={(!dirty && !hasDraft) || publishing}
-        onClick={onPublish}
-        variant="contained"
+    <CanEdit>
+      <Stack
+        direction="row"
+        spacing={1}
+        sx={{ flexWrap: 'wrap', justifyContent: 'flex-end', rowGap: 1 }}
       >
-        Опублікувати
-      </Button>
-    </Stack>
+        {hasDraft ? (
+          <CanDelete>
+            <Button color="error" disabled={discarding} onClick={onDiscard}>
+              Видалити чернетку
+            </Button>
+          </CanDelete>
+        ) : null}
+        <Button disabled={!dirty || saving} onClick={onReset}>
+          Скасувати зміни
+        </Button>
+        <Button disabled={!dirty || saving} onClick={onSave} variant="outlined">
+          {saving ? 'Збереження…' : 'Зберегти чернетку'}
+        </Button>
+        <Button
+          disabled={(!dirty && !hasDraft) || publishing}
+          onClick={onPublish}
+          variant="contained"
+        >
+          Опублікувати
+        </Button>
+      </Stack>
+    </CanEdit>
   );
 }

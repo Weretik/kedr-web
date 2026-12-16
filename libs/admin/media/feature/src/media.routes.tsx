@@ -1,18 +1,14 @@
+import { useSectionAccess } from '@admin/shared/access';
 import { lazy } from 'react';
 
 import type { RouteObject } from 'react-router-dom';
 
 const MediaPage = lazy(() => import('./pages/media-page'));
 
-export interface MediaRoutesOptions {
-  /** The app says whether the signed-in role may delete (Admin), as the backend policy. */
-  useCanDelete: () => boolean;
+/** Files leave the CDN for good, so only a role with `catalog.media:delete` sees «Видалити». */
+function MediaRoute() {
+  const { canDelete } = useSectionAccess();
+  return <MediaPage canDelete={canDelete} />;
 }
 
-/** `/media` is open to every staff role (Manager, Seo, and Admin), as the backend policy CanManageMedia. */
-export function createMediaRoutes({ useCanDelete }: MediaRoutesOptions): RouteObject[] {
-  function MediaRoute() {
-    return <MediaPage canDelete={useCanDelete()} />;
-  }
-  return [{ path: 'media', element: <MediaRoute /> }];
-}
+export const mediaRoutes: RouteObject[] = [{ path: 'media', element: <MediaRoute /> }];

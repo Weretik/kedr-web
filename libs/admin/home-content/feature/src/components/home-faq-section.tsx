@@ -1,4 +1,5 @@
 import { HomeFaqList, HomeFaqPanel, RemoveHomeItemDialog } from '@admin/home-content/ui';
+import { CanEdit } from '@admin/shared/access';
 import AddIcon from '@mui/icons-material/Add';
 import { Alert, Button, Stack, Typography } from '@mui/material';
 import { useState } from 'react';
@@ -41,14 +42,16 @@ export function HomeFaqSection({ items, loading, onNotice }: HomeFaqSectionProps
         <Typography color="text.secondary" variant="body2">
           Питання з відповідями українською та російською. Перше питання на сайті відкрите.
         </Typography>
-        <Button
-          onClick={() => open({ kind: 'edit', item: null })}
-          startIcon={<AddIcon />}
-          sx={{ flexShrink: 0 }}
-          variant="contained"
-        >
-          Додати питання
-        </Button>
+        <CanEdit>
+          <Button
+            onClick={() => open({ kind: 'edit', item: null })}
+            startIcon={<AddIcon />}
+            sx={{ flexShrink: 0 }}
+            variant="contained"
+          >
+            Додати питання
+          </Button>
+        </CanEdit>
       </Stack>
       {actions.orderError ? (
         <Alert onClose={actions.clearOrderError} severity="error">

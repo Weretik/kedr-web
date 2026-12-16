@@ -1,4 +1,5 @@
 import { OrderListGrid } from '@admin/orders/ui';
+import { CanEdit } from '@admin/shared/access';
 import { AdminPageHeader } from '@admin/shared/ui';
 import AddIcon from '@mui/icons-material/Add';
 import { Alert, Button, Card, Stack, Tab, Tabs } from '@mui/material';
@@ -68,13 +69,15 @@ export function OrderTables({ prefix, counterpartyId, returnTo, panelOnly = fals
       {!panelOnly && (
         <AdminPageHeader
           actions={
-            <Button
-              onClick={() => navigate('/orders/new')}
-              startIcon={<AddIcon />}
-              variant="contained"
-            >
-              Створити замовлення
-            </Button>
+            <CanEdit>
+              <Button
+                onClick={() => navigate('/orders/new')}
+                startIcon={<AddIcon />}
+                variant="contained"
+              >
+                Створити замовлення
+              </Button>
+            </CanEdit>
           }
           title="Історія замовлень"
         />

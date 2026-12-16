@@ -1,3 +1,4 @@
+import { CanEdit } from '@admin/shared/access';
 import { AdminPageHeader, NoticeSnackbar } from '@admin/shared/ui';
 import { useGetSiteRedirectsQuery } from '@admin/site-redirects/data-access';
 import { parseSiteRedirectPageQuery, siteRedirectPageSearch } from '@admin/site-redirects/model';
@@ -35,13 +36,15 @@ export function SiteRedirectsPage() {
     <Stack component="section" spacing={3}>
       <AdminPageHeader
         actions={
-          <Button
-            onClick={() => actions.open(null)}
-            startIcon={<AddOutlinedIcon />}
-            variant="contained"
-          >
-            Додати переадресацію
-          </Button>
+          <CanEdit>
+            <Button
+              onClick={() => actions.open(null)}
+              startIcon={<AddOutlinedIcon />}
+              variant="contained"
+            >
+              Додати переадресацію
+            </Button>
+          </CanEdit>
         }
         title="Переадресації"
       />
