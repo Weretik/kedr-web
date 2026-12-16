@@ -23,10 +23,18 @@ export function formatDeviationDifference(
   return row.difference < 0 ? `−${text}` : text;
 }
 
-/** What «Зазвичай» means for the chosen month and threshold. */
-export function describeUsual(comparedMonths: readonly string[], threshold: number): string {
+/**
+ * How the page counts, in plain words (owner 2026-12-16: the logic must be clear): what «Зазвичай»
+ * is made of, then what sagging, over the norm and rare mean with this threshold.
+ */
+export function describeUsual(comparedMonths: readonly string[], threshold: number): string[] {
   const first = comparedMonths[0];
   const last = comparedMonths[comparedMonths.length - 1];
   const range = first && last ? ` (${formatSalesMonth(first)} – ${formatSalesMonth(last)})` : '';
-  return `«Зазвичай» — середнє за ${comparedMonths.length} попередніх місяців${range}; поріг ${threshold} %.`;
+  return [
+    `«Зазвичай» — скільки товару в середньому продають за місяць. Беремо ${comparedMonths.length} інших завантажених місяців${range}; місяць без продажів рахуємо як 0, неповний місяць перераховуємо на повний.`,
+    `Провисання — цього місяця продали на ${threshold} % і більше менше, ніж зазвичай.`,
+    `Понаднормові продажі — цього місяця продали на ${threshold} % і більше більше, ніж зазвичай.`,
+    'Рідкісні — товари, що продавались менше ніж у половині цих місяців: їх не порівнюємо з порогом.',
+  ];
 }
