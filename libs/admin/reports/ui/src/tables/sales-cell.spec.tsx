@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest';
 
 import { SalesCell } from './sales-cell';
 
-const inRow = (cell: JSX.Element) =>
+import type { ReactElement } from 'react';
+
+const inRow = (cell: ReactElement) =>
   render(
     <table>
       <tbody>
