@@ -10,12 +10,13 @@ interface DeviationChartProps {
   data: ItemChartData;
   /** Pieces or dollars, as the row is measured. */
   format: (value: number) => string;
-  /** The chosen month fell: its bar is red, otherwise green (concept C). */
-  fell: boolean;
 }
 
-/** Every stored month as a grey bar, the chosen one colored, with the dashed «зазвичай» line. */
-export function DeviationChart({ data, fell, format }: DeviationChartProps) {
+/**
+ * Every stored month as a grey bar, the lowest red and the highest green (owner 2026-12-17), the
+ * chosen month darker grey, every month labeled, and the dashed «зазвичай» line.
+ */
+export function DeviationChart({ data, format }: DeviationChartProps) {
   const colors = useChartColors();
 
   return (
@@ -33,13 +34,18 @@ export function DeviationChart({ data, fell, format }: DeviationChartProps) {
         {
           colorMap: {
             type: 'ordinal',
-            values: [data.selected],
-            colors: [fell ? colors.bad : colors.main],
+            // The first match wins: a chosen month that is also the lowest stays red.
+            values: [data.lowest, data.highest, data.selected],
+            colors: [colors.bad, colors.main, colors.reference],
             unknownColor: colors.muted,
           },
           data: data.labels,
-          height: 32,
+          height: data.manyYears ? 48 : 32,
           scaleType: 'band',
+          tickLabelInterval: () => true,
+          tickLabelStyle: data.manyYears
+            ? { angle: -45, textAnchor: 'end', fontSize: 11 }
+            : undefined,
         },
       ]}
       yAxis={[{ valueFormatter: formatAxisNumber, width: 64 }]}

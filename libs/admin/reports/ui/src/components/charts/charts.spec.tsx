@@ -104,14 +104,32 @@ describe('SalesSparkline', () => {
 });
 
 describe('DeviationChart', () => {
-  it('marks the chosen month red when it fell and draws the usual line', () => {
+  it('paints the lowest month red, the highest green, labels every month, draws the usual line', () => {
     render(
-      <DeviationChart
-        data={{ labels: ['лис 26', 'гру 26'], selected: 'гру 26', usual: 12, values: [10, 3] }}
-        fell
-        format={(value) => `${value} шт`}
-      />,
+      <ThemeProvider
+        theme={createTheme({
+          palette: { primary: { main: '#3FA435' }, error: { main: '#B42318' } },
+        })}
+      >
+        <DeviationChart
+          data={{
+            labels: ['жов', 'лис', 'гру'],
+            selected: 'лис',
+            lowest: 'гру',
+            highest: 'жов',
+            usual: 12,
+            values: [20, 10, 3],
+            manyYears: false,
+          }}
+          format={(value) => `${value} шт`}
+        />
+      </ThemeProvider>,
     );
+
+    const axis = charts.bar.mock.lastCall?.[0].xAxis[0];
+    expect(axis.colorMap.values).toEqual(['гру', 'жов', 'лис']);
+    expect(axis.colorMap.colors.slice(0, 2)).toEqual(['#B42318', '#3FA435']);
+    expect(axis.tickLabelInterval()).toBe(true);
 
     expect(screen.getByText('зазвичай 12 шт')).toBeTruthy();
     expect(charts.line).toHaveBeenCalledWith(expect.objectContaining({ y: 12 }));
