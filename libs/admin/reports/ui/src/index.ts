@@ -8,3 +8,4 @@ export { DeviationChart } from './details/deviation-chart';
 export { MonthTurnoverChart } from './details/month-turnover-chart';
 export { SalesSparkline } from './details/sales-sparkline';
 export { UploadKeyCard } from './details/upload-key-card';
+export { SalesUploadsList } from './details/sales-uploads-list';

@@ -23,6 +23,7 @@ Given the owner uploads the months of the 1C report, when they open «Прода
 - **R-7.** Repeats: upload and link are locked while pending; no request key (the backend replaces the month and sets the link).
 - **R-8 (charts, owner 2026-12-16).** «Продажі по місяцях»: above the table, «Оборот по місяцях» — bars per month of every filtered product (backend `monthTotals`), one chart per currency, never added; each product row has a column «Динаміка, шт.» with a small line of pieces over the stored months. «Провисання»: every row has «Графік», which opens the right panel with that product's months as bars (this month dark) and a dashed «Зазвичай» line in the row's measure and currency; the months come from «Продажі по місяцях» searched by the product name. Charts are `@mui/x-charts` (`BarChart`, `SparkLineChart`, `ChartsReferenceLine`); specs mock them, as jsdom cannot measure SVG.
 - **R-9 (upload key, owner 2026-12-16).** «Завантаження продажів» has «Завантаження зі скрипту (PowerShell)»: «Створити ключ» / «Новий ключ» shows the whole key once in a read-only field with a warning to copy it now; the line below shows «Ключ діє: prefix… · створено … · востаннє …» or «Ключа немає…»; «Відкликати» stops it. The upload result also counts rows that could not be read and lists the first of them (backend R-2).
+- **R-10 (background upload, owner 2026-12-16, backend R-13).** The whole year in one request ran out of memory or time and the page showed «Сервер недоступний». Now «Завантажити» only sends the file: the answer (202) is the queued file and the page says «Файл прийнято. Він обробляється у фоні, стан оновиться сам.». «Останні завантаження» lists the last 20 files (name, «зі скрипта» for the key, received time, state: «У черзі» / «Обробляється» with a spinner, the reason in red for a refused file, «Місяців: N, рядків: M» when stored). While a file waits, the list asks again every 15 s (project polling rule) through a second subscription that is skipped once every file is finished; when a waiting file finishes, the months and the reports are read again. The newest stored file shows the result of R-2 and R-9; the newest refused file shows «Файл «…» не збережено: reason». The PowerShell script polls `GET /api/reports/sales/uploads/{id}` with the same key.
 
 ## Scenarios
 
@@ -33,6 +34,7 @@ Given the owner uploads the months of the 1C report, when they open «Прода
 | **SC-3** | «Продажі по місяцях» asks for page 1 without filters; no months asks for the first upload.                 |
 | **SC-4** | Deviations ask for the newest month with 30 % and quantity; 2 % shows the range error; «Оборот» refetches. |
 | **SC-5** | Name links list unlinked products; the panel searches «Ручка А» for «Ручка А (шт.)» and saves the link.    |
+| **SC-6** | Upload says «прийнято» and the list polls every 15 s while a file waits; it stops when all are finished.   |
 
 ## Design
 
@@ -43,18 +45,20 @@ libs/admin/reports/
 ├── model/src/entities/{sales-month,sales-by-month,sales-deviations,name-links}.ts
 ├── model/src/mappers/{report-format,deviation-text}.ts   formats, deviation texts
 ├── model/src/validators/threshold-rules.ts     5–300 %, as the backend validator
-├── data-access/src/api/reports.api.ts          eight operations through apiClient; upload with formDataBody
+├── model/src/entities/sales-upload.ts, model/src/mappers/upload-status.ts   queued file, its state text, «finished since»
+├── data-access/src/api/reports.api.ts          reads and links through apiClient
+├── data-access/src/api/sales-uploads.api.ts    upload (formDataBody, 202) and the uploads list (R-10)
 ├── data-access/src/contracts/reports.contract.ts
 ├── data-access/src/validators/reports.schemas.ts   zod shapes of the answers
 ├── data-access/src/mappers/reports.mapper.ts   answers → model, filters → query
 ├── ui/src/tables/{sales-by-month-table,sales-cell,deviation-table,name-links-table,product-name-cell}.tsx
 ├── ui/src/forms/sales-upload-card.tsx
-├── ui/src/details/sales-months-list.tsx
+├── ui/src/details/{sales-months-list,sales-uploads-list}.tsx
 ├── ui/src/panels/link-name-panel.tsx
 └── feature/src/
     ├── pages/{sales-uploads,sales-by-month,sales-deviations,name-links}-page.tsx
     ├── hooks/sales/{use-sales-by-month,use-sales-deviations,use-delayed-value}.ts
-    ├── hooks/uploads/{use-sales-upload,use-upload-key}.ts
+    ├── hooks/uploads/{use-sales-upload,use-sales-uploads,use-upload-key}.ts
     ├── hooks/links/{use-name-links,use-link-name}.ts
     ├── components/{upload-result,sales-filters,deviation-filters,deviation-sections,name-links-filters}.tsx
     ├── errors/report-error-message.ts

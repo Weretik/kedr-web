@@ -1,7 +1,7 @@
 import type { components, operations } from '@shared/api-contracts';
 
 export type SalesMonthDto = components['schemas']['SalesMonthDto'];
-export type UploadSalesMonthDto = components['schemas']['UploadSalesMonthResponse'];
+export type SalesUploadDto = components['schemas']['SalesUploadDto'];
 export type SalesByMonthDto = components['schemas']['SalesByMonthDto'];
 export type SalesBuyerDto = components['schemas']['SalesBuyerDto'];
 export type SalesDeviationsDto = components['schemas']['SalesDeviationsDto'];
