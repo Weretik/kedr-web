@@ -1,0 +1,71 @@
+# 001 — «Звіти»: sales analysis from the 1C report
+
+- **Client:** React Admin (`apps/admin`)
+- **Domain:** reports (new Admin domain `reports`), new menu block «Звіти»
+- **Backend:** KedrStore spec `reports/001-sales-analysis` (new module Reports; contract source of truth)
+- **Status:** Accepted by the owner 2026-12-16 («да пусть делает», backend as a separate module «отчёты», a separate group of buttons in the admin menu); implemented 2026-12-16, branch `feat/admin-sales-analysis-reports`
+- **Source:** owner request of 2026-12-16: monthly 1C export «Покупатель - Товар» (Google Sheet «Sale Kedr», one tab per month) loaded into the admin, sales by month and the products that sag or sell over the norm
+
+## Goal and scope
+
+Given the owner uploads the months of the 1C report, when they open «Продажі по місяцях» they see quantity and turnover of each product by month with product and buyer filters, and when they open «Провисання та понаднормові продажі» and pick a month they see which products sell less or more than usual by the threshold.
+
+**Out of scope:** stock and receivables, editing report lines, reading the Google Sheet from the server (the owner uploads .xlsx), charts.
+
+## Rules
+
+- **R-1.** Block «Звіти» in the menu, after «Робота», Admin only (backend `RequireAdminRole`); the routes are wrapped in `RequireRole` with `canViewReports`.
+- **R-2.** «Завантаження продажів»: file picker for `.xlsx`, «Завантажити» disabled without a file and while it runs; the result line (month, period, replaced or loaded, lines, buyers, products; unlinked counts with a link to «Звʼязки назв» as a warning); the backend message for a wrong file; the list of stored months, newest first, a month still running marked.
+- **R-3.** «Продажі по місяцях»: product search (delayed 300 ms), buyer picker with search, 50 products a page; columns per stored month and «Разом»; each cell quantity over turnover per currency; an unlinked product marked.
+- **R-4.** «Провисання та понаднормові продажі»: month (newest by default), threshold 5–300 % (default 30, checked before a request), «Кількість / Оборот»; what «зазвичай» means and the compared months; a note for a month still running and for no earlier months; sections «Провисання», «Понаднормові продажі», «Рідкісні товари» (with «Показано перші N» when cut).
+- **R-5.** «Звʼязки назв»: tabs «Товари / Покупці», «Лише не звʼязані» (on), name search, pages of 50; the right panel searches candidates from the name without the unit, saves one link, shows «… звʼязано.».
+- **R-6.** No "all OK" badges: only unlinked names and a running month are marked. Plain MUI tables inside `TableContainer`; no height limits on other blocks.
+- **R-7.** Repeats: upload and link are locked while pending; no request key (the backend replaces the month and sets the link).
+
+## Scenarios
+
+| ID       | Scenario                                                                                                   |
+| -------- | ---------------------------------------------------------------------------------------------------------- |
+| **SC-1** | Admin sees «Звіти» with four links; a manager does not see the block.                                      |
+| **SC-2** | Upload sends `file`; the answer shows the numbers and the link to unlinked names; a 400 shows the text.    |
+| **SC-3** | «Продажі по місяцях» asks for page 1 without filters; no months asks for the first upload.                 |
+| **SC-4** | Deviations ask for the newest month with 30 % and quantity; 2 % shows the range error; «Оборот» refetches. |
+| **SC-5** | Name links list unlinked products; the panel searches «Ручка А» for «Ручка А (шт.)» and saves the link.    |
+
+## Design
+
+New Admin domain generated with `npx nx g @nx/react:library` (four layers), trimmed to the repository conventions and tags (`scope:admin`, `domain:reports`):
+
+```text
+libs/admin/reports/
+├── model/src/entities/{sales-month,sales-by-month,sales-deviations,name-links}.ts
+├── model/src/mappers/{report-format,deviation-text}.ts   formats, deviation texts
+├── model/src/validators/threshold-rules.ts     5–300 %, as the backend validator
+├── data-access/src/api/reports.api.ts          eight operations through apiClient; upload with formDataBody
+├── data-access/src/contracts/reports.contract.ts
+├── data-access/src/validators/reports.schemas.ts   zod shapes of the answers
+├── data-access/src/mappers/reports.mapper.ts   answers → model, filters → query
+├── ui/src/tables/{sales-by-month-table,sales-cell,deviation-table,name-links-table,product-name-cell}.tsx
+├── ui/src/forms/sales-upload-card.tsx
+├── ui/src/details/sales-months-list.tsx
+├── ui/src/panels/link-name-panel.tsx
+└── feature/src/
+    ├── pages/{sales-uploads,sales-by-month,sales-deviations,name-links}-page.tsx
+    ├── hooks/{use-sales-upload,use-sales-by-month,use-sales-deviations,use-name-links,use-link-name,use-delayed-value}.ts
+    ├── components/{upload-result,sales-filters,deviation-filters,deviation-sections,name-links-filters}.tsx
+    ├── errors/report-error-message.ts
+    ├── model/link-search.ts
+    └── reports.routes.tsx, reports.paths.ts
+libs/admin/core/auth/src/session/session-user.ts          + canViewReports
+libs/admin/core/shell/src/navigation/blocks/               menu blocks split in two files (the menu file passed 150 lines)
+apps/admin/src/app/router/app-router.tsx                   + RequireRole canViewReports → reportsRoutes
+libs/admin/work/model/src/entities/work-activity-labels.ts + Reports: «Звіти»
+```
+
+**Contract.** `npm run contracts:sync -- --ref feat/admin-sales-analysis-reports` from the KedrStore PR branch; after the backend merges, `npm run contracts:sync` from `master` gives the same document (merge the backend first).
+
+## Evidence
+
+- Tests: `admin-reports-model` 12, `admin-reports-data-access` 7, `admin-reports-ui` 12, `admin-reports-feature` 15, `admin-core-shell` 21, `admin-core-auth` 19 pass; lint and typecheck of these and of `admin` pass.
+- `npm run architecture:structure` (no new deviations) and `npm run architecture:boundaries` pass.
+- Card: [sales reports](../../../../features/admin/reports.md); contract: [admin sales reports](../../../../contracts/reports/admin-sales-reports.md); final audit: [code-audit/audit.md](code-audit/audit.md).

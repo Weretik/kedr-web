@@ -1,0 +1,70 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { NameLinksPage } from './name-links-page';
+
+const api = vi.hoisted(() => ({ links: vi.fn(), candidates: vi.fn(), link: vi.fn() }));
+
+vi.mock('@admin/reports/data-access', () => ({
+  useGetNameLinksQuery: api.links,
+  useGetLinkCandidatesQuery: api.candidates,
+  useLinkNameMutation: () => [api.link, { isLoading: false }],
+}));
+
+const row = {
+  key: 'ручка а (шт.)',
+  name: 'Ручка А (шт.)',
+  lines: 4,
+  targetCode: null,
+  targetName: null,
+  isManual: false,
+};
+
+describe('NameLinksPage', () => {
+  beforeEach(() => {
+    api.links
+      .mockReset()
+      .mockReturnValue({ data: { items: [row], page: 1, pageSize: 50, total: 1 }, isError: false });
+    api.candidates
+      .mockReset()
+      .mockReturnValue({ data: [{ code: '101', name: 'Ручка А' }], isFetching: false });
+    api.link.mockReset().mockReturnValue({ unwrap: () => Promise.resolve() });
+  });
+
+  it('lists unlinked products first', () => {
+    render(<NameLinksPage />);
+
+    expect(api.links).toHaveBeenLastCalledWith(
+      expect.objectContaining({ kind: 'product', onlyUnlinked: true, page: 1 }),
+    );
+    expect(screen.getByText('Назв: 1')).toBeTruthy();
+  });
+
+  it('links a name in the side panel, searching without the unit', async () => {
+    render(<NameLinksPage />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Звʼязати «Ручка А (шт.)»' }));
+    expect(
+      (screen.getByLabelText('Пошук товару за назвою або кодом') as HTMLInputElement).value,
+    ).toBe('Ручка А');
+    fireEvent.click(screen.getByLabelText('Ручка А · 101'));
+    fireEvent.click(screen.getByRole('button', { name: 'Зберегти' }));
+
+    await waitFor(() =>
+      expect(api.link).toHaveBeenCalledWith({
+        kind: 'product',
+        name: 'Ручка А (шт.)',
+        targetCode: '101',
+      }),
+    );
+    expect(await screen.findByText('«Ручка А (шт.)» звʼязано.')).toBeTruthy();
+  });
+
+  it('switches to buyers', () => {
+    render(<NameLinksPage />);
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Покупці' }));
+
+    expect(api.links).toHaveBeenLastCalledWith(expect.objectContaining({ kind: 'buyer' }));
+  });
+});

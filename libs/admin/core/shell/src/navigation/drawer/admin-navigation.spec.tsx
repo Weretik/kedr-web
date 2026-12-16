@@ -88,6 +88,31 @@ describe('AdminNavigation by role', () => {
     );
   });
 
+  it('gives an admin the «Звіти» block with the four sales pages, and hides it from a manager', () => {
+    renderNavigation(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Звіти' }));
+
+    expect(
+      [
+        'Продажі по місяцях',
+        'Провисання та понаднорма',
+        'Завантаження продажів',
+        'Звʼязки назв',
+      ].map((name) => screen.getByRole('link', { name }).getAttribute('href')),
+    ).toEqual([
+      '/reports/sales-by-month',
+      '/reports/sales-deviations',
+      '/reports/sales-uploads',
+      '/reports/name-links',
+    ]);
+  });
+
+  it('hides the «Звіти» block from a manager', () => {
+    renderNavigation(false);
+
+    expect(screen.queryByRole('button', { name: 'Звіти' })).toBeNull();
+  });
+
   it('hides the whole «Система» block from a manager', () => {
     renderNavigation(false);
 

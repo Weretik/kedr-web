@@ -1,0 +1,34 @@
+# Feature audit: Admin «Звіти» (sales analysis)
+
+- **Scope:** `libs/admin/reports/{model,data-access,ui,feature}`, `libs/admin/core/auth` (`canViewReports`), `libs/admin/core/shell/src/navigation` (blocks split), `apps/admin/src/app/router/app-router.tsx`, `libs/admin/work/model` (activity label), the contract snapshot and generated types.
+- **Date:** 2026-12-16, after implementation, by skill `frontend-code-audit`.
+- **Sources:** [code organization](../../../../../standards/shared/code-organization.md), [design system](../../../../../standards/admin/design-system.md), [idempotency rules](../../../../../standards/shared/idempotency-rules.md), [contracts](../../../../../contracts/README.md), KedrStore `docs/sdd/architecture/overview/quality-targets.md`, feature review list of the architecture toolkit.
+- **Method:** static review of every changed file, `npm run architecture:structure`, `npm run architecture:boundaries`, `npm run docs:check`, lint, typecheck and focused tests of the changed projects. No browser or E2E run (not permitted without the owner's separate consent).
+
+## Step 0: quality targets
+
+The client depends on the API read P95 targets of KedrStore; the two heavy reads (by month, deviations) run under the `HeavyOperation` limit and page or cap in SQL (backend audit). The project still has no target for Admin screen load time (known, retail prices audit AF-001).
+
+## Checks
+
+| Check              | Result                                                                                                                                                                                   |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Boundaries         | feature → ui, data-access, model of its own domain → shared ui and api-client; shell has literal paths, no import of the domain; `architecture:boundaries` passed for 179 projects.      |
+| Layers and folders | Role folders only; largest folder `feature/src/hooks` 6 production files; the menu file passed 150 lines and was split into `navigation/blocks/`; `architecture:structure` 0 deviations. |
+| File size          | Largest component `deviation-filters.tsx` ~90 lines, largest module `reports.api.ts` ~130 lines.                                                                                         |
+| Responsibilities   | Formats, deviation texts, threshold rule and link search are pure functions with specs; pages compose a controller hook and blocks.                                                      |
+| API path           | Typed `apiClient` through `apiCall`; zod schemas check every answer; contract synced from the backend branch (re-sync from `master` after the KedrStore PR merges).                      |
+| Access             | `canViewReports` = Admin = backend `RequireAdminRole`; routes in `RequireRole`, menu items `access: 'admin'`; shell spec covers Admin and manager.                                       |
+| Repeated submits   | «Завантажити» and «Зберегти» are disabled while their request runs; the backend replaces the month and sets the link, so no key (R-7).                                                   |
+| Tests first        | Specs written with each file; model 12, data-access 7, ui 12, feature 15, shell 21, auth 19 pass.                                                                                        |
+
+## Findings
+
+| ID     | Severity | Finding                                                                                                                                                                  | Status                                                                                             |
+| ------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| AF-001 | Low      | `deviation-table.tsx` and `sales-months-list.tsx` formatted values inside the component (pure logic in a component); `deviation-sections.tsx` built the «Зазвичай» text. | Fixed and verified: `model/src/mappers/deviation-text.ts` and `formatUploadedAt` with specs.       |
+| AF-002 | Low      | `sales-by-month-table.tsx` held two components (`SalesCell` inside).                                                                                                     | Fixed and verified: `ui/src/tables/sales-cell.tsx` with its spec.                                  |
+| AF-003 | Low      | `navigation-groups.tsx` grew past 150 lines with the new block.                                                                                                          | Fixed and verified: `navigation/blocks/{business,staff}-blocks.tsx`, structure check passes.       |
+| AF-004 | Info     | No end-to-end journey for upload → deviations.                                                                                                                           | Accepted: scenarios are covered by component and page specs; an E2E run needs the owner's consent. |
+
+No open finding blocks delivery.
