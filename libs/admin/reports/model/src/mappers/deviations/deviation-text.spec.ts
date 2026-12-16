@@ -55,7 +55,7 @@ describe('deviation text', () => {
     expect(lines[1]).toBe(
       'Провисання — цього місяця продали на 30 % і більше менше, ніж зазвичай.',
     );
-    expect(lines.at(-1)).toBe('Гривневі продажі не рахуємо: оборот лише в доларах.');
+    expect(lines[lines.length - 1]).toBe('Гривневі продажі не рахуємо: оборот лише в доларах.');
     expect(describeUsual(['2025-11-01'], 30, 'lastYear')[0]).toContain('Листопад 2025');
   });
 
