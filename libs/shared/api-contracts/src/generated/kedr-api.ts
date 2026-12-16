@@ -3464,46 +3464,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/reports/sales/months": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Queue the 1C sales report with the upload key
-         * @description Header `X-Reports-Key` (made in the admin «Звіти → Завантаження продажів»), multipart `file` (.xlsx up to 20 MB). The same work and answer as `uploadAdminSalesFile`: 202 with the upload «в черзі»; follow it with `getSalesUploadByKey`. 401 for a missing, unknown or revoked key.
-         */
-        post: operations["uploadSalesFileByKey"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/reports/sales/uploads/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Status of a sales upload, with the upload key
-         * @description Header `X-Reports-Key`. The upload with its status (queued, processing, done, failed), its result when done and the reason when failed. 401 for a missing, unknown or revoked key; 404 for an unknown upload.
-         */
-        get: operations["getSalesUploadByKey"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/admin/reports/sales/months": {
         parameters: {
             query?: never;
@@ -3715,28 +3675,6 @@ export interface paths {
         put: operations["markAdminNameNotInAdmin"];
         post?: never;
         delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/reports/upload-key": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Whether an upload key works now, with its prefix and dates */
-        get: operations["getAdminUploadKey"];
-        put?: never;
-        /**
-         * Make a new upload key; the earlier key stops working
-         * @description The answer holds the whole key once; only its hash is stored. Each call makes another key, so a repeat only replaces the key again.
-         */
-        post: operations["createAdminUploadKey"];
-        /** Revoke the upload key; a repeat changes nothing */
-        delete: operations["revokeAdminUploadKey"];
         options?: never;
         head?: never;
         patch?: never;
@@ -4629,12 +4567,6 @@ export interface components {
             /** Format: int32 */
             parentId: null | number;
             isShownOnSite: null | boolean;
-        };
-        CreatedUploadKeyDto: {
-            key: string;
-            prefix: string;
-            /** Format: date-time */
-            createdAt: string;
         };
         CreateOrderLineRequest: {
             productId: string;
@@ -5703,7 +5635,6 @@ export interface components {
             fileName: string;
             /** Format: int64 */
             size: number;
-            source: string;
             status: string;
             /** Format: int32 */
             attempts: number;
@@ -6243,14 +6174,6 @@ export interface components {
             replaced: boolean;
             /** Format: int32 */
             lines: number;
-        };
-        UploadKeyDto: {
-            active: boolean;
-            prefix: null | string;
-            /** Format: date-time */
-            createdAt: null | string;
-            /** Format: date-time */
-            lastUsedAt: null | string;
         };
         ValidationError: {
             identifier: null | string;
@@ -15609,103 +15532,6 @@ export interface operations {
             };
         };
     };
-    uploadSalesFileByKey: {
-        parameters: {
-            query?: never;
-            header?: {
-                "X-Reports-Key"?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    file?: components["schemas"]["IFormFile"];
-                };
-            };
-        };
-        responses: {
-            /** @description Accepted */
-            202: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SalesUploadDto"];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Payload Too Large */
-            413: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
-    getSalesUploadByKey: {
-        parameters: {
-            query?: never;
-            header?: {
-                "X-Reports-Key"?: string;
-            };
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SalesUploadDto"];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["ProblemDetails"];
-                };
-            };
-        };
-    };
     getAdminSalesMonths: {
         parameters: {
             query?: never;
@@ -16192,64 +16018,6 @@ export interface operations {
                 content: {
                     "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
-            };
-        };
-    };
-    getAdminUploadKey: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UploadKeyDto"];
-                };
-            };
-        };
-    };
-    createAdminUploadKey: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CreatedUploadKeyDto"];
-                };
-            };
-        };
-    };
-    revokeAdminUploadKey: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };

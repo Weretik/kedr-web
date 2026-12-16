@@ -2,8 +2,8 @@
 
 - Repository: `Weretik/KedrStore`
 - Source: `docs/sdd/contracts/openapi.json` (generated from the backend code on every build)
-- Ref: `9d1102b3e`
-- Commit: `unknown (branch not found)`
+- Ref: `master`
+- Commit: `de204761fad43f100ca7b0e686edab98808f2956`
 
 This directory is machine-managed; do not edit it by hand. Refresh it from the backend default branch with:
 
