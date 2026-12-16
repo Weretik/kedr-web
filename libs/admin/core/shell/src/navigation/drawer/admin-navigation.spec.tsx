@@ -60,6 +60,18 @@ describe('AdminNavigation by role', () => {
     expect(screen.queryByRole('button', { name: 'Продаж' })).toBeNull();
   });
 
+  it('lists «Система» in the owner order', () => {
+    renderNavigation(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Система' }));
+
+    const order = ['Користувачі', 'Ролі та доступ', 'Фонові задачі', 'Звіт роботи', 'Реквізити'];
+    const links = screen
+      .getAllByRole('link')
+      .map((link) => link.textContent ?? '')
+      .filter((text) => order.includes(text));
+    expect(links).toEqual(order);
+  });
+
   it('shows the users section to an admin', () => {
     renderNavigation(true);
     fireEvent.click(screen.getByRole('button', { name: 'Система' }));
