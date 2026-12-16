@@ -65,12 +65,6 @@ export const staffBlocks: NavigationGroup[] = [
     label: 'Система',
     items: [
       {
-        icon: <AccountBalanceOutlinedIcon />,
-        label: 'Реквізити',
-        permission: 'system.requisites:view',
-        to: '/company-requisites',
-      },
-      {
         icon: <ManageAccountsOutlinedIcon />,
         label: 'Користувачі',
         permission: 'system.users:view',
@@ -83,16 +77,22 @@ export const staffBlocks: NavigationGroup[] = [
         to: '/roles',
       },
       {
+        icon: <ScheduleOutlinedIcon />,
+        label: 'Фонові задачі',
+        permission: 'system.background-tasks:view',
+        to: '/background-tasks',
+      },
+      {
         icon: <AssessmentOutlinedIcon />,
         label: 'Звіт роботи',
         permission: 'system.work-report:view',
         to: '/work-report',
       },
       {
-        icon: <ScheduleOutlinedIcon />,
-        label: 'Фонові задачі',
-        permission: 'system.background-tasks:view',
-        to: '/background-tasks',
+        icon: <AccountBalanceOutlinedIcon />,
+        label: 'Реквізити',
+        permission: 'system.requisites:view',
+        to: '/company-requisites',
       },
     ],
   },
