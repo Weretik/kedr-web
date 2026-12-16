@@ -4,6 +4,7 @@ import {
 } from '@admin/products/data-access';
 import { siteVisibilityOptions } from '@admin/products/model';
 import { SectionCard } from '@admin/shared/ui';
+import { useRefreshSiteMutation } from '@admin/site-refresh/data-access';
 import { Alert, FormControlLabel, Radio, RadioGroup, Skeleton, Typography } from '@mui/material';
 import { useState } from 'react';
 
@@ -23,6 +24,7 @@ export function ProductSiteVisibilitySection({
 }: ProductSiteVisibilitySectionProps) {
   const details = useGetAdminProductDetailsQuery(productSlug);
   const [save, saving] = useSetProductSiteVisibilityMutation();
+  const [refreshSite] = useRefreshSiteMutation();
   const [pending, setPending] = useState<ProductSiteVisibility | null>(null);
   const [state, setState] = useState<SaveState>('idle');
 
@@ -43,6 +45,9 @@ export function ProductSiteVisibilitySection({
     try {
       await save({ id: productId, siteVisibility }).unwrap();
       setState('saved');
+      // The site caches the catalog for hours: drop it now so a hidden product leaves the site at once. A failure
+      // here is not shown, the «Оновити сайт зараз» button stays as the manual way.
+      void refreshSite();
     } catch {
       setState('failed');
     } finally {

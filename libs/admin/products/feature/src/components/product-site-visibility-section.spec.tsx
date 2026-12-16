@@ -5,6 +5,7 @@ import { ProductSiteVisibilitySection } from './product-site-visibility-section'
 
 const api = vi.hoisted(() => ({
   save: vi.fn(),
+  refresh: vi.fn(),
   details: { exportToSite: false, exportToSiteOneC: true, siteVisibility: 'hidden' },
 }));
 
@@ -13,11 +14,16 @@ vi.mock('@admin/products/data-access', () => ({
   useSetProductSiteVisibilityMutation: () => [api.save, { isLoading: false }],
 }));
 
+vi.mock('@admin/site-refresh/data-access', () => ({
+  useRefreshSiteMutation: () => [api.refresh, {}],
+}));
+
 const checked = (name: string) => (screen.getByRole('radio', { name }) as HTMLInputElement).checked;
 
 describe('ProductSiteVisibilitySection', () => {
   beforeEach(() => {
     api.save.mockReset();
+    api.refresh.mockReset();
   });
 
   it('shows the three options with the current choice and the 1C value (SC-002)', () => {
@@ -36,6 +42,7 @@ describe('ProductSiteVisibilitySection', () => {
 
     expect(api.save).toHaveBeenCalledWith({ id: 731, siteVisibility: 'shown' });
     expect(await screen.findByText('Збережено')).toBeTruthy();
+    expect(api.refresh).toHaveBeenCalledTimes(1);
   });
 
   it('shows an error and keeps the previous option when the save fails (SC-003)', async () => {
