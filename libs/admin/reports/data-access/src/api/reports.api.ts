@@ -1,18 +1,22 @@
 import { apiCall, apiClient, baseApi } from '@admin/shared/api-client';
 
 import {
+  mapDeviationItem,
   mapLinkCandidates,
   mapNameLinksPage,
   mapSalesBuyers,
   mapSalesByMonth,
   mapSalesDeviations,
   mapSalesMonths,
+  mapSalesOverview,
   toNameLinksQuery,
   toSalesByMonthQuery,
 } from '../mappers/reports.mapper';
 
 import type { LinkNameBody, MarkNotInAdminBody } from '../contracts/reports.contract';
 import type {
+  DeviationItem,
+  DeviationItemFilter,
   DeviationsFilter,
   LinkCandidate,
   LinkNameInput,
@@ -25,6 +29,8 @@ import type {
   SalesByMonthFilter,
   SalesDeviations,
   SalesMonth,
+  SalesOverview,
+  OverviewFilter,
 } from '@admin/reports/model';
 
 export const salesTag = 'SalesReports' as const;
@@ -70,6 +76,28 @@ export const reportsApi = baseApi
               signal,
             }),
             mapSalesDeviations,
+          ),
+        providesTags: [salesTag, linksTag],
+      }),
+      getSalesDeviationItem: build.query<DeviationItem, DeviationItemFilter>({
+        queryFn: (filter, { signal }) =>
+          apiCall(
+            apiClient.GET('/api/admin/reports/sales/deviations/item', {
+              params: { query: filter },
+              signal,
+            }),
+            mapDeviationItem,
+          ),
+        providesTags: [salesTag],
+      }),
+      getSalesOverview: build.query<SalesOverview, OverviewFilter>({
+        queryFn: (filter, { signal }) =>
+          apiCall(
+            apiClient.GET('/api/admin/reports/sales/overview', {
+              params: { query: filter },
+              signal,
+            }),
+            mapSalesOverview,
           ),
         providesTags: [salesTag, linksTag],
       }),
@@ -130,8 +158,10 @@ export const {
   useGetNameLinksQuery,
   useGetSalesBuyersQuery,
   useGetSalesByMonthQuery,
+  useGetSalesDeviationItemQuery,
   useGetSalesDeviationsQuery,
   useGetSalesMonthsQuery,
+  useGetSalesOverviewQuery,
   useLinkNameMutation,
   useMarkNameNotInAdminMutation,
 } = reportsApi;

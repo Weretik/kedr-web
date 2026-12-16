@@ -39,9 +39,9 @@ export const salesByMonthSchema = z.object({
 export const salesBuyerListSchema = z.array(z.object({ key: z.string(), name: z.string() }));
 
 const deviationRowSchema = z.object({
-  productKey: z.string(),
-  productName: z.string(),
-  productCode: code,
+  key: z.string(),
+  name: z.string(),
+  code,
   currency: code,
   usual: z.number(),
   current: z.number(),
@@ -50,6 +50,10 @@ const deviationRowSchema = z.object({
   monthsSold: z.number(),
 });
 
+const measure = z.enum(['quantity', 'turnover']);
+const subject = z.enum(['products', 'buyers']);
+const base = z.enum(['usual', 'lastYear']);
+
 export const salesDeviationsSchema = z.object({
   month: z.string(),
   periodFrom: z.string(),
@@ -57,11 +61,48 @@ export const salesDeviationsSchema = z.object({
   isWholeMonth: z.boolean(),
   comparedMonths: z.array(z.string()),
   threshold: z.number(),
-  measure: z.enum(['quantity', 'turnover']),
+  measure,
+  subject,
+  base,
   sagging: z.array(deviationRowSchema),
   overNorm: z.array(deviationRowSchema),
   rare: z.array(deviationRowSchema),
   rareTotal: z.number(),
+});
+
+export const deviationItemSchema = z.object({
+  key: z.string(),
+  name: z.string(),
+  code,
+  subject,
+  measure,
+  base,
+  month: z.string(),
+  isWholeMonth: z.boolean(),
+  usual: z.number(),
+  current: z.number(),
+  difference: z.number(),
+  differencePercent: z.number().nullable(),
+  usualWholeMonth: z.number(),
+  months: z.array(
+    z.object({
+      month: z.string(),
+      amount: z.number(),
+      wholeMonthAmount: z.number(),
+      isWholeMonth: z.boolean(),
+    }),
+  ),
+  parts: z.array(
+    z.object({
+      key: z.string(),
+      name: z.string(),
+      usual: z.number(),
+      current: z.number(),
+      difference: z.number(),
+    }),
+  ),
+  othersCount: z.number(),
+  othersDifference: z.number(),
 });
 
 export const nameLinksPageSchema = z.object({

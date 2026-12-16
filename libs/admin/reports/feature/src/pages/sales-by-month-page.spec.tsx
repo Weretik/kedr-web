@@ -1,7 +1,15 @@
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { SalesByMonthPage } from './sales-by-month-page';
+
+const show = (address = '/reports/sales-by-month') =>
+  render(
+    <MemoryRouter initialEntries={[address]}>
+      <SalesByMonthPage />
+    </MemoryRouter>,
+  );
 
 const api = vi.hoisted(() => ({ sales: vi.fn(), buyers: vi.fn() }));
 
@@ -32,7 +40,7 @@ describe('SalesByMonthPage', () => {
       isFetching: false,
     });
 
-    render(<SalesByMonthPage />);
+    show();
 
     expect(api.sales).toHaveBeenLastCalledWith({
       product: '',
@@ -43,6 +51,18 @@ describe('SalesByMonthPage', () => {
     expect(screen.getByText('За цим фільтром продажів немає.')).toBeTruthy();
   });
 
+  it('takes the product search from the address («Усі продажі товару»)', () => {
+    api.sales.mockReturnValue({
+      data: { months: [], products: [], page: 1, pageSize: 50, totalProducts: 0, monthTotals: [] },
+      isError: false,
+      isFetching: false,
+    });
+
+    show('/reports/sales-by-month?product=Ручка');
+
+    expect(api.sales).toHaveBeenLastCalledWith(expect.objectContaining({ product: 'Ручка' }));
+  });
+
   it('asks for the first upload while no month is stored', () => {
     api.sales.mockReturnValue({
       data: { months: [], products: [], page: 1, pageSize: 50, totalProducts: 0, monthTotals: [] },
@@ -50,12 +70,12 @@ describe('SalesByMonthPage', () => {
       isFetching: false,
     });
 
-    render(<SalesByMonthPage />);
+    show();
 
     expect(screen.getByText(/Ще немає жодного місяця/)).toBeTruthy();
   });
 
-  it('draws the turnover of every filtered product by month', () => {
+  it('draws only the dollar turnover by month', () => {
     api.sales.mockReturnValue({
       data: {
         months: ['2026-11-01'],
@@ -64,16 +84,16 @@ describe('SalesByMonthPage', () => {
         pageSize: 50,
         totalProducts: 0,
         monthTotals: [
-          { month: '2026-11-01', quantity: 2, turnover: [{ currency: 'UAH', amount: 50 }] },
+          { month: '2026-11-01', quantity: 2, turnover: [{ currency: 'USD', amount: 50 }] },
         ],
       },
       isError: false,
       isFetching: false,
     });
 
-    render(<SalesByMonthPage />);
+    show();
 
     expect(screen.getByText('Оборот по місяцях')).toBeTruthy();
-    expect(screen.getByRole('figure', { name: 'Оборот по місяцях, грн' })).toBeTruthy();
+    expect(screen.getByRole('figure', { name: 'Оборот по місяцях, $' })).toBeTruthy();
   });
 });

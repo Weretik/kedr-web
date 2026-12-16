@@ -17,7 +17,7 @@ Given the owner uploads the months of the 1C report, when they open «Прода
 - **R-1.** Block «Звіти» in the menu, after «Робота», Admin only (backend `RequireAdminRole`); the routes are wrapped in `RequireRole` with `canViewReports`.
 - **R-2.** «Завантаження продажів»: file picker for `.xlsx`, «Завантажити» disabled without a file and while it runs; every non-empty tab of the file is a month (the whole Google sheet in one upload); the result has a line per month (month, period, replaced or loaded, lines) and the totals (lines, buyers, products; unlinked counts with a link to «Звʼязки назв» as a warning); the backend message for a wrong file; the list of stored months, newest first, a month still running marked.
 - **R-3.** «Продажі по місяцях»: product search (delayed 300 ms), buyer picker with search, 50 products a page; columns per stored month and «Разом»; each cell quantity over turnover per currency; an unlinked product marked.
-- **R-4.** «Провисання та понаднормові продажі»: month (newest by default), threshold 5–300 % (default 30, checked before a request), «Кількість / Оборот»; what «зазвичай» means and the compared months; a note for a month still running and for no earlier months; sections «Провисання», «Понаднормові продажі», «Рідкісні товари» (with «Показано перші N» when cut).
+- **R-4 (layout replaced by R-13).** «Провисання та понаднормові продажі»: month (newest by default), threshold 5–300 % (default 30, checked before a request), «Кількість / Оборот»; what «зазвичай» means and the compared months; a note for a month still running and for no earlier months; sections «Провисання», «Понаднормові продажі», «Рідкісні товари» (with «Показано перші N» when cut).
 - **R-5.** «Звʼязки назв»: tabs «Товари / Покупці», «Лише не звʼязані» (on), name search, pages of 50; the right panel searches candidates from the name without the unit, saves one link, shows «… звʼязано.». For a buyer the panel also has «Немає на сайті» (backend R-10, owner 2026-12-16): the buyer is not in the admin because 1C does not send it over SOAP; the row then reads «Немає на сайті — 1С не передає» (grey, not a warning), and a later upload links it once 1C sends the client.
 - **R-6.** No "all OK" badges: only unlinked names and a running month are marked. Plain MUI tables inside `TableContainer`; no height limits on other blocks.
 - **R-7.** Repeats: upload and link are locked while pending; no request key (the backend replaces the month and sets the link).
@@ -26,16 +26,21 @@ Given the owner uploads the months of the 1C report, when they open «Прода
 - **R-11 (owner 2026-12-16: clear logic, project colors).** «Зазвичай» is made of up to 12 other stored months, the nearest before or after the chosen one (backend R-6), so January is compared with the rest of the year. The deviation page explains in plain words, one line each, what «Зазвичай», «Провисання», «Понаднормові продажі» and «Рідкісні» mean with the chosen threshold; with no other month it says «Немає інших місяців для порівняння». Every chart takes its colors from the admin theme through one hook `useChartColors` (bars and lines in the brand green, earlier months grey, the «зазвичай» line in the secondary text color). A currency with no turnover in any month gets no chart. Axis labels are short («12,5 тис.», y axis 64 px, x axis 32 px high) so the admin font fits; the tooltip keeps the exact amount.
 - **R-10 (background upload, owner 2026-12-16, backend R-13).** The whole year in one request ran out of memory or time and the page showed «Сервер недоступний». Now «Завантажити» only sends the file: the answer (202) is the queued file and the page says «Файл прийнято. Він обробляється у фоні, стан оновиться сам.». «Останні завантаження» lists the last 20 files (name, received time, state: «У черзі» / «Обробляється» with a spinner, the reason in red for a refused file, «Місяців: N, рядків: M» when stored). While a file waits, the list asks again every 15 s (project polling rule) through a second subscription that is skipped once every file is finished; when a waiting file finishes, the months and the reports are read again. The newest stored file shows the result of R-2 and R-9; the newest refused file shows «Файл «…» не збережено: reason».
 
+- **R-12 (variant A, owner 2026-12-16; backend R-14…R-16).** Dollars only: no hryvnia turnover anywhere in «Звіти»; «Оборот» counts USD lines, and the explanation says so. «Огляд продажів» (`/reports/overview`, first in the block): month picker with arrows and «Зі звичайним / З минулим роком»; four figures (оборот $, покупців, товарів, середній чек $) with the change to the base; «Оборот по місяцях, $» (this year green, last year grey, dashed «зазвичай», a running month dotted) beside «Головне за місяць» (up to five colored lines); «Хто дав ріст і хто падіння» with a «Товари / Покупці» switch; «Перестали брати» and «Нові цього місяця». Month and base are kept in the address.
+- **R-13 («Провисання», variant A with B columns and the C panel).** Filters in one line: month with arrows, base, «Оборот, $ / Кількість» (default «Оборот»), threshold; all kept in the address (`month`, `base`, `measure`, `tab`, `threshold`). Tabs «Провисання / Понаднорма / Рідкісні» on top, each with its count and money from the products report. Below, «Товари» and «Покупці» side by side (two requests, `subject`), each 10 rows with «Показати всі N», no inner scroll; columns «Зазвичай», «Зараз», «Різниця» (with %), and a button «Графік». «Графік» opens the right panel (backend item endpoint): a sentence, three numbers (Цей місяць / Зазвичай or Рік тому / Різниця), the month bars with the «зазвичай» line (the chosen month red when it fell), «Хто взяв менше/більше» (for a buyer: which products) with «Інші N», and for a product «Картка товару в каталозі» (`/catalog?searchTerm=<code>`) and «Усі продажі товару» (`/reports/sales-by-month?product=<name>`, the search prefilled). Without last year's month the base «З минулим роком» asks to upload last year. The old R-8 deviation chart read from «Продажі по місяцях» is replaced.
+
 ## Scenarios
 
-| ID       | Scenario                                                                                                   |
-| -------- | ---------------------------------------------------------------------------------------------------------- |
-| **SC-1** | Admin sees «Звіти» with four links; a manager does not see the block.                                      |
-| **SC-2** | Upload sends `file`; the answer shows the numbers and the link to unlinked names; a 400 shows the text.    |
-| **SC-3** | «Продажі по місяцях» asks for page 1 without filters; no months asks for the first upload.                 |
-| **SC-4** | Deviations ask for the newest month with 30 % and quantity; 2 % shows the range error; «Оборот» refetches. |
-| **SC-5** | Name links list unlinked products; the panel searches «Ручка А» for «Ручка А (шт.)» and saves the link.    |
-| **SC-6** | Upload says «прийнято» and the list polls every 15 s while a file waits; it stops when all are finished.   |
+| ID       | Scenario                                                                                                                                 |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **SC-1** | Admin sees «Звіти» with four links; a manager does not see the block.                                                                    |
+| **SC-2** | Upload sends `file`; the answer shows the numbers and the link to unlinked names; a 400 shows the text.                                  |
+| **SC-3** | «Продажі по місяцях» asks for page 1 without filters; no months asks for the first upload.                                               |
+| **SC-4** | Deviations ask for the newest month with 30 % and quantity; 2 % shows the range error; «Оборот» refetches.                               |
+| **SC-5** | Name links list unlinked products; the panel searches «Ручка А» for «Ручка А (шт.)» and saves the link.                                  |
+| **SC-7** | «Огляд продажів» asks for the newest month with «зазвичай»; arrows and «З минулим роком» refetch; a missing last year asks to upload it. |
+| **SC-8** | «Провисання» asks products and buyers in dollars; the address sets month, base and measure; «Графік» opens the panel with who took less. |
+| **SC-6** | Upload says «прийнято» and the list polls every 15 s while a file waits; it stops when all are finished.                                 |
 
 ## Design
 
@@ -44,7 +49,7 @@ New Admin domain generated with `npx nx g @nx/react:library` (four layers), trim
 ```text
 libs/admin/reports/
 ├── model/src/entities/{sales-month,sales-by-month,sales-deviations,name-links}.ts
-├── model/src/mappers/{report-format,deviation-text}.ts   formats, deviation texts
+├── model/src/mappers/{texts,deviations,charts,uploads}/   formats, overview summary, deviation texts and tab totals, chart data, upload texts
 ├── model/src/validators/threshold-rules.ts     5–300 %, as the backend validator
 ├── model/src/entities/sales-upload.ts, model/src/mappers/upload-status.ts   queued file, its state text, «finished since»
 ├── data-access/src/api/reports.api.ts          reads and links through apiClient
@@ -54,15 +59,21 @@ libs/admin/reports/
 ├── data-access/src/mappers/reports.mapper.ts   answers → model, filters → query
 ├── ui/src/tables/{sales-by-month-table,sales-cell,deviation-table,name-links-table,product-name-cell}.tsx
 ├── ui/src/forms/sales-upload-card.tsx
-├── ui/src/details/{sales-months-list,sales-uploads-list,upload-key-card}.tsx
-├── ui/src/components/{month-turnover-chart,sales-sparkline,deviation-chart,chart-colors}   charts in theme colors (R-8, R-11)
+├── ui/src/details/uploads/{sales-months-list,sales-uploads-list}.tsx
+├── ui/src/details/overview/{overview-figures,overview-summary-list,drivers-list,lost-buyers-list,new-buyers-list}.tsx   «Огляд» blocks (R-12)
+├── ui/src/details/deviations/{deviation-tabs,deviation-item-view,deviation-parts-list}.tsx   tabs and the panel «Графік» (R-13)
+├── ui/src/components/{month-turnover-chart,overview-turnover-chart,sales-sparkline,deviation-chart,chart-colors}   charts in theme colors (R-8, R-11)
 ├── ui/src/panels/link-name-panel.tsx
 └── feature/src/
-    ├── pages/{sales-uploads,sales-by-month,sales-deviations,name-links}-page.tsx
-    ├── hooks/sales/{use-sales-by-month,use-sales-deviations,use-delayed-value}.ts
+    ├── pages/{sales-overview,sales-uploads,sales-by-month,sales-deviations,name-links}-page.tsx
+    ├── hooks/sales/{use-sales-by-month,use-sales-deviations,use-report-params,use-delayed-value}.ts
+    ├── hooks/overview/use-sales-overview.ts
     ├── hooks/uploads/{use-sales-upload,use-sales-uploads}.ts
     ├── hooks/links/{use-name-links,use-link-name}.ts
-    ├── components/{upload-result,sales-filters,deviation-filters,deviation-sections,name-links-filters}.tsx
+    ├── components/sales-data/{upload-result,sales-filters,name-links-filters}.tsx
+    ├── components/period/{month-picker,base-toggle}.tsx
+    ├── components/deviations/{deviation-filters,deviation-column,deviation-rules,deviation-chart-panel}.tsx
+    ├── components/overview/{overview-trend,overview-drivers,overview-buyers}.tsx
     ├── errors/report-error-message.ts
     ├── model/link-search.ts
     └── reports.routes.tsx, reports.paths.ts

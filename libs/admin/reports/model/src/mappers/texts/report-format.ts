@@ -1,4 +1,4 @@
-import type { CurrencyAmount } from '../entities/sales-by-month';
+import type { CurrencyAmount } from '../../entities/sales-by-month';
 
 const monthNames = [
   'Січень',
@@ -94,4 +94,19 @@ const uploadedFormat = new Intl.DateTimeFormat('uk-UA', {
 /** Upload time in Kyiv, «16.12.26, 12:00». */
 export function formatUploadedAt(value: string): string {
   return uploadedFormat.format(new Date(value));
+}
+
+const dollarFormat = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 0 });
+
+/** «41 200 $»: whole dollars, the way the owner reads the reports. */
+export function formatDollars(value: number): string {
+  return `${dollarFormat.format(Math.round(value))} $`;
+}
+
+/** «+1 200 $», «−1 910 $», «0 $». */
+export function formatSignedDollars(value: number): string {
+  const rounded = Math.round(value);
+  const text = formatDollars(Math.abs(rounded));
+  if (rounded > 0) return `+${text}`;
+  return rounded < 0 ? `−${text}` : text;
 }

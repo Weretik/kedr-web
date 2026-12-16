@@ -4,7 +4,7 @@ import { CanEdit } from '@admin/shared/access';
 import { AdminPageHeader, SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Skeleton, Stack } from '@mui/material';
 
-import { UploadResult } from '../components/upload-result';
+import { UploadResult } from '../components/sales-data/upload-result';
 import { useSalesUpload } from '../hooks/uploads/use-sales-upload';
 import { useSalesUploads } from '../hooks/uploads/use-sales-uploads';
 

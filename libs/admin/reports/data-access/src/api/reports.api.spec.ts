@@ -24,6 +24,8 @@ const deviations = {
   comparedMonths: ['2026-10-01'],
   threshold: 40,
   measure: 'turnover',
+  subject: 'buyers',
+  base: 'usual',
   sagging: [],
   overNorm: [],
   rare: [],
@@ -31,7 +33,7 @@ const deviations = {
 };
 
 describe('reportsApi', () => {
-  it('asks for deviations of one month with the threshold and measure', async () => {
+  it('asks for deviations of one month with the threshold, measure, subject and base', async () => {
     const calls: string[] = [];
     vi.stubGlobal(
       'fetch',
@@ -48,10 +50,14 @@ describe('reportsApi', () => {
         month: '2026-11-01',
         threshold: 40,
         measure: 'turnover',
+        subject: 'buyers',
+        base: 'usual',
       }),
     );
 
-    expect(calls).toEqual(['?month=2026-11-01&threshold=40&measure=turnover']);
+    expect(calls).toEqual([
+      '?month=2026-11-01&threshold=40&measure=turnover&subject=buyers&base=usual',
+    ]);
     expect(result.data?.measure).toBe('turnover');
   });
 

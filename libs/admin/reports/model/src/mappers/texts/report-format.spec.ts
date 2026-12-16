@@ -9,9 +9,9 @@ import {
   formatSalesMonth,
   formatShortMonth,
   formatUploadedAt,
-} from './report-format';
+} from '../texts/report-format';
 
-const spaces = (text: string) => text.replace(/[  ]/g, ' ');
+const spaces = (text: string) => text.replace(/[\u00a0\u202f]/g, ' ');
 
 describe('report format', () => {
   it('names a month in Ukrainian, long and short', () => {

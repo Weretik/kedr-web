@@ -3,25 +3,28 @@ import { defaultDeviationThreshold, deviationThresholdIssue } from '@admin/repor
 import { useState } from 'react';
 
 import { useDelayedValue } from './use-delayed-value';
+import { useReportParams } from './use-report-params';
 
-import type { DeviationMeasure } from '@admin/reports/model';
-
-/** «Провисання та понаднормові продажі»: month (the newest by default), threshold and measure. */
+/**
+ * «Провисання»: month (the newest by default), base, threshold, measure and tab from the address;
+ * products and buyers are two reports shown side by side (owner 2026-12-16, concept B columns).
+ */
 export function useSalesDeviations() {
   const months = useGetSalesMonthsQuery();
-  const [chosenMonth, setMonth] = useState('');
-  const [threshold, setThreshold] = useState(String(defaultDeviationThreshold));
-  const [measure, setMeasure] = useState<DeviationMeasure>('quantity');
+  const params = useReportParams();
+  const [threshold, setThresholdText] = useState(
+    params.threshold || String(defaultDeviationThreshold),
+  );
   const delayedThreshold = useDelayedValue(threshold);
 
   const stored = months.data ?? [];
-  const month = chosenMonth || stored[stored.length - 1]?.month || '';
+  const month = params.month || stored[stored.length - 1]?.month || '';
   const thresholdIssue = deviationThresholdIssue(Number(threshold.replace(',', '.')));
   const value = Number(delayedThreshold.replace(',', '.'));
-  const deviations = useGetSalesDeviationsQuery(
-    { month, threshold: value, measure },
-    { skip: !month || deviationThresholdIssue(value) !== null },
-  );
+  const skip = !month || deviationThresholdIssue(value) !== null;
+  const filter = { month, threshold: value, measure: params.measure, base: params.base };
+  const products = useGetSalesDeviationsQuery({ ...filter, subject: 'products' }, { skip });
+  const buyers = useGetSalesDeviationsQuery({ ...filter, subject: 'buyers' }, { skip });
 
   return {
     months: stored,
@@ -29,12 +32,20 @@ export function useSalesDeviations() {
     monthsError: months.isError,
     refetchMonths: () => void months.refetch(),
     month,
-    setMonth,
+    setMonth: params.setMonth,
+    base: params.base,
+    setBase: params.setBase,
     threshold,
-    setThreshold,
+    setThreshold: (text: string) => {
+      setThresholdText(text);
+      params.setThreshold(text === String(defaultDeviationThreshold) ? '' : text);
+    },
     thresholdIssue,
-    measure,
-    setMeasure,
-    deviations,
+    measure: params.measure,
+    setMeasure: params.setMeasure,
+    tab: params.tab,
+    setTab: params.setTab,
+    products,
+    buyers,
   };
 }

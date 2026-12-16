@@ -1,29 +1,38 @@
+import { deviationTabTotals } from '@admin/reports/model';
+import { DeviationTabs } from '@admin/reports/ui';
 import { AdminPageHeader } from '@admin/shared/ui';
-import { Alert, Button, Skeleton, Stack } from '@mui/material';
+import { Alert, Box, Button, Stack } from '@mui/material';
+import { useState } from 'react';
 
-import { DeviationFilters } from '../components/deviation-filters';
-import { DeviationSections } from '../components/deviation-sections';
-import { reportErrorMessage } from '../errors/report-error-message';
+import { DeviationChartPanel } from '../components/deviations/deviation-chart-panel';
+import { DeviationColumn } from '../components/deviations/deviation-column';
+import { DeviationFilters } from '../components/deviations/deviation-filters';
+import { DeviationRules } from '../components/deviations/deviation-rules';
 import { useSalesDeviations } from '../hooks/sales/use-sales-deviations';
 
-/** «Провисання та понаднормові продажі» of one month (spec reports/001 R-6, R-7). */
+import type { ChartTarget } from '../components/deviations/deviation-chart-panel';
+
+/** «Провисання»: tabs with money on top, products and buyers side by side, «Графік» on the right. */
 export function SalesDeviationsPage() {
   const view = useSalesDeviations();
-  const { data, error, isError, isFetching, refetch } = view.deviations;
+  const [target, setTarget] = useState<ChartTarget | null>(null);
+  const products = view.products.data;
   const noMonths = !view.monthsLoading && !view.monthsError && view.months.length === 0;
 
   return (
     <Stack component="section" spacing={3}>
-      <AdminPageHeader title="Провисання та понаднормові продажі" />
+      <AdminPageHeader title="Провисання та понаднорма" />
       {noMonths ? (
         <Alert severity="info">
           Ще немає жодного місяця. Завантажте звіт 1С у «Завантаження продажів».
         </Alert>
       ) : (
         <DeviationFilters
+          base={view.base}
           measure={view.measure}
           month={view.month}
           months={view.months}
+          onBaseChange={view.setBase}
           onMeasureChange={view.setMeasure}
           onMonthChange={view.setMonth}
           onThresholdChange={view.setThreshold}
@@ -36,18 +45,43 @@ export function SalesDeviationsPage() {
           Не вдалося завантажити список місяців.
         </Alert>
       ) : null}
-      {isError ? (
-        <Alert action={<Button onClick={() => refetch()}>Повторити</Button>} severity="error">
-          {reportErrorMessage(error, 'Цей місяць ще не завантажено.')}
-        </Alert>
+      {products && !view.products.isError ? (
+        <DeviationTabs
+          measure={view.measure}
+          onChange={view.setTab}
+          totals={deviationTabTotals(products)}
+          value={view.tab}
+        />
       ) : null}
-      {data && !isError ? (
-        <Stack sx={{ opacity: isFetching ? 0.6 : 1 }}>
-          <DeviationSections report={data} />
-        </Stack>
-      ) : view.month && !isError && !view.thresholdIssue ? (
-        <Skeleton height={320} variant="rounded" />
+      {view.month && !view.thresholdIssue ? (
+        <Box
+          sx={{
+            display: 'grid',
+            gap: 3,
+            gridTemplateColumns: { xs: '1fr', lg: '1fr 1fr' },
+            opacity: view.products.isFetching || view.buyers.isFetching ? 0.6 : 1,
+          }}
+        >
+          {(['products', 'buyers'] as const).map((subject) => (
+            <DeviationColumn
+              key={subject}
+              measure={view.measure}
+              onShowChart={(row, rowSubject) => setTarget({ row, subject: rowSubject })}
+              report={view[subject]}
+              subject={subject}
+              tab={view.tab}
+            />
+          ))}
+        </Box>
       ) : null}
+      {products && !view.products.isError ? <DeviationRules report={products} /> : null}
+      <DeviationChartPanel
+        base={view.base}
+        measure={view.measure}
+        month={view.month}
+        onClose={() => setTarget(null)}
+        target={target}
+      />
     </Stack>
   );
 }

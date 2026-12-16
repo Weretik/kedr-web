@@ -2,7 +2,7 @@ import { describeUploadedMonth } from '@admin/reports/model';
 import { Alert, Link, Stack, Typography } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 
-import { reportsPaths } from '../reports.paths';
+import { reportsPaths } from '../../reports.paths';
 
 import type { SalesUploadResult } from '@admin/reports/model';
 

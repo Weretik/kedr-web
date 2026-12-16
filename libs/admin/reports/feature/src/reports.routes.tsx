@@ -2,6 +2,9 @@ import { lazy } from 'react';
 
 import type { RouteObject } from 'react-router-dom';
 
+const SalesOverviewPage = lazy(() =>
+  import('./pages/sales-overview-page').then((module) => ({ default: module.SalesOverviewPage })),
+);
 const SalesByMonthPage = lazy(() =>
   import('./pages/sales-by-month-page').then((module) => ({ default: module.SalesByMonthPage })),
 );
@@ -17,8 +20,9 @@ const NameLinksPage = lazy(() =>
   import('./pages/name-links-page').then((module) => ({ default: module.NameLinksPage })),
 );
 
-/** «Звіти»: Admin only, as the backend policy RequireAdminRole; AppRouter wraps them in RequireRole. */
+/** «Звіти»: AppRouter guards them with the section reports.sales. */
 export const reportsRoutes: RouteObject[] = [
+  { path: 'reports/overview', element: <SalesOverviewPage /> },
   { path: 'reports/sales-by-month', element: <SalesByMonthPage /> },
   { path: 'reports/sales-deviations', element: <SalesDeviationsPage /> },
   { path: 'reports/sales-uploads', element: <SalesUploadsPage /> },

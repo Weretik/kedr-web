@@ -1,4 +1,4 @@
-import type { MonthSales } from '../entities/sales-by-month';
+import type { MonthSales } from '../../entities/sales-by-month';
 
 /** The turnover of one currency in every month; currencies are never added together. */
 export interface CurrencySeries {

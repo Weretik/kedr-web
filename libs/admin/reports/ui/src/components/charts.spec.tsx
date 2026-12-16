@@ -4,14 +4,26 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { DeviationChart } from './deviation-chart';
 import { MonthTurnoverChart } from './month-turnover-chart';
+import { OverviewTurnoverChart } from './overview-turnover-chart';
 import { SalesSparkline } from './sales-sparkline';
 
-const charts = vi.hoisted(() => ({ bar: vi.fn(), spark: vi.fn(), line: vi.fn() }));
+const charts = vi.hoisted(() => ({
+  bar: vi.fn(),
+  spark: vi.fn(),
+  line: vi.fn(),
+  lineChart: vi.fn(),
+}));
 
 vi.mock('@mui/x-charts/BarChart', () => ({
   BarChart: (props: { children?: unknown }) => {
     charts.bar(props);
     return <div data-testid="bar-chart">{props.children as never}</div>;
+  },
+}));
+vi.mock('@mui/x-charts/LineChart', () => ({
+  LineChart: (props: { children?: unknown }) => {
+    charts.lineChart(props);
+    return <div data-testid="line-chart">{props.children as never}</div>;
   },
 }));
 vi.mock('@mui/x-charts/SparkLineChart', () => ({
@@ -28,7 +40,7 @@ vi.mock('@mui/x-charts/ChartsReferenceLine', () => ({
 }));
 
 describe('MonthTurnoverChart', () => {
-  it('draws hryvnias and dollars as separate charts', () => {
+  it('draws only the dollar turnover', () => {
     render(
       <MonthTurnoverChart
         months={['2026-11-01', '2026-12-01']}
@@ -45,10 +57,10 @@ describe('MonthTurnoverChart', () => {
       />,
     );
 
-    expect(screen.getByRole('figure', { name: 'Оборот по місяцях, грн' })).toBeTruthy();
-    expect(screen.getByRole('figure', { name: 'Оборот по місяцях, USD' })).toBeTruthy();
+    expect(screen.getByRole('figure', { name: 'Оборот по місяцях, $' })).toBeTruthy();
+    expect(screen.queryByText(/грн/)).toBeNull();
     expect(charts.bar).toHaveBeenCalledWith(
-      expect.objectContaining({ series: [expect.objectContaining({ data: [0, 400] })] }),
+      expect.objectContaining({ series: [expect.objectContaining({ data: [0, 7] })] }),
     );
   });
 
@@ -88,16 +100,46 @@ describe('SalesSparkline', () => {
 });
 
 describe('DeviationChart', () => {
-  it('shows the usual line in the row currency', () => {
+  it('marks the chosen month red when it fell and draws the usual line', () => {
     render(
       <DeviationChart
-        currency="USD"
-        data={{ months: ['2026-11-01', '2026-12-01'], values: [10, 3], usual: 12 }}
-        measure="turnover"
+        data={{ labels: ['лис 26', 'гру 26'], selected: 'гру 26', usual: 12, values: [10, 3] }}
+        fell
+        format={(value) => `${value} шт`}
       />,
     );
 
-    expect(screen.getByText(/Зазвичай: 12,00 USD/)).toBeTruthy();
+    expect(screen.getByText('зазвичай 12 шт')).toBeTruthy();
     expect(charts.line).toHaveBeenCalledWith(expect.objectContaining({ y: 12 }));
+  });
+});
+
+describe('OverviewTurnoverChart', () => {
+  it('draws this year, the dotted running month and last year, with the usual line', () => {
+    render(
+      <OverviewTurnoverChart
+        data={{
+          current: [10, null],
+          hasLastYear: true,
+          labels: ['січ', 'лют'],
+          lastYear: [8, 9],
+          projection: [10, 12],
+          selected: 1,
+          usual: 11,
+          year: 2026,
+        }}
+      />,
+    );
+
+    expect(charts.lineChart).toHaveBeenCalledWith(
+      expect.objectContaining({
+        series: [
+          expect.objectContaining({ label: '2026' }),
+          expect.objectContaining({ id: 'projection' }),
+          expect.objectContaining({ label: '2025' }),
+        ],
+      }),
+    );
+    expect(screen.getByText(/зазвичай 11/)).toBeTruthy();
   });
 });

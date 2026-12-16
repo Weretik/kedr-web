@@ -8,6 +8,8 @@ export interface ChartColors {
   muted: string;
   /** The «зазвичай» line. */
   reference: string;
+  /** A fall: this month's bar of a sagging row. */
+  bad: string;
 }
 
 /**
@@ -21,5 +23,6 @@ export function useChartColors(): ChartColors {
     main: palette.primary.main,
     muted: palette.text.disabled,
     reference: palette.text.secondary,
+    bad: palette.error.main,
   };
 }

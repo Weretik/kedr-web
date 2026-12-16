@@ -129,18 +129,20 @@ describe('AdminNavigation by role', () => {
     );
   });
 
-  it('gives an admin the «Звіти» block with the four sales pages, and hides it from a manager', () => {
+  it('gives an admin the «Звіти» block with the overview and four sales pages, and hides it from a manager', () => {
     renderNavigation(true);
     fireEvent.click(screen.getByRole('button', { name: 'Звіти' }));
 
     expect(
       [
+        'Огляд продажів',
         'Продажі по місяцях',
         'Провисання та понаднорма',
         'Завантаження продажів',
         'Звʼязки назв',
       ].map((name) => screen.getByRole('link', { name }).getAttribute('href')),
     ).toEqual([
+      '/reports/overview',
       '/reports/sales-by-month',
       '/reports/sales-deviations',
       '/reports/sales-uploads',

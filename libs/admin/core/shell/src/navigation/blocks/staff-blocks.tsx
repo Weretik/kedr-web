@@ -3,6 +3,7 @@ import AdminPanelSettingsOutlinedIcon from '@mui/icons-material/AdminPanelSettin
 import AssessmentOutlinedIcon from '@mui/icons-material/AssessmentOutlined';
 import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
 import BarChartOutlinedIcon from '@mui/icons-material/BarChartOutlined';
+import InsightsOutlinedIcon from '@mui/icons-material/InsightsOutlined';
 import LinkOutlinedIcon from '@mui/icons-material/LinkOutlined';
 import ManageAccountsOutlinedIcon from '@mui/icons-material/ManageAccountsOutlined';
 import ScheduleOutlinedIcon from '@mui/icons-material/ScheduleOutlined';
@@ -33,6 +34,12 @@ export const staffBlocks: NavigationGroup[] = [
     id: 'reports',
     label: 'Звіти',
     items: [
+      {
+        icon: <InsightsOutlinedIcon />,
+        label: 'Огляд продажів',
+        permission: 'reports.sales:view',
+        to: '/reports/overview',
+      },
       {
         icon: <BarChartOutlinedIcon />,
         label: 'Продажі по місяцях',

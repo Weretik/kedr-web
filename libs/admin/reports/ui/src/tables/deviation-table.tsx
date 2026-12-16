@@ -5,91 +5,126 @@ import {
 } from '@admin/reports/model';
 import BarChartOutlinedIcon from '@mui/icons-material/BarChartOutlined';
 import {
-  IconButton,
+  Button,
+  Stack,
   Table,
   TableBody,
   TableCell,
   TableContainer,
   TableHead,
   TableRow,
-  Tooltip,
   Typography,
 } from '@mui/material';
+import { useState } from 'react';
 
 import { ProductNameCell } from './product-name-cell';
 
-import type { DeviationMeasure, DeviationRow } from '@admin/reports/model';
+import type { DeviationMeasure, DeviationRow, DeviationSubject } from '@admin/reports/model';
 
 interface DeviationTableProps {
   rows: readonly DeviationRow[];
   measure: DeviationMeasure;
+  subject: DeviationSubject;
   /** Shown instead of an empty table. */
   emptyText: string;
-  /** Opens the month chart of the row's product. */
+  /** Opens the panel «Графік» of the row. */
   onShowChart: (row: DeviationRow) => void;
+  /** Rows shown before «Показати всі» (owner: 10 rows, no inner scroll). */
+  initialRows?: number;
 }
 
 const numberCell = { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } as const;
 
-/** Products of one section: «Зазвичай», «Цього місяця» and «Різниця» (spec reports/001 R-6). */
-export function DeviationTable({ emptyText, measure, onShowChart, rows }: DeviationTableProps) {
+/** One tab of «Провисання» for products or buyers: compact rows, so two tables fit side by side. */
+export function DeviationTable({
+  emptyText,
+  initialRows = 10,
+  measure,
+  onShowChart,
+  rows,
+  subject,
+}: DeviationTableProps) {
+  const [showAll, setShowAll] = useState(false);
   if (rows.length === 0)
     return (
       <Typography color="text.secondary" variant="body2">
         {emptyText}
       </Typography>
     );
+  const visible = showAll ? rows : rows.slice(0, initialRows);
 
   return (
-    <TableContainer>
-      <Table size="small" sx={{ minWidth: 780 }}>
-        <TableHead>
-          <TableRow>
-            <TableCell>Товар</TableCell>
-            <TableCell align="right">Зазвичай</TableCell>
-            <TableCell align="right">Цього місяця</TableCell>
-            <TableCell align="right">Різниця</TableCell>
-            <TableCell align="right">%</TableCell>
-            <TableCell align="right">Місяців з продажами</TableCell>
-            <TableCell align="right">Графік</TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {rows.map((row) => (
-            <TableRow key={`${row.productKey}|${row.currency ?? ''}`}>
-              <TableCell>
-                <ProductNameCell code={row.productCode} name={row.productName} />
-              </TableCell>
-              <TableCell align="right" sx={numberCell}>
-                {formatDeviationValue(row.usual, row, measure)}
-              </TableCell>
-              <TableCell align="right" sx={numberCell}>
-                {formatDeviationValue(row.current, row, measure)}
-              </TableCell>
-              <TableCell align="right" sx={numberCell}>
-                {formatDeviationDifference(row, measure)}
-              </TableCell>
-              <TableCell align="right" sx={numberCell}>
-                {formatPercent(row.differencePercent)}
-              </TableCell>
-              <TableCell align="right" sx={numberCell}>
-                {row.monthsSold}
-              </TableCell>
-              <TableCell align="right">
-                <Tooltip title="Графік по місяцях">
-                  <IconButton
-                    aria-label={`Графік «${row.productName}»`}
+    <Stack spacing={1}>
+      <TableContainer>
+        <Table size="small">
+          <TableHead>
+            <TableRow>
+              <TableCell>{subject === 'products' ? 'Товар' : 'Покупець'}</TableCell>
+              <TableCell align="right">Зазвичай</TableCell>
+              <TableCell align="right">Зараз</TableCell>
+              <TableCell align="right">Різниця</TableCell>
+              <TableCell />
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {visible.map((row) => (
+              <TableRow key={row.key}>
+                <TableCell>
+                  <ProductNameCell
+                    code={row.code}
+                    minWidth={140}
+                    missingText={
+                      subject === 'products' ? 'Не звʼязано з товаром' : 'Немає на сайті'
+                    }
+                    name={row.name}
+                  />
+                </TableCell>
+                <TableCell align="right" sx={numberCell}>
+                  {formatDeviationValue(row.usual, measure)}
+                </TableCell>
+                <TableCell align="right" sx={numberCell}>
+                  {formatDeviationValue(row.current, measure)}
+                </TableCell>
+                <TableCell align="right" sx={numberCell}>
+                  <Typography
+                    color={
+                      row.difference < 0
+                        ? 'error.main'
+                        : row.difference > 0
+                          ? 'success.main'
+                          : 'text.primary'
+                    }
+                    sx={{ fontWeight: 700 }}
+                    variant="body2"
+                  >
+                    {formatDeviationDifference(row.difference, measure)}
+                  </Typography>
+                  {row.differencePercent === null ? null : (
+                    <Typography color="text.secondary" variant="caption">
+                      {formatPercent(row.differencePercent)}
+                    </Typography>
+                  )}
+                </TableCell>
+                <TableCell align="right">
+                  <Button
+                    aria-label={`Графік «${row.name}»`}
                     onClick={() => onShowChart(row)}
                     size="small"
+                    startIcon={<BarChartOutlinedIcon fontSize="small" />}
                   >
-                    <BarChartOutlinedIcon fontSize="small" />
-                  </IconButton>
-                </Tooltip>
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </TableContainer>
+                    Графік
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+      {rows.length > initialRows ? (
+        <Button onClick={() => setShowAll((value) => !value)} sx={{ alignSelf: 'flex-start' }}>
+          {showAll ? 'Згорнути' : `Показати всі ${rows.length}`}
+        </Button>
+      ) : null}
+    </Stack>
   );
 }
