@@ -1,4 +1,4 @@
-import { createTheme } from '@mui/material/styles';
+import { createTheme, type Theme } from '@mui/material/styles';
 import { describe, expect, it } from 'vitest';
 
 import { adminTableComponents, dynamicRowCell } from './tables';
@@ -12,7 +12,11 @@ describe('adminTableComponents', () => {
   });
 
   it('centres the content of auto-height rows vertically, as in fixed rows', () => {
-    const root = adminTableComponents.MuiDataGrid.styleOverrides.root({ theme: createTheme() });
+    // The override reads only the theme; the grid's own props do not matter here.
+    const rootStyles = adminTableComponents.MuiDataGrid.styleOverrides.root as unknown as (props: {
+      theme: Theme;
+    }) => Record<string, unknown>;
+    const root = rootStyles({ theme: createTheme() });
 
     expect(root[dynamicRowCell]).toEqual({
       display: 'flex',
