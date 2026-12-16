@@ -1,5 +1,5 @@
 import { searchDeviationRows } from '@admin/reports/model';
-import { DeviationTable } from '@admin/reports/ui';
+import { Appear, DeviationTable } from '@admin/reports/ui';
 import { SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Skeleton, TextField, Typography } from '@mui/material';
 import { useState } from 'react';
@@ -80,14 +80,16 @@ export function DeviationColumn({
               Показано перші {all.length}.
             </Typography>
           ) : null}
-          <DeviationTable
-            emptyText={search.trim() ? 'Нічого не знайдено.' : empty[tab]}
-            key={`${tab}|${report.data.month}|${search}`}
-            measure={measure}
-            onShowChart={(row) => onShowChart(row, subject)}
-            rows={rows}
-            subject={subject}
-          />
+          <Appear key={`${tab}|${report.data.month}|${measure}`}>
+            <DeviationTable
+              emptyText={search.trim() ? 'Нічого не знайдено.' : empty[tab]}
+              key={search}
+              measure={measure}
+              onShowChart={(row) => onShowChart(row, subject)}
+              rows={rows}
+              subject={subject}
+            />
+          </Appear>
         </>
       )}
     </SectionCard>

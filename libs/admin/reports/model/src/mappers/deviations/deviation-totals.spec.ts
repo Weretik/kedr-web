@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { deviationTabTotals } from './deviation-totals';
+import { deviationTabTotals, formatPositions } from './deviation-totals';
 
 import type { DeviationRow, SalesDeviations } from '../../entities/sales-deviations';
 
@@ -30,5 +30,14 @@ describe('deviationTabTotals', () => {
       { kind: 'overNorm', count: 1, amount: 30 },
       { kind: 'rare', count: 12, amount: 10 },
     ]);
+  });
+});
+
+describe('formatPositions', () => {
+  it('agrees the word with the number', () => {
+    expect(formatPositions(1)).toBe('1 позиція');
+    expect(formatPositions(284)).toBe('284 позиції');
+    expect(formatPositions(58)).toBe('58 позицій');
+    expect(formatPositions(11)).toBe('11 позицій');
   });
 });

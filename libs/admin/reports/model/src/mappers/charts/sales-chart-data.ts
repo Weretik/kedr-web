@@ -1,5 +1,5 @@
-import type { DeviationMeasure } from '../../entities/sales-deviations';
 import type { MonthSales } from '../../entities/sales-by-month';
+import type { DeviationMeasure } from '../../entities/sales-deviations';
 
 const axisFormat = new Intl.NumberFormat('uk-UA', {
   notation: 'compact',

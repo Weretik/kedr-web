@@ -32,6 +32,10 @@ vi.mock('@mui/x-charts/SparkLineChart', () => ({
     return null;
   },
 }));
+vi.mock('@mui/x-charts/hooks', () => ({
+  useXScale: () => (label: string) => (label === 'лют' ? 40 : 0),
+  useYScale: () => (value: number) => 100 - value,
+}));
 vi.mock('@mui/x-charts/ChartsReferenceLine', () => ({
   ChartsReferenceLine: (props: { label: string }) => {
     charts.line(props);
@@ -141,5 +145,9 @@ describe('OverviewTurnoverChart', () => {
       }),
     );
     expect(screen.getByText(/зазвичай 11/)).toBeTruthy();
+    const points = document.querySelectorAll('circle');
+    expect(points).toHaveLength(2);
+    expect(points[1]?.getAttribute('cx')).toBe('40');
+    expect(points[1]?.getAttribute('cy')).toBe('88');
   });
 });

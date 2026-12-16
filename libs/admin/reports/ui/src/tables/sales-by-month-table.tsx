@@ -1,9 +1,9 @@
-import { formatShortMonth, salesValue, valuesByMonth } from '@admin/reports/model';
+import { formatMonthName, salesValue, valuesByMonth } from '@admin/reports/model';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
 
 import { ProductNameCell } from './product-name-cell';
 import { SalesCell } from './sales-cell';
-import { SalesSparkline } from '../components/sales-sparkline';
+import { SalesSparkline } from '../components/charts/sales-sparkline';
 
 import type { DeviationMeasure, ProductSalesRow } from '@admin/reports/model';
 
@@ -24,14 +24,14 @@ export function SalesByMonthTable({ measure, months, products }: SalesByMonthTab
   return (
     // The admin theme caps table height for long lists; this one pages instead.
     <TableContainer sx={{ maxHeight: 'none' }}>
-      <Table size="small">
+      <Table size="small" sx={{ '& td, & th': { px: 1 } }}>
         <TableHead>
           <TableRow>
             <TableCell>Товар</TableCell>
             <TableCell>Динаміка</TableCell>
             {months.map((month) => (
               <TableCell align="right" key={month}>
-                {formatShortMonth(month)}
+                {formatMonthName(month)}
               </TableCell>
             ))}
             <TableCell align="right">Разом, {unit(measure)}</TableCell>
@@ -43,7 +43,11 @@ export function SalesByMonthTable({ measure, months, products }: SalesByMonthTab
             return (
               <TableRow key={product.productKey}>
                 <TableCell>
-                  <ProductNameCell code={product.productCode} name={product.productName} />
+                  <ProductNameCell
+                    code={product.productCode}
+                    minWidth={200}
+                    name={product.productName}
+                  />
                 </TableCell>
                 <TableCell>
                   <SalesSparkline

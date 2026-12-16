@@ -47,6 +47,11 @@ export function formatSalesMonth(month: string): string {
   return `${monthNames[number - 1] ?? ''} ${year}`;
 }
 
+/** «гру»: a column heading when the year is chosen above the table. */
+export function formatMonthName(month: string): string {
+  return shortMonthNames[partsOf(month).month - 1] ?? '';
+}
+
 /** «гру 26»: a narrow column heading. */
 export function formatShortMonth(month: string): string {
   const { month: number, year } = partsOf(month);

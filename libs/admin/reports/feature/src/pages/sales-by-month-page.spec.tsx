@@ -107,8 +107,9 @@ describe('SalesByMonthPage', () => {
         ]),
       }),
     );
-    expect(screen.getByRole('columnheader', { name: 'лис 26' })).toBeTruthy();
-    expect(screen.queryByRole('columnheader', { name: 'лис 25' })).toBeNull();
+    expect(screen.getByRole('columnheader', { name: 'лис' })).toBeTruthy();
+    // Only 2026: Товар, Динаміка, жов, лис, Разом.
+    expect(screen.getAllByRole('columnheader')).toHaveLength(5);
     expect(screen.getByText(/^1–1 /)).toBeTruthy();
   });
 

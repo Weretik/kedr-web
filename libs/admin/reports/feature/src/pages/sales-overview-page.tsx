@@ -1,5 +1,5 @@
 import { formatReportPeriod, formatSalesMonth } from '@admin/reports/model';
-import { OverviewFigures } from '@admin/reports/ui';
+import { Appear, OverviewFigures } from '@admin/reports/ui';
 import { AdminPageHeader } from '@admin/shared/ui';
 import { Alert, Button, Skeleton, Stack } from '@mui/material';
 
@@ -50,7 +50,11 @@ export function SalesOverviewPage() {
         </Alert>
       ) : null}
       {data && !isError ? (
-        <Stack spacing={3} sx={{ opacity: isFetching ? 0.6 : 1 }}>
+        <Stack
+          key={`${data.month}|${view.base}`}
+          spacing={3}
+          sx={{ opacity: isFetching ? 0.6 : 1, transition: 'opacity 200ms' }}
+        >
           {data.isWholeMonth ? null : (
             <Alert severity="info">
               {formatSalesMonth(data.month)} ще не повний (
@@ -58,10 +62,11 @@ export function SalesOverviewPage() {
               кількістю днів.
             </Alert>
           )}
-          <OverviewFigures overview={data} />
-          <OverviewTrend overview={data} />
-          <OverviewDrivers overview={data} />
-          <OverviewBuyers overview={data} />
+          {[OverviewFigures, OverviewTrend, OverviewDrivers, OverviewBuyers].map((Block, order) => (
+            <Appear key={order} order={order}>
+              <Block overview={data} />
+            </Appear>
+          ))}
         </Stack>
       ) : view.month && !isError ? (
         <Skeleton height={420} variant="rounded" />

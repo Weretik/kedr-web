@@ -1,4 +1,4 @@
-import { LinkNamePanel, NameLinksTable } from '@admin/reports/ui';
+import { Appear, LinkNamePanel, NameLinksTable } from '@admin/reports/ui';
 import { AdminPageHeader, NoticeSnackbar, SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Pagination, Skeleton, Stack, Typography } from '@mui/material';
 
@@ -41,7 +41,9 @@ export function NameLinksPage() {
               {view.onlyUnlinked ? 'Усі назви звʼязано.' : 'Назв не знайдено.'}
             </Typography>
           ) : (
-            <NameLinksTable kind={view.kind} onLink={panel.open} rows={data.items} />
+            <Appear key={`${view.kind}|${view.page}`}>
+              <NameLinksTable kind={view.kind} onLink={panel.open} rows={data.items} />
+            </Appear>
           )}
           {pages > 1 ? (
             <Pagination

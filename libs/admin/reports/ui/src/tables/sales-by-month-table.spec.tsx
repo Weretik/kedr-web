@@ -39,7 +39,7 @@ describe('SalesByMonthTable', () => {
   it('shows one dollar number per month and the year total, never hryvnia', () => {
     show('turnover');
 
-    expect(screen.getByRole('columnheader', { name: 'жов 26' })).toBeTruthy();
+    expect(screen.getByRole('columnheader', { name: 'жов' })).toBeTruthy();
     expect(screen.getByRole('columnheader', { name: 'Разом, $' })).toBeTruthy();
     expect(screen.getByText('Не звʼязано з товаром')).toBeTruthy();
     const cells = within(screen.getAllByRole('row')[1] as HTMLElement).getAllByRole('cell');

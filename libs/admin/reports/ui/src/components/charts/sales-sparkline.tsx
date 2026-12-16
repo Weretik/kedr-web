@@ -16,7 +16,7 @@ export function SalesSparkline({ label, values }: SalesSparklineProps) {
   if (values.length < 2) return null;
 
   return (
-    <Box aria-label={label} role="img" sx={{ height: 32, width: 120 }}>
+    <Box aria-label={label} role="img" sx={{ height: 32, width: 96 }}>
       <SparkLineChart
         color={colors.main}
         curve="linear"
@@ -24,7 +24,7 @@ export function SalesSparkline({ label, values }: SalesSparklineProps) {
         height={32}
         showHighlight
         showTooltip
-        width={120}
+        width={96}
       />
     </Box>
   );

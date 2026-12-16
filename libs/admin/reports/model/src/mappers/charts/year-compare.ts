@@ -1,5 +1,5 @@
-import { formatShortMonth } from '../texts/report-format';
 import { salesValue } from './sales-chart-data';
+import { formatMonthName } from '../texts/report-format';
 
 import type { MonthSales } from '../../entities/sales-by-month';
 import type { DeviationMeasure } from '../../entities/sales-deviations';
@@ -54,7 +54,7 @@ export function yearCompare(
     return months.includes(earlier) ? value(earlier) : null;
   });
   return {
-    labels: shown.map(formatShortMonth),
+    labels: shown.map(formatMonthName),
     current: shown.map(value),
     lastYear,
     hasLastYear: lastYear.some((item) => item !== null),

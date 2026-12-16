@@ -1,13 +1,9 @@
 import { Box } from '@mui/material';
-import { keyframes } from '@mui/material/styles';
+
+import { reportEase, riseIn } from './report-motion';
 
 import type { SxProps, Theme } from '@mui/material/styles';
 import type { ReactNode } from 'react';
-
-const rise = keyframes`
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
-`;
 
 interface AppearProps {
   children: ReactNode;
@@ -25,7 +21,7 @@ export function Appear({ children, order = 0, sx }: AppearProps) {
     <Box
       sx={[
         {
-          animation: `${rise} 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both`,
+          animation: `${riseIn} 300ms ${reportEase} both`,
           animationDelay: `${order * 60}ms`,
         },
         ...(Array.isArray(sx) ? sx : [sx]),

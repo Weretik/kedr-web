@@ -2,6 +2,7 @@ import { formatAxisNumber, formatDollars, formatQuantity } from '@admin/reports/
 import { BarChart } from '@mui/x-charts/BarChart';
 
 import { useChartColors } from './chart-colors';
+import { breathe } from '../motion/report-motion';
 
 import type { DeviationMeasure, YearCompareData } from '@admin/reports/model';
 
@@ -17,7 +18,7 @@ const split = (values: readonly number[], running: number, keepRunning: boolean)
 
 /**
  * «Продажі по місяцях» (concept approved 2026-12-16): this year's months in green next to the same
- * months last year in grey; the running month is pale, it is not whole yet. Dollars or pieces only.
+ * months last year in grey; the running month is pale and breathes, it is not whole yet. Dollars or pieces only.
  */
 export function YearSalesChart({ data, measure, year }: YearSalesChartProps) {
   const colors = useChartColors();
@@ -48,7 +49,7 @@ export function YearSalesChart({ data, measure, year }: YearSalesChartProps) {
     ...(data.running >= 0
       ? [
           {
-            color: colors.main,
+            color: `color-mix(in srgb, ${colors.main} 45%, transparent)`,
             data: split(data.current, data.running, true),
             id: 'running',
             label: 'ще не повний',
@@ -64,7 +65,9 @@ export function YearSalesChart({ data, measure, year }: YearSalesChartProps) {
       aria-label={measure === 'turnover' ? 'Оборот по місяцях, $' : 'Кількість по місяцях, шт.'}
       height={260}
       series={series}
-      sx={{ '& .MuiBarElement-series-running': { opacity: 0.4 } }}
+      sx={{
+        '& .MuiBarElement-series-running': { animation: `${breathe} 2.4s ease-in-out infinite` },
+      }}
       xAxis={[{ data: data.labels, height: 32, scaleType: 'band' }]}
       yAxis={[{ min: 0, valueFormatter: formatAxisNumber, width: 64 }]}
     />
