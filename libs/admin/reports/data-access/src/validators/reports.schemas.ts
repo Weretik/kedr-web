@@ -16,25 +16,6 @@ export const salesMonthSchema = z.object({
 
 export const salesMonthListSchema = z.array(salesMonthSchema);
 
-export const salesUploadSchema = z.object({
-  months: z.array(
-    z.object({
-      month: z.string(),
-      periodFrom: z.string(),
-      periodTo: z.string(),
-      replaced: z.boolean(),
-      lines: z.number(),
-    }),
-  ),
-  lines: z.number(),
-  buyers: z.number(),
-  products: z.number(),
-  unlinkedProducts: z.number(),
-  unlinkedBuyers: z.number(),
-  skippedRows: z.number(),
-  skippedExamples: z.array(z.string()),
-});
-
 const monthSalesSchema = z.object({ month: z.string(), quantity: z.number(), turnover: amounts });
 
 export const salesByMonthSchema = z.object({

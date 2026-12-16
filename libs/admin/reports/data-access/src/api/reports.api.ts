@@ -1,4 +1,4 @@
-import { apiCall, apiClient, baseApi, formDataBody } from '@admin/shared/api-client';
+import { apiCall, apiClient, baseApi } from '@admin/shared/api-client';
 
 import {
   mapLinkCandidates,
@@ -7,7 +7,6 @@ import {
   mapSalesByMonth,
   mapSalesDeviations,
   mapSalesMonths,
-  mapSalesUpload,
   toNameLinksQuery,
   toSalesByMonthQuery,
 } from '../mappers/reports.mapper';
@@ -26,11 +25,10 @@ import type {
   SalesByMonthFilter,
   SalesDeviations,
   SalesMonth,
-  SalesUploadResult,
 } from '@admin/reports/model';
 
-const salesTag = 'SalesReports' as const;
-const linksTag = 'SalesNameLinks' as const;
+export const salesTag = 'SalesReports' as const;
+export const linksTag = 'SalesNameLinks' as const;
 
 /** Sales analysis from the 1C report «Покупатель - Товар» (KedrStore spec reports/001). */
 export const reportsApi = baseApi
@@ -41,18 +39,6 @@ export const reportsApi = baseApi
         queryFn: (_arg, { signal }) =>
           apiCall(apiClient.GET('/api/admin/reports/sales/months', { signal }), mapSalesMonths),
         providesTags: [salesTag],
-      }),
-      /** A month uploaded again replaces its earlier file; the links found are kept. */
-      uploadSalesMonth: build.mutation<SalesUploadResult, File>({
-        queryFn: (file, { signal }) =>
-          apiCall(
-            apiClient.POST('/api/admin/reports/sales/months', {
-              ...formDataBody({ file }),
-              signal,
-            }),
-            mapSalesUpload,
-          ),
-        invalidatesTags: (result) => (result ? [salesTag, linksTag] : []),
       }),
       getSalesByMonth: build.query<SalesByMonth, SalesByMonthFilter>({
         queryFn: (filter, { signal }) =>
@@ -148,5 +134,4 @@ export const {
   useGetSalesMonthsQuery,
   useLinkNameMutation,
   useMarkNameNotInAdminMutation,
-  useUploadSalesMonthMutation,
 } = reportsApi;

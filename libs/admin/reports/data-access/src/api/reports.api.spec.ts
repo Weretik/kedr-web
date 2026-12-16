@@ -8,20 +8,6 @@ vi.mock('@admin/shared/config', async () => ({
   appConfig: (await import('@admin/shared/api-client/testing')).testApiConfig,
 }));
 
-// The upload form is checked through the serializer, as in the retail prices spec.
-const forms = vi.hoisted(() => [] as FormData[]);
-vi.mock('@admin/shared/api-client', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@admin/shared/api-client')>();
-  return {
-    ...actual,
-    formDataBody: (fields: Parameters<typeof actual.formDataBody>[0]) => {
-      const form = actual.formDataBody(fields);
-      forms.push(form.bodySerializer(form.body));
-      return form;
-    },
-  };
-});
-
 afterEach(() => vi.unstubAllGlobals());
 
 const createStore = () =>
@@ -44,48 +30,7 @@ const deviations = {
   rareTotal: 0,
 };
 
-const uploaded = {
-  months: [
-    {
-      month: '2026-12-01',
-      periodFrom: '2026-12-01',
-      periodTo: '2026-12-16',
-      replaced: false,
-      lines: 2,
-    },
-  ],
-  lines: 2,
-  buyers: 1,
-  products: 2,
-  unlinkedProducts: 0,
-  unlinkedBuyers: 1,
-  skippedRows: 0,
-  skippedExamples: [],
-};
-
 describe('reportsApi', () => {
-  it('sends the 1C file as a form field «file»', async () => {
-    const requests: string[] = [];
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(async (request: Request) => {
-        requests.push(`${request.method} ${new URL(request.url).pathname}`);
-        return new Response(JSON.stringify(uploaded), {
-          headers: { 'Content-Type': 'application/json' },
-        });
-      }),
-    );
-    const file = new File(['xlsx'], 'Sale Kedr.xlsx');
-
-    const result = await createStore().dispatch(
-      reportsApi.endpoints.uploadSalesMonth.initiate(file),
-    );
-
-    expect(requests).toEqual(['POST /api/admin/reports/sales/months']);
-    expect(forms[forms.length - 1]?.get('file')).toBe(file);
-    expect(result.data?.unlinkedBuyers).toBe(1);
-  });
-
   it('asks for deviations of one month with the threshold and measure', async () => {
     const calls: string[] = [];
     vi.stubGlobal(

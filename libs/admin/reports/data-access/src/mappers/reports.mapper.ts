@@ -5,7 +5,6 @@ import {
   salesByMonthSchema,
   salesDeviationsSchema,
   salesMonthListSchema,
-  salesUploadSchema,
 } from '../validators/reports.schemas';
 
 import type { NameLinksQuery, SalesByMonthQuery } from '../contracts/reports.contract';
@@ -18,12 +17,9 @@ import type {
   SalesByMonthFilter,
   SalesDeviations,
   SalesMonth,
-  SalesUploadResult,
 } from '@admin/reports/model';
 
 export const mapSalesMonths = (value: unknown): SalesMonth[] => salesMonthListSchema.parse(value);
-
-export const mapSalesUpload = (value: unknown): SalesUploadResult => salesUploadSchema.parse(value);
 
 export const mapSalesByMonth = (value: unknown): SalesByMonth => salesByMonthSchema.parse(value);
 
