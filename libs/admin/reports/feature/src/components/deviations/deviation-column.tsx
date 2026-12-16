@@ -1,6 +1,8 @@
+import { searchDeviationRows } from '@admin/reports/model';
 import { DeviationTable } from '@admin/reports/ui';
 import { SectionCard } from '@admin/shared/ui';
-import { Alert, Button, Skeleton, Typography } from '@mui/material';
+import { Alert, Button, Skeleton, TextField, Typography } from '@mui/material';
+import { useState } from 'react';
 
 import { reportErrorMessage } from '../../errors/report-error-message';
 
@@ -43,11 +45,25 @@ export function DeviationColumn({
   subject,
   tab,
 }: DeviationColumnProps) {
-  const rows = report.data?.[tab] ?? [];
-  const total = tab === 'rare' ? (report.data?.rareTotal ?? 0) : rows.length;
+  const [search, setSearch] = useState('');
+  const all = report.data?.[tab] ?? [];
+  const rows = searchDeviationRows(all, search);
+  const total = tab === 'rare' ? (report.data?.rareTotal ?? 0) : all.length;
 
   return (
-    <SectionCard title={report.data ? `${titles[subject]}: ${total}` : titles[subject]}>
+    <SectionCard
+      action={
+        <TextField
+          label="Пошук"
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder={subject === 'products' ? 'Назва або код товару' : 'Назва або код покупця'}
+          size="small"
+          sx={{ width: { xs: '100%', sm: 240 } }}
+          value={search}
+        />
+      }
+      title={report.data ? `${titles[subject]}: ${total}` : titles[subject]}
+    >
       {report.isError ? (
         <Alert
           action={<Button onClick={() => report.refetch()}>Повторити</Button>}
@@ -59,14 +75,14 @@ export function DeviationColumn({
         <Skeleton height={280} variant="rounded" />
       ) : (
         <>
-          {tab === 'rare' && rows.length < total ? (
+          {tab === 'rare' && all.length < total ? (
             <Typography color="text.secondary" sx={{ mb: 1 }} variant="body2">
-              Показано перші {rows.length}.
+              Показано перші {all.length}.
             </Typography>
           ) : null}
           <DeviationTable
-            emptyText={empty[tab]}
-            key={`${tab}|${report.data.month}`}
+            emptyText={search.trim() ? 'Нічого не знайдено.' : empty[tab]}
+            key={`${tab}|${report.data.month}|${search}`}
             measure={measure}
             onShowChart={(row) => onShowChart(row, subject)}
             rows={rows}

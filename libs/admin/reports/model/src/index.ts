@@ -65,6 +65,7 @@ export {
   formatDeviationDifference,
   formatDeviationValue,
 } from './mappers/deviations/deviation-text';
+export { searchDeviationRows } from './mappers/deviations/deviation-search';
 export { deviationKindLabels, deviationTabTotals } from './mappers/deviations/deviation-totals';
 export type { DeviationTabTotal } from './mappers/deviations/deviation-totals';
 export { figureDelta, overviewSummary } from './mappers/texts/overview-summary';
