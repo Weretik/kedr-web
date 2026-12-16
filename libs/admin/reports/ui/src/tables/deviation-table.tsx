@@ -55,7 +55,8 @@ export function DeviationTable({
 
   return (
     <Stack spacing={1}>
-      <TableContainer>
+      {/* No inner scroll (owner): the theme caps tables at the viewport height. */}
+      <TableContainer sx={{ maxHeight: 'none' }}>
         <Table size="small">
           <TableHead>
             <TableRow>

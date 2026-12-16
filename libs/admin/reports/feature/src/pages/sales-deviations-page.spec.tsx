@@ -131,6 +131,17 @@ describe('SalesDeviationsPage', () => {
     expect(screen.getByText('Поріг — від 5 до 300 %.')).toBeTruthy();
   });
 
+  it('searches each column by name or code', () => {
+    show();
+
+    const [products] = screen.getAllByLabelText('Пошук');
+    fireEvent.change(products!, { target: { value: 'замок' } });
+
+    expect(screen.queryByText('Ручка А')).toBeNull();
+    expect(screen.getByText('Нічого не знайдено.')).toBeTruthy();
+    expect(screen.getByText('Магазин Б')).toBeTruthy();
+  });
+
   it('switches to the tab «Понаднорма»', () => {
     show();
 
