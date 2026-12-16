@@ -1,3 +1,4 @@
+import { useSectionAccess } from '@admin/shared/access';
 import CloseOutlinedIcon from '@mui/icons-material/CloseOutlined';
 import { Box, Drawer, IconButton, Stack, Tooltip, Typography } from '@mui/material';
 import { useId } from 'react';
@@ -22,7 +23,8 @@ interface AdminEditPanelProps {
 
 /**
  * The one place where an entity is edited: a panel on the right over the list or the detail page.
- * Sections inside save on their own; the page behind stays read-only.
+ * Sections inside save on their own; the page behind stays read-only. Without the section's edit
+ * permission the bottom buttons are hidden.
  */
 export function AdminEditPanel({
   actions,
@@ -35,6 +37,9 @@ export function AdminEditPanel({
   title,
 }: AdminEditPanelProps) {
   const titleId = useId();
+  // A role that may only view the section gets no save buttons and no form to send.
+  const { canEdit } = useSectionAccess();
+  const submit = canEdit ? onSubmit : undefined;
 
   return (
     <Drawer
@@ -50,9 +55,9 @@ export function AdminEditPanel({
       }}
     >
       <Box
-        component={onSubmit ? 'form' : 'div'}
-        noValidate={onSubmit ? true : undefined}
-        onSubmit={onSubmit}
+        component={submit ? 'form' : 'div'}
+        noValidate={submit ? true : undefined}
+        onSubmit={submit}
         sx={{ display: 'flex', flexDirection: 'column', minHeight: '100%' }}
       >
         <Stack
@@ -92,7 +97,7 @@ export function AdminEditPanel({
         <Box sx={{ alignContent: 'start', display: 'grid', flex: 1, gap: 2, p: { xs: 2, sm: 3 } }}>
           {children}
         </Box>
-        {actions ? (
+        {actions && canEdit ? (
           <Stack
             direction="row"
             spacing={1}

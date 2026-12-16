@@ -1,4 +1,5 @@
 import { fileNameIssue, mediaAcceptedTypes } from '@admin/media/model';
+import { CanEdit, useSectionAccess } from '@admin/shared/access';
 import CloseOutlinedIcon from '@mui/icons-material/CloseOutlined';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import { Alert, Button, Divider, IconButton, Stack, TextField, Typography } from '@mui/material';
@@ -36,6 +37,7 @@ export function MediaFileDetails({
   onReplace,
   onSave,
 }: MediaFilePanelProps & { file: MediaFile }) {
+  const { canEdit } = useSectionAccess();
   const [fileName, setFileName] = useState(file.fileName);
   const [folderId, setFolderId] = useState<number | null>(file.folderId);
 
@@ -66,7 +68,7 @@ export function MediaFileDetails({
       <MediaFilePreview file={file} onCopyUrl={() => onCopyUrl(file)} />
       {error ? <Alert severity="error">{error}</Alert> : null}
       <TextField
-        disabled={busy}
+        disabled={busy || !canEdit}
         error={Boolean(issue)}
         fullWidth
         helperText={issue ?? 'Назва в адмінці; посилання на файл від неї не залежить.'}
@@ -76,23 +78,27 @@ export function MediaFileDetails({
         value={fileName}
       />
       <MediaFolderSelect
-        disabled={busy}
+        disabled={busy || !canEdit}
         folders={folders}
         label="Папка"
         onChange={setFolderId}
         value={folderId}
       />
-      <Button disabled={busy || !changed || Boolean(issue)} type="submit" variant="contained">
-        {busy ? 'Збереження…' : 'Зберегти'}
-      </Button>
+      <CanEdit>
+        <Button disabled={busy || !changed || Boolean(issue)} type="submit" variant="contained">
+          {busy ? 'Збереження…' : 'Зберегти'}
+        </Button>
+      </CanEdit>
       <Divider />
       <MediaFileFacts file={file} folders={folders} />
       <Divider />
       <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }} useFlexGap>
-        <Button component="label" disabled={busy} variant="outlined">
-          Замінити файл
-          <input accept={mediaAcceptedTypes.join(',')} hidden onChange={pick} type="file" />
-        </Button>
+        <CanEdit>
+          <Button component="label" disabled={busy} variant="outlined">
+            Замінити файл
+            <input accept={mediaAcceptedTypes.join(',')} hidden onChange={pick} type="file" />
+          </Button>
+        </CanEdit>
         {onDelete ? (
           <Button
             color="error"

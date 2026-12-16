@@ -1,3 +1,4 @@
+import { CanEdit } from '@admin/shared/access';
 import { SectionCard } from '@admin/shared/ui';
 import { useGetSiteShowcaseQuery } from '@admin/site-models/data-access';
 import { Alert, Button, Chip, CircularProgress, Link, Stack, Typography } from '@mui/material';
@@ -38,21 +39,23 @@ export function ProductSiteModelCard({ productId }: { productId: number }) {
       ) : (
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
           <Typography sx={{ mr: 1 }}>Без моделі</Typography>
-          <Button onClick={() => panels.openAddToModel({ productId })} variant="contained">
-            Додати в модель
-          </Button>
-          <Button
-            onClick={() =>
-              panels.openNewModel({
-                productIds: [productId],
-                name: product.name,
-                categoryId: product.categoryId,
-              })
-            }
-            variant="outlined"
-          >
-            Нова модель
-          </Button>
+          <CanEdit>
+            <Button onClick={() => panels.openAddToModel({ productId })} variant="contained">
+              Додати в модель
+            </Button>
+            <Button
+              onClick={() =>
+                panels.openNewModel({
+                  productIds: [productId],
+                  name: product.name,
+                  categoryId: product.categoryId,
+                })
+              }
+              variant="outlined"
+            >
+              Нова модель
+            </Button>
+          </CanEdit>
         </Stack>
       )}
     </SectionCard>

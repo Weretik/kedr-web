@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  canDeleteMedia,
   canEditCatalog,
-  canEditPriceTypes,
-  canDeleteRoles,
-  canEditRoles,
+  canImportRetailPrices,
+  canRefreshSite,
+  sectionAccess,
 } from './permission-rules';
 import { canView, hasPermission, isAdministrator, isStaff } from './session-user';
 
@@ -40,19 +39,38 @@ describe('session user permissions', () => {
     expect(isAdministrator(userWith([], ['Seo']))).toBe(false);
   });
 
-  it('maps the old role rules to permission codes', () => {
-    const user = userWith([
-      'system.users:view',
-      'extra.site-structure',
-      'catalog.price-types:edit',
-      'system.roles:edit',
-    ]);
+  it('keeps the catalog structure behind its special action', () => {
+    expect(canEditCatalog(userWith(['extra.site-structure']))).toBe(true);
+    expect(canEditCatalog(userWith(['catalog.showcase:edit']))).toBe(false);
+  });
 
-    expect(canView(user, 'system.users')).toBe(true);
-    expect(canEditCatalog(user)).toBe(true);
-    expect(canEditPriceTypes(user)).toBe(true);
-    expect(canEditRoles(user)).toBe(true);
-    expect(canDeleteRoles(user)).toBe(false);
-    expect(canDeleteMedia(user)).toBe(false);
+  it('gives a page the edit and delete of its own section', () => {
+    const user = userWith(['system.roles:view', 'system.roles:edit', 'catalog.media:delete']);
+
+    expect(sectionAccess(user, ['system.roles'])).toEqual({ canEdit: true, canDelete: false });
+    expect(sectionAccess(user, ['catalog.media'])).toEqual({ canEdit: false, canDelete: true });
+    expect(sectionAccess(user, ['catalog.products'])).toEqual({ canEdit: false, canDelete: false });
+  });
+
+  it('takes the actions of the first section when one page serves several', () => {
+    const user = userWith(['sales.orders:view', 'sales.history:edit']);
+
+    expect(sectionAccess(user, ['sales.orders', 'sales.history'])).toEqual({
+      canEdit: false,
+      canDelete: false,
+    });
+  });
+
+  it('loads retail prices only with the special action and the edit of products', () => {
+    expect(canImportRetailPrices(userWith(['extra.retail-prices', 'catalog.products:edit']))).toBe(
+      true,
+    );
+    expect(canImportRetailPrices(userWith(['extra.retail-prices']))).toBe(false);
+    expect(canImportRetailPrices(userWith(['catalog.products:edit']))).toBe(false);
+  });
+
+  it('refreshes the site with the edit of any site section', () => {
+    expect(canRefreshSite(userWith(['site.gallery:edit']))).toBe(true);
+    expect(canRefreshSite(userWith(['site.gallery:view', 'catalog.products:edit']))).toBe(false);
   });
 });

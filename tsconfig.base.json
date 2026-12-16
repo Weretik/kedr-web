@@ -204,7 +204,8 @@
       "@admin/roles/model": ["./libs/admin/roles/model/src/index.ts"],
       "@admin/roles/data-access": ["./libs/admin/roles/data-access/src/index.ts"],
       "@admin/roles/ui": ["./libs/admin/roles/ui/src/index.ts"],
-      "@admin/roles/feature": ["./libs/admin/roles/feature/src/index.ts"]
+      "@admin/roles/feature": ["./libs/admin/roles/feature/src/index.ts"],
+      "@admin/shared/access": ["./libs/admin/shared/access/src/index.ts"]
     }
   }
 }

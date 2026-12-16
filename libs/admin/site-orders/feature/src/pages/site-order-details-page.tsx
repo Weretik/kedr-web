@@ -1,3 +1,4 @@
+import { CanEdit } from '@admin/shared/access';
 import { AdminDetailHeader, NoticeSnackbar, PageLoader } from '@admin/shared/ui';
 import { useGetSiteOrderByIdQuery } from '@admin/site-orders/data-access';
 import {
@@ -53,14 +54,16 @@ export function SiteOrderDetailsPage() {
       <AdminDetailHeader
         actions={
           order?.telegramStatus === 'failed' ? (
-            <Button
-              disabled={resend.pending}
-              onClick={resend.resend}
-              startIcon={<SendOutlinedIcon />}
-              variant="contained"
-            >
-              Надіслати в Telegram ще раз
-            </Button>
+            <CanEdit>
+              <Button
+                disabled={resend.pending}
+                onClick={resend.resend}
+                startIcon={<SendOutlinedIcon />}
+                variant="contained"
+              >
+                Надіслати в Telegram ще раз
+              </Button>
+            </CanEdit>
           ) : null
         }
         backLabel="Назад до замовлень з сайту"

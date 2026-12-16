@@ -1,6 +1,6 @@
 import { seoIssueLabels, seoReviewKindLabels } from '@admin/seo-review/model';
-import { RowEditAction } from '@admin/shared/ui';
-import { Chip, Stack } from '@mui/material';
+import ArrowForwardOutlinedIcon from '@mui/icons-material/ArrowForwardOutlined';
+import { Chip, IconButton, Stack, Tooltip } from '@mui/material';
 
 import type { SeoReviewItem } from '@admin/seo-review/model';
 import type { GridColDef } from '@mui/x-data-grid';
@@ -57,12 +57,20 @@ export function seoReviewColumns(
       headerAlign: 'center',
       headerName: 'Дії',
       width: 80,
+      // Opens the page where the text lives; that page shows the buttons of its own section.
       renderCell: ({ row }) => (
-        <RowEditAction
-          label={`Відкрити «${row.name}» для редагування`}
-          onEdit={() => onOpen(row)}
-          title="Редагувати"
-        />
+        <Tooltip title="Відкрити">
+          <IconButton
+            aria-label={`Відкрити «${row.name}» для редагування`}
+            onClick={(event) => {
+              event.stopPropagation();
+              onOpen(row);
+            }}
+            size="small"
+          >
+            <ArrowForwardOutlinedIcon fontSize="small" />
+          </IconButton>
+        </Tooltip>
       ),
     },
   ];

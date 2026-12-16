@@ -118,4 +118,17 @@ describe('DashboardPage', () => {
     expect(screen.queryByText('Останні замовлення')).toBeNull();
     expect(screen.getByText('Не вдалося завантажити: замовлення. Оновіть сторінку.')).toBeDefined();
   });
+
+  it('shows only the quick buttons the role may use', () => {
+    render(
+      <DashboardPage
+        siteRefreshAction={null}
+        useQuickActions={() => ({ newOrder: true, newArticle: false })}
+        useViewerName={() => 'Віталій Тюпін'}
+      />,
+    );
+
+    expect(screen.getByRole('link', { name: 'Нове замовлення' })).toBeDefined();
+    expect(screen.queryByRole('link', { name: 'Нова стаття' })).toBeNull();
+  });
 });

@@ -6,6 +6,7 @@ import {
 } from '@admin/seo-settings/data-access';
 import { seoSettingsDraftFrom } from '@admin/seo-settings/model';
 import { SeoSettingsPanel, SeoSettingsView } from '@admin/seo-settings/ui';
+import { CanEdit } from '@admin/shared/access';
 import { AdminPageHeader, ChangedNote, NoticeSnackbar, PageLoader } from '@admin/shared/ui';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import { Alert, Button, Stack, Typography } from '@mui/material';
@@ -52,9 +53,11 @@ export function SeoSettingsPage() {
       <AdminPageHeader
         actions={
           settings ? (
-            <Button onClick={open} startIcon={<EditOutlinedIcon />} variant="contained">
-              Редагувати
-            </Button>
+            <CanEdit>
+              <Button onClick={open} startIcon={<EditOutlinedIcon />} variant="contained">
+                Редагувати
+              </Button>
+            </CanEdit>
           ) : null
         }
         title="Налаштування SEO сайту"

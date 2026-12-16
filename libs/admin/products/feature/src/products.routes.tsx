@@ -1,3 +1,4 @@
+import { useSectionAccess } from '@admin/shared/access';
 import { lazy } from 'react';
 
 import type { ReactNode } from 'react';
@@ -23,12 +24,19 @@ export function createProductsRoutes({
   renderSiteModel,
   listActions,
 }: ProductsRouteOptions): RouteObject[] {
+  /** A product address takes the special action and the edit of «Товари». */
+  function useCanEditSlug() {
+    const canEditCatalog = useCanEditCatalog();
+    const { canEdit } = useSectionAccess();
+    return { canEditCatalog, canEditSlug: canEditCatalog && canEdit };
+  }
+
   function ProductsRoute() {
-    const canEdit = useCanEditCatalog();
+    const { canEditCatalog, canEditSlug } = useCanEditSlug();
     return (
       <ProductsPage
-        canEditSlug={canEdit}
-        canSeeDeleted={canEdit}
+        canEditSlug={canEditSlug}
+        canSeeDeleted={canEditCatalog}
         listActions={listActions}
         onAddProduct={onAddProduct}
       />
@@ -38,7 +46,7 @@ export function createProductsRoutes({
   function ProductDetailsRoute() {
     return (
       <ProductDetailsPage
-        canEditSlug={useCanEditCatalog()}
+        canEditSlug={useCanEditSlug().canEditSlug}
         onAddProduct={onAddProduct}
         renderSiteModel={renderSiteModel}
       />

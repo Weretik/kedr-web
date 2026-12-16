@@ -1,5 +1,6 @@
 import { useGetMediaFilesQuery, useGetMediaFoldersQuery } from '@admin/media/data-access';
 import { mediaAcceptedTypes, uploadFolderId } from '@admin/media/model';
+import { CanEdit } from '@admin/shared/access';
 import { AdminPageHeader, NoticeSnackbar, PageIssues } from '@admin/shared/ui';
 import CreateNewFolderOutlinedIcon from '@mui/icons-material/CreateNewFolderOutlined';
 import UploadOutlinedIcon from '@mui/icons-material/UploadOutlined';
@@ -60,7 +61,7 @@ export function MediaPage({ canDelete }: MediaPageProps) {
     <Stack component="section" spacing={3}>
       <AdminPageHeader
         actions={
-          <>
+          <CanEdit>
             <Button
               onClick={() => folderActions.openCreate(targetId)}
               startIcon={<CreateNewFolderOutlinedIcon />}
@@ -83,7 +84,7 @@ export function MediaPage({ canDelete }: MediaPageProps) {
                 type="file"
               />
             </Button>
-          </>
+          </CanEdit>
         }
         title="Медіа"
       />

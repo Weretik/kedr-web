@@ -1,3 +1,4 @@
+import { CanEdit } from '@admin/shared/access';
 import { AdminPageHeader, NoticeSnackbar, SectionCard } from '@admin/shared/ui';
 import { useGetMyWorkReportQuery } from '@admin/work/data-access';
 import { lastDaysPeriod } from '@admin/work/model';
@@ -26,9 +27,11 @@ export function MyTasksPage({ assignees = null }: MyTasksPageProps) {
     <Stack component="section" spacing={3}>
       <AdminPageHeader
         actions={
-          <Button onClick={() => setCreating(true)} startIcon={<AddIcon />} variant="contained">
-            Нова задача
-          </Button>
+          <CanEdit>
+            <Button onClick={() => setCreating(true)} startIcon={<AddIcon />} variant="contained">
+              Нова задача
+            </Button>
+          </CanEdit>
         }
         title="Мої задачі"
       />

@@ -9,6 +9,7 @@ The rules are the shared [frontend code organization rules](../shared/code-organ
 - `@admin/shared/routing` provides the router-aware `LinkBehavior` and `routerLinkComponents`. The Admin theme spreads them; page tests that render without the app pass `routerLinkComponents` to `createTheme`.
 - `no-restricted-imports` in the root `eslint.config.cjs` blocks `react-router`, `react-router-dom`, and `@admin/shared/routing` in `libs/admin/*/ui` and `libs/admin/shared/ui`.
 - `libs/admin/shared/ui` keeps the generator's `src/lib/` level: groups live in `src/lib/<category>/`.
+- `@admin/shared/access` holds what the role may do in the section of the page (`useSectionAccess`, `CanEdit`, `CanDelete`); the app sets it on each section route, and domain UI and feature code wrap their create, edit and delete buttons in it instead of taking permission hooks from the app. Outside a section every action shows.
 
 - Feature `hooks/` hold controllers for RTK Query: one hook per page or block owns its queries, mutations, and panel state (for example `use-my-tasks-board.ts`), and the component only renders.
 - App-injected cross-domain components live in `apps/admin/src/app/slots/` (for example the customer picker that the orders feature receives from the app).

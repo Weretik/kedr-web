@@ -1,3 +1,4 @@
+import { CanEdit } from '@admin/shared/access';
 import { AdminPageHeader, NoticeSnackbar } from '@admin/shared/ui';
 import { SiteModelsDataGrid } from '@admin/site-models/ui';
 import AddOutlined from '@mui/icons-material/AddOutlined';
@@ -53,13 +54,15 @@ export function SiteModelsPage() {
     <Stack component="section" spacing={3}>
       <AdminPageHeader
         actions={
-          <Button
-            onClick={() => panels.openNewModel()}
-            startIcon={<AddOutlined />}
-            variant="contained"
-          >
-            Нова модель
-          </Button>
+          <CanEdit>
+            <Button
+              onClick={() => panels.openNewModel()}
+              startIcon={<AddOutlined />}
+              variant="contained"
+            >
+              Нова модель
+            </Button>
+          </CanEdit>
         }
         title="Моделі"
       />

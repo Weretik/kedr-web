@@ -1,3 +1,4 @@
+import { CanDelete } from '@admin/shared/access';
 import { AdminEditPanel, CountedTextField } from '@admin/shared/ui';
 import {
   workTaskDetailsMaxLength,
@@ -48,9 +49,11 @@ export function WorkTaskPanel({
       actions={
         <>
           {onDelete ? (
-            <Button color="error" disabled={saving} onClick={onDelete} sx={{ mr: 'auto' }}>
-              Видалити
-            </Button>
+            <CanDelete>
+              <Button color="error" disabled={saving} onClick={onDelete} sx={{ mr: 'auto' }}>
+                Видалити
+              </Button>
+            </CanDelete>
           ) : null}
           <Button disabled={saving} onClick={onCancel}>
             Скасувати

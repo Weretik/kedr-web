@@ -17,13 +17,17 @@ const dayFormat = new Intl.DateTimeFormat('uk-UA', {
 });
 
 /** «Огляд» («Робочий стіл»): what needs attention, today's orders, and the newest orders. */
+const allQuickActions = () => ({ newOrder: true, newArticle: true });
+
 export function DashboardPage({
   siteRefreshAction,
+  useQuickActions = allQuickActions,
   useViewerName,
   workTasksCard,
 }: DashboardRouteOptions) {
   const [now] = useState(() => new Date());
   const name = useViewerName();
+  const quick = useQuickActions();
   const { failed, isLoading, items, orders } = useDashboardOverview(now);
   const today = kyivDate(now);
   const day = dayFormat.format(now);
@@ -44,22 +48,26 @@ export function DashboardPage({
           </Typography>
         </Stack>
         <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
-          <Button
-            href="/orders/new"
-            startIcon={<AddIcon />}
-            sx={{ minHeight: 44 }}
-            variant="contained"
-          >
-            Нове замовлення
-          </Button>
-          <Button
-            href="/articles/new"
-            startIcon={<AddIcon />}
-            sx={{ minHeight: 44 }}
-            variant="outlined"
-          >
-            Нова стаття
-          </Button>
+          {quick.newOrder ? (
+            <Button
+              href="/orders/new"
+              startIcon={<AddIcon />}
+              sx={{ minHeight: 44 }}
+              variant="contained"
+            >
+              Нове замовлення
+            </Button>
+          ) : null}
+          {quick.newArticle ? (
+            <Button
+              href="/articles/new"
+              startIcon={<AddIcon />}
+              sx={{ minHeight: 44 }}
+              variant="outlined"
+            >
+              Нова стаття
+            </Button>
+          ) : null}
         </Stack>
       </Stack>
 

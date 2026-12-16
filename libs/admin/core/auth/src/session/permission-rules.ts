@@ -6,15 +6,25 @@ import type { SessionUser } from './session-user';
 export const canEditCatalog = (user: SessionUser): boolean =>
   hasPermission(user, 'extra.site-structure');
 
-export const canEditPriceTypes = (user: SessionUser): boolean =>
-  hasPermission(user, 'catalog.price-types:edit');
+/**
+ * What a page may change: the edit and delete of its first section, the one the backend checks for
+ * writes; the other sections only open the page for reading.
+ */
+export const sectionAccess = (
+  user: SessionUser,
+  sections: readonly string[],
+): { canEdit: boolean; canDelete: boolean } => {
+  const [owner] = sections;
+  return {
+    canEdit: owner !== undefined && hasPermission(user, `${owner}:edit`),
+    canDelete: owner !== undefined && hasPermission(user, `${owner}:delete`),
+  };
+};
 
-/** Media files and folders are deleted from the CDN for good. */
-export const canDeleteMedia = (user: SessionUser): boolean =>
-  hasPermission(user, 'catalog.media:delete');
+/** «Завантажити роздрібні ціни»: the special action plus the edit of «Товари», as the backend checks. */
+export const canImportRetailPrices = (user: SessionUser): boolean =>
+  hasPermission(user, 'extra.retail-prices') && hasPermission(user, 'catalog.products:edit');
 
-export const canEditRoles = (user: SessionUser): boolean =>
-  hasPermission(user, 'system.roles:edit');
-
-export const canDeleteRoles = (user: SessionUser): boolean =>
-  hasPermission(user, 'system.roles:delete');
+/** «Оновити сайт»: the edit of any «Сайт» section, as the backend checks. */
+export const canRefreshSite = (user: SessionUser): boolean =>
+  [...user.permissions].some((code) => code.startsWith('site.') && code.endsWith(':edit'));

@@ -1,4 +1,5 @@
 import { buildFolderTree, filterFolderTree } from '@admin/media/model';
+import { CanEdit } from '@admin/shared/access';
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 import PhotoLibraryOutlinedIcon from '@mui/icons-material/PhotoLibraryOutlined';
 import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
@@ -58,12 +59,14 @@ export function MediaFolderTreeView({
       <Box component="li" key={node.id}>
         <MediaFolderRow
           actions={
-            <MediaFolderMenu
-              folder={node}
-              onCreateChild={onCreateChild}
-              onDelete={onDelete}
-              onEdit={onEdit}
-            />
+            <CanEdit>
+              <MediaFolderMenu
+                folder={node}
+                onCreateChild={onCreateChild}
+                onDelete={onDelete}
+                onEdit={onEdit}
+              />
+            </CanEdit>
           }
           count={node.totalFileCount}
           expanded={hasChildren ? open : undefined}

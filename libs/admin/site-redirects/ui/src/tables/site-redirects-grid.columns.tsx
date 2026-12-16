@@ -1,3 +1,4 @@
+import { CanDelete } from '@admin/shared/access';
 import { RowEditAction } from '@admin/shared/ui';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import { IconButton, Stack, Tooltip } from '@mui/material';
@@ -45,18 +46,20 @@ export function siteRedirectsGridColumns(
             onEdit={() => actions.onEdit(row)}
             title="Редагувати"
           />
-          <Tooltip title="Видалити">
-            <IconButton
-              aria-label={`Видалити переадресацію ${row.from}`}
-              onClick={(event) => {
-                event.stopPropagation();
-                actions.onDelete(row);
-              }}
-              size="small"
-            >
-              <DeleteOutlinedIcon fontSize="small" />
-            </IconButton>
-          </Tooltip>
+          <CanDelete>
+            <Tooltip title="Видалити">
+              <IconButton
+                aria-label={`Видалити переадресацію ${row.from}`}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  actions.onDelete(row);
+                }}
+                size="small"
+              >
+                <DeleteOutlinedIcon fontSize="small" />
+              </IconButton>
+            </Tooltip>
+          </CanDelete>
         </Stack>
       ),
     },

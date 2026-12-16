@@ -1,3 +1,4 @@
+import { CanEdit } from '@admin/shared/access';
 import { useGetSiteShowcaseQuery } from '@admin/site-models/data-access';
 import { LoneProductsGrid } from '@admin/site-models/ui';
 import { Card } from '@mui/material';
@@ -30,7 +31,9 @@ export function LoneProductsTab({ onNotice }: { onNotice: (text: string) => void
         page={paging.page}
         pageSize={paging.pageSize}
         renderAddToModel={(product) => (
-          <LoneProductAddToModel onNotice={onNotice} product={product} />
+          <CanEdit>
+            <LoneProductAddToModel onNotice={onNotice} product={product} />
+          </CanEdit>
         )}
         rowCount={showcase.data?.totalCount ?? 0}
         rows={rows}

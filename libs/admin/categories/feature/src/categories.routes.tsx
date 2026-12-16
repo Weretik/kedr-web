@@ -1,3 +1,4 @@
+import { useSectionAccess } from '@admin/shared/access';
 import { lazy } from 'react';
 
 import type { RouteObject } from 'react-router-dom';
@@ -13,13 +14,20 @@ export interface CategoriesRouteOptions {
 export function createCategoriesRoutes({
   useCanEditCatalog,
 }: CategoriesRouteOptions): RouteObject[] {
+  /** Category changes take the special action and the section's own edit. */
+  function useCanEditCategories() {
+    const canEditCatalog = useCanEditCatalog();
+    const { canEdit } = useSectionAccess();
+    return { canEditCatalog, canEdit: canEditCatalog && canEdit };
+  }
+
   function CategoriesRoute() {
-    const canEdit = useCanEditCatalog();
-    return <CategoriesPage canEdit={canEdit} canSeeDeleted={canEdit} />;
+    const { canEdit, canEditCatalog } = useCanEditCategories();
+    return <CategoriesPage canEdit={canEdit} canSeeDeleted={canEditCatalog} />;
   }
 
   function CategoryDetailsRoute() {
-    return <CategoryDetailsPage canEdit={useCanEditCatalog()} />;
+    return <CategoryDetailsPage canEdit={useCanEditCategories().canEdit} />;
   }
 
   return [

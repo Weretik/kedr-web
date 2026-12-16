@@ -2,14 +2,13 @@ export { LoginPage } from './pages/login-page';
 export { NoAccessPage } from './pages/no-access-page';
 export { loginPath } from './routes/login-return-path';
 export { RequireAdminSession } from './routes/require-admin-session';
-export { RequireRole } from './routes/require-role';
+export { RequireSection } from './routes/require-section';
 export { initializeAdminAuth, login, logout, refreshSession } from './session/auth-session';
 export {
-  canDeleteMedia,
-  canDeleteRoles,
   canEditCatalog,
-  canEditPriceTypes,
-  canEditRoles,
+  canImportRetailPrices,
+  canRefreshSite,
+  sectionAccess,
 } from './session/permission-rules';
 export { canView, hasPermission, isAdministrator, isStaff } from './session/session-user';
 export { useAdminSession } from './session/use-admin-session';

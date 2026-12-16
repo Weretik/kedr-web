@@ -1,3 +1,4 @@
+import { CanEdit } from '@admin/shared/access';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import { Box, Card, IconButton, Skeleton, Stack, Tooltip, Typography } from '@mui/material';
 
@@ -67,15 +68,17 @@ export function PageSeoList({ entries, loading, onEdit }: PageSeoListProps) {
               </Typography>
             )}
           </Box>
-          <Tooltip title="Редагувати">
-            <IconButton
-              aria-label={`Редагувати «${entry.label}»`}
-              onClick={() => onEdit(entry)}
-              size="small"
-            >
-              <EditOutlinedIcon fontSize="small" />
-            </IconButton>
-          </Tooltip>
+          <CanEdit>
+            <Tooltip title="Редагувати">
+              <IconButton
+                aria-label={`Редагувати «${entry.label}»`}
+                onClick={() => onEdit(entry)}
+                size="small"
+              >
+                <EditOutlinedIcon fontSize="small" />
+              </IconButton>
+            </Tooltip>
+          </CanEdit>
         </Stack>
       ))}
     </Card>

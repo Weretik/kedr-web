@@ -1,1 +1,1 @@
-export { createMediaRoutes } from './media.routes';
+export { mediaRoutes } from './media.routes';

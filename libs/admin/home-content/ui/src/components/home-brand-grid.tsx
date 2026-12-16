@@ -1,3 +1,4 @@
+import { CanDelete, CanEdit } from '@admin/shared/access';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import ImageNotSupportedOutlinedIcon from '@mui/icons-material/ImageNotSupportedOutlined';
@@ -50,9 +51,11 @@ export function HomeBrandGrid({
           Поки список порожній, сайт показує вбудовані логотипи: Korfad, Leador, Syndicate doors,
           Steelguard, LA, SOVA.
         </Typography>
-        <Button onClick={onAdd} variant="outlined">
-          Додати бренд
-        </Button>
+        <CanEdit>
+          <Button onClick={onAdd} variant="outlined">
+            Додати бренд
+          </Button>
+        </CanEdit>
       </Card>
     );
 
@@ -107,24 +110,28 @@ export function HomeBrandGrid({
               orientation="horizontal"
             />
             <Box sx={{ flex: 1 }} />
-            <Tooltip title="Редагувати">
-              <IconButton
-                aria-label={`Редагувати «${brand.name}»`}
-                onClick={() => onEdit(brand)}
-                size="small"
-              >
-                <EditOutlinedIcon fontSize="small" />
-              </IconButton>
-            </Tooltip>
-            <Tooltip title="Видалити">
-              <IconButton
-                aria-label={`Видалити «${brand.name}»`}
-                onClick={() => onRemove(brand)}
-                size="small"
-              >
-                <DeleteOutlineIcon fontSize="small" />
-              </IconButton>
-            </Tooltip>
+            <CanEdit>
+              <Tooltip title="Редагувати">
+                <IconButton
+                  aria-label={`Редагувати «${brand.name}»`}
+                  onClick={() => onEdit(brand)}
+                  size="small"
+                >
+                  <EditOutlinedIcon fontSize="small" />
+                </IconButton>
+              </Tooltip>
+            </CanEdit>
+            <CanDelete>
+              <Tooltip title="Видалити">
+                <IconButton
+                  aria-label={`Видалити «${brand.name}»`}
+                  onClick={() => onRemove(brand)}
+                  size="small"
+                >
+                  <DeleteOutlineIcon fontSize="small" />
+                </IconButton>
+              </Tooltip>
+            </CanDelete>
           </Stack>
         </Card>
       ))}

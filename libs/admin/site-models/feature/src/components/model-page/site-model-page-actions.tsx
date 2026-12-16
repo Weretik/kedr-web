@@ -1,3 +1,4 @@
+import { CanEdit } from '@admin/shared/access';
 import CheckOutlinedIcon from '@mui/icons-material/CheckOutlined';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import { Button } from '@mui/material';
@@ -17,7 +18,7 @@ export function SiteModelPageActions({
   proposed,
 }: SiteModelPageActionsProps) {
   return (
-    <>
+    <CanEdit>
       {proposed ? (
         <Button
           disabled={busy}
@@ -31,6 +32,6 @@ export function SiteModelPageActions({
       <Button onClick={onEdit} startIcon={<EditOutlinedIcon />} variant="contained">
         Редагувати
       </Button>
-    </>
+    </CanEdit>
   );
 }

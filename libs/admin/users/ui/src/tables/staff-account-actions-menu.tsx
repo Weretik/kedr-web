@@ -1,3 +1,4 @@
+import { CanEdit } from '@admin/shared/access';
 import { administratorRole, avatarAcceptedTypes } from '@admin/users/model';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { Divider, IconButton, Menu, MenuItem } from '@mui/material';
@@ -49,7 +50,7 @@ export function StaffAccountActionsMenu({
   };
 
   return (
-    <>
+    <CanEdit>
       <IconButton
         aria-controls={anchorElement ? menuId : undefined}
         aria-haspopup="menu"
@@ -110,6 +111,6 @@ export function StaffAccountActionsMenu({
           {account.isBlocked ? 'Розблокувати' : 'Заблокувати'}
         </MenuItem>
       </Menu>
-    </>
+    </CanEdit>
   );
 }

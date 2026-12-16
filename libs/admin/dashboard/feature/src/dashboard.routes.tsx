@@ -12,6 +12,13 @@ export interface DashboardRouteOptions {
   siteRefreshAction: ReactNode;
   /** The app's «Мої задачі» card: open tasks of the signed-in person; renders nothing without them. */
   workTasksCard?: ReactNode;
+  /** Hook from the app: which quick buttons the role may use (the edit of «Замовлення» and «Статті»). */
+  useQuickActions?: () => DashboardQuickActions;
+}
+
+export interface DashboardQuickActions {
+  newOrder: boolean;
+  newArticle: boolean;
 }
 
 export function createDashboardRoutes(options: DashboardRouteOptions): RouteObject[] {
@@ -21,6 +28,7 @@ export function createDashboardRoutes(options: DashboardRouteOptions): RouteObje
       element: (
         <DashboardPage
           siteRefreshAction={options.siteRefreshAction}
+          useQuickActions={options.useQuickActions}
           useViewerName={options.useViewerName}
           workTasksCard={options.workTasksCard}
         />

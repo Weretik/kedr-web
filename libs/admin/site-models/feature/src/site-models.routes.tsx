@@ -1,3 +1,4 @@
+import { useSectionAccess } from '@admin/shared/access';
 import { PageLoader } from '@admin/shared/ui';
 import { lazy, Suspense } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
@@ -49,10 +50,17 @@ export function createSiteModelsRoutes({
   useCanEditCatalog,
   useUnresolvedCodesCount,
 }: SiteModelsRouteOptions): RouteObject[] {
+  /** The attributes dictionary takes the special action and the edit of «Вітрина». */
+  function useCanEditDictionary() {
+    const canEditCatalog = useCanEditCatalog();
+    const { canEdit } = useSectionAccess();
+    return canEditCatalog && canEdit;
+  }
+
   function SiteReviewRoute() {
     return (
       <SiteReviewPage
-        canEditCatalog={useCanEditCatalog()}
+        canEditCatalog={useCanEditDictionary()}
         codesCount={useUnresolvedCodesCount()}
         renderDictionaryTab={renderDictionaryTab}
       />
@@ -62,7 +70,7 @@ export function createSiteModelsRoutes({
   function SiteAttributesRoute() {
     return (
       <SiteAttributesPage
-        canEditCatalog={useCanEditCatalog()}
+        canEditCatalog={useCanEditDictionary()}
         renderDictionaryTab={renderDictionaryTab}
       />
     );
