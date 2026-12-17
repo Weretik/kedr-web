@@ -16,6 +16,10 @@ export interface ChartColors {
   usual: string;
   /** A fall: this month's bar of a sagging row. */
   bad: string;
+  /** A warning: amber bars of «Склад» (spec admin/reports/003 R-27). */
+  warn: string;
+  /** The blue stock line and «під замовлення». */
+  line: string;
 }
 
 /** A color at 40 %: the pale twin of a bar (a running month, «вище середнього», class B). */
@@ -37,6 +41,8 @@ export function useChartColors(): ChartColors {
     reference: palette.text.secondary,
     usual: usualYellow,
     bad: palette.error.main,
+    warn: palette.warning.main,
+    line: palette.info.main,
   };
 }
 

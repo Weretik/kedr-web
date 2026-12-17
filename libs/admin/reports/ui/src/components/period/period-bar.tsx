@@ -27,6 +27,8 @@ interface PeriodBarProps {
   children?: ReactNode;
   /** Set where «За місяць» and «За рік» are two views of one page («Огляд продажів»). */
   onKindChange?: (kind: PeriodKind) => void;
+  /** A switch between two views of the page («ABC | Товари: …»), the first control of the panel. */
+  lead?: ReactNode;
 }
 
 /**
@@ -35,7 +37,7 @@ interface PeriodBarProps {
  * is compared — every control of the page in one panel (owner 2026-12-17).
  */
 export function PeriodBar(props: PeriodBarProps) {
-  const { children, hasLastYear, months, onChange, period } = props;
+  const { children, hasLastYear, lead, months, onChange, period } = props;
   const year = (value: number) => onChange(changePeriodYear(period, value, months));
   const kind = (value: PeriodKind) =>
     props.onKindChange
@@ -44,6 +46,7 @@ export function PeriodBar(props: PeriodBarProps) {
 
   return (
     <ReportToolbar plate={<PeriodPlate hasLastYear={hasLastYear} period={period} />}>
+      {lead}
       <PeriodKindToggle onChange={kind} value={period.kind} />
       {period.kind === 'month' ? (
         <>

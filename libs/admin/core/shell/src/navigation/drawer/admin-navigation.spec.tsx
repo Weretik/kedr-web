@@ -129,7 +129,7 @@ describe('AdminNavigation by role', () => {
     );
   });
 
-  it('gives an admin the «Звіти» block with «Аналіз» and «Дані» captions (SC-9)', () => {
+  it('gives an admin the «Звіти» block with «Аналіз», «Склад» and «Дані» captions (SC-9, 003 SC-16)', () => {
     renderNavigation(true);
     const reports = screen.getByRole('button', { name: 'Звіти' });
     fireEvent.click(reports);
@@ -147,8 +147,16 @@ describe('AdminNavigation by role', () => {
       'ABC і великі покупці',
       'Сезонність',
       'Що запропонувати',
+      '[Склад]',
+      'Склад: підсумок',
+      'Залежі',
+      'Закупки',
+      'Що закупити',
+      'Оборотність',
+      'Розбіжності',
       '[Дані]',
-      'Завантаження продажів',
+      'Завантаження даних',
+      'Зіставлення',
       'Звʼязки назв',
     ]);
     expect(
@@ -160,6 +168,16 @@ describe('AdminNavigation by role', () => {
       '/reports/abc',
       '/reports/seasonality',
       '/reports/buyer-suggestions',
+    ]);
+    expect(
+      ['Склад: підсумок', 'Розбіжності', 'Завантаження даних', 'Зіставлення'].map((name) =>
+        screen.getByRole('link', { name }).getAttribute('href'),
+      ),
+    ).toEqual([
+      '/reports/stock/summary',
+      '/reports/stock/discrepancies',
+      '/reports/uploads',
+      '/reports/matching',
     ]);
   });
 

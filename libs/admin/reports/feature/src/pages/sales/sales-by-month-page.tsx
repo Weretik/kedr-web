@@ -38,7 +38,7 @@ export function SalesByMonthPage() {
         <Skeleton height={320} variant="rounded" />
       ) : data.months.length === 0 ? (
         <Alert severity="info">
-          Ще немає жодного місяця. Завантажте звіт 1С у «Завантаження продажів».
+          Ще немає жодного місяця. Завантажте звіт 1С у «Завантаження даних».
         </Alert>
       ) : (
         <>

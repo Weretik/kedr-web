@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 import { reportErrorMessage } from '../../errors/report-error-message';
 
-/** «Завантаження продажів»: the chosen file and its sending; the background task does the rest (R-13). */
+/** «Завантаження даних» → «Продажі»: the chosen file and its sending; the background task does the rest (R-13). */
 export function useSalesUpload() {
   const [upload, uploading] = useUploadSalesFileMutation();
   const [file, setFile] = useState<File | null>(null);

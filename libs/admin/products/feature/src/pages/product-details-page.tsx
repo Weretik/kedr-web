@@ -23,10 +23,12 @@ export function ProductDetailsPage({
   canEditSlug = false,
   onAddProduct,
   renderSiteModel,
+  renderStock,
 }: {
   canEditSlug?: boolean;
   onAddProduct?: (productId: number) => AddProductResult;
   renderSiteModel?: (productId: number) => ReactNode;
+  renderStock?: (productId: number) => ReactNode;
 }) {
   const { productSlug } = useParams();
   const location = useLocation();
@@ -100,6 +102,7 @@ export function ProductDetailsPage({
             }
           />
           {renderSiteModel?.(query.data.id)}
+          {renderStock?.(query.data.id)}
           <PublicAddressCard pathPrefix={publicPathPrefix} slug={query.data.productSlug} />
           <ProductEditPanel
             canEditSlug={canEditSlug}

@@ -1,48 +1,36 @@
+import { abcViews } from '@admin/reports/model';
 import { AdminPageHeader } from '@admin/shared/ui';
-import { Stack } from '@mui/material';
+import { Stack, ToggleButton, ToggleButtonGroup } from '@mui/material';
 
-import { AbcFilters } from '../../components/abc/abc-filters';
-import { AbcReport } from '../../components/abc/abc-report';
-import { DeviationChartPanel } from '../../components/deviations/deviation-chart-panel';
-import { InsightRequestState } from '../../components/insights/insight-request-state';
-import { NoMonthsAlert } from '../../components/insights/no-months-alert';
-import { useSalesAbc } from '../../hooks/insights/use-sales-abc';
+import { AbcSalesView } from '../../components/abc/abc-sales-view';
+import { StockMatrixView } from '../../components/abc/stock-matrix-view';
+import { useAddressValue } from '../../hooks/page-state/use-address-value';
 
-/** «ABC і великі покупці» (spec R-21, concept 2-abc): who makes the turnover of the period. */
+import type { AbcView } from '@admin/reports/model';
+
+/**
+ * «ABC і великі покупці» (spec 002 R-21): the ABC of the period, or «Товари: важливість ×
+ * стабільність» (spec 003 R-35) as `view=matrix`; the switch is the first control of the view's one
+ * panel under the title (owner 2026-12-17).
+ */
 export function SalesAbcPage() {
-  const view = useSalesAbc();
-  const { data, error, isError, isFetching, refetch } = view.query;
-  const period = view.period;
-  const current = data && !isError ? data : null;
-
+  const [view, setView] = useAddressValue<AbcView>('view', abcViews, 'abc');
+  const views = (
+    <ToggleButtonGroup
+      aria-label="Вид"
+      exclusive
+      onChange={(_event, value: AbcView | null) => value && setView(value)}
+      size="small"
+      value={view}
+    >
+      <ToggleButton value="abc">ABC</ToggleButton>
+      <ToggleButton value="matrix">Товари: важливість × стабільність</ToggleButton>
+    </ToggleButtonGroup>
+  );
   return (
     <Stack component="section" spacing={3}>
       <AdminPageHeader title="ABC і великі покупці" />
-      <NoMonthsAlert
-        monthsError={view.monthsError}
-        noMonths={view.noMonths}
-        onRetry={view.refetchMonths}
-      />
-      {period ? (
-        <AbcFilters hasLastYear={current?.hasLastYear} period={period} view={view} />
-      ) : null}
-      {period && current ? (
-        <AbcReport fetching={isFetching} period={period} report={current} view={view} />
-      ) : period ? (
-        <InsightRequestState
-          error={error}
-          isError={isError}
-          notFound="За цей період ще нічого не завантажено."
-          onRetry={() => void refetch()}
-        />
-      ) : null}
-      <DeviationChartPanel
-        base="usual"
-        measure="turnover"
-        month={period?.to ?? ''}
-        onClose={view.closeChart}
-        target={view.target}
-      />
+      {view === 'matrix' ? <StockMatrixView lead={views} /> : <AbcSalesView lead={views} />}
     </Stack>
   );
 }

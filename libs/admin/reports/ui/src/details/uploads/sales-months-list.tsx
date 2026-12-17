@@ -1,7 +1,7 @@
 import { formatReportPeriod, formatSalesMonth, formatUploadedAt } from '@admin/reports/model';
 import { Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 
-import { ReportTableContainer } from '../../tables/report-table-container';
+import { ReportTableContainer } from '../../tables/reports/report-table-container';
 
 import type { SalesMonth } from '@admin/reports/model';
 

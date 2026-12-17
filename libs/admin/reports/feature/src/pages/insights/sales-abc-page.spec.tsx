@@ -1,17 +1,30 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { SalesAbcPage } from './sales-abc-page';
+import { answer, stockMonths } from '../../testing/stock-fixtures';
 
-import type { SalesAbcFilter } from '@admin/reports/model';
+import type { SalesAbcFilter, StockAbcFilter } from '@admin/reports/model';
 
-const api = vi.hoisted(() => ({ months: vi.fn(), abc: vi.fn(), item: vi.fn() }));
+const api = vi.hoisted(() => ({
+  months: vi.fn(),
+  abc: vi.fn(),
+  item: vi.fn(),
+  stockMonths: vi.fn(),
+  matrix: vi.fn(),
+  product: vi.fn(),
+  groups: vi.fn(),
+}));
 
 vi.mock('@admin/reports/data-access', () => ({
   useGetSalesMonthsQuery: api.months,
   useGetSalesAbcQuery: api.abc,
   useGetSalesDeviationItemQuery: api.item,
+  useGetStockMonthsQuery: api.stockMonths,
+  useGetStockAbcQuery: api.matrix,
+  useGetStockProductQuery: api.product,
+  useGetStockGroupsQuery: api.groups,
 }));
 vi.mock('@mui/x-charts/ChartsContainer', () => ({ ChartsContainer: () => null }));
 vi.mock('@mui/x-charts/BarChart', () => ({ BarPlot: () => null, BarChart: () => null }));
@@ -166,6 +179,18 @@ describe('SalesAbcPage', () => {
     expect(screen.getByText('Клас A за листопад: 96 товарів')).toBeTruthy();
   });
 
+  it('keeps «ABC | Товари: важливість × стабільність» first in the one panel (owner 2026-12-17)', () => {
+    show();
+
+    const panel = screen.getByRole('region', { name: 'Налаштування звіту' });
+    const views = within(panel).getByRole('group', { name: 'Вид' });
+    expect(panel.firstElementChild).toBe(views);
+    expect(within(panel).getByRole('button', { name: 'За місяць' })).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { name: 'ABC і великі покупці' }).parentElement?.contains(views),
+    ).toBe(false);
+  });
+
   it('shows the error with «Повторити»', () => {
     const refetch = vi.fn();
     api.abc.mockReturnValue({
@@ -180,5 +205,44 @@ describe('SalesAbcPage', () => {
     expect(screen.getByText('За цей період ще нічого не завантажено.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Повторити' }));
     expect(refetch).toHaveBeenCalled();
+  });
+
+  it('shows «Товари: важливість × стабільність» and chooses a cell (SC-25)', () => {
+    api.stockMonths.mockReturnValue(answer(stockMonths));
+    api.product.mockReturnValue({ isError: false });
+    api.groups.mockReturnValue(answer(['KEDR Ручки', 'KEDR Петлі']));
+    api.matrix.mockImplementation((filter: StockAbcFilter, options: { skip: boolean }) =>
+      options.skip
+        ? { isError: false }
+        : answer({
+            from: '2024-12-01',
+            to: '2026-11-01',
+            cells: [{ class: 'A', stability: 'even', count: 220, share: 58 }],
+            items: [],
+            page: 1,
+            pageSize: 50,
+            total: 220,
+          }),
+    );
+
+    show('/reports/abc?view=matrix');
+
+    expect(api.abc).toHaveBeenCalledTimes(0);
+    expect(screen.getByText('A · рівно: 220 товарів · грудень 2024 – листопад 2026')).toBeTruthy();
+    const panel = screen.getByRole('region', { name: 'Налаштування звіту' });
+    expect(within(panel).getByLabelText('Пошук')).toBeTruthy();
+    expect(panel.firstElementChild).toBe(within(panel).getByRole('group', { name: 'Вид' }));
+    expect(within(panel).getByText('24 місяці: грудень 2024 – листопад 2026')).toBeTruthy();
+    fireEvent.mouseDown(within(panel).getByRole('combobox', { name: 'Група' }));
+    fireEvent.click(within(screen.getByRole('listbox')).getByText('Петлі'));
+    expect(api.matrix).toHaveBeenLastCalledWith(
+      expect.objectContaining({ group: 'KEDR Петлі', page: 1 }),
+      { skip: false },
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'C · рідко: 0' }));
+    expect(api.matrix).toHaveBeenLastCalledWith(
+      expect.objectContaining({ class: 'C', stability: 'rare', page: 1 }),
+      { skip: false },
+    );
   });
 });

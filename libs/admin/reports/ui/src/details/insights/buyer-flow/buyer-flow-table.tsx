@@ -2,8 +2,8 @@ import { formatDollars, formatShortMonth } from '@admin/reports/model';
 import { Chip, Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material';
 
 import { ChartButton } from '../../../components/cards/chart-button';
-import { ProductNameCell } from '../../../tables/product-name-cell';
-import { ReportTableContainer } from '../../../tables/report-table-container';
+import { ProductNameCell } from '../../../tables/cells/product-name-cell';
+import { ReportTableContainer } from '../../../tables/reports/report-table-container';
 
 import type { BuyerFlowGroup, BuyerFlowRow } from '@admin/reports/model';
 

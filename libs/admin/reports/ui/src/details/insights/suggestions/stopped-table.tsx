@@ -1,8 +1,8 @@
 import { formatDollars, formatMonthName } from '@admin/reports/model';
 import { Chip, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 
-import { ProductNameCell } from '../../../tables/product-name-cell';
-import { ReportTableContainer } from '../../../tables/report-table-container';
+import { ProductNameCell } from '../../../tables/cells/product-name-cell';
+import { ReportTableContainer } from '../../../tables/reports/report-table-container';
 
 import type { StoppedProduct } from '@admin/reports/model';
 

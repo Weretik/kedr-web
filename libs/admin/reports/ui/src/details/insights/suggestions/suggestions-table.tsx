@@ -1,8 +1,8 @@
 import { formatDollars } from '@admin/reports/model';
 import { Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 
-import { ProductNameCell } from '../../../tables/product-name-cell';
-import { ReportTableContainer } from '../../../tables/report-table-container';
+import { ProductNameCell } from '../../../tables/cells/product-name-cell';
+import { ReportTableContainer } from '../../../tables/reports/report-table-container';
 import { ShareBar } from '../abc-charts/share-bar';
 
 import type { BuyerSuggestion } from '@admin/reports/model';

@@ -13,8 +13,8 @@ import {
 } from '@mui/material';
 
 import { AbcClassBadge } from './abc-class-badge';
-import { ProductNameCell } from '../../../tables/product-name-cell';
-import { ReportTableContainer } from '../../../tables/report-table-container';
+import { ProductNameCell } from '../../../tables/cells/product-name-cell';
+import { ReportTableContainer } from '../../../tables/reports/report-table-container';
 import { ShareBar } from '../abc-charts/share-bar';
 
 import type { AbcRow, AbcSubject } from '@admin/reports/model';
