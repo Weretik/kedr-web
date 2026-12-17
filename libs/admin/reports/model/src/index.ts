@@ -158,7 +158,7 @@ export {
   periodParams,
   readPeriod,
 } from './mappers/period/period-params';
-export { monthOptionLabel, periodFor, periodNote, periodShort } from './mappers/period/period-text';
+export { monthOptionLabel, periodFor, periodShort } from './mappers/period/period-text';
 export {
   buyerFlowGroupLabels,
   yearOverYearGroupLabels,

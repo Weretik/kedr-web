@@ -63,7 +63,7 @@ describe('year over year blocks', () => {
     );
 
     expect(screen.getByText('Оборот січ – лис 2026')).toBeTruthy();
-    expect(screen.getByText('торік 468 120 $')).toBeTruthy();
+    expect(screen.getByText('січ – лис 2025: 468 120 $')).toBeTruthy();
     expect(screen.getByText('214 товарів')).toBeTruthy();
     expect(screen.getByText('−52 000 $')).toBeTruthy();
     fireEvent.click(screen.getByText('Впали'));

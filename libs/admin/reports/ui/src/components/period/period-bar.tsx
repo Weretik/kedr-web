@@ -4,7 +4,6 @@ import {
   changePeriodRange,
   changePeriodYear,
   periodMonthOptions,
-  periodNote,
 } from '@admin/reports/model';
 
 import { MonthSelect } from './month-select';
@@ -21,8 +20,6 @@ interface PeriodBarProps {
   months: readonly PeriodMonthOption[];
   period: SalesPeriod;
   onChange: (period: SalesPeriod) => void;
-  /** From the answer's `period.hasLastYear`; the note says when last year is missing. */
-  hasLastYear?: boolean;
   /** The page's own settings after the period, each its own field: «Товари | Покупці», «Поріг»… */
   children?: ReactNode;
   /** The search box, on its own row under the panel. */
@@ -35,11 +32,11 @@ interface PeriodBarProps {
 
 /**
  * One period bar on every period page (spec admin/reports/002 R-18): «За місяць | За рік», then
- * «Місяць» + «Рік» or «Рік» + «Від»–«До» and the page's own settings; the line under the title says
- * what is compared, never the chosen dates again (owner 2026-12-17).
+ * «Місяць» + «Рік» or «Рік» + «Від»–«До» and the page's own settings; what is compared is said
+ * by the cards and block titles, never by a line under the title (owner 2026-12-17, variant A).
  */
 export function PeriodBar(props: PeriodBarProps) {
-  const { children, hasLastYear, lead, months, onChange, period, search } = props;
+  const { children, lead, months, onChange, period, search } = props;
   const year = (value: number) => onChange(changePeriodYear(period, value, months));
   const kind = (value: PeriodKind) =>
     props.onKindChange
@@ -47,7 +44,7 @@ export function PeriodBar(props: PeriodBarProps) {
       : onChange(changePeriodKind(period, value, months));
 
   return (
-    <ReportToolbar note={periodNote(period, hasLastYear)} search={search}>
+    <ReportToolbar search={search}>
       {lead}
       <PeriodKindToggle onChange={kind} value={period.kind} />
       {period.kind === 'month' ? (

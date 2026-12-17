@@ -30,8 +30,8 @@ describe('PeriodBar', () => {
     expect(screen.getByRole('combobox', { name: 'Місяць' }).textContent).toBe('Листопад');
     expect(screen.getByRole('combobox', { name: 'Рік' }).textContent).toBe('2026');
     const panel = screen.getByRole('region', { name: 'Налаштування звіту' });
-    expect(screen.getByText('Порівнюємо з листопадом 2025.')).toBeTruthy();
-    expect(within(panel).queryByText('Порівнюємо з листопадом 2025.')).toBeNull();
+    // Variant A (owner 2026-12-17): no line under the title; cards and block titles say what is compared.
+    expect(screen.queryByText(/Порівнюємо/)).toBeNull();
     expect(screen.queryByText('Листопад 2026')).toBeNull();
     expect(within(panel).queryByRole('searchbox')).toBeNull();
     expect(screen.getByRole('searchbox', { name: 'Пошук' })).toBeTruthy();
@@ -55,14 +55,12 @@ describe('PeriodBar', () => {
     const onChange = vi.fn();
     render(
       <PeriodBar
-        hasLastYear={false}
         months={months}
         onChange={onChange}
         period={{ kind: 'year', year: 2026, from: '2026-01-01', to: '2026-11-01' }}
       />,
     );
 
-    expect(screen.getByText('За 2025 рік даних немає, порівнювати нема з чим.')).toBeTruthy();
     fireEvent.mouseDown(screen.getByRole('combobox', { name: 'До' }));
     fireEvent.click(screen.getByRole('option', { name: 'Грудень (неповний)' }));
 

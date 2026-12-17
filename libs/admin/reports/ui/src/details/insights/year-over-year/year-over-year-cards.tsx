@@ -23,6 +23,7 @@ export function YearOverYearCards({ data, group, onGroupChange, period }: YearOv
   const { summary, turnover } = data;
   const count = (value: number) => formatSubjectCount(value, data.subject);
   const percent = turnover.percent;
+  const base = { ...period, year: period.year - 1 };
 
   return (
     <ChoiceCardGrid>
@@ -32,7 +33,7 @@ export function YearOverYearCards({ data, group, onGroupChange, period }: YearOv
         note={
           turnover.base === null
             ? 'минулого року ще немає'
-            : `торік ${formatDollars(turnover.base)}`
+            : `${periodShort(base)}: ${formatDollars(turnover.base)}`
         }
         onSelect={() => onGroupChange('all')}
         selected={group === 'all'}
