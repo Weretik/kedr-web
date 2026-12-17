@@ -18,7 +18,7 @@ import type { PeriodKind, SalesPeriod } from '@admin/reports/model';
  * `view.link(path, extra)` for «Усі →» links that open another page for the same period.
  */
 export function useReportPeriod(fallbackKind: PeriodKind = 'month') {
-  const months = useGetSalesMonthsQuery();
+  const months = useGetSalesMonthsQuery(undefined, { refetchOnMountOrArgChange: 60 });
   const [params, setParams] = useSearchParams();
   // The API lists months newest first; the period model reads them oldest first (kedr-web #218).
   const stored = useMemo(() => oldestFirst(months.data ?? []), [months.data]);

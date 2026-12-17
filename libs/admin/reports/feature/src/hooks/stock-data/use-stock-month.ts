@@ -15,7 +15,7 @@ export const noStockMonthsText =
  * month when another «Склад» page opens.
  */
 export function useStockMonth() {
-  const months = useGetStockMonthsQuery();
+  const months = useGetStockMonthsQuery(undefined, { refetchOnMountOrArgChange: 60 });
   const groups = useGetStockGroupsQuery();
   const [params, setParams] = useSearchParams();
   const options = useMemo(() => stockMonthOptions(months.data ?? []), [months.data]);
