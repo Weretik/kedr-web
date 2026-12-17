@@ -22,7 +22,7 @@ export function stockUploadText(result: StockUploadResult): { title: string; rem
   if (partial) remarks.push('Останній місяць неповний — його показуємо блідим.');
   if (result.newCodes) remarks.push(`Нових кодів: ${whole.format(result.newCodes)}.`);
   if (result.negativeRows)
-    remarks.push(`Рядків з від'ємним приходом або розходом: ${whole.format(result.negativeRows)}.`);
+    remarks.push(`Рядків з від’ємним приходом або розходом: ${whole.format(result.negativeRows)}.`);
   if (result.skippedRows)
     remarks.push(
       `Пропущено ${count(result.skippedRows, 'рядок', 'рядки', 'рядків')}: ${result.skippedExamples.join('; ')}`,

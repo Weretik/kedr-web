@@ -67,4 +67,3 @@ export { StockMonthsTable } from './details/uploads/stock-months-table';
 export { StockMovesChart } from './details/uploads/stock-moves-chart';
 export { StockUploadNote } from './details/uploads/stock-upload-note';
 export { CodeLinkPanel } from './panels/code-link-panel';
-export { StockProductCell } from './tables/stock-product-cell';

@@ -275,7 +275,7 @@ describe('products navigation context', () => {
     expect(screen.getByText(/^Модель товару \d+$/u)).toBeTruthy();
   });
 
-  it('shows the stock block the app gives for the product (reports spec 003 SC-23)', () => {
+  it('shows the stock block the app gives for the product (reports spec 003 SC-26)', () => {
     const renderStock = vi.fn((productId: number) => <p>Склад товару {productId}</p>);
     render(
       <MemoryRouter initialEntries={['/catalog/cable']}>

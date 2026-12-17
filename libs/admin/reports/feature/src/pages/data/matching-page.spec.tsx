@@ -53,14 +53,14 @@ describe('MatchingPage', () => {
     api.link.mockReset().mockReturnValue({ unwrap: () => Promise.resolve(undefined) });
   });
 
-  it('links a sales name to the suggested code (SC-25)', async () => {
+  it('links a sales name to the suggested code (SC-24)', async () => {
     show();
     fireEvent.click(screen.getByRole('button', { name: 'Так, це він' }));
     await waitFor(() => expect(api.link).toHaveBeenCalledWith({ name: row.name, code: '1201' }));
     expect(await screen.findByText(/рахується на код 1201/)).toBeTruthy();
   });
 
-  it('opens the codes the catalog does not know (SC-26)', () => {
+  it('opens the codes the catalog does not know (SC-24)', () => {
     show();
     fireEvent.click(screen.getByRole('button', { name: /Коди без товару/ }));
     expect(screen.getByText('Немає в адмінці')).toBeTruthy();

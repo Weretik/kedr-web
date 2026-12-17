@@ -34,7 +34,7 @@ describe('StockTurnoverPage', () => {
   });
   afterEach(() => vi.useRealTimers());
 
-  it('names the month in every block title (SC-21)', () => {
+  it('names the month in every block title (R-32)', () => {
     render(
       <MemoryRouter initialEntries={['/reports/stock/turnover']}>
         <StockTurnoverPage />

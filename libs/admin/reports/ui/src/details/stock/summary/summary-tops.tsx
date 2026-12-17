@@ -48,10 +48,13 @@ const lists: TopList[] = [
 /** Four top-5 lists with «Усі →» (concept 01-summary). */
 export function SummaryTops({
   hrefs,
+  period,
   summary,
 }: {
   summary: StockSummary;
   hrefs: Record<SummaryTarget, string>;
+  /** «на кінець листопада 2026»: every title names its period (R-27). */
+  period: string;
 }) {
   return (
     <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
@@ -64,7 +67,7 @@ export function SummaryTops({
               </Button>
             }
             key={list.key}
-            title={list.title}
+            title={`${list.title} · ${period}`}
           >
             <Stack divider={<Box sx={{ borderBottom: 1, borderColor: 'divider' }} />} spacing={1}>
               {summary.top[list.key].slice(0, 5).map((row) => (

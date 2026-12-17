@@ -71,7 +71,7 @@ describe('StockSlowPage', () => {
   });
   afterEach(() => vi.useRealTimers());
 
-  it('asks the products without sales 3+ months of the newest whole month (SC-18)', () => {
+  it('asks the products without sales 3+ months of the newest whole month (SC-19)', () => {
     show();
     expect(api.slow).toHaveBeenLastCalledWith(
       {
@@ -97,7 +97,7 @@ describe('StockSlowPage', () => {
     );
   });
 
-  it('opens the product panel from a row (SC-23)', () => {
+  it('opens the product panel from a row (R-34)', () => {
     show();
     fireEvent.click(screen.getByText('Циліндр GWK 70'));
     expect(api.product).toHaveBeenLastCalledWith(

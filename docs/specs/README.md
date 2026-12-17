@@ -25,6 +25,8 @@
 - [Redesign: tables and lists](admin/redesign/002-tables-and-lists/README.md)
 - [Redesign: detail pages, forms, and dialogs](admin/redesign/003-details-forms-dialogs/README.md)
 - [Sales analysis «Звіти»: sales by month, sagging and over-norm, name links](admin/reports/001-sales-analysis/README.md) — implemented 2026-12-16 (backend KedrStore Reports module).
+- [Sales insights «Звіти»: year over year, new and lost buyers, ABC, seasonality, offers](admin/reports/002-sales-insights/README.md) — implemented 2026-12-17.
+- [Stock and purchase analysis «Звіти → Склад», «Дані»](admin/reports/003-stock-analysis/README.md) — implemented 2026-12-17; contract sync waits for the KedrStore stock operations.
 - [Site models: «Моделі», «Перевірка», «Ознаки та фільтри»](admin/site-models/001-showcase-pages/README.md) — implemented 2026-11-26 (backend KedrStore #273).
 
 ## Mobile React Native

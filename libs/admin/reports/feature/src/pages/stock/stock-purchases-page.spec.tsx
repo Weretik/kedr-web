@@ -74,7 +74,7 @@ describe('StockPurchasesPage', () => {
   });
   afterEach(() => vi.useRealTimers());
 
-  it('opens the tab from the address and names its period (SC-19)', () => {
+  it('opens the tab from the address and names its period (SC-20)', () => {
     show();
     expect(api.list).toHaveBeenLastCalledWith(
       expect.objectContaining({ kind: 'under', month: '2026-11-01' }),

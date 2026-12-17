@@ -42,12 +42,12 @@ describe('DataUploadsPage', () => {
     api.upload.mockReset().mockReturnValue({ unwrap: () => Promise.resolve({}) });
   });
 
-  it('opens the sales side by default (SC-24)', () => {
+  it('opens the sales side by default (SC-23)', () => {
     show();
     expect(screen.getByText('Завантажити продажі')).toBeTruthy();
   });
 
-  it('shows the movement months and sends a movement file (SC-24)', async () => {
+  it('shows the movement months and sends a movement file (SC-23)', async () => {
     show();
     fireEvent.click(screen.getByRole('button', { name: 'Рух товарів' }));
     expect(screen.getByText('Що завантажилось по місяцях · лис 2025 – гру 2026')).toBeTruthy();

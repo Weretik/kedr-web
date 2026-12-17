@@ -73,9 +73,11 @@ describe('SummaryGroups', () => {
 
 describe('SummaryTops', () => {
   it('shows only the lists that have rows', () => {
-    render(<SummaryTops hrefs={hrefs} summary={summary} />);
-    const list = screen.getByText('Найбільші залежі').closest('.MuiCard-root') as HTMLElement;
+    render(<SummaryTops hrefs={hrefs} period="на кінець листопада 2026" summary={summary} />);
+    const list = screen
+      .getByText('Найбільші залежі · на кінець листопада 2026')
+      .closest('.MuiCard-root') as HTMLElement;
     expect(within(list).getByText('Циліндр GWK 70')).toBeTruthy();
-    expect(screen.queryByText('Найбільше перекупили')).toBeNull();
+    expect(screen.queryByText(/Найбільше перекупили/)).toBeNull();
   });
 });

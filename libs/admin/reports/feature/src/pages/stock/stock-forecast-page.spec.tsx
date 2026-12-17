@@ -53,7 +53,7 @@ describe('StockForecastPage', () => {
   });
   afterEach(() => vi.useRealTimers());
 
-  it('asks the month after the chosen one and names it (SC-20)', () => {
+  it('asks the month after the chosen one and names it (SC-21)', () => {
     render(
       <MemoryRouter initialEntries={['/reports/stock/forecast']}>
         <StockForecastPage />

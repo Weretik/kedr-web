@@ -35,7 +35,7 @@ describe('StockSummaryPage', () => {
   });
   afterEach(() => vi.useRealTimers());
 
-  it('opens the newest whole month and says the running one is not whole (SC-16)', () => {
+  it('opens the newest whole month and says the running one is not whole (SC-17)', () => {
     show();
     expect(api.summary).toHaveBeenLastCalledWith({ month: '2026-11-01' }, { skip: false });
     expect(screen.getByText('На кінець листопада 2026')).toBeTruthy();
@@ -43,7 +43,7 @@ describe('StockSummaryPage', () => {
     expect(screen.getByText('Що вирішити · на кінець листопада 2026')).toBeTruthy();
   });
 
-  it('links a decision to its list for the same month (SC-17)', () => {
+  it('links a decision to its list for the same month (SC-18)', () => {
     show();
     const decisions = screen
       .getByText('Що вирішити · на кінець листопада 2026')

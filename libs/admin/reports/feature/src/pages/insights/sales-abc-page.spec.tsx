@@ -193,7 +193,7 @@ describe('SalesAbcPage', () => {
     expect(refetch).toHaveBeenCalled();
   });
 
-  it('shows «Товари: важливість × стабільність» and chooses a cell (SC-23 R-35)', () => {
+  it('shows «Товари: важливість × стабільність» and chooses a cell (SC-25)', () => {
     api.stockMonths.mockReturnValue(answer(stockMonths));
     api.product.mockReturnValue({ isError: false });
     api.matrix.mockImplementation((filter: StockAbcFilter, options: { skip: boolean }) =>

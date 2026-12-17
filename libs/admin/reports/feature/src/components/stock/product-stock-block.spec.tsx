@@ -11,7 +11,7 @@ vi.mock('@admin/reports/ui', () => ({
 }));
 
 describe('ProductStockBlock', () => {
-  it('asks the product by its id as the 1C code (SC-23)', () => {
+  it('asks the product by its id as the 1C code (SC-26)', () => {
     api.product.mockReturnValue({ data: { name: 'Циліндр' }, isError: false });
     render(<ProductStockBlock productId={7319} />);
     expect(api.product).toHaveBeenCalledWith({ code: '7319' }, { skip: false });
