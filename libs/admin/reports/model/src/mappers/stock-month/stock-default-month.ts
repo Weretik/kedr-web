@@ -30,3 +30,16 @@ export function readStockMonth(
     ? (raw as string)
     : defaultStockMonth(options, today);
 }
+
+/** Another year in the month bar: the same calendar month when stored, else its newest whole month. */
+export function changeStockYear(
+  options: readonly PeriodMonthOption[],
+  month: string,
+  year: number,
+): string {
+  const ofYear = options.filter((item) => item.month.startsWith(`${year}-`));
+  const same = `${year}${month.slice(4)}`;
+  if (ofYear.some((item) => item.month === same && item.isWholeMonth)) return same;
+  const whole = ofYear.filter((item) => item.isWholeMonth);
+  return (whole[whole.length - 1] ?? ofYear[ofYear.length - 1])?.month ?? month;
+}

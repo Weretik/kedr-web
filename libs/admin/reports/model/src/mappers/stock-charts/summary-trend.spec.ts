@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { indexSeries, summaryTrendNote } from './summary-trend';
+import { indexSeries, lastChange, summaryTrendNote } from './summary-trend';
 
 const series = [
   { month: '2026-01-01', stockDollars: 200, salesDollars: 100, slowDollars: 10 },
@@ -35,5 +35,15 @@ describe('summaryTrendNote', () => {
     const calm = series.map((item) => ({ ...item, salesDollars: item.stockDollars * 2 }));
     expect(summaryTrendNote(calm, { now: null, before: null })?.tone).toBe('info');
     expect(summaryTrendNote(series.slice(0, 2), { now: null, before: null })).toBeNull();
+  });
+});
+
+describe('lastChange', () => {
+  it('compares the last month with the one before and sees the year high', () => {
+    const result = lastChange([100, 110, 134.2]);
+    expect(result.change).toBeCloseTo(0.22);
+    expect(result.highest).toBe(true);
+    expect(lastChange([100, 50]).highest).toBe(false);
+    expect(lastChange([])).toEqual({ change: null, highest: false });
   });
 });

@@ -288,6 +288,7 @@ export type {
   StockAbcFilter,
 } from './entities/stock-analysis/stock-abc';
 export {
+  changeStockYear,
   defaultStockMonth,
   readStockMonth,
   stockMonthOptions,
@@ -307,6 +308,7 @@ export {
   formatChange,
   formatCover,
   formatDays,
+  formatGroups,
   formatPerMonth,
   formatPieces,
 } from './mappers/stock-month/stock-format';
@@ -316,8 +318,14 @@ export { summaryActionText } from './mappers/stock-texts/summary-actions';
 export type { SummaryActionText, SummaryTarget } from './mappers/stock-texts/summary-actions';
 export { discrepancyReason } from './mappers/stock-texts/discrepancy-reason';
 export { productNote, productRecommendation } from './mappers/stock-texts/product-advice';
-export { indexSeries, summaryTrendNote } from './mappers/stock-charts/summary-trend';
-export { coverBar, coverTone, discrepancyCells, pageOf } from './mappers/stock-charts/cover-bars';
+export { indexSeries, lastChange, summaryTrendNote } from './mappers/stock-charts/summary-trend';
+export {
+  coverBar,
+  coverTone,
+  discrepancyCells,
+  longestGroup,
+  pageOf,
+} from './mappers/stock-charts/cover-bars';
 export type { DiscrepancyTone } from './mappers/stock-charts/cover-bars';
 export { seasonChartData } from './mappers/stock-charts/season-chart';
 export { matchVerdictLabels, nameDifference } from './mappers/stock-matching/name-difference';

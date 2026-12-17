@@ -43,3 +43,14 @@ export function summaryTrendNote(
     tone: (stock ?? 0) > (sales ?? 0) ? 'bad' : 'info',
   };
 }
+
+/** The last value against the one before and whether it is the highest of the list. */
+export function lastChange(values: readonly number[]): { change: number | null; highest: boolean } {
+  const last = values[values.length - 1];
+  const before = values[values.length - 2];
+  if (last === undefined) return { change: null, highest: false };
+  return {
+    change: before ? last / before - 1 : null,
+    highest: values.length > 1 && values.every((value) => value <= last),
+  };
+}

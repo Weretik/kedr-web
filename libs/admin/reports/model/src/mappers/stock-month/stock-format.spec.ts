@@ -4,6 +4,7 @@ import {
   formatChange,
   formatCover,
   formatDays,
+  formatGroups,
   formatPieces,
   formatPerMonth,
 } from './stock-format';
@@ -27,5 +28,7 @@ describe('stock formats', () => {
     expect(formatChange(0.08)).toBe('+8 %');
     expect(formatChange(-0.12)).toBe('−12 %');
     expect(formatChange(null)).toBe('—');
+    expect(formatGroups(7)).toBe('7 груп');
+    expect(formatGroups(3)).toBe('3 групи');
   });
 });

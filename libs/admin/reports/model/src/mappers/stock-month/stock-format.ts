@@ -40,3 +40,13 @@ export function formatDays(days: number | null): string {
 export function formatChange(change: number | null): string {
   return change === null ? '—' : formatPercent(Math.round(change * 100));
 }
+
+/** «7 груп», «1 група», «3 групи». */
+export function formatGroups(count: number): string {
+  const words: Partial<Record<Intl.LDMLPluralRule, string>> = {
+    one: 'група',
+    few: 'групи',
+    many: 'груп',
+  };
+  return `${count} ${words[plural.select(count)] ?? 'груп'}`;
+}

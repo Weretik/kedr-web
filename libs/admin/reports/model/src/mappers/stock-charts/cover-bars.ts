@@ -36,3 +36,16 @@ export function discrepancyCells(
 export function pageOf<T>(items: readonly T[], page: number, pageSize: number): T[] {
   return items.slice((page - 1) * pageSize, page * pageSize);
 }
+
+/** The group whose stock lasts longest; null when no group sells. */
+export function longestGroup<T extends { coverMonths: number | null }>(
+  groups: readonly T[],
+): T | null {
+  return groups.reduce<T | null>(
+    (best, group) =>
+      group.coverMonths !== null && (best === null || group.coverMonths > (best.coverMonths ?? 0))
+        ? group
+        : best,
+    null,
+  );
+}

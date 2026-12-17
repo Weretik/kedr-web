@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { defaultStockMonth, readStockMonth, stockMonthOptions } from './stock-default-month';
+import {
+  changeStockYear,
+  defaultStockMonth,
+  readStockMonth,
+  stockMonthOptions,
+} from './stock-default-month';
 
 const month = (value: string, isPartial = false) => ({ month: value, isPartial });
 const year2026 = [
@@ -44,5 +49,14 @@ describe('readStockMonth', () => {
     expect(readStockMonth('2026-05-01', options, '2026-12-17')).toBe('2026-05-01');
     expect(readStockMonth('2020-05-01', options, '2026-12-17')).toBe('2026-11-01');
     expect(readStockMonth(null, options, '2026-12-17')).toBe('2026-11-01');
+  });
+});
+
+describe('changeStockYear', () => {
+  it('keeps the calendar month when the other year has it, else its newest whole month', () => {
+    const options = stockMonthOptions([month('2025-05-01'), month('2025-12-01'), ...year2026]);
+    expect(changeStockYear(options, '2026-05-01', 2025)).toBe('2025-05-01');
+    expect(changeStockYear(options, '2026-07-01', 2025)).toBe('2025-12-01');
+    expect(changeStockYear(options, '2025-12-01', 2026)).toBe('2026-11-01');
   });
 });
