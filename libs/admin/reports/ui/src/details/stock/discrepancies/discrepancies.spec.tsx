@@ -52,6 +52,12 @@ describe('DiscrepancyCards', () => {
     fireEvent.click(screen.getByText('Продано більше, ніж розхід'));
     expect(onSelect).toHaveBeenCalledWith('less');
   });
+
+  it('drops the peak card when only one month is in the window', () => {
+    const first = { ...report, to: '2026-01-01', byMonth: [{ month: '2026-01-01', count: 233 }] };
+    render(<DiscrepancyCards direction="more" onSelect={vi.fn()} report={first} />);
+    expect(screen.queryByText('Найбільше розбіжностей')).toBeNull();
+  });
 });
 
 describe('DiscrepancyMonthChart', () => {
@@ -60,6 +66,14 @@ describe('DiscrepancyMonthChart', () => {
     const props = chart.mock.calls[0]?.[0];
     expect(props.blinking).toEqual(['peak']);
     expect(props.bars[1].data).toEqual([233, null]);
+  });
+
+  it('draws no one-bar chart for a single month', () => {
+    chart.mockClear();
+    const first = { ...report, to: '2026-01-01', byMonth: [{ month: '2026-01-01', count: 233 }] };
+    const { container } = render(<DiscrepancyMonthChart report={first} title="По місяцях" />);
+    expect(chart).not.toHaveBeenCalled();
+    expect(container.textContent).toBe('');
   });
 });
 

@@ -35,7 +35,7 @@ export function NavigationGroupButton({
         alignItems: 'center',
         bgcolor: isOpen ? sidebarColors.hover : 'transparent',
         border: 0,
-        borderRadius: '12px',
+        borderRadius: '8px',
         color: isOpen ? sidebarColors.textStrong : sidebarColors.text,
         cursor: 'pointer',
         display: 'flex',

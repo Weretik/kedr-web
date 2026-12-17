@@ -1,12 +1,5 @@
 import { formatProducts, formatSalesMonth, stabilityTexts } from '@admin/reports/model';
-import {
-  Appear,
-  MatrixGrid,
-  MatrixTable,
-  ReportToolbar,
-  SearchField,
-  ToolbarPlate,
-} from '@admin/reports/ui';
+import { Appear, MatrixGrid, MatrixTable, ReportToolbar, SearchField } from '@admin/reports/ui';
 import { SectionCard } from '@admin/shared/ui';
 import { Stack, Typography } from '@mui/material';
 
@@ -22,7 +15,8 @@ import type { ReactNode } from 'react';
 
 /**
  * «Товари: важливість × стабільність» (spec admin/reports/003 R-35, concept 09): the panel holds the
- * view switch, «Група», the search and the plate of the 24 months up to the newest whole month (owner 2026-12-17).
+ * view switch and «Група»; the note names the 24 months up to the newest whole month, the search sits
+ * under the panel (owner 2026-12-17).
  */
 export function StockMatrixView({ lead }: { lead?: ReactNode }) {
   const view = useStockMatrix();
@@ -40,13 +34,15 @@ export function StockMatrixView({ lead }: { lead?: ReactNode }) {
         noMonths={view.noMonths}
         onRetry={view.refetchMonths}
       />
-      <ReportToolbar plate={period ? <ToolbarPlate>{`24 місяці: ${period}`}</ToolbarPlate> : null}>
+      <ReportToolbar
+        note={period ? `Дані за 24 місяці: ${period}.` : null}
+        search={
+          view.month ? <SearchField onChange={view.setSearch} value={view.search} /> : undefined
+        }
+      >
         {lead}
         {view.month ? (
-          <>
-            <GroupSelect groups={view.groups} onChange={view.setGroup} value={view.group} />
-            <SearchField onChange={view.setSearch} value={view.search} />
-          </>
+          <GroupSelect groups={view.groups} onChange={view.setGroup} value={view.group} />
         ) : null}
       </ReportToolbar>
       {data && !isError ? (

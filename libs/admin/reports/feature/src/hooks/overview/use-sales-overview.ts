@@ -9,7 +9,7 @@ import { useReportParams } from '../sales/use-report-params';
  * and last year at once (owner 2026-12-17), so the growth and decline are always against «зазвичай».
  */
 export function useSalesOverview() {
-  const months = useGetSalesMonthsQuery();
+  const months = useGetSalesMonthsQuery(undefined, { refetchOnMountOrArgChange: 60 });
   const params = useReportParams();
   // The picker lists every month, the running one marked «неповний»; it opens the newest whole one.
   const stored = useMemo(() => oldestFirst(months.data ?? []), [months.data]);

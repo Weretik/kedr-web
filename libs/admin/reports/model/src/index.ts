@@ -54,6 +54,7 @@ export type {
 } from './entities/sales/name-links';
 export {
   formatDollars,
+  formatDollarsAxis,
   formatPercent,
   formatQuantity,
   formatReportPeriod,
@@ -93,17 +94,34 @@ export { monthOf, monthsOfYear, storedYears, yearCompare } from './mappers/chart
 export type { YearCompareData } from './mappers/charts/year-compare';
 export { itemChartData } from './mappers/charts/item-chart-data';
 export type { ItemChartData } from './mappers/charts/item-chart-data';
-export { describeUploadedMonth } from './mappers/uploads/upload-text';
+export { namesWithoutCodeText, salesUploadText } from './mappers/uploads/sales-upload-text';
+export { latestSalesUpload, latestStockUpload } from './mappers/uploads/latest-upload';
+export type { LatestUpload, LatestUploadStatus } from './mappers/uploads/latest-upload';
+export { formatDayMonth, uploadedMonths } from './mappers/upload-checks/upload-overview';
+export type {
+  UploadCheck,
+  UploadFigure,
+  UploadHrefs,
+  UploadLink,
+  UploadLinkTarget,
+  UploadedMonths,
+} from './mappers/upload-checks/upload-overview';
+export {
+  salesUploadChecks,
+  salesUploadFigures,
+} from './mappers/upload-checks/sales-upload-overview';
+export {
+  stockUploadChecks,
+  stockUploadFigures,
+} from './mappers/upload-checks/stock-upload-overview';
+export { salesTurnoverYears } from './mappers/charts/sales-turnover-years';
+export type { SalesTurnoverYears } from './mappers/charts/sales-turnover-years';
 export { deviationThresholdIssue } from './validators/threshold-rules';
 export { formatAxisNumber, salesValue, valuesByMonth } from './mappers/charts/sales-chart-data';
 export { barNumber } from './mappers/charts/bar-number';
 export { salesUploadRefreshMs, salesUploadStatuses } from './entities/sales/sales-upload';
 export type { SalesUpload, SalesUploadStatus } from './entities/sales/sales-upload';
-export {
-  describeUploadStatus,
-  isUploadPending,
-  uploadsFinishedSince,
-} from './mappers/uploads/upload-status';
+export { isUploadPending, uploadsFinishedSince } from './mappers/uploads/upload-status';
 export { stockUploadText } from './mappers/uploads/stock-upload-text';
 export { insightDefaultPageSize, insightPageSizes } from './entities/insights/sales-period';
 export type { InsightPeriod, PeriodKind, SalesPeriod } from './entities/insights/sales-period';
@@ -140,12 +158,7 @@ export {
   periodParams,
   readPeriod,
 } from './mappers/period/period-params';
-export {
-  monthOptionLabel,
-  periodFor,
-  periodPlate,
-  periodShort,
-} from './mappers/period/period-text';
+export { monthOptionLabel, periodFor, periodNote, periodShort } from './mappers/period/period-text';
 export {
   buyerFlowGroupLabels,
   yearOverYearGroupLabels,
@@ -196,15 +209,20 @@ export {
   overallBars,
   seasonFigures,
   seasonMonthLabels,
+  wholeCalendarMonths,
 } from './mappers/season/season-heat';
 export type {
   HeatCell,
   HeatLevel,
   OverallBar,
+  RunningMonthFigure,
+  SeasonFigures,
   SeasonMonthFigure,
 } from './mappers/season/season-heat';
 export {
   buyBeforeLabel,
+  buyMonth,
+  runningMonthCard,
   dataYearsLabel,
   peakLabel,
   seasonSentence,
@@ -213,6 +231,11 @@ export {
   soonTitle,
 } from './mappers/season/season-labels';
 // «Склад» (spec admin/reports/003).
+export {
+  discrepancyChartMonths,
+  discrepancyMonths,
+} from './mappers/stock-discrepancies/discrepancy-months';
+export type { DiscrepancyMonthsView } from './mappers/stock-discrepancies/discrepancy-months';
 export type {
   StockAmount,
   StockListFilter,
@@ -322,7 +345,7 @@ export {
   shortMonthYear,
   stockEndTitle,
   stockForMonth,
-  stockPlate,
+  stockNote,
 } from './mappers/stock-month/stock-month-text';
 export {
   formatChange,
@@ -345,7 +368,7 @@ export {
   matrixRowAdvice,
   stabilityTexts,
 } from './mappers/stock-texts/matrix-advice';
-export { indexSeries, lastChange, summaryTrendNote } from './mappers/stock-charts/summary-trend';
+export { dollarSeries, lastChange, summaryTrendNote } from './mappers/stock-charts/summary-trend';
 export { coverBar, coverTone, discrepancyCells, pageOf } from './mappers/stock-charts/cover-bars';
 export type { DiscrepancyTone } from './mappers/stock-charts/cover-bars';
 export { seasonChartData } from './mappers/stock-charts/season-chart';

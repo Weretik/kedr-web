@@ -33,6 +33,33 @@ const deviations = {
 };
 
 describe('reportsApi', () => {
+  it('reads the month totals of the upload page', async () => {
+    stubApiFetch([
+      {
+        month: '2026-11-01',
+        periodFrom: '2026-11-01',
+        periodTo: '2026-11-30',
+        isWholeMonth: true,
+        sourceName: 'Sale Kedr.xlsx',
+        uploadedAt: '2026-12-17T10:00:00Z',
+        lines: 11279,
+        buyers: 480,
+        quantity: 177723,
+        dollars: 465139.5,
+        namesWithoutCode: 4,
+      },
+    ]);
+
+    const result = await createStore().dispatch(reportsApi.endpoints.getSalesMonths.initiate());
+
+    expect(result.data?.[0]).toMatchObject({
+      buyers: 480,
+      quantity: 177723,
+      dollars: 465139.5,
+      namesWithoutCode: 4,
+    });
+  });
+
   it('asks for deviations of one month with the threshold, measure, subject and base', async () => {
     const calls: string[] = [];
     vi.stubGlobal(

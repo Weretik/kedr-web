@@ -16,7 +16,7 @@ import { useDelayedValue } from '../page-state/use-delayed-value';
  * products and buyers are two reports shown side by side (owner 2026-12-16, concept B columns).
  */
 export function useSalesDeviations() {
-  const months = useGetSalesMonthsQuery();
+  const months = useGetSalesMonthsQuery(undefined, { refetchOnMountOrArgChange: 60 });
   const params = useReportParams();
   const [threshold, setThresholdText] = useState(
     params.threshold || String(defaultDeviationThreshold),

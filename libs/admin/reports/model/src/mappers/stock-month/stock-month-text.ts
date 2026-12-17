@@ -65,15 +65,13 @@ export function monthOfAfter(month: string): string {
 }
 
 /**
- * The green plate of the month bar: «На кінець листопада 2026» · «грудень ще не повний» (R-26);
- * the chosen running month says «місяць ще не повний».
+ * The line under a «Склад» page title, only when it adds something the month select does not say
+ * (owner 2026-12-17): the chosen running month is not over yet.
  */
-export function stockPlate(month: string, options: readonly PeriodMonthOption[]) {
+export function stockNote(month: string, options: readonly PeriodMonthOption[]): string | null {
   const running = options.find((item) => !item.isWholeMonth);
-  const title = `На кінець ${genitive[indexOf(month)]} ${yearOf(month)}`;
-  if (!running) return { title, compare: '' };
-  if (running.month === month) return { title, compare: 'місяць ще не повний' };
-  return { title, compare: `${formatMonthTitle(running.month).toLowerCase()} ще не повний` };
+  if (running?.month !== month) return null;
+  return `${formatMonthTitle(month)} ще не закінчився: залишок на останнє завантаження.`;
 }
 
 /** «листопаді»: «у листопаді», «Що вирішити в грудні». */

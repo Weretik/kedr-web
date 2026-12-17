@@ -11929,7 +11929,7 @@
     "/api/admin/reports/sales/months": {
       "get": {
         "tags": ["AdminReports"],
-        "summary": "Uploaded months of the sales report, newest first",
+        "summary": "Uploaded months of the sales report with their totals, newest first",
         "operationId": "getAdminSalesMonths",
         "responses": {
           "200": {
@@ -21177,7 +21177,11 @@
           "isWholeMonth",
           "sourceName",
           "uploadedAt",
-          "lines"
+          "lines",
+          "buyers",
+          "quantity",
+          "dollars",
+          "namesWithoutCode"
         ],
         "type": "object",
         "properties": {
@@ -21204,6 +21208,22 @@
             "format": "date-time"
           },
           "lines": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "buyers": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "quantity": {
+            "type": "number",
+            "format": "double"
+          },
+          "dollars": {
+            "type": "number",
+            "format": "double"
+          },
+          "namesWithoutCode": {
             "type": "integer",
             "format": "int32"
           }

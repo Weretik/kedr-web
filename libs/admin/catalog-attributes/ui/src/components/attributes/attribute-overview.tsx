@@ -41,7 +41,7 @@ export function AttributeOverview({
         undecodedCount={undecoded.length}
       />
 
-      <Box sx={{ bgcolor: 'background.default', borderRadius: 3, p: 1.5 }}>
+      <Box sx={{ bgcolor: 'background.default', borderRadius: 2, p: 1.5 }}>
         <DetailFieldList columns={2}>
           <DetailField label="Фільтр на сайті" value={yesNo(attribute.isFilterable)} />
           <DetailField label="Перемикач моделі" value={yesNo(attribute.isVariantAxis)} />

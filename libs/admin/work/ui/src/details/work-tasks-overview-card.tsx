@@ -74,7 +74,7 @@ function Tile({
       sx={{
         alignItems: 'flex-start',
         bgcolor: (theme) => alpha(theme.palette[tone].main, 0.12),
-        borderRadius: 3,
+        borderRadius: 2,
         display: 'flex',
         flexDirection: 'column',
         gap: 0.5,

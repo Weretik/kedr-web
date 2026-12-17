@@ -12,6 +12,10 @@ export const salesMonthSchema = z.object({
   sourceName: z.string(),
   uploadedAt: z.string(),
   lines: z.number(),
+  buyers: z.number(),
+  quantity: z.number(),
+  dollars: z.number(),
+  namesWithoutCode: z.number(),
 });
 
 export const salesMonthListSchema = z.array(salesMonthSchema);

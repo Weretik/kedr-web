@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { indexSeries, lastChange, summaryTrendNote } from './summary-trend';
+import { dollarSeries, lastChange, summaryTrendNote } from './summary-trend';
 
 const series = [
   { month: '2026-01-01', stockDollars: 200, salesDollars: 100 },
@@ -9,17 +9,12 @@ const series = [
   { month: '2026-11-01', stockDollars: 302, salesDollars: 132 },
 ];
 
-describe('indexSeries', () => {
-  it('counts every month against the first = 100 %', () => {
-    expect(indexSeries(series)).toEqual({
-      labels: ['січ', 'вер', 'жов', 'лис'],
-      stock: [100, 100, 130, 151],
-      sales: [100, 150, 140, 132],
-    });
-  });
-
-  it('leaves a series without money in the first month at 100', () => {
-    expect(indexSeries([{ ...series[0], stockDollars: 0 }]).stock).toEqual([100]);
+describe('dollarSeries', () => {
+  it('keeps the stock and the turnover in whole dollars', () => {
+    const result = dollarSeries(series);
+    expect(result.labels).toEqual(['січ', 'вер', 'жов', 'лис']);
+    expect(result.stock).toEqual(series.map((item) => Math.round(item.stockDollars)));
+    expect(result.sales).toEqual(series.map((item) => Math.round(item.salesDollars)));
   });
 });
 

@@ -17,7 +17,7 @@ export function StatusPill({ label, tone }: StatusPillProps) {
       sx={{
         alignItems: 'center',
         bgcolor: neutral ? 'action.hover' : `${tone}.light`,
-        borderRadius: 999,
+        borderRadius: 1.5,
         color: neutral ? 'text.secondary' : `${tone}.main`,
         display: 'inline-flex',
         fontSize: '0.75rem',

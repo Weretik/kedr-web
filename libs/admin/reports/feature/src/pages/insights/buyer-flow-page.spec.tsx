@@ -84,14 +84,13 @@ describe('BuyerFlowPage (SC-12)', () => {
       pageSize: 50,
     });
     expect(screen.getByText('Втрачені за 2026: 6 покупців')).toBeTruthy();
-    expect(screen.getByText('Січень – листопад 2026')).toBeTruthy();
+    expect(screen.getByText('Порівнюємо з січнем – листопадом 2025.')).toBeTruthy();
     expect(screen.getByTestId('bar-chart')).toBeTruthy();
   });
 
   it('refetches when «Втрачений, якщо не бере» changes', () => {
     show();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Ще' }));
     fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Втрачений, якщо не бере' }));
     fireEvent.click(screen.getByRole('option', { name: '6 міс.' }));
 

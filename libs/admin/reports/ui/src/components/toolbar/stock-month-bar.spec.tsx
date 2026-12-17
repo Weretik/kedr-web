@@ -13,23 +13,31 @@ const months: PeriodMonthOption[] = [
 ];
 
 describe('StockMonthBar', () => {
-  it('names the end of the month and the running month', () => {
-    render(<StockMonthBar month="2026-11-01" months={months} onChange={vi.fn()} />);
+  it('shows no plate for a whole month and a note for the running one (owner 2026-12-17)', () => {
+    const { rerender } = render(
+      <StockMonthBar month="2026-11-01" months={months} onChange={vi.fn()} />,
+    );
     expect(screen.getByRole('combobox', { name: 'Місяць' }).textContent).toBe('Листопад');
-    expect(screen.getByText('На кінець листопада 2026')).toBeTruthy();
-    expect(screen.getByText('грудень ще не повний')).toBeTruthy();
+    expect(screen.queryByText(/На кінець/)).toBeNull();
+    rerender(<StockMonthBar month="2026-12-01" months={months} onChange={vi.fn()} />);
+    expect(screen.getByText(/Грудень ще не закінчився/)).toBeTruthy();
   });
 
-  it('keeps every control in the one report panel, the plate last (owner 2026-12-17)', () => {
+  it('keeps the settings in the panel and the search under it', () => {
     render(
-      <StockMonthBar month="2026-11-01" months={months} onChange={vi.fn()}>
+      <StockMonthBar
+        month="2026-11-01"
+        months={months}
+        onChange={vi.fn()}
+        search={<input aria-label="Пошук" type="search" />}
+      >
         <span>Група</span>
       </StockMonthBar>,
     );
     const panel = screen.getByRole('region', { name: 'Налаштування звіту' });
     expect(within(panel).getByRole('combobox', { name: 'Місяць' })).toBeTruthy();
     expect(within(panel).getByText('Група')).toBeTruthy();
-    expect(within(panel).getByText('На кінець листопада 2026')).toBeTruthy();
+    expect(within(panel).queryByRole('searchbox', { name: 'Пошук' })).toBeNull();
   });
 
   it('keeps the calendar month when the year changes', () => {

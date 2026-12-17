@@ -3,19 +3,19 @@ import { formatMonthTitle } from '../texts/report-format';
 import type { PeriodMonthOption } from './period-change';
 import type { SalesPeriod } from '../../entities/insights/sales-period';
 
-const genitive = [
-  'січня',
-  'лютого',
-  'березня',
-  'квітня',
-  'травня',
-  'червня',
-  'липня',
-  'серпня',
-  'вересня',
-  'жовтня',
-  'листопада',
-  'грудня',
+const instrumental = [
+  'січнем',
+  'лютим',
+  'березнем',
+  'квітнем',
+  'травнем',
+  'червнем',
+  'липнем',
+  'серпнем',
+  'вереснем',
+  'жовтнем',
+  'листопадом',
+  'груднем',
 ];
 const short = ['січ', 'лют', 'бер', 'кві', 'тра', 'чер', 'лип', 'сер', 'вер', 'жов', 'лис', 'гру'];
 
@@ -23,16 +23,16 @@ const indexOf = (month: string) => Number(month.slice(5, 7)) - 1;
 const lower = (month: string) => formatMonthTitle(month).toLowerCase();
 const isSingleMonth = (period: SalesPeriod) => period.from === period.to;
 
-/** The green plate: «Листопад 2026» · «проти листопада 2025» (R-18). */
-export function periodPlate(period: SalesPeriod, hasLastYear = true) {
-  const base = period.year - 1;
-  const title = isSingleMonth(period)
-    ? `${formatMonthTitle(period.to)} ${period.year}`
-    : `${formatMonthTitle(period.from)} – ${lower(period.to)} ${period.year}`;
+/**
+ * The line under the page title (owner 2026-12-17: no plate repeating the chosen dates, only what
+ * the panel does not say): «Порівнюємо з листопадом 2025.», «Порівнюємо з січнем – листопадом 2025.»
+ */
+export function periodNote(period: SalesPeriod, hasLastYear = true): string {
+  if (!hasLastYear) return `За ${period.year - 1} рік даних немає, порівнювати нема з чим.`;
   const months = isSingleMonth(period)
-    ? genitive[indexOf(period.to)]
-    : `${genitive[indexOf(period.from)]} – ${genitive[indexOf(period.to)]}`;
-  return { title, compare: hasLastYear ? `проти ${months} ${base}` : 'минулого року ще немає' };
+    ? instrumental[indexOf(period.to)]
+    : `${instrumental[indexOf(period.from)]} – ${instrumental[indexOf(period.to)]}`;
+  return `Порівнюємо з ${months} ${period.year - 1}.`;
 }
 
 /** Block titles: «Нові за листопад», «Нові за 2026», «Нові за бер – тра 2026». */

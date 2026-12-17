@@ -19,7 +19,7 @@ export function CodeMeaningsForAll({ MeaningRow, onChange, value }: CodeMeanings
       component="section"
       aria-label="Розшифровка для всіх товарів"
       spacing={1}
-      sx={{ bgcolor: 'background.default', borderRadius: 3, p: 1.5 }}
+      sx={{ bgcolor: 'background.default', borderRadius: 2, p: 1.5 }}
     >
       <Stack
         direction="row"

@@ -41,9 +41,9 @@ export function OverviewYearView({ onKindChange }: { onKindChange: (kind: Period
           onChange={view.setPeriod}
           onKindChange={onKindChange}
           period={period}
+          search={<SearchField onChange={view.setSearch} value={view.search} />}
         >
           <SubjectToggle onChange={view.setSubject} value={view.subject} />
-          <SearchField onChange={view.setSearch} value={view.search} />
         </PeriodBar>
       ) : null}
       {period && current ? (

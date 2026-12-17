@@ -33,7 +33,7 @@ export function ProductMediaTile({
           bgcolor: 'background.default',
           border: 1,
           borderColor: 'divider',
-          borderRadius: '12px',
+          borderRadius: '8px',
           overflow: 'hidden',
           position: 'relative',
         }}

@@ -61,7 +61,12 @@ describe('DataUploadsPage', () => {
   it('shows the movement months and sends a movement file (SC-23)', async () => {
     show();
     fireEvent.click(screen.getByRole('button', { name: 'Рух товарів' }));
-    expect(screen.getByText('Що завантажилось по місяцях · лис 2025 – гру 2026')).toBeTruthy();
+    const panel = screen.getByRole('region', { name: 'Налаштування звіту' });
+    expect(within(panel).getByRole('button', { name: 'Рух товарів' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Завантажити рух товарів' })).toBeTruthy();
+    expect(screen.getByText('Від’ємні рядки')).toBeTruthy();
+    expect(screen.getByText('Прихід і розхід по місяцях, шт')).toBeTruthy();
+    expect(screen.getByText('Що завантажилось по місяцях')).toBeTruthy();
     fireEvent.change(screen.getByLabelText('Файл руху товарів'), {
       target: { files: [new File(['x'], 'Рух.xlsx')] },
     });

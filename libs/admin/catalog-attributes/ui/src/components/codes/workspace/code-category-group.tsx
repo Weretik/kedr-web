@@ -29,7 +29,7 @@ export function CodeCategoryGroup(props: {
     <Box
       component="section"
       aria-label={path}
-      sx={{ border: 1, borderColor: 'divider', borderRadius: 3, display: 'grid', gap: 1, p: 1.5 }}
+      sx={{ border: 1, borderColor: 'divider', borderRadius: 2, display: 'grid', gap: 1, p: 1.5 }}
     >
       <Stack
         direction="row"

@@ -16,6 +16,7 @@ export { SlugEditForm } from './lib/slug/slug-edit-form';
 export type { ChangeSlugInput } from './lib/slug/slug-edit-form';
 export { slugChangeErrorMessage, slugMaxLength, validateSlug } from './lib/slug/slug-rules';
 export { PublicAddressCard } from './lib/slug/public-address-card';
+export { SearchField } from './lib/inputs/search/search-field';
 export { CountedTextField } from './lib/inputs/plain-text/counted-text-field';
 export { RichTextEditor } from './lib/inputs/rich-text-editor/rich-text-editor';
 export { RowEditAction } from './lib/table/row-edit-action';

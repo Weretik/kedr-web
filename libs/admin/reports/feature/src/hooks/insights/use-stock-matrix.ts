@@ -18,7 +18,7 @@ import type { AbcClass, Stability } from '@admin/reports/model';
  * search restart the paging.
  */
 export function useStockMatrix(skip = false) {
-  const months = useGetStockMonthsQuery(undefined, { skip });
+  const months = useGetStockMonthsQuery(undefined, { refetchOnMountOrArgChange: 60, skip });
   const groups = useGetStockGroupsQuery(undefined, { skip });
   const options = useMemo(() => stockMonthOptions(months.data ?? []), [months.data]);
   const month = options.length

@@ -16,7 +16,7 @@ export const adminInputComponents = {
     ],
     styleOverrides: {
       root: {
-        borderRadius: 12,
+        borderRadius: 6,
         transition: `background-color ${adminMotion.duration.fast}ms ${adminMotion.easing.out}, transform ${adminMotion.duration.fast}ms ${adminMotion.easing.out}`,
         '&:active': { transform: 'scale(0.98)' },
       },
@@ -37,7 +37,7 @@ export const adminInputComponents = {
   MuiIconButton: {
     styleOverrides: {
       root: ({ theme }) => ({
-        borderRadius: 12,
+        borderRadius: 6,
         color: (theme.vars ?? theme).palette.text.primary,
         transition: `background-color ${adminMotion.duration.fast}ms ${adminMotion.easing.out}, transform ${adminMotion.duration.fast}ms ${adminMotion.easing.out}`,
         '&:active': { transform: 'scale(0.94)' },
@@ -57,7 +57,7 @@ export const adminInputComponents = {
     styleOverrides: {
       root: ({ theme }) => ({
         backgroundColor: (theme.vars ?? theme).palette.background.paper,
-        borderRadius: 12,
+        borderRadius: 6,
         '& .MuiOutlinedInput-notchedOutline': {
           borderColor: (theme.vars ?? theme).palette.divider,
         },
@@ -68,7 +68,7 @@ export const adminInputComponents = {
     styleOverrides: {
       paper: ({ theme }) => ({
         border: `1px solid ${(theme.vars ?? theme).palette.divider}`,
-        borderRadius: 14,
+        borderRadius: 8,
         boxShadow: theme.shadows[4],
         marginTop: 6,
       }),
@@ -76,27 +76,27 @@ export const adminInputComponents = {
     },
   },
   MuiMenuItem: {
-    styleOverrides: { root: { borderRadius: 10, fontWeight: 600, minHeight: 40 } },
+    styleOverrides: { root: { borderRadius: 4, fontWeight: 600, minHeight: 40 } },
   },
   // Owner 2026-12-17: switches («За місяць | За рік», «Товари | Покупці») must stand out in the
-  // brand green everywhere: a white pill with a green frame, the chosen part filled green.
+  // brand green everywhere: a white box with a green frame, the chosen part filled green.
   MuiToggleButtonGroup: {
     styleOverrides: {
       root: ({ theme }) => ({
         backgroundColor: (theme.vars ?? theme).palette.background.paper,
         border: `1.5px solid ${(theme.vars ?? theme).palette.primary.main}`,
-        borderRadius: 999,
+        borderRadius: 6,
         gap: 4,
         padding: 3,
       }),
-      grouped: { border: 0, borderRadius: '999px !important', margin: 0 },
+      grouped: { border: 0, borderRadius: '4px !important', margin: 0 },
     },
   },
   MuiToggleButton: {
     styleOverrides: {
       root: ({ theme }) => ({
         border: 0,
-        borderRadius: 999,
+        borderRadius: 4,
         color: (theme.vars ?? theme).palette.primary.dark,
         fontWeight: 700,
         padding: '7px 18px',

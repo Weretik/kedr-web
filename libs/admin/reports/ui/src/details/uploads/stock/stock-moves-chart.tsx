@@ -1,13 +1,13 @@
 import { formatAxisNumber, formatQuantity, shortMonth } from '@admin/reports/model';
 
-import { paleColor, softColor, useChartColors } from '../../components/charts/chart-colors';
-import { BarsLineChart } from '../../components/stock-charts/bars-line-chart';
+import { paleColor, softColor, useChartColors } from '../../../components/charts/chart-colors';
+import { BarsLineChart } from '../../../components/stock-charts/bars-line-chart';
 
 import type { StockMonth } from '@admin/reports/model';
 
 /**
- * Incoming and outgoing pieces per month and the end stock as a line on the right scale; the
- * running month is pale and breathes (spec admin/reports/003 R-36).
+ * Incoming and outgoing pieces per month, the sum of every product; the running month is pale and
+ * breathes (spec admin/reports/003 R-36). The end stock is in the month table.
  */
 export function StockMovesChart({
   label,
@@ -59,12 +59,6 @@ export function StockMovesChart({
       label={label}
       numbers={formatAxisNumber}
       labels={months.map((m) => shortMonth(m.month))}
-      line={{
-        color: colors.line,
-        data: months.map((m) => m.endStock),
-        format: formatQuantity,
-        label: 'залишок на кінець',
-      }}
     />
   );
 }

@@ -37,7 +37,29 @@ describe('SeasonCards', () => {
     expect(screen.getByText('8 товарів')).toBeTruthy();
     expect(screen.getByText('закупити до лютого')).toBeTruthy();
     expect(screen.getByText('Вересень')).toBeTruthy();
-    expect(screen.getAllByText('Грудень')).toHaveLength(2);
+    expect(screen.getByText('Грудень (неповний)')).toBeTruthy();
+    expect(screen.getByText('зазвичай −23 % до звичайного місяця')).toBeTruthy();
+    expect(screen.getByText('Лютий')).toBeTruthy();
+    expect(screen.queryByText('Грудень')).toBeNull();
+  });
+
+  it('never asks to buy before the running month', () => {
+    const january = { ...product('b', 1), peakTo: 2, buyBefore: 12 };
+    render(<SeasonCards now={new Date(2026, 11, 17)} report={{ ...report, soon: [january] }} />);
+
+    expect(screen.getByText('закупити до січня')).toBeTruthy();
+    expect(screen.queryByText('закупити до грудня')).toBeNull();
+  });
+
+  it('says the running month is not over without a whole one stored', () => {
+    render(
+      <SeasonCards
+        now={new Date(2026, 11, 17)}
+        report={{ ...report, firstMonth: '2026-01-01', wholeMonths: 11 }}
+      />,
+    );
+
+    expect(screen.getByText('ще не закінчився')).toBeTruthy();
   });
 });
 

@@ -1,4 +1,4 @@
-import { TextField } from '@mui/material';
+import { SearchField as AdminSearchField } from '@admin/shared/ui';
 
 interface SearchFieldProps {
   value: string;
@@ -6,15 +6,15 @@ interface SearchFieldProps {
   placeholder?: string;
 }
 
-/** «Пошук» in the report panel: takes the free width of the row. */
+/** «Пошук» of a report: the Admin search box with a magnifier, across the whole row. */
 export function SearchField({ onChange, placeholder = 'Назва або код', value }: SearchFieldProps) {
   return (
-    <TextField
+    <AdminSearchField
+      fullWidth
       label="Пошук"
-      onChange={(event) => onChange(event.target.value)}
+      onChange={onChange}
       placeholder={placeholder}
       size="small"
-      sx={{ flex: '1 1 220px', minWidth: 200 }}
       value={value}
     />
   );

@@ -53,13 +53,50 @@ export interface SeasonMonthFigure {
   percent: number;
 }
 
-/** The strongest, the weakest and the given (current) month of the general season. */
-export function seasonFigures(overall: readonly number[], currentMonth: number) {
+const allMonths = new Set(Array.from({ length: 12 }, (_, index) => index + 1));
+
+/** Calendar months (1–12) with at least one whole stored month between the first and the last. */
+export function wholeCalendarMonths(first: string | null, last: string | null): Set<number> {
+  if (!first || !last) return new Set();
+  const start = Number(first.slice(0, 4)) * 12 + Number(first.slice(5, 7)) - 1;
+  const end = Number(last.slice(0, 4)) * 12 + Number(last.slice(5, 7)) - 1;
+  const months = new Set<number>();
+  for (let at = start; at <= end && months.size < 12; at++) months.add((at % 12) + 1);
+  return months;
+}
+
+/** The running month: `percent` is its whole-month index, null when no whole month of it is stored. */
+export interface RunningMonthFigure {
+  month: number;
+  percent: number | null;
+}
+
+export interface SeasonFigures {
+  strongest: SeasonMonthFigure | null;
+  weakest: SeasonMonthFigure | null;
+  current: RunningMonthFigure | null;
+}
+
+/**
+ * The strongest and the weakest month of the general season and the running month (owner
+ * 2026-12-17): the running month is incomplete, so it is never the strongest or the weakest; it
+ * compares on the whole stored months of the same calendar month, or not at all.
+ */
+export function seasonFigures(
+  overall: readonly number[],
+  currentMonth: number,
+  whole: ReadonlySet<number> = allMonths,
+): SeasonFigures {
   const months = overall.map((index, month) => ({ month: month + 1, percent: percentOf(index) }));
-  const sorted = [...months].sort((a, b) => b.percent - a.percent);
+  const ranked = months
+    .filter((figure) => figure.month !== currentMonth && whole.has(figure.month))
+    .sort((a, b) => b.percent - a.percent);
+  const running = months[currentMonth - 1];
   return {
-    strongest: sorted[0] ?? null,
-    weakest: sorted[sorted.length - 1] ?? null,
-    current: months[currentMonth - 1] ?? null,
+    strongest: ranked[0] ?? null,
+    weakest: ranked.length > 1 ? (ranked[ranked.length - 1] ?? null) : null,
+    current: running
+      ? { month: running.month, percent: whole.has(running.month) ? running.percent : null }
+      : null,
   };
 }

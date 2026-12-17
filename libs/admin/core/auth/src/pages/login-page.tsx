@@ -46,7 +46,7 @@ export function LoginPage() {
           component="form"
           noValidate
           onSubmit={(event) => void form.submit(event)}
-          sx={{ borderRadius: 4, maxWidth: 400, p: { xs: 3, sm: 5 }, width: '100%' }}
+          sx={{ borderRadius: 2, maxWidth: 400, p: { xs: 3, sm: 5 }, width: '100%' }}
           variant="outlined"
         >
           <Stack spacing={2.5}>

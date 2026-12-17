@@ -7,21 +7,19 @@ import {
   shortMonthYear,
   stockEndTitle,
   stockForMonth,
-  stockPlate,
+  stockNote,
 } from './stock-month-text';
 
 describe('stock month texts', () => {
-  it('names the end of the month and says the running month is partial (SC-17)', () => {
+  it('speaks only about a running month (SC-17)', () => {
     const options = [
       { month: '2026-11-01', isWholeMonth: true },
       { month: '2026-12-01', isWholeMonth: false },
     ];
-    expect(stockPlate('2026-11-01', options)).toEqual({
-      title: 'На кінець листопада 2026',
-      compare: 'грудень ще не повний',
-    });
-    expect(stockPlate('2026-12-01', options).compare).toBe('місяць ще не повний');
-    expect(stockPlate('2026-10-01', options.slice(0, 1)).compare).toBe('');
+    expect(stockNote('2026-11-01', options)).toBeNull();
+    expect(stockNote('2026-12-01', options)).toBe(
+      'Грудень ще не закінчився: залишок на останнє завантаження.',
+    );
   });
 
   it('builds block titles and the month after', () => {

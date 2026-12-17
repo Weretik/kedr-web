@@ -1,5 +1,5 @@
-import { lostAfterLimits, lostAfterOptions } from '@admin/reports/model';
-import { MoreFilters, PeriodBar, SearchField } from '@admin/reports/ui';
+import { lostAfterOptions } from '@admin/reports/model';
+import { PeriodBar, SearchField } from '@admin/reports/ui';
 import { MenuItem, TextField } from '@mui/material';
 
 import type { useBuyerFlow } from '../../hooks/insights/use-buyer-flow';
@@ -11,7 +11,7 @@ interface BuyerFlowFiltersProps {
   hasLastYear?: boolean;
 }
 
-/** One panel: the period, the buyer search and «Ще» with «Втрачений, якщо не бере» (R-20). */
+/** One panel: the period and «Втрачений, якщо не бере» (R-20); the buyer search under it. */
 export function BuyerFlowFilters({ hasLastYear, period, view }: BuyerFlowFiltersProps) {
   return (
     <PeriodBar
@@ -19,26 +19,23 @@ export function BuyerFlowFilters({ hasLastYear, period, view }: BuyerFlowFilters
       months={view.months}
       onChange={view.setPeriod}
       period={period}
+      search={
+        <SearchField onChange={view.setSearch} placeholder="Назва покупця" value={view.search} />
+      }
     >
-      <SearchField onChange={view.setSearch} placeholder="Назва покупця" value={view.search} />
-      <MoreFilters
-        changed={view.lostAfter !== lostAfterLimits.fallback}
-        onReset={() => view.setLostAfter(lostAfterLimits.fallback)}
+      <TextField
+        label="Втрачений, якщо не бере"
+        onChange={(event) => view.setLostAfter(Number(event.target.value))}
+        select
+        size="small"
+        value={view.lostAfter}
       >
-        <TextField
-          label="Втрачений, якщо не бере"
-          onChange={(event) => view.setLostAfter(Number(event.target.value))}
-          select
-          size="small"
-          value={view.lostAfter}
-        >
-          {lostAfterOptions.map((months) => (
-            <MenuItem key={months} value={months}>
-              {months} міс.
-            </MenuItem>
-          ))}
-        </TextField>
-      </MoreFilters>
+        {lostAfterOptions.map((months) => (
+          <MenuItem key={months} value={months}>
+            {months} міс.
+          </MenuItem>
+        ))}
+      </TextField>
     </PeriodBar>
   );
 }

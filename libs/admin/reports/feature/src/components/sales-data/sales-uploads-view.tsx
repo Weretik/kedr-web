@@ -1,47 +1,54 @@
 import { useGetSalesMonthsQuery } from '@admin/reports/data-access';
-import { Appear, SalesMonthsList, SalesUploadCard, SalesUploadsList } from '@admin/reports/ui';
+import { latestSalesUpload, salesUploadChecks, salesUploadFigures } from '@admin/reports/model';
+import {
+  DataUploadsLayout,
+  SalesMonthsTable,
+  SalesTurnoverChart,
+  SalesUploadCard,
+} from '@admin/reports/ui';
 import { CanEdit } from '@admin/shared/access';
-import { SectionCard } from '@admin/shared/ui';
-import { Alert, Button, Skeleton, Stack } from '@mui/material';
+import { Alert, Button, Skeleton } from '@mui/material';
 
-import { UploadResult } from './upload-result';
 import { useSalesUpload } from '../../hooks/uploads/use-sales-upload';
 import { useSalesUploads } from '../../hooks/uploads/use-sales-uploads';
+import { uploadLinks } from '../../reports.paths';
+
+import type { ReactNode } from 'react';
 
 /**
- * «Продажі» of «Завантаження даних»: send the 1C report, watch the background task read it (R-13),
- * see the stored months (spec admin/reports/003 R-36).
+ * «Продажі» of «Завантаження даних» in the layout shared with «Рух товарів» (spec
+ * admin/reports/003 R-36, concept 15, 17): file and newest upload, four cards, turnover by month,
+ * «Що перевірити» and what each month stored.
  */
-export function SalesUploadsView() {
+export function SalesUploadsView({ switcher }: { switcher: ReactNode }) {
   const upload = useSalesUpload();
   const uploads = useSalesUploads();
   const months = useGetSalesMonthsQuery();
-  const newest = uploads.newest;
+  const stored = months.data ?? [];
 
   return (
-    <Stack spacing={3}>
-      <CanEdit>
-        <Appear>
-          <SalesUploadCard
-            file={upload.file}
-            onChooseFile={upload.chooseFile}
-            onUpload={() => void upload.send()}
-            uploading={upload.uploading}
-          />
-        </Appear>
-      </CanEdit>
-      {upload.error ? <Alert severity="error">{upload.error}</Alert> : null}
-      {upload.accepted && uploads.pending ? (
-        <Alert severity="info">Файл прийнято. Він обробляється у фоні, стан оновиться сам.</Alert>
-      ) : null}
-      {newest?.status === 'failed' ? (
-        <Alert severity="error">
-          Файл «{newest.fileName}» не збережено: {newest.error}
-        </Alert>
-      ) : null}
-      {newest?.status === 'done' && newest.result ? <UploadResult result={newest.result} /> : null}
-      <Appear order={1}>
-        <SectionCard title="Останні завантаження">
+    <DataUploadsLayout
+      chart={<SalesTurnoverChart months={stored} />}
+      chartTitle="Оборот по місяцях, $"
+      checks={salesUploadChecks(stored)}
+      figures={salesUploadFigures(stored)}
+      hrefs={uploadLinks}
+      latest={latestSalesUpload(uploads.newest)}
+      monthsState={
+        months.isError ? (
+          <Alert
+            action={<Button onClick={() => months.refetch()}>Повторити</Button>}
+            severity="error"
+          >
+            Не вдалося завантажити список місяців.
+          </Alert>
+        ) : months.isLoading ? (
+          <Skeleton height={280} variant="rounded" />
+        ) : null
+      }
+      notices={
+        <>
+          {upload.error ? <Alert severity="error">{upload.error}</Alert> : null}
           {uploads.isError ? (
             <Alert
               action={<Button onClick={() => uploads.refetch()}>Повторити</Button>}
@@ -49,29 +56,22 @@ export function SalesUploadsView() {
             >
               Не вдалося прочитати стан завантажень.
             </Alert>
-          ) : uploads.uploads ? (
-            <SalesUploadsList uploads={uploads.uploads} />
-          ) : (
-            <Skeleton height={80} variant="rounded" />
-          )}
-        </SectionCard>
-      </Appear>
-      <Appear order={2}>
-        <SectionCard title="Завантажені місяці">
-          {months.isError ? (
-            <Alert
-              action={<Button onClick={() => months.refetch()}>Повторити</Button>}
-              severity="error"
-            >
-              Не вдалося завантажити список місяців.
-            </Alert>
-          ) : months.data ? (
-            <SalesMonthsList months={months.data} />
-          ) : (
-            <Skeleton height={160} variant="rounded" />
-          )}
-        </SectionCard>
-      </Appear>
-    </Stack>
+          ) : null}
+        </>
+      }
+      switcher={switcher}
+      table={<SalesMonthsTable matchingHref={uploadLinks.matching} months={stored} />}
+      upload={
+        <CanEdit>
+          <SalesUploadCard
+            file={upload.file}
+            onChooseFile={upload.chooseFile}
+            onUpload={() => void upload.send()}
+            uploading={upload.uploading}
+          />
+        </CanEdit>
+      }
+      uploadTitle="Завантажити продажі"
+    />
   );
 }

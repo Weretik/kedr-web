@@ -119,6 +119,14 @@ export function formatDollars(value: number): string {
   return `${rounded < 0 ? '−' : ''}${digits} $`;
 }
 
+/** A chart axis: «300 тис $», «1,2 млн $», «800 $». */
+export function formatDollarsAxis(value: number): string {
+  const size = Math.abs(value);
+  if (size >= 1_000_000) return `${(value / 1_000_000).toFixed(1).replace('.', ',')} млн $`;
+  if (size >= 1_000) return `${Math.round(value / 1_000)} тис $`;
+  return `${Math.round(value)} $`;
+}
+
 /** «+1 200 $», «−1 910 $», «0 $». */
 export function formatSignedDollars(value: number): string {
   const rounded = Math.round(value);

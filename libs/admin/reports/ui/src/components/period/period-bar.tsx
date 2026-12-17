@@ -4,11 +4,11 @@ import {
   changePeriodRange,
   changePeriodYear,
   periodMonthOptions,
+  periodNote,
 } from '@admin/reports/model';
 
 import { MonthSelect } from './month-select';
 import { PeriodKindToggle } from './period-kind-toggle';
-import { PeriodPlate } from './period-plate';
 import { RangeSelects } from './range-selects';
 import { YearSelect } from './year-select';
 import { ReportToolbar } from '../toolbar/report-toolbar';
@@ -21,10 +21,12 @@ interface PeriodBarProps {
   months: readonly PeriodMonthOption[];
   period: SalesPeriod;
   onChange: (period: SalesPeriod) => void;
-  /** From the answer's `period.hasLastYear`; the plate says when last year is missing. */
+  /** From the answer's `period.hasLastYear`; the note says when last year is missing. */
   hasLastYear?: boolean;
-  /** The page's own controls after the period: «Товари | Покупці», search, «Ще». */
+  /** The page's own settings after the period, each its own field: «Товари | Покупці», «Поріг»… */
   children?: ReactNode;
+  /** The search box, on its own row under the panel. */
+  search?: ReactNode;
   /** Set where «За місяць» and «За рік» are two views of one page («Огляд продажів»). */
   onKindChange?: (kind: PeriodKind) => void;
   /** A switch between two views of the page («ABC | Товари: …»), the first control of the panel. */
@@ -33,11 +35,11 @@ interface PeriodBarProps {
 
 /**
  * One period bar on every period page (spec admin/reports/002 R-18): «За місяць | За рік», then
- * «Місяць» + «Рік» or «Рік» + «Від»–«До», the page's own controls, and the green plate saying what
- * is compared — every control of the page in one panel (owner 2026-12-17).
+ * «Місяць» + «Рік» or «Рік» + «Від»–«До» and the page's own settings; the line under the title says
+ * what is compared, never the chosen dates again (owner 2026-12-17).
  */
 export function PeriodBar(props: PeriodBarProps) {
-  const { children, hasLastYear, lead, months, onChange, period } = props;
+  const { children, hasLastYear, lead, months, onChange, period, search } = props;
   const year = (value: number) => onChange(changePeriodYear(period, value, months));
   const kind = (value: PeriodKind) =>
     props.onKindChange
@@ -45,7 +47,7 @@ export function PeriodBar(props: PeriodBarProps) {
       : onChange(changePeriodKind(period, value, months));
 
   return (
-    <ReportToolbar plate={<PeriodPlate hasLastYear={hasLastYear} period={period} />}>
+    <ReportToolbar note={periodNote(period, hasLastYear)} search={search}>
       {lead}
       <PeriodKindToggle onChange={kind} value={period.kind} />
       {period.kind === 'month' ? (

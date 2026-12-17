@@ -40,7 +40,7 @@ export function NavigationLink({
           sx={(theme) => ({
             alignItems: 'center',
             bgcolor: isActive && !isNested ? sidebarColors.activeBackground : 'transparent',
-            borderRadius: '12px',
+            borderRadius: '8px',
             position: 'relative',
             color: isActive ? sidebarColors.activeText : sidebarColors.text,
             display: 'flex',

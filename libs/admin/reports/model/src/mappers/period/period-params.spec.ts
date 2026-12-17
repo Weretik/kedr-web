@@ -12,6 +12,10 @@ const stored = (month: string, isWholeMonth = true): SalesMonth => ({
   sourceName: 'x.xlsx',
   uploadedAt: '2026-12-16T10:00:00Z',
   lines: 1,
+  buyers: 0,
+  quantity: 0,
+  dollars: 0,
+  namesWithoutCode: 0,
 });
 const months = [
   stored('2025-11-01'),

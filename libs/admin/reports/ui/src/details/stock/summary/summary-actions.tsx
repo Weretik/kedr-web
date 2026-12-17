@@ -39,7 +39,7 @@ export function SummaryActions({ hrefs, summary, title }: SummaryActionsProps) {
                 <Box
                   sx={(theme) => ({
                     bgcolor: `color-mix(in srgb, ${(theme.vars ?? theme).palette.text.primary} 6%, transparent)`,
-                    borderRadius: 2.5,
+                    borderRadius: 2,
                     color,
                     display: 'grid',
                     flex: 'none',

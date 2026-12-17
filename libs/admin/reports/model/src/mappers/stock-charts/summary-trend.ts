@@ -4,17 +4,12 @@ import { monthGenitive, shortMonth } from '../stock-month/stock-month-text';
 import type { SummarySeriesMonth } from '../../entities/stock-analysis/stock-summary';
 import type { StockTone } from '../stock-texts/slow-reason';
 
-const toIndex = (values: number[]) => {
-  const base = values[0] ?? 0;
-  return values.map((value) => (base > 0 ? Math.round((value / base) * 100) : 100));
-};
-
-/** «Склад і продажі»: the first window month = 100 % (spec admin/reports/003 R-28). */
-export function indexSeries(series: readonly SummarySeriesMonth[]) {
+/** «Склад і продажі»: stock and monthly turnover in dollars (owner 2026-12-17: money, not percent). */
+export function dollarSeries(series: readonly SummarySeriesMonth[]) {
   return {
     labels: series.map((item) => shortMonth(item.month)),
-    stock: toIndex(series.map((item) => item.stockDollars)),
-    sales: toIndex(series.map((item) => item.salesDollars)),
+    stock: series.map((item) => Math.round(item.stockDollars)),
+    sales: series.map((item) => Math.round(item.salesDollars)),
   };
 }
 

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { PeriodBar } from './period-bar';
@@ -14,16 +14,27 @@ const months: PeriodMonthOption[] = [
 const november: SalesPeriod = { kind: 'month', year: 2026, from: '2026-11-01', to: '2026-11-01' };
 
 describe('PeriodBar', () => {
-  it('shows the month, the year and the plate', () => {
-    render(<PeriodBar months={months} onChange={vi.fn()} period={november} />);
+  it('shows the month and the year in the panel, what is compared above it and the search under it', () => {
+    render(
+      <PeriodBar
+        months={months}
+        onChange={vi.fn()}
+        period={november}
+        search={<input aria-label="Пошук" type="search" />}
+      />,
+    );
 
     expect(screen.getByRole('button', { name: 'За місяць' }).getAttribute('aria-pressed')).toBe(
       'true',
     );
     expect(screen.getByRole('combobox', { name: 'Місяць' }).textContent).toBe('Листопад');
     expect(screen.getByRole('combobox', { name: 'Рік' }).textContent).toBe('2026');
-    expect(screen.getByText('Листопад 2026')).toBeTruthy();
-    expect(screen.getByText('проти листопада 2025')).toBeTruthy();
+    const panel = screen.getByRole('region', { name: 'Налаштування звіту' });
+    expect(screen.getByText('Порівнюємо з листопадом 2025.')).toBeTruthy();
+    expect(within(panel).queryByText('Порівнюємо з листопадом 2025.')).toBeNull();
+    expect(screen.queryByText('Листопад 2026')).toBeNull();
+    expect(within(panel).queryByRole('searchbox')).toBeNull();
+    expect(screen.getByRole('searchbox', { name: 'Пошук' })).toBeTruthy();
   });
 
   it('switches to the year from January to the newest whole month', () => {
@@ -51,7 +62,7 @@ describe('PeriodBar', () => {
       />,
     );
 
-    expect(screen.getByText('минулого року ще немає')).toBeTruthy();
+    expect(screen.getByText('За 2025 рік даних немає, порівнювати нема з чим.')).toBeTruthy();
     fireEvent.mouseDown(screen.getByRole('combobox', { name: 'До' }));
     fireEvent.click(screen.getByRole('option', { name: 'Грудень (неповний)' }));
 

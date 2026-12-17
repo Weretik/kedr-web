@@ -1,4 +1,4 @@
-import { formatProducts, shortMonth } from '@admin/reports/model';
+import { discrepancyMonths, formatProducts, shortMonth } from '@admin/reports/model';
 import { SectionCard } from '@admin/shared/ui';
 
 import { paleColor, softColor, useChartColors } from '../../../components/charts/chart-colors';
@@ -6,7 +6,10 @@ import { BarsLineChart } from '../../../components/stock-charts/bars-line-chart'
 
 import type { StockDiscrepancies } from '@admin/reports/model';
 
-/** Disagreeing products per month; the peak month is red and blinks (spec admin/reports/003 R-33). */
+/**
+ * Disagreeing products over the twelve months up to the chosen one; the peak month is red and
+ * blinks (spec admin/reports/003 R-33). Nothing with fewer than two months (owner 2026-12-17).
+ */
 export function DiscrepancyMonthChart({
   report,
   title,
@@ -15,9 +18,11 @@ export function DiscrepancyMonthChart({
   title: string;
 }) {
   const colors = useChartColors();
-  const peak = report.peak?.month ?? null;
-  const counts = report.byMonth.map((item) => item.count);
-  const isPeak = (index: number) => report.byMonth[index]?.month === peak;
+  const view = discrepancyMonths(report);
+  if (!view.showChart) return null;
+  const peak = view.peak?.month ?? null;
+  const counts = view.months.map((item) => item.count);
+  const isPeak = (index: number) => view.months[index]?.month === peak;
   return (
     <SectionCard title={title}>
       <BarsLineChart
@@ -42,7 +47,7 @@ export function DiscrepancyMonthChart({
         height={200}
         numbers={String}
         label={title}
-        labels={report.byMonth.map((item) => shortMonth(item.month))}
+        labels={view.months.map((item) => shortMonth(item.month))}
       />
     </SectionCard>
   );

@@ -25,7 +25,7 @@ export function DataGridMessageOverlay({ message, onRetry }: DataGridMessageOver
           sx={{
             alignItems: 'center',
             bgcolor: isError ? 'error.light' : 'primary.light',
-            borderRadius: '14px',
+            borderRadius: '8px',
             color: isError ? 'error.main' : 'primary.dark',
             display: 'flex',
             height: 48,

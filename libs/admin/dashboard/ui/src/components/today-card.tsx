@@ -39,7 +39,7 @@ function Tile({
       sx={{
         alignItems: 'flex-start',
         bgcolor: accent ? 'primary.light' : 'action.hover',
-        borderRadius: 3,
+        borderRadius: 2,
         display: 'flex',
         flexDirection: 'column',
         gap: 0.5,

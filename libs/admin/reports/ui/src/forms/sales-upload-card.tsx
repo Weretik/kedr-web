@@ -1,8 +1,7 @@
-import { SectionCard } from '@admin/shared/ui';
-import UploadFileOutlinedIcon from '@mui/icons-material/UploadFileOutlined';
-import { Button, CircularProgress, Stack, Typography } from '@mui/material';
+import { Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
+import { useState } from 'react';
 
-import type { ChangeEvent } from 'react';
+import type { ChangeEvent, DragEvent } from 'react';
 
 const excelTypes = '.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
@@ -11,48 +10,87 @@ interface SalesUploadCardProps {
   onChooseFile: (file: File | null) => void;
   onUpload: () => void;
   uploading: boolean;
-  /** Another report of «Завантаження даних»: its title, hint and file label (spec 003 R-36). */
-  title?: string;
+  /** Another report of «Завантаження даних»: its hint and file label (spec 003 R-36). */
   hint?: string;
   fileLabel?: string;
 }
 
 const salesHint =
-  'Звіт 1С «Покупатель - Товар» або вся Google-таблиця «Sale Kedr» (Файл → Завантажити → .xlsx): кожна вкладка — окремий місяць з рядка «За период с … по …». Місяць, який уже є, заміниться. Файл обробляється у фоні кілька хвилин, сторінку можна закрити.';
+  'Google-таблиця «Sale Kedr» → Файл → Завантажити → .xlsx. Вкладка = місяць. Місяць, який уже є, замінюється.';
 
-/** The 1C report «Покупатель - Товар» as .xlsx, a tab per month (spec reports/001 R-1). */
+/**
+ * The .xlsx of «Завантаження даних» in a compact vertical drop zone: drag a file or choose it, then
+ * send it (spec reports/001 R-1, admin/reports/003 R-36).
+ */
 export function SalesUploadCard({
   file,
   fileLabel = 'Файл звіту продажів',
   hint = salesHint,
   onChooseFile,
   onUpload,
-  title = 'Завантажити продажі',
   uploading,
 }: SalesUploadCardProps) {
+  const [over, setOver] = useState(false);
   const choose = (event: ChangeEvent<HTMLInputElement>) => {
     onChooseFile(event.target.files?.[0] ?? null);
     event.target.value = '';
   };
+  const drop = (event: DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    setOver(false);
+    if (!uploading) onChooseFile(event.dataTransfer.files[0] ?? null);
+  };
 
   return (
-    <SectionCard title={title}>
-      <Stack spacing={2}>
-        <Typography color="text.secondary" variant="body2">
+    <Box
+      onDragLeave={() => setOver(false)}
+      onDragOver={(event) => {
+        event.preventDefault();
+        setOver(true);
+      }}
+      onDrop={drop}
+      sx={(theme) => ({
+        bgcolor: over
+          ? `color-mix(in srgb, ${(theme.vars ?? theme).palette.primary.main} 8%, transparent)`
+          : 'action.hover',
+        border: 2,
+        borderColor: over ? 'primary.main' : 'divider',
+        borderRadius: 2,
+        borderStyle: 'dashed',
+        p: 2,
+        transition: theme.transitions.create(['border-color', 'background-color']),
+      })}
+    >
+      <Stack spacing={1.25} sx={{ alignItems: 'flex-start' }}>
+        <Box
+          aria-hidden
+          sx={(theme) => ({
+            bgcolor: `color-mix(in srgb, ${(theme.vars ?? theme).palette.primary.main} 12%, transparent)`,
+            borderRadius: 2,
+            color: 'primary.main',
+            fontSize: 22,
+            fontWeight: 800,
+            lineHeight: '40px',
+            textAlign: 'center',
+            width: 40,
+          })}
+        >
+          ↑
+        </Box>
+        <Typography sx={{ fontWeight: 800 }} variant="body1">
+          Перетягніть .xlsx
+          <br />
+          або{' '}
+          <Box component="span" sx={{ color: 'primary.main' }}>
+            оберіть файл
+          </Box>
+        </Typography>
+        <Typography color="text.secondary" variant="caption">
           {hint}
         </Typography>
-        <Stack
-          direction={{ xs: 'column', sm: 'row' }}
-          spacing={1.5}
-          sx={{ alignItems: { sm: 'center' } }}
-        >
-          <Button
-            component="label"
-            disabled={uploading}
-            startIcon={<UploadFileOutlinedIcon />}
-            variant="outlined"
-          >
-            Вибрати файл .xlsx
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
+          <Button component="label" disabled={uploading} size="small" variant="contained">
+            Обрати файл
             <input
               accept={excelTypes}
               aria-label={fileLabel}
@@ -61,20 +99,24 @@ export function SalesUploadCard({
               type="file"
             />
           </Button>
-          <Typography sx={{ overflowWrap: 'anywhere' }} variant="body2">
-            {file ? file.name : 'Файл не вибрано'}
-          </Typography>
+          {file ? (
+            <Button
+              disabled={uploading}
+              onClick={onUpload}
+              size="small"
+              startIcon={uploading ? <CircularProgress color="inherit" size={16} /> : undefined}
+              variant="outlined"
+            >
+              Завантажити
+            </Button>
+          ) : null}
         </Stack>
-        <Button
-          disabled={!file || uploading}
-          onClick={onUpload}
-          startIcon={uploading ? <CircularProgress color="inherit" size={18} /> : undefined}
-          sx={{ alignSelf: 'flex-start', minHeight: 44 }}
-          variant="contained"
-        >
-          Завантажити
-        </Button>
+        {file ? (
+          <Typography sx={{ overflowWrap: 'anywhere' }} variant="body2">
+            {file.name}
+          </Typography>
+        ) : null}
       </Stack>
-    </SectionCard>
+    </Box>
   );
 }

@@ -80,7 +80,7 @@ describe('SalesOverviewPage «Рік до року» (SC-11)', () => {
       page: 1,
       pageSize: 50,
     });
-    expect(screen.getByText('Січень – листопад 2026')).toBeTruthy();
+    expect(screen.getByText('Порівнюємо з січнем – листопадом 2025.')).toBeTruthy();
     expect(screen.getByText('Найбільше виросли, $')).toBeTruthy();
     expect(screen.getByText('Виросли за 2026: 1 товар')).toBeTruthy();
   });

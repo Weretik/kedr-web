@@ -1,14 +1,13 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { StockMonthsTable } from './stock-months-table';
 import { StockMovesChart } from './stock-moves-chart';
-import { StockUploadNote } from './stock-upload-note';
 
-import type { StockMonth, StockUpload } from '@admin/reports/model';
+import type { StockMonth } from '@admin/reports/model';
 
 const chart = vi.hoisted(() => vi.fn());
-vi.mock('../../components/stock-charts/bars-line-chart', () => ({
+vi.mock('../../../components/stock-charts/bars-line-chart', () => ({
   BarsLineChart: (props: { label: string }) => {
     chart(props);
     return <div aria-label={props.label} role="img" />;
@@ -44,11 +43,18 @@ const months = [
 ];
 
 describe('StockMonthsTable', () => {
-  it('marks the problems and opens the negative rows of a month', () => {
+  it('lists the months newest first with their state and marks the problems', () => {
     render(<StockMonthsTable months={months} />);
-    expect(screen.getByText('21 рядків')).toBeTruthy();
-    expect(screen.getByText('7 не збігається з кінцем бер')).toBeTruthy();
-    expect(screen.getByText('неповний, по 17.12')).toBeTruthy();
+    const rows = screen.getAllByRole('row').slice(1);
+    expect(within(rows[0] as HTMLElement).getByText('Грудень 2026')).toBeTruthy();
+    expect(within(rows[0] as HTMLElement).getByText('Неповний')).toBeTruthy();
+    expect(within(rows[0] as HTMLElement).getByText('по 17 грудня')).toBeTruthy();
+    expect(within(rows[0] as HTMLElement).getByText('збігається')).toBeTruthy();
+    expect(within(rows[1] as HTMLElement).getByText('Квітень 2026')).toBeTruthy();
+    expect(within(rows[1] as HTMLElement).getByText('21 від’ємних')).toBeTruthy();
+    expect(within(rows[1] as HTMLElement).getByText('7 кодів')).toBeTruthy();
+    expect(screen.getAllByText('Завантажено')).toHaveLength(2);
+    expect(screen.getByRole('button', { name: /наступн|next/i })).toBeTruthy();
     fireEvent.click(screen.getByText('Квітень 2026'));
     expect(screen.getByText(/Ручка Rio — прихід -4/)).toBeTruthy();
   });
@@ -65,30 +71,6 @@ describe('StockMovesChart', () => {
     const props = chart.mock.calls[0]?.[0];
     expect(props.breathing).toEqual(['incomingRunning', 'outgoingRunning']);
     expect(props.bars[1].data).toEqual([null, null, 9000]);
-  });
-});
-
-describe('StockUploadNote', () => {
-  const upload: StockUpload = {
-    id: 'u1',
-    fileName: 'рух.xlsx',
-    size: 10,
-    status: 'processing',
-    receivedAt: '2026-12-17T16:00:00Z',
-    finishedAt: null,
-    error: null,
-    result: null,
-  };
-
-  it('says a file is being read', () => {
-    render(<StockUploadNote upload={upload} />);
-    expect(screen.getByText(/обробляємо/)).toBeTruthy();
-  });
-
-  it('shows the reason of a refused file', () => {
-    render(
-      <StockUploadNote upload={{ ...upload, status: 'failed', error: 'Немає колонки «Код»' }} />,
-    );
-    expect(screen.getByText('Немає колонки «Код»')).toBeTruthy();
+    expect(props.line).toBeUndefined();
   });
 });

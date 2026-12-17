@@ -8,8 +8,8 @@ import { SummaryTops } from './summary-tops';
 
 import type { StockSummary } from '@admin/reports/model';
 
-vi.mock('../../../components/stock-charts/index-lines-chart', () => ({
-  IndexLinesChart: () => <div data-testid="index-lines" />,
+vi.mock('../../../components/stock-charts/money-lines-chart', () => ({
+  MoneyLinesChart: () => <div data-testid="index-lines" />,
 }));
 
 const amount = { count: 12, quantity: 340, dollars: 4200 };

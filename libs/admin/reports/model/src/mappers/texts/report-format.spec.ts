@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   formatDollars,
+  formatDollarsAxis,
   formatPercent,
   formatQuantity,
   formatReportPeriod,
@@ -59,5 +60,13 @@ describe('formatToMonth', () => {
     const { formatToMonth } = await import('./report-format');
     expect(formatToMonth('2025-11-01')).toBe('до листопада 2025');
     expect(formatToMonth('2025-03-01')).toBe('до березня 2025');
+  });
+});
+
+describe('formatDollarsAxis', () => {
+  it('shortens big sums for a chart axis', () => {
+    expect(formatDollarsAxis(300_400)).toBe('300 тис $');
+    expect(formatDollarsAxis(1_240_000)).toBe('1,2 млн $');
+    expect(formatDollarsAxis(800)).toBe('800 $');
   });
 });
