@@ -32,7 +32,7 @@ export interface StockDiscrepancies extends StockPage<DiscrepancyRow> {
   to: string;
   more: DiscrepancyTotal;
   less: DiscrepancyTotal;
-  /** The month with most disagreeing products and its share of all of them. */
+  /** The month with most disagreeing products and its share of all of them, 0–100. */
   peak: { month: string; count: number; share: number } | null;
   byMonth: { month: string; count: number }[];
 }

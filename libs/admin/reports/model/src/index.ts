@@ -103,6 +103,7 @@ export {
   isUploadPending,
   uploadsFinishedSince,
 } from './mappers/uploads/upload-status';
+export { stockUploadText } from './mappers/uploads/stock-upload-text';
 export { insightDefaultPageSize, insightPageSizes } from './entities/insights/sales-period';
 export type { InsightPeriod, PeriodKind, SalesPeriod } from './entities/insights/sales-period';
 export type {
@@ -318,6 +319,12 @@ export { summaryActionText } from './mappers/stock-texts/summary-actions';
 export type { SummaryActionText, SummaryTarget } from './mappers/stock-texts/summary-actions';
 export { discrepancyReason } from './mappers/stock-texts/discrepancy-reason';
 export { productNote, productRecommendation } from './mappers/stock-texts/product-advice';
+export {
+  abcClassShares,
+  matrixAdvice,
+  matrixRowAdvice,
+  stabilityTexts,
+} from './mappers/stock-texts/matrix-advice';
 export { indexSeries, lastChange, summaryTrendNote } from './mappers/stock-charts/summary-trend';
 export {
   coverBar,
