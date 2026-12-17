@@ -53,6 +53,7 @@ export const mapStockPurchases =
     const base = {
       month: dto.month,
       from: dto.windowMonths[0] ?? dto.month,
+      windowMonths: dto.windowMonths,
       over: toAmount(dto.cards.over),
       under: toAmount(dto.cards.under),
       toOrder: toAmount(dto.cards.toOrder),

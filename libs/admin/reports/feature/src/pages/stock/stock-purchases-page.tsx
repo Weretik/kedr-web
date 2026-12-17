@@ -24,6 +24,7 @@ function PurchasesTable({ report }: { report: StockPurchases }) {
     case 'under':
       return (
         <UnderboughtTable
+          months={report.windowMonths}
           rangeLabel={`${shortMonth(report.from)}–${shortMonth(report.month)}`}
           rows={report.items}
         />

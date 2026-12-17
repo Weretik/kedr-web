@@ -45,6 +45,8 @@ interface PurchasesBase {
   month: string;
   /** The first stored month of the window of 12 months up to `month`. */
   from: string;
+  /** The stored months of that window, oldest first: the points of the stock line. */
+  windowMonths: string[];
   over: StockAmount;
   under: StockAmount;
   toOrder: StockAmount;
