@@ -5307,6 +5307,7 @@ export interface components {
             differencePercent: null | number;
             /** Format: int32 */
             monthsSold: number;
+            stockOut: boolean;
         };
         DiscrepancyCardsDto: {
             moreOut: components["schemas"]["DiscrepancyCountDto"];
