@@ -6,7 +6,6 @@ import { Alert, Button, Skeleton, Stack } from '@mui/material';
 import { OverviewBuyers } from '../components/overview/overview-buyers';
 import { OverviewDrivers } from '../components/overview/overview-drivers';
 import { OverviewTrend } from '../components/overview/overview-trend';
-import { BaseSelect } from '../components/period/base-select';
 import { MonthPicker } from '../components/period/month-picker';
 import { reportErrorMessage } from '../errors/report-error-message';
 import { useSalesOverview } from '../hooks/overview/use-sales-overview';
@@ -25,14 +24,7 @@ export function SalesOverviewPage() {
           Ще немає жодного місяця. Завантажте звіт 1С у «Завантаження продажів».
         </Alert>
       ) : (
-        <Stack
-          direction={{ xs: 'column', md: 'row' }}
-          spacing={2}
-          sx={{ alignItems: { md: 'center' } }}
-        >
-          <MonthPicker month={view.month} months={view.months} onChange={view.setMonth} />
-          <BaseSelect onChange={view.setBase} value={view.base} />
-        </Stack>
+        <MonthPicker month={view.month} months={view.months} onChange={view.setMonth} />
       )}
       {view.monthsError ? (
         <Alert action={<Button onClick={view.refetchMonths}>Повторити</Button>} severity="error">
@@ -41,17 +33,12 @@ export function SalesOverviewPage() {
       ) : null}
       {isError ? (
         <Alert action={<Button onClick={() => refetch()}>Повторити</Button>} severity="error">
-          {reportErrorMessage(
-            error,
-            view.base === 'lastYear'
-              ? 'Того самого місяця минулого року ще немає: завантажте минулий рік.'
-              : 'Цей місяць ще не завантажено.',
-          )}
+          {reportErrorMessage(error, 'Цей місяць ще не завантажено.')}
         </Alert>
       ) : null}
       {data && !isError ? (
         <Stack
-          key={`${data.month}|${view.base}`}
+          key={data.month}
           spacing={3}
           sx={{ opacity: isFetching ? 0.6 : 1, transition: 'opacity 200ms' }}
         >

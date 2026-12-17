@@ -59,6 +59,7 @@ export {
   formatSalesMonth,
   formatMonthName,
   formatMonthTitle,
+  formatToMonth,
   formatShortMonth,
   formatUploadedAt,
 } from './mappers/texts/report-format';

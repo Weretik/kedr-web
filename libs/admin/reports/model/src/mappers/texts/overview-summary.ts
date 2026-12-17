@@ -61,7 +61,7 @@ export function overviewSummary(overview: SalesOverview): SummaryLine[] {
   return lines.slice(0, 5);
 }
 
-/** «+6 % до звичайного», «−4 рік до року»: money in percent, counts in pieces; null with nothing to compare. */
+/** «+6 %», «−4»: money in percent, counts in pieces; null with nothing to compare. The card names the base. */
 export function figureDelta(
   figure: OverviewFigure,
   base: ComparisonBase,
@@ -71,6 +71,5 @@ export function figureDelta(
   if (against === null || against === 0) return null;
   const diff = figure.current - against;
   const value = kind === 'money' ? Math.round((diff / against) * 100) : Math.round(diff);
-  const tail = base === 'lastYear' ? 'рік до року' : 'до звичайного';
-  return { text: `${signed(value)}${kind === 'money' ? ' %' : ''} ${tail}`, good: diff >= 0 };
+  return { text: `${signed(value)}${kind === 'money' ? ' %' : ''}`, good: diff >= 0 };
 }

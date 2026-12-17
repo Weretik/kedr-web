@@ -167,7 +167,7 @@ describe('OverviewTurnoverChart', () => {
     expect(screen.getByText('2026')).toBeTruthy();
     expect(screen.getByText('лютий на повний місяць')).toBeTruthy();
     expect(screen.getByText(/зазвичай 11/)).toBeTruthy();
-    const props = charts.lineChart.mock.calls.at(-1)?.[0] as {
+    const props = charts.lineChart.mock.calls[charts.lineChart.mock.calls.length - 1]?.[0] as {
       xAxis: { valueFormatter: (label: string, context: { location: string }) => string }[];
     };
     expect(props.xAxis[0]?.valueFormatter('лют', { location: 'tooltip' })).toBe('Лютий 2026');

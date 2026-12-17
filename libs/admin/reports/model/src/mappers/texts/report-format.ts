@@ -29,6 +29,21 @@ const shortMonthNames = [
   'гру',
 ];
 
+const toMonthNames = [
+  'січня',
+  'лютого',
+  'березня',
+  'квітня',
+  'травня',
+  'червня',
+  'липня',
+  'серпня',
+  'вересня',
+  'жовтня',
+  'листопада',
+  'грудня',
+];
+
 const partsOf = (date: string) => {
   const [year = '', month = '1', day = '1'] = date.slice(0, 10).split('-');
   return { day, month: Number(month), year };
@@ -45,6 +60,12 @@ const percentFormat = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 1 
 export function formatSalesMonth(month: string): string {
   const { month: number, year } = partsOf(month);
   return `${monthNames[number - 1] ?? ''} ${year}`;
+}
+
+/** «до листопада 2025»: what a figure is compared with. */
+export function formatToMonth(month: string): string {
+  const { month: number, year } = partsOf(month);
+  return `до ${toMonthNames[number - 1] ?? ''} ${year}`;
 }
 
 /** «Листопад»: the chosen month as a column or card title. */
