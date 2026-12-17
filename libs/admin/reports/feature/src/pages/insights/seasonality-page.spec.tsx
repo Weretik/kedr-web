@@ -7,8 +7,6 @@ import { SeasonalityPage } from './seasonality-page';
 const api = vi.hoisted(() => ({ season: vi.fn() }));
 
 vi.mock('@admin/reports/data-access', () => ({ useGetSeasonalityQuery: api.season }));
-vi.mock('@mui/x-charts/BarChart', () => ({ BarChart: () => null }));
-vi.mock('@mui/x-charts/ChartsReferenceLine', () => ({ ChartsReferenceLine: () => null }));
 
 const product = {
   key: 'gerda',
@@ -46,7 +44,7 @@ describe('SeasonalityPage', () => {
     api.season.mockReset().mockReturnValue({ data: season, isError: false, isFetching: false });
   });
 
-  it('shows the soon banner and the heat table of seasonal products (SC-14)', () => {
+  it('shows the cards, the products and the season of the first one (SC-14)', () => {
     show();
 
     expect(api.season).toHaveBeenLastCalledWith({
@@ -55,11 +53,11 @@ describe('SeasonalityPage', () => {
       page: 1,
       pageSize: 50,
     });
-    expect(screen.getByText('Дані: 2025 + 2026')).toBeTruthy();
-    expect(screen.getByText('Скоро сезон — закупити до лютого:')).toBeTruthy();
+    expect(screen.getByText('дані: 2025 + 2026')).toBeTruthy();
+    expect(screen.getByText('закупити до лютого')).toBeTruthy();
     expect(screen.getByText('Сезонні товари: 64')).toBeTruthy();
-    expect(screen.getByRole('img', { name: 'кві: +44 %' })).toBeTruthy();
-    expect(screen.getByText('бер–кві')).toBeTruthy();
+    expect(screen.getByRole('img', { name: 'кві: сильний' })).toBeTruthy();
+    expect(screen.getByText('Закупити до лютого.')).toBeTruthy();
   });
 
   it('lists every product on «Усі товари»', () => {
@@ -80,6 +78,6 @@ describe('SeasonalityPage', () => {
     show();
 
     expect(screen.getByText(/завантажте продажі хоча б за 12 місяців/)).toBeTruthy();
-    expect(screen.queryByText(/Скоро сезон/)).toBeNull();
+    expect(screen.queryByText('Скоро сезон')).toBeNull();
   });
 });

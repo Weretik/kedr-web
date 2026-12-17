@@ -41,29 +41,26 @@ const concentration = {
 };
 
 describe('ParetoChart', () => {
-  it('draws bars per class and the cumulative line with dashed 80 % and 95 %', () => {
+  it('says how many rows make 80 % and marks the chosen class zone', () => {
     render(
       <ParetoChart
-        classes={[{ class: 'A', count: 96, turnover: 1, share: 80 }]}
+        chosen="B"
+        classes={[
+          { class: 'A', count: 9, turnover: 1, share: 80 },
+          { class: 'B', count: 16, turnover: 1, share: 15 },
+          { class: 'C', count: 75, turnover: 1, share: 5 },
+        ]}
         points={[
-          { rank: 1, cumulativeShare: 50 },
-          { rank: 2, cumulativeShare: 100 },
+          { rank: 9, cumulativeShare: 80 },
+          { rank: 100, cumulativeShare: 100 },
         ]}
         subject="products"
       />,
     );
 
-    expect(screen.getByText('A: 96 товарів дають 80 %')).toBeTruthy();
-    expect(screen.getByText('80 %')).toBeTruthy();
-    expect(screen.getByText('95 %')).toBeTruthy();
-    expect(charts.container).toHaveBeenLastCalledWith(
-      expect.objectContaining({
-        series: expect.arrayContaining([
-          expect.objectContaining({ id: 'class-A', data: [50, 50], type: 'bar' }),
-          expect.objectContaining({ id: 'cumulative', data: [50, 100], type: 'line' }),
-        ]),
-      }),
-    );
+    expect(screen.getByText('9 товарів (9 %)')).toBeTruthy();
+    expect(screen.getByRole('img', { name: 'Хто робить оборот' })).toBeTruthy();
+    expect(screen.getByText('B · Середні')).toBeTruthy();
   });
 });
 

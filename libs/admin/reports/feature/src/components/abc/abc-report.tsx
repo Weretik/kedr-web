@@ -1,7 +1,7 @@
 import { abcRowCount, abcTableTitle, periodFor } from '@admin/reports/model';
 import { AbcClassCards, AbcTable, Appear, ConcentrationCard, ParetoChart } from '@admin/reports/ui';
 import { SectionCard } from '@admin/shared/ui';
-import { Box, Stack } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 
 import { InsightPagination } from '../insights/insight-pagination';
 
@@ -15,7 +15,10 @@ interface AbcReportProps {
   fetching: boolean;
 }
 
-/** The class cards, «Хто робить оборот» (with the buyers' dependence) and the chosen class. */
+/**
+ * «Хто робить оборот» on top (with the buyers' dependence), then the table card: the class cards
+ * right above the rows they filter (owner 2026-12-17: above the chart they looked like its switch).
+ */
 export function AbcReport({ fetching, period, report, view }: AbcReportProps) {
   const searching = view.search.trim() !== '';
   const count = abcRowCount(report, view.chosen, searching);
@@ -23,14 +26,6 @@ export function AbcReport({ fetching, period, report, view }: AbcReportProps) {
   return (
     <Stack spacing={3} sx={{ opacity: fetching ? 0.6 : 1, transition: 'opacity 200ms' }}>
       <Appear key={`${period.from}|${period.to}|${report.subject}`}>
-        <AbcClassCards
-          classes={report.classes}
-          onChange={view.setChosen}
-          subject={report.subject}
-          value={view.chosen}
-        />
-      </Appear>
-      <Appear order={1}>
         <Box
           sx={{
             display: 'grid',
@@ -39,7 +34,12 @@ export function AbcReport({ fetching, period, report, view }: AbcReportProps) {
           }}
         >
           <SectionCard title={`Хто робить оборот ${periodFor(period)}`}>
-            <ParetoChart classes={report.classes} points={report.pareto} subject={report.subject} />
+            <ParetoChart
+              chosen={view.chosen}
+              classes={report.classes}
+              points={report.pareto}
+              subject={report.subject}
+            />
           </SectionCard>
           {report.concentration ? (
             <SectionCard title="Залежність від великих покупців">
@@ -48,8 +48,17 @@ export function AbcReport({ fetching, period, report, view }: AbcReportProps) {
           ) : null}
         </Box>
       </Appear>
-      <Appear order={2}>
+      <Appear order={1}>
         <SectionCard title={abcTableTitle(view.chosen, count, report.subject, period)}>
+          <Typography color="textSecondary" sx={{ fontWeight: 700 }} variant="body2">
+            Показати в таблиці клас:
+          </Typography>
+          <AbcClassCards
+            classes={report.classes}
+            onChange={view.setChosen}
+            subject={report.subject}
+            value={view.chosen}
+          />
           <Appear key={`${view.chosen}|${report.subject}|${report.page}|${report.items[0]?.key}`}>
             <AbcTable
               emptyText={searching ? 'Нічого не знайдено.' : 'У цьому класі нікого немає.'}

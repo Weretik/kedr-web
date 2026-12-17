@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { StoppedTable } from './stopped-table';
@@ -41,12 +41,13 @@ describe('SuggestionFigures', () => {
 });
 
 describe('SuggestionsTable', () => {
-  it('shows six rows and then all of them', () => {
-    render(<SuggestionsTable rows={Array.from({ length: 8 }, (_, index) => suggestion(index))} />);
+  it('shows every row inside a height-limited box with its own scroll', () => {
+    const { container } = render(
+      <SuggestionsTable rows={Array.from({ length: 8 }, (_, index) => suggestion(index))} />,
+    );
 
-    expect(screen.getAllByText('11 з 14')).toHaveLength(6);
-    fireEvent.click(screen.getByRole('button', { name: 'Показати всі 8' }));
     expect(screen.getAllByText('11 з 14')).toHaveLength(8);
+    expect(container.querySelector('.MuiTableContainer-root')).toBeTruthy();
     expect(screen.getAllByText('620 $')).toHaveLength(8);
   });
 });

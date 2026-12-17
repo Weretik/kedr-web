@@ -36,7 +36,6 @@ export function SeasonalityPage() {
         </Alert>
       ) : (
         <SeasonReport
-          dataYears={dataYears}
           fetching={isFetching}
           onPageChange={view.setPage}
           onPageSizeChange={view.setPageSize}

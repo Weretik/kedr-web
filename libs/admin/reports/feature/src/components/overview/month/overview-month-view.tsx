@@ -1,6 +1,13 @@
 import { formatReportPeriod, formatSalesMonth } from '@admin/reports/model';
-import { Appear, OverviewFigures } from '@admin/reports/ui';
+import {
+  Appear,
+  OverviewFigures,
+  PeriodKindToggle,
+  ReportToolbar,
+  SubjectToggle,
+} from '@admin/reports/ui';
 import { Alert, Button, Skeleton, Stack } from '@mui/material';
+import { useState } from 'react';
 
 import { OverviewBuyers } from './overview-buyers';
 import { OverviewDrivers } from './overview-drivers';
@@ -10,9 +17,12 @@ import { useSalesOverview } from '../../../hooks/overview/use-sales-overview';
 import { NoMonthsAlert } from '../../insights/no-months-alert';
 import { MonthPicker } from '../../period/month-picker';
 
+import type { DeviationSubject, PeriodKind } from '@admin/reports/model';
+
 /** «Огляд» · «За місяць»: the month in dollars at a glance (concept A with the line chart of B, backend R-14). */
-export function OverviewMonthView() {
+export function OverviewMonthView({ onKindChange }: { onKindChange: (kind: PeriodKind) => void }) {
   const view = useSalesOverview();
+  const [subject, setSubject] = useState<DeviationSubject>('products');
   const { data, error, isError, isFetching, refetch } = view.overview;
   const noMonths = !view.monthsLoading && !view.monthsError && view.months.length === 0;
 
@@ -24,7 +34,11 @@ export function OverviewMonthView() {
         onRetry={view.refetchMonths}
       />
       {noMonths ? null : (
-        <MonthPicker month={view.month} months={view.months} onChange={view.setMonth} />
+        <ReportToolbar>
+          <PeriodKindToggle onChange={onKindChange} value="month" />
+          <MonthPicker month={view.month} months={view.months} onChange={view.setMonth} />
+          <SubjectToggle onChange={setSubject} value={subject} />
+        </ReportToolbar>
       )}
       {isError ? (
         <Alert action={<Button onClick={() => refetch()}>Повторити</Button>} severity="error">
@@ -44,11 +58,17 @@ export function OverviewMonthView() {
               кількістю днів.
             </Alert>
           )}
-          {[OverviewFigures, OverviewTrend, OverviewDrivers, OverviewBuyers].map((Block, order) => (
+          {[OverviewFigures, OverviewTrend].map((Block, order) => (
             <Appear key={order} order={order}>
               <Block overview={data} />
             </Appear>
           ))}
+          <Appear order={2}>
+            <OverviewDrivers overview={data} subject={subject} />
+          </Appear>
+          <Appear order={3}>
+            <OverviewBuyers overview={data} />
+          </Appear>
         </Stack>
       ) : view.month && !isError ? (
         <Skeleton height={420} variant="rounded" />

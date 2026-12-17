@@ -1,17 +1,10 @@
 import { formatDollars, formatPercent, formatSignedDollars } from '@admin/reports/model';
-import {
-  Chip,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-} from '@mui/material';
+import { Chip, Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material';
 
 import { PairedMonthBars } from './paired-month-bars';
 import { ChartButton } from '../../../components/cards/chart-button';
 import { ProductNameCell } from '../../../tables/product-name-cell';
+import { ReportTableContainer } from '../../../tables/report-table-container';
 
 import type { DeviationSubject, YearOverYearRow } from '@admin/reports/model';
 
@@ -27,7 +20,7 @@ const number = { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } as c
 /** «Рік до року» rows: months as paired bars, last year, this year, the difference (R-19). */
 export function YearOverYearTable({ onShowChart, rows, subject, year }: YearOverYearTableProps) {
   return (
-    <TableContainer sx={{ maxHeight: 'none' }}>
+    <ReportTableContainer>
       <Table size="small">
         <TableHead>
           <TableRow>
@@ -89,6 +82,6 @@ export function YearOverYearTable({ onShowChart, rows, subject, year }: YearOver
           })}
         </TableBody>
       </Table>
-    </TableContainer>
+    </ReportTableContainer>
   );
 }

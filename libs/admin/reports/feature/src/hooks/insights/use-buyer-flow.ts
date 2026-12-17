@@ -14,7 +14,7 @@ const lostAfterValues = lostAfterOptions.map(String);
  * «Втрачений, якщо не бере» (`lostAfter`) in the address; the search and the page kept here.
  */
 export function useBuyerFlow() {
-  const report = useReportPeriod();
+  const report = useReportPeriod('year');
   const paging = useInsightPaging();
   const [group, setGroup] = useAddressValue('group', buyerFlowGroups, 'lost');
   const [lostAfter, setLostAfter] = useAddressValue(

@@ -45,3 +45,6 @@ export function useChartColors(): ChartColors {
     line: palette.info.main,
   };
 }
+
+/** A softer twin of a bar color, easier on the eyes (owner 2026-12-17: «більш м'які кольори»). */
+export const softColor = (color: string) => `color-mix(in srgb, ${color} 72%, white)`;

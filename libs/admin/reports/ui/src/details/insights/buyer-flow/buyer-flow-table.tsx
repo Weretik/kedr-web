@@ -1,16 +1,9 @@
 import { formatDollars, formatShortMonth } from '@admin/reports/model';
-import {
-  Chip,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-} from '@mui/material';
+import { Chip, Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material';
 
 import { ChartButton } from '../../../components/cards/chart-button';
 import { ProductNameCell } from '../../../tables/product-name-cell';
+import { ReportTableContainer } from '../../../tables/report-table-container';
 
 import type { BuyerFlowGroup, BuyerFlowRow } from '@admin/reports/model';
 
@@ -27,7 +20,7 @@ export function BuyerFlowTable({ group, onShowChart, rows }: BuyerFlowTableProps
   const isLost = group === 'lost';
 
   return (
-    <TableContainer sx={{ maxHeight: 'none' }}>
+    <ReportTableContainer>
       <Table size="small">
         <TableHead>
           <TableRow>
@@ -71,6 +64,6 @@ export function BuyerFlowTable({ group, onShowChart, rows }: BuyerFlowTableProps
           ))}
         </TableBody>
       </Table>
-    </TableContainer>
+    </ReportTableContainer>
   );
 }
