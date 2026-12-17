@@ -4,8 +4,7 @@ import type { PeriodMonthOption } from '../period/period-change';
 export function stockMonthOptions(
   months: readonly { month: string; isPartial: boolean }[],
 ): PeriodMonthOption[] {
-  return months
-    .filter((item) => !item.isPartial)
+  return [...months]
     .sort((a, b) => a.month.localeCompare(b.month))
     .map((item) => ({ month: item.month, isWholeMonth: !item.isPartial }));
 }
