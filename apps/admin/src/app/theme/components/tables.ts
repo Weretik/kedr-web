@@ -103,6 +103,9 @@ export const adminTableComponents = {
           letterSpacing: '0.06em',
           lineHeight: 1,
           textTransform: 'uppercase',
+          // Owner 2026-12-17: a header stays on one line («Розхід, шт»), centred in its row.
+          verticalAlign: 'middle',
+          whiteSpace: 'nowrap',
         },
       }),
     },
