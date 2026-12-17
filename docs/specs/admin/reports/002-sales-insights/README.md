@@ -44,6 +44,8 @@ Given two years of sales are uploaded, the owner opens «Звіти» and, witho
 | feature | `pages/` new pages `buyer-flow-page`, `sales-abc-page`, `seasonality-page`, `buyer-suggestions-page`; `components/overview/year/` for the «Рік до року» view; `hooks/insights/` one controller hook per page; `reports.paths.ts` and `reports.routes.tsx` new routes |
 | shell | `libs/admin/core/shell` navigation: captions inside a group («Аналіз», «Дані») |
 
+**As built for R-21…R-23 (2026-12-17):** a folder holds files or subfolders, never both, so the existing files moved into `sales/` subfolders (`data-access/src/{api,mappers,validators}/sales/`, `model/src/entities/sales/`, `feature/src/pages/sales/`) next to the new `insights/` ones. Model mappers of these pages are `mappers/abc/` (classes, pareto, concentration) and `mappers/season/` (heat, labels); feature hooks are `hooks/abc/` (`use-abc-period` — temporary until `PeriodBar`, `use-sales-abc`) and `hooks/insights/` (`use-seasonality`, `use-buyer-suggestions`, `use-address-value`); page blocks are `components/abc/`, `components/seasonality/`; the buyer picker of «Продажі по місяцях» became `components/sales-data/buyer-picker.tsx`; ui blocks are `details/insights/{abc-classes,abc-charts,seasonality,suggestions}/`. The panel «Графік» of an ABC row is the deviation panel for the last month of the period, compared with the usual month.
+
 Folders keep at most six production files; anything bigger is split by meaning before it grows (AGENTS.md file size rule).
 
 ## Tests (written first)
