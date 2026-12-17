@@ -2,8 +2,8 @@ import { buyBeforeLabel, peakLabel } from '@admin/reports/model';
 import { Chip, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 
 import { SeasonStrip } from './season-strip';
-import { ProductNameCell } from '../../../tables/product-name-cell';
-import { ReportTableContainer } from '../../../tables/report-table-container';
+import { ProductNameCell } from '../../../tables/cells/product-name-cell';
+import { ReportTableContainer } from '../../../tables/reports/report-table-container';
 
 import type { SeasonalProduct } from '@admin/reports/model';
 

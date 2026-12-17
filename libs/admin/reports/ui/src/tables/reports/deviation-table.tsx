@@ -16,8 +16,8 @@ import {
 } from '@mui/material';
 import { useState } from 'react';
 
-import { ProductNameCell } from './product-name-cell';
 import { ReportTableContainer } from './report-table-container';
+import { ProductNameCell } from '../cells/product-name-cell';
 
 import type { DeviationMeasure, DeviationRow, DeviationSubject } from '@admin/reports/model';
 

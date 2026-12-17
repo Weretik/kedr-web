@@ -1,10 +1,10 @@
 import { formatMonthName, salesValue, valuesByMonth } from '@admin/reports/model';
 import { Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material';
 
-import { ProductNameCell } from './product-name-cell';
 import { ReportTableContainer } from './report-table-container';
-import { SalesCell } from './sales-cell';
-import { SalesSparkline } from '../components/charts/sales-sparkline';
+import { SalesSparkline } from '../../components/charts/sales-sparkline';
+import { ProductNameCell } from '../cells/product-name-cell';
+import { SalesCell } from '../cells/sales-cell';
 
 import type { DeviationMeasure, ProductSalesRow } from '@admin/reports/model';
 

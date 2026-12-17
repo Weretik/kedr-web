@@ -3,8 +3,8 @@ import { Chip, Table, TableBody, TableCell, TableHead, TableRow } from '@mui/mat
 
 import { PairedMonthBars } from './paired-month-bars';
 import { ChartButton } from '../../../components/cards/chart-button';
-import { ProductNameCell } from '../../../tables/product-name-cell';
-import { ReportTableContainer } from '../../../tables/report-table-container';
+import { ProductNameCell } from '../../../tables/cells/product-name-cell';
+import { ReportTableContainer } from '../../../tables/reports/report-table-container';
 
 import type { DeviationSubject, YearOverYearRow } from '@admin/reports/model';
 

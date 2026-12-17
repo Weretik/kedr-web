@@ -1,4 +1,4 @@
-import { formatAxisNumber } from '@admin/reports/model';
+import { barNumber, formatAxisNumber } from '@admin/reports/model';
 import { BarPlot } from '@mui/x-charts/BarChart';
 import { ChartsAxisHighlight } from '@mui/x-charts/ChartsAxisHighlight';
 import { ChartsContainer } from '@mui/x-charts/ChartsContainer';
@@ -41,18 +41,30 @@ interface BarsLineChartProps {
   /** Ids of bar series that breathe (the running month) or blink (a problem). */
   breathing?: string[];
   blinking?: string[];
+  /** Large white numbers inside the bars that are big enough (owner 2026-12-17). */
+  numbers?: (value: number) => string;
 }
+
+const barNumberStyle = { fill: '#fff', fontSize: 14, fontWeight: 800 };
 
 /**
  * Month bars with an optional line on a right scale, a reference line and labelled marks (spec
  * admin/reports/003): x-charts 9 composition; series carry `data-series=<id>`, keyframes go through sx.
  */
 export function BarsLineChart(props: BarsLineChartProps) {
-  const { bars, blinking = [], breathing = [], format = formatAxisNumber, line } = props;
+  const { bars, blinking = [], breathing = [], format = formatAxisNumber, line, numbers } = props;
   const series = [
     ...bars.map((item) => ({
       ...item,
       type: 'bar' as const,
+      ...(numbers
+        ? {
+            barLabel: (
+              item: { value: number | null },
+              context: { bar: { width: number; height: number } },
+            ) => barNumber(item.value, context.bar, numbers),
+          }
+        : {}),
       valueFormatter: (v: number | null) => (v === null ? null : format(v)),
     })),
     ...(line
@@ -79,9 +91,12 @@ export function BarsLineChart(props: BarsLineChartProps) {
       aria-label={props.label}
       height={props.height ?? 280}
       series={series}
-      sx={Object.fromEntries(
-        animated.map(([id, animation]) => [`& [data-series="${id}"]`, { animation }]),
-      )}
+      sx={{
+        ...Object.fromEntries(
+          animated.map(([id, animation]) => [`& [data-series="${id}"]`, { animation }]),
+        ),
+        '& .MuiBarLabel-root': barNumberStyle,
+      }}
       xAxis={[{ id: 'x', data: props.labels, scaleType: 'band', height: 32 }]}
       yAxis={[
         { id: 'left', min: 0, valueFormatter: format, width: 64 },

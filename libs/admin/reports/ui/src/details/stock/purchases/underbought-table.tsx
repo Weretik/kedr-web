@@ -1,17 +1,10 @@
 import { formatDollars, formatPieces, shortMonth } from '@admin/reports/model';
-import {
-  Box,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-} from '@mui/material';
+import { Box, Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material';
 
 import { ToneChip } from '../../../components/cards/tone-chip';
 import { StockLine } from '../../../components/stock-charts/stock-line';
-import { StockProductCell } from '../../../tables/stock-product-cell';
+import { StockProductCell } from '../../../tables/cells/stock-product-cell';
+import { ReportTableContainer } from '../../../tables/reports/report-table-container';
 
 import type { UnderboughtRow } from '@admin/reports/model';
 
@@ -29,7 +22,7 @@ interface UnderboughtTableProps {
  */
 export function UnderboughtTable({ rangeLabel, rows }: UnderboughtTableProps) {
   return (
-    <TableContainer>
+    <ReportTableContainer>
       <Table size="small">
         <TableHead>
           <TableRow>
@@ -78,6 +71,6 @@ export function UnderboughtTable({ rangeLabel, rows }: UnderboughtTableProps) {
           ))}
         </TableBody>
       </Table>
-    </TableContainer>
+    </ReportTableContainer>
   );
 }

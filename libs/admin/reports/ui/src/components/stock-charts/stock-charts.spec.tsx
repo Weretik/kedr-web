@@ -43,9 +43,27 @@ describe('BarsLineChart', () => {
     const props = charts.container.mock.calls[0]?.[0];
     expect(props.series.map((item: { id: string }) => item.id)).toEqual(['now', 'line']);
     expect(props.yAxis[1]).toMatchObject({ id: 'right', position: 'right' });
-    expect(Object.keys(props.sx)).toEqual(['& [data-series="now"]']);
+    expect(Object.keys(props.sx)).toEqual(['& [data-series="now"]', '& .MuiBarLabel-root']);
+    expect(props.series[0].barLabel).toBeUndefined();
     expect(screen.getByText('зазвичай 2')).toBeTruthy();
     expect(screen.getByText('+40 шт')).toBeTruthy();
+  });
+
+  it('writes large white numbers inside the bars that are big enough', () => {
+    charts.container.mockClear();
+    render(
+      <BarsLineChart
+        bars={[{ id: 'now', label: 'продано', color: 'green', data: [12, 3] }]}
+        label="Продажі"
+        labels={['лис', 'гру']}
+        numbers={String}
+      />,
+    );
+    const props = charts.container.mock.calls[0]?.[0];
+    const label = props.series[0].barLabel;
+    expect(label({ value: 12 }, { bar: { width: 40, height: 80 } })).toBe('12');
+    expect(label({ value: 3 }, { bar: { width: 40, height: 8 } })).toBeNull();
+    expect(props.sx['& .MuiBarLabel-root']).toMatchObject({ fill: '#fff' });
   });
 });
 

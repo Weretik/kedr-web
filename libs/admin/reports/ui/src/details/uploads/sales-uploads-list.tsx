@@ -10,7 +10,7 @@ import {
   Typography,
 } from '@mui/material';
 
-import { ReportTableContainer } from '../../tables/report-table-container';
+import { ReportTableContainer } from '../../tables/reports/report-table-container';
 
 import type { SalesUpload } from '@admin/reports/model';
 

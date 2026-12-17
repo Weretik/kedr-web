@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -14,6 +14,7 @@ const api = vi.hoisted(() => ({
   stockMonths: vi.fn(),
   matrix: vi.fn(),
   product: vi.fn(),
+  groups: vi.fn(),
 }));
 
 vi.mock('@admin/reports/data-access', () => ({
@@ -23,6 +24,7 @@ vi.mock('@admin/reports/data-access', () => ({
   useGetStockMonthsQuery: api.stockMonths,
   useGetStockAbcQuery: api.matrix,
   useGetStockProductQuery: api.product,
+  useGetStockGroupsQuery: api.groups,
 }));
 vi.mock('@mui/x-charts/ChartsContainer', () => ({ ChartsContainer: () => null }));
 vi.mock('@mui/x-charts/BarChart', () => ({ BarPlot: () => null, BarChart: () => null }));
@@ -196,6 +198,7 @@ describe('SalesAbcPage', () => {
   it('shows «Товари: важливість × стабільність» and chooses a cell (SC-25)', () => {
     api.stockMonths.mockReturnValue(answer(stockMonths));
     api.product.mockReturnValue({ isError: false });
+    api.groups.mockReturnValue(answer(['KEDR Ручки', 'KEDR Петлі']));
     api.matrix.mockImplementation((filter: StockAbcFilter, options: { skip: boolean }) =>
       options.skip
         ? { isError: false }
@@ -214,6 +217,15 @@ describe('SalesAbcPage', () => {
 
     expect(api.abc).toHaveBeenCalledTimes(0);
     expect(screen.getByText('A · рівно: 220 товарів · грудень 2024 – листопад 2026')).toBeTruthy();
+    const panel = screen.getByRole('region', { name: 'Налаштування звіту' });
+    expect(within(panel).getByLabelText('Пошук')).toBeTruthy();
+    expect(within(panel).getByText('24 місяці: грудень 2024 – листопад 2026')).toBeTruthy();
+    fireEvent.mouseDown(within(panel).getByRole('combobox', { name: 'Група' }));
+    fireEvent.click(within(screen.getByRole('listbox')).getByText('Петлі'));
+    expect(api.matrix).toHaveBeenLastCalledWith(
+      expect.objectContaining({ group: 'KEDR Петлі', page: 1 }),
+      { skip: false },
+    );
     fireEvent.click(screen.getByRole('button', { name: 'C · рідко: 0' }));
     expect(api.matrix).toHaveBeenLastCalledWith(
       expect.objectContaining({ class: 'C', stability: 'rare', page: 1 }),

@@ -59,7 +59,11 @@ export function ChoiceCard({
         </Typography>
         {chip ? <Chip label={chip} size="small" sx={{ fontWeight: 700 }} /> : null}
       </Stack>
-      <Typography color={toneColor[tone]} sx={{ fontWeight: 800, mt: 1 }} variant="h5">
+      <Typography
+        color={toneColor[tone]}
+        sx={{ fontVariantNumeric: 'tabular-nums', fontWeight: 800, mt: 1, whiteSpace: 'nowrap' }}
+        variant="h5"
+      >
         {value}
       </Typography>
       {note ? (

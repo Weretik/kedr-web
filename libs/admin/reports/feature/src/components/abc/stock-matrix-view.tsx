@@ -1,16 +1,27 @@
 import { formatProducts, formatSalesMonth, stabilityTexts } from '@admin/reports/model';
-import { Appear, MatrixGrid, MatrixTable } from '@admin/reports/ui';
+import {
+  Appear,
+  MatrixGrid,
+  MatrixTable,
+  ReportToolbar,
+  SearchField,
+  ToolbarPlate,
+} from '@admin/reports/ui';
 import { SectionCard } from '@admin/shared/ui';
-import { Stack, TextField, Typography } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 
 import { useStockMatrix } from '../../hooks/insights/use-stock-matrix';
 import { noStockMonthsText } from '../../hooks/stock-data/use-stock-month';
 import { InsightPagination } from '../insights/insight-pagination';
 import { InsightRequestState } from '../insights/insight-request-state';
 import { NoMonthsAlert } from '../insights/no-months-alert';
+import { GroupSelect } from '../stock/group-select';
 import { StockProductPanel } from '../stock/stock-product-panel';
 
-/** «Товари: важливість × стабільність» (spec admin/reports/003 R-35, concept 09). */
+/**
+ * «Товари: важливість × стабільність» (spec admin/reports/003 R-35, concept 09): the panel holds the
+ * search and the plate of the 24 months up to the newest whole month (owner 2026-12-17).
+ */
 export function StockMatrixView() {
   const view = useStockMatrix();
   const { data, error, isError, refetch } = view.query;
@@ -27,6 +38,14 @@ export function StockMatrixView() {
         noMonths={view.noMonths}
         onRetry={view.refetchMonths}
       />
+      {view.month ? (
+        <ReportToolbar
+          plate={period ? <ToolbarPlate>{`24 місяці: ${period}`}</ToolbarPlate> : null}
+        >
+          <GroupSelect groups={view.groups} onChange={view.setGroup} value={view.group} />
+          <SearchField onChange={view.setSearch} value={view.search} />
+        </ReportToolbar>
+      ) : null}
       {data && !isError ? (
         <>
           <Appear>
@@ -44,17 +63,7 @@ export function StockMatrixView() {
             </SectionCard>
           </Appear>
           <Appear order={1}>
-            <SectionCard
-              action={
-                <TextField
-                  label="Пошук товару або коду"
-                  onChange={(event) => view.setSearch(event.target.value)}
-                  size="small"
-                  value={view.search}
-                />
-              }
-              title={`${cell}: ${formatProducts(data.total)} · ${period}`}
-            >
+            <SectionCard title={`${cell}: ${formatProducts(data.total)} · ${period}`}>
               <MatrixTable
                 onOpen={(row) => view.openProduct(row.code)}
                 rows={data.items}

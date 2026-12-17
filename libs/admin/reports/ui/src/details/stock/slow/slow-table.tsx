@@ -1,14 +1,7 @@
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-} from '@mui/material';
+import { Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 
 import { SlowTableRow } from './slow-table-row';
+import { ReportTableContainer } from '../../../tables/reports/report-table-container';
 
 import type { SlowMode, SlowRow } from '@admin/reports/model';
 
@@ -29,7 +22,7 @@ export function SlowTable({ chosen, mode, month, onOpen, rows }: SlowTableProps)
       </Typography>
     );
   return (
-    <TableContainer>
+    <ReportTableContainer>
       <Table size="small">
         <TableHead>
           <TableRow>
@@ -54,6 +47,6 @@ export function SlowTable({ chosen, mode, month, onOpen, rows }: SlowTableProps)
           ))}
         </TableBody>
       </Table>
-    </TableContainer>
+    </ReportTableContainer>
   );
 }

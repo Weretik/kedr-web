@@ -1,6 +1,6 @@
 import { formatPieces, shortMonthYear } from '@admin/reports/model';
 
-import { paleColor, useChartColors } from '../../../components/charts/chart-colors';
+import { paleColor, softColor, useChartColors } from '../../../components/charts/chart-colors';
 import { BarsLineChart } from '../../../components/stock-charts/bars-line-chart';
 
 import type { StockProduct } from '@admin/reports/model';
@@ -29,7 +29,7 @@ export function ProductStockChart({ product, label }: { product: StockProduct; l
         {
           id: 'recent',
           label: 'продано',
-          color: colors.main,
+          color: softColor(colors.main),
           stack: 'sold',
           data: sold.map((v, i) => (i < recent ? null : v)),
         },
@@ -38,6 +38,7 @@ export function ProductStockChart({ product, label }: { product: StockProduct; l
       height={240}
       label={label}
       labels={labels}
+      numbers={String}
       line={{
         color: colors.line,
         data: product.months.map((item) => item.endStock),

@@ -1,14 +1,7 @@
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-} from '@mui/material';
+import { Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 
 import { StockMonthRow } from './stock-month-row';
+import { ReportTableContainer } from '../../tables/reports/report-table-container';
 
 import type { StockMonth } from '@admin/reports/model';
 
@@ -21,7 +14,7 @@ export function StockMonthsTable({ months }: { months: readonly StockMonth[] }) 
       </Typography>
     );
   return (
-    <TableContainer>
+    <ReportTableContainer>
       <Table size="small" sx={{ minWidth: 760 }}>
         <TableHead>
           <TableRow>
@@ -45,6 +38,6 @@ export function StockMonthsTable({ months }: { months: readonly StockMonth[] }) 
           ))}
         </TableBody>
       </Table>
-    </TableContainer>
+    </ReportTableContainer>
   );
 }

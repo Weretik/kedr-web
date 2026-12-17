@@ -10,13 +10,13 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableContainer,
   TableHead,
   TableRow,
   Typography,
 } from '@mui/material';
 
-import { StockProductCell } from '../../../tables/stock-product-cell';
+import { StockProductCell } from '../../../tables/cells/stock-product-cell';
+import { ReportTableContainer } from '../../../tables/reports/report-table-container';
 
 import type { DiscrepancyRow, DiscrepancyTone } from '@admin/reports/model';
 
@@ -45,7 +45,7 @@ export function DiscrepancyTable({ months, onOpen, rows }: DiscrepancyTableProps
       </Typography>
     );
   return (
-    <TableContainer>
+    <ReportTableContainer>
       <Table size="small">
         <TableHead>
           <TableRow>
@@ -110,6 +110,6 @@ export function DiscrepancyTable({ months, onOpen, rows }: DiscrepancyTableProps
           ))}
         </TableBody>
       </Table>
-    </TableContainer>
+    </ReportTableContainer>
   );
 }

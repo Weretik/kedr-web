@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -68,6 +68,16 @@ describe('MatchingPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Так, це він' }));
     await waitFor(() => expect(api.link).toHaveBeenCalledWith({ name: row.name, code: '1201' }));
     expect(await screen.findByText(/рахується на код 1201/)).toBeTruthy();
+  });
+
+  it('keeps the list switch and the search in one panel on top (owner 2026-12-17)', () => {
+    show();
+    const panel = screen.getByRole('region', { name: 'Налаштування звіту' });
+    expect(within(panel).getByRole('button', { name: /Продажі без пари/ })).toBeTruthy();
+    fireEvent.change(within(panel).getByLabelText('Пошук'), { target: { value: 'Rio' } });
+    expect(within(panel).getByLabelText('Пошук')).toHaveProperty('value', 'Rio');
+    fireEvent.click(within(panel).getByRole('button', { name: /Коди без товару/ }));
+    expect(within(panel).getByLabelText('Пошук')).toHaveProperty('value', '');
   });
 
   it('opens the codes the catalog does not know (SC-24)', () => {

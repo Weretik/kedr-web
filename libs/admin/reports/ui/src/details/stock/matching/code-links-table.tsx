@@ -5,7 +5,6 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableContainer,
   TableHead,
   TableRow,
   Typography,
@@ -13,6 +12,7 @@ import {
 
 import { SimilarityBar } from './similarity-bar';
 import { SuggestionCell } from './suggestion-cell';
+import { ReportTableContainer } from '../../../tables/reports/report-table-container';
 
 import type { CodeLinkRow } from '@admin/reports/model';
 
@@ -45,7 +45,7 @@ export function CodeLinksTable({
       </Typography>
     );
   return (
-    <TableContainer>
+    <ReportTableContainer>
       <Table size="small">
         <TableHead>
           <TableRow>
@@ -120,6 +120,6 @@ export function CodeLinksTable({
           })}
         </TableBody>
       </Table>
-    </TableContainer>
+    </ReportTableContainer>
   );
 }

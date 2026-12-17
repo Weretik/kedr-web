@@ -6,21 +6,13 @@ import {
   formatPieces,
   formatSalesMonth,
 } from '@admin/reports/model';
-import {
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-} from '@mui/material';
+import { Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 
 import { stockToneColor, ToneChip } from '../../../components/cards/tone-chip';
 import { useChartColors } from '../../../components/charts/chart-colors';
 import { FillBar } from '../../../components/stock-charts/fill-bar';
-import { StockProductCell } from '../../../tables/stock-product-cell';
+import { StockProductCell } from '../../../tables/cells/stock-product-cell';
+import { ReportTableContainer } from '../../../tables/reports/report-table-container';
 
 import type { OverboughtRow } from '@admin/reports/model';
 
@@ -33,7 +25,7 @@ const numberCell = { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } 
 export function OverboughtTable({ rows }: { rows: readonly OverboughtRow[] }) {
   const colors = useChartColors();
   return (
-    <TableContainer>
+    <ReportTableContainer>
       <Table size="small">
         <TableHead>
           <TableRow>
@@ -103,6 +95,6 @@ export function OverboughtTable({ rows }: { rows: readonly OverboughtRow[] }) {
           })}
         </TableBody>
       </Table>
-    </TableContainer>
+    </ReportTableContainer>
   );
 }

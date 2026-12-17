@@ -1,9 +1,9 @@
 import { changeStockYear, periodMonthOptions, stockPlate } from '@admin/reports/model';
-import { Stack } from '@mui/material';
 
-import { MonthSelect } from './month-select';
-import { PeriodPlate } from './period-plate';
-import { YearSelect } from './year-select';
+import { ReportToolbar } from './report-toolbar';
+import { MonthSelect } from '../period/month-select';
+import { PeriodPlate } from '../period/period-plate';
+import { YearSelect } from '../period/year-select';
 
 import type { PeriodMonthOption } from '@admin/reports/model';
 import type { ReactNode } from 'react';
@@ -13,24 +13,20 @@ interface StockMonthBarProps {
   months: readonly PeriodMonthOption[];
   month: string;
   onChange: (month: string) => void;
-  /** Filters that follow the month: group, search. */
+  /** The page's own controls after the month, in the panel order: group or mode → search → «Ще». */
   children?: ReactNode;
 }
 
 /**
- * The month of a «Склад» page (spec admin/reports/003 R-26): «Місяць» + «Рік», a running month
- * «(неповний)», and the plate «На кінець листопада 2026 · грудень ще не повний».
+ * The panel of a «Склад» page (spec admin/reports/003 R-26): «Місяць» + «Рік», a running month
+ * «(неповний)», the page's controls, and the plate «На кінець листопада 2026 · грудень ще не
+ * повний» — the same `ReportToolbar` as the «Аналіз» pages (owner 2026-12-17).
  */
 export function StockMonthBar({ children, month, months, onChange }: StockMonthBarProps) {
   const year = Number(month.slice(0, 4));
 
   return (
-    <Stack
-      direction={{ xs: 'column', md: 'row' }}
-      spacing={1.5}
-      sx={{ alignItems: { md: 'center' }, flexWrap: 'wrap', rowGap: 1.5 }}
-      useFlexGap
-    >
+    <ReportToolbar plate={<PeriodPlate text={stockPlate(month, months)} />}>
       <MonthSelect
         label="Місяць"
         onChange={onChange}
@@ -43,7 +39,6 @@ export function StockMonthBar({ children, month, months, onChange }: StockMonthB
         value={year}
       />
       {children}
-      <PeriodPlate text={stockPlate(month, months)} />
-    </Stack>
+    </ReportToolbar>
   );
 }

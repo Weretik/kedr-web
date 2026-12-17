@@ -5,7 +5,6 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableContainer,
   TableHead,
   TableRow,
   Typography,
@@ -13,7 +12,8 @@ import {
 
 import { ToneChip } from '../../../components/cards/tone-chip';
 import { paleColor, useChartColors } from '../../../components/charts/chart-colors';
-import { StockProductCell } from '../../../tables/stock-product-cell';
+import { StockProductCell } from '../../../tables/cells/stock-product-cell';
+import { ReportTableContainer } from '../../../tables/reports/report-table-container';
 
 import type { ForecastRow, StockTone } from '@admin/reports/model';
 
@@ -32,7 +32,7 @@ interface ForecastTableProps {
 export function ForecastTable({ forecastLabel, lastYearLabel, rows }: ForecastTableProps) {
   const colors = useChartColors();
   return (
-    <TableContainer>
+    <ReportTableContainer>
       <Table size="small">
         <TableHead>
           <TableRow>
@@ -105,6 +105,6 @@ export function ForecastTable({ forecastLabel, lastYearLabel, rows }: ForecastTa
           })}
         </TableBody>
       </Table>
-    </TableContainer>
+    </ReportTableContainer>
   );
 }

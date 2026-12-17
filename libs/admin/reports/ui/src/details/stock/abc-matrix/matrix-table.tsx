@@ -1,18 +1,11 @@
 import { formatDollars, formatPieces, matrixRowAdvice, stabilityTexts } from '@admin/reports/model';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-} from '@mui/material';
+import { Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 
 import { ToneChip } from '../../../components/cards/tone-chip';
 import { useChartColors } from '../../../components/charts/chart-colors';
 import { MiniBars } from '../../../components/stock-charts/mini-bars';
-import { StockProductCell } from '../../../tables/stock-product-cell';
+import { StockProductCell } from '../../../tables/cells/stock-product-cell';
+import { ReportTableContainer } from '../../../tables/reports/report-table-container';
 
 import type { MatrixRow } from '@admin/reports/model';
 
@@ -35,7 +28,7 @@ export function MatrixTable({ onOpen, rows, salesLabel }: MatrixTableProps) {
       </Typography>
     );
   return (
-    <TableContainer>
+    <ReportTableContainer>
       <Table size="small">
         <TableHead>
           <TableRow>
@@ -85,6 +78,6 @@ export function MatrixTable({ onOpen, rows, salesLabel }: MatrixTableProps) {
           })}
         </TableBody>
       </Table>
-    </TableContainer>
+    </ReportTableContainer>
   );
 }

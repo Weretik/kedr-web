@@ -1,17 +1,10 @@
 import { coverTone, formatCover, formatDollars, formatProducts } from '@admin/reports/model';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-} from '@mui/material';
+import { Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 
 import { stockToneColor, ToneChip } from '../../../components/cards/tone-chip';
 import { useChartColors } from '../../../components/charts/chart-colors';
 import { MiniBars } from '../../../components/stock-charts/mini-bars';
+import { ReportTableContainer } from '../../../tables/reports/report-table-container';
 
 import type { TurnoverGroup } from '@admin/reports/model';
 
@@ -27,7 +20,7 @@ export function TurnoverTable({
 }) {
   const colors = useChartColors();
   return (
-    <TableContainer>
+    <ReportTableContainer>
       <Table size="small">
         <TableHead>
           <TableRow>
@@ -93,6 +86,6 @@ export function TurnoverTable({
           })}
         </TableBody>
       </Table>
-    </TableContainer>
+    </ReportTableContainer>
   );
 }

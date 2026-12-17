@@ -1,7 +1,7 @@
 import { formatProducts, shortMonth } from '@admin/reports/model';
 import { SectionCard } from '@admin/shared/ui';
 
-import { paleColor, useChartColors } from '../../../components/charts/chart-colors';
+import { paleColor, softColor, useChartColors } from '../../../components/charts/chart-colors';
 import { BarsLineChart } from '../../../components/stock-charts/bars-line-chart';
 
 import type { StockDiscrepancies } from '@admin/reports/model';
@@ -32,7 +32,7 @@ export function DiscrepancyMonthChart({
           {
             id: 'peak',
             label: 'товарів з розбіжностями',
-            color: colors.bad,
+            color: softColor(colors.bad),
             stack: 'count',
             data: counts.map((v, i) => (isPeak(i) ? v : null)),
           },
@@ -40,6 +40,7 @@ export function DiscrepancyMonthChart({
         blinking={peak ? ['peak'] : []}
         format={(value) => formatProducts(value)}
         height={200}
+        numbers={String}
         label={title}
         labels={report.byMonth.map((item) => shortMonth(item.month))}
       />

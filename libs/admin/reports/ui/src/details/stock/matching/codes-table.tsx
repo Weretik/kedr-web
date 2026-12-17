@@ -4,14 +4,14 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableContainer,
   TableHead,
   TableRow,
   Typography,
 } from '@mui/material';
 
 import { ToneChip } from '../../../components/cards/tone-chip';
-import { StockProductCell } from '../../../tables/stock-product-cell';
+import { StockProductCell } from '../../../tables/cells/stock-product-cell';
+import { ReportTableContainer } from '../../../tables/reports/report-table-container';
 
 import type { CodeWithoutProduct } from '@admin/reports/model';
 
@@ -36,7 +36,7 @@ export function CodesTable({ blinkCount = 3, onHide, pending, rows }: CodesTable
       </Typography>
     );
   return (
-    <TableContainer>
+    <ReportTableContainer>
       <Table size="small">
         <TableHead>
           <TableRow>
@@ -71,6 +71,6 @@ export function CodesTable({ blinkCount = 3, onHide, pending, rows }: CodesTable
           ))}
         </TableBody>
       </Table>
-    </TableContainer>
+    </ReportTableContainer>
   );
 }

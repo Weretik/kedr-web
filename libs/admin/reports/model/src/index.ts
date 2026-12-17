@@ -96,6 +96,7 @@ export type { ItemChartData } from './mappers/charts/item-chart-data';
 export { describeUploadedMonth } from './mappers/uploads/upload-text';
 export { deviationThresholdIssue } from './validators/threshold-rules';
 export { formatAxisNumber, salesValue, valuesByMonth } from './mappers/charts/sales-chart-data';
+export { barNumber } from './mappers/charts/bar-number';
 export { salesUploadRefreshMs, salesUploadStatuses } from './entities/sales/sales-upload';
 export type { SalesUpload, SalesUploadStatus } from './entities/sales/sales-upload';
 export {

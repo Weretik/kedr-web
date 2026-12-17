@@ -1,4 +1,8 @@
-import { useGetStockAbcQuery, useGetStockMonthsQuery } from '@admin/reports/data-access';
+import {
+  useGetStockAbcQuery,
+  useGetStockGroupsQuery,
+  useGetStockMonthsQuery,
+} from '@admin/reports/data-access';
 import { abcClasses, readStockMonth, stabilities, stockMonthOptions } from '@admin/reports/model';
 import { useMemo, useState } from 'react';
 
@@ -10,10 +14,12 @@ import type { AbcClass, Stability } from '@admin/reports/model';
 
 /**
  * «Товари: важливість × стабільність» of the ABC page (spec admin/reports/003 R-35): 24 months up
- * to the newest whole movement month; the cell (`class`, `cell`) in the address.
+ * to the newest whole movement month; the cell (`class`, `cell`) in the address; the group and the
+ * search restart the paging.
  */
 export function useStockMatrix(skip = false) {
   const months = useGetStockMonthsQuery(undefined, { skip });
+  const groups = useGetStockGroupsQuery(undefined, { skip });
   const options = useMemo(() => stockMonthOptions(months.data ?? []), [months.data]);
   const month = options.length
     ? readStockMonth(null, options, new Date().toISOString().slice(0, 10))
@@ -23,10 +29,11 @@ export function useStockMatrix(skip = false) {
   const [abcClass] = useAddressValue<AbcClass>('class', abcClasses, 'A');
   const [stability] = useAddressValue<Stability>('cell', stabilities, 'even');
   const [product, setProduct] = useState<string | null>(null);
+  const [group, setGroup] = useState('');
   const query = useGetStockAbcQuery(
     {
       month: month ?? '',
-      group: '',
+      group,
       search: paging.delayedSearch,
       page: paging.page,
       pageSize: paging.pageSize,
@@ -42,6 +49,9 @@ export function useStockMatrix(skip = false) {
     noMonths: !months.isLoading && !months.isError && options.length === 0,
     monthsError: months.isError,
     refetchMonths: () => void months.refetch(),
+    groups: groups.data ?? [],
+    group,
+    setGroup: paging.restart(setGroup),
     abcClass,
     stability,
     choose: paging.restart((cell: { abcClass: AbcClass; stability: Stability }) =>

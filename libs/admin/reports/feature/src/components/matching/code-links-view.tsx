@@ -1,6 +1,6 @@
 import { Appear, CodeLinkPanel, CodeLinksTable, MatchingCards } from '@admin/reports/ui';
 import { SectionCard, NoticeSnackbar } from '@admin/shared/ui';
-import { Alert, Stack, TextField, Typography } from '@mui/material';
+import { Alert, Stack, Typography } from '@mui/material';
 
 import { InsightPagination } from '../insights/insight-pagination';
 import { InsightRequestState } from '../insights/insight-request-state';
@@ -19,17 +19,7 @@ export function CodeLinksView({ view }: { view: ReturnType<typeof useCodeLinks> 
       ) : null}
       {view.error && !view.other ? <Alert severity="error">{view.error}</Alert> : null}
       <Appear order={1}>
-        <SectionCard
-          action={
-            <TextField
-              label="Пошук назви"
-              onChange={(event) => view.setSearch(event.target.value)}
-              size="small"
-              value={view.search}
-            />
-          }
-          title="Назви з продажів, для яких немає товару"
-        >
+        <SectionCard title="Назви з продажів, для яких немає товару">
           <Typography color="text.secondary" variant="body2">
             Жовтим — слова, яких немає в назві з продажів. Після «Так, це він» усі продажі цієї
             назви рахуються на цей код.

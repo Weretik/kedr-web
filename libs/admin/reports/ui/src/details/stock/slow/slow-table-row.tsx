@@ -10,7 +10,7 @@ import { Box, Stack, TableCell, TableRow, Typography } from '@mui/material';
 import { ToneChip } from '../../../components/cards/tone-chip';
 import { useChartColors } from '../../../components/charts/chart-colors';
 import { MiniBars } from '../../../components/stock-charts/mini-bars';
-import { StockProductCell } from '../../../tables/stock-product-cell';
+import { StockProductCell } from '../../../tables/cells/stock-product-cell';
 
 import type { SlowMode, SlowRow } from '@admin/reports/model';
 

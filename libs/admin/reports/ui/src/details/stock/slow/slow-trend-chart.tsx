@@ -1,9 +1,15 @@
-import { formatChange, formatDollars, lastChange, shortMonth } from '@admin/reports/model';
+import {
+  formatAxisNumber,
+  formatChange,
+  formatDollars,
+  lastChange,
+  shortMonth,
+} from '@admin/reports/model';
 import { SectionCard } from '@admin/shared/ui';
 import { Typography } from '@mui/material';
 
 import { ToneChip } from '../../../components/cards/tone-chip';
-import { paleColor, useChartColors } from '../../../components/charts/chart-colors';
+import { paleColor, softColor, useChartColors } from '../../../components/charts/chart-colors';
 import { BarsLineChart } from '../../../components/stock-charts/bars-line-chart';
 
 import type { StockSlow } from '@admin/reports/model';
@@ -38,13 +44,14 @@ export function SlowTrendChart({ report, title }: { report: StockSlow; title: st
           {
             id: 'chosen',
             label: 'залежі',
-            color: colors.bad,
+            color: softColor(colors.bad),
             stack: 'slow',
             data: values.map((v, i) => (i === last ? v : null)),
           },
         ]}
         format={formatDollars}
         height={220}
+        numbers={formatAxisNumber}
         label={title}
         labels={report.trend.map((item) => `${shortMonth(item.month)} · ${item.count}`)}
         reference={

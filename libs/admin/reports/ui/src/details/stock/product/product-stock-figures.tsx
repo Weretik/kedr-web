@@ -18,7 +18,10 @@ function Figure({ label, value, color }: { label: string; value: string; color?:
       <Typography color="text.secondary" variant="caption">
         {label}
       </Typography>
-      <Typography sx={{ color, fontVariantNumeric: 'tabular-nums', fontWeight: 700 }} variant="h6">
+      <Typography
+        sx={{ color, fontVariantNumeric: 'tabular-nums', fontWeight: 700, whiteSpace: 'nowrap' }}
+        variant="h6"
+      >
         {value}
       </Typography>
     </Box>

@@ -1,6 +1,6 @@
-import { formatQuantity, shortMonth } from '@admin/reports/model';
+import { formatAxisNumber, formatQuantity, shortMonth } from '@admin/reports/model';
 
-import { paleColor, useChartColors } from '../../components/charts/chart-colors';
+import { paleColor, softColor, useChartColors } from '../../components/charts/chart-colors';
 import { BarsLineChart } from '../../components/stock-charts/bars-line-chart';
 
 import type { StockMonth } from '@admin/reports/model';
@@ -42,7 +42,7 @@ export function StockMovesChart({
         {
           id: 'outgoing',
           label: 'розхід',
-          color: colors.main,
+          color: softColor(colors.main),
           stack: 'out',
           data: whole((m) => m.outgoing),
         },
@@ -57,6 +57,7 @@ export function StockMovesChart({
       breathing={anyRunning ? ['incomingRunning', 'outgoingRunning'] : []}
       format={formatQuantity}
       label={label}
+      numbers={formatAxisNumber}
       labels={months.map((m) => shortMonth(m.month))}
       line={{
         color: colors.line,

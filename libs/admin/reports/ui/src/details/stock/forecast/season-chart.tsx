@@ -2,7 +2,7 @@ import { formatAxisNumber, seasonChartData } from '@admin/reports/model';
 import { SectionCard } from '@admin/shared/ui';
 import { Typography } from '@mui/material';
 
-import { paleColor, useChartColors } from '../../../components/charts/chart-colors';
+import { paleColor, softColor, useChartColors } from '../../../components/charts/chart-colors';
 import { ChartLegend } from '../../../components/charts/chart-legend';
 import { BarsLineChart } from '../../../components/stock-charts/bars-line-chart';
 
@@ -25,7 +25,7 @@ export function SeasonChart({ report, title }: { report: StockForecast; title: s
       <ChartLegend
         items={[
           ...(first ? [{ color: colors.muted, label: String(first) }] : []),
-          { color: colors.main, label: String(second ?? '') },
+          { color: softColor(colors.main), label: String(second ?? '') },
           { color: colors.usual, label: 'сезонність, % від середнього' },
         ]}
       />
@@ -37,7 +37,7 @@ export function SeasonChart({ report, title }: { report: StockForecast; title: s
           {
             id: 'this-year',
             label: String(second ?? ''),
-            color: colors.main,
+            color: softColor(colors.main),
             data: data.thisYear,
             stack: 'this',
           },
@@ -53,6 +53,7 @@ export function SeasonChart({ report, title }: { report: StockForecast; title: s
         format={(value) => `${formatAxisNumber(value)} $`}
         label={title}
         labels={data.labels}
+        numbers={formatAxisNumber}
         line={{
           color: colors.usual,
           data: data.season,
