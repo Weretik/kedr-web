@@ -39,7 +39,25 @@ describe('overview details', () => {
     render(<OverviewFigures overview={overview} />);
 
     expect(screen.getByText('Оборот, $')).toBeTruthy();
-    expect(plain(document.body.textContent)).toContain('Оборот, $41 200+3 % до звичайного');
+    expect(plain(document.body.textContent)).toContain('Оборот, $41 200до звичайного+3 %');
+    // Without last year's month only «до звичайного» is shown.
+    expect(document.body.textContent).not.toContain('2025');
+  });
+
+  it('shows the same month last year next to «зазвичай»', () => {
+    render(
+      <OverviewFigures
+        overview={{
+          ...overview,
+          lastYearMonth: '2025-11',
+          turnover: { current: 41200, usual: 40000, lastYear: 44000 },
+        }}
+      />,
+    );
+
+    expect(plain(document.body.textContent)).toContain(
+      'Оборот, $41 200до звичайного+3 %до листопада 2025−6 %',
+    );
     expect(screen.getByText('Середній чек, $')).toBeTruthy();
   });
 
@@ -80,7 +98,7 @@ describe('overview details', () => {
           buyers={[
             { key: 'x', name: 'Магазин Х', code: null, usual: 900, monthsBought: ['2026-09'] },
           ]}
-          months={['2026-09', '2026-10']}
+          months={['2025-12', '2026-10']}
           total={1}
         />
         <NewBuyersList
@@ -91,6 +109,9 @@ describe('overview details', () => {
     );
 
     expect(screen.getByText('Магазин Х')).toBeTruthy();
+    // The dots say which months they are and what the money means (owner 2026-12-17).
+    expect(screen.getByText('Купував: грудень 2025 – жовтень 2026')).toBeTruthy();
+    expect(screen.getByText('Зазвичай за місяць')).toBeTruthy();
     expect(screen.getByText('Новий')).toBeTruthy();
   });
 });
