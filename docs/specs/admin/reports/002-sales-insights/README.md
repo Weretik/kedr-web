@@ -24,25 +24,27 @@ Given two years of sales are uploaded, the owner opens «Звіти» and, witho
 
 ## Scenarios
 
-| ID | Scenario |
-| --- | --- |
-| **SC-9** | Menu shows «Аналіз» and «Дані» captions with the 7 + 2 items in order; a user without `reports.sales:view` sees none. |
-| **SC-10** | Period bar: switching to «За рік» sets `period=year&year=2026&from=2026-01-01&to=<newest whole>`; the plate text names both periods; «Усі →» keeps the period. |
+| ID        | Scenario                                                                                                                                                                 |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **SC-9**  | Menu shows «Аналіз» and «Дані» captions with the 7 + 2 items in order; a user without `reports.sales:view` sees none.                                                    |
+| **SC-10** | Period bar: switching to «За рік» sets `period=year&year=2026&from=2026-01-01&to=<newest whole>`; the plate text names both periods; «Усі →» keeps the period.           |
 | **SC-11** | «Огляд» «Рік до року» asks `year-over-year` with the period, `subject=products`, `group=growth`; clicking «Впали» asks `group=decline`; «Покупці» asks `subject=buyers`. |
-| **SC-12** | «Нові й втрачені» asks `buyer-flow` with `lostAfter=3`, `group=lost` by default; changing «Втрачений, якщо не бере» refetches. |
-| **SC-13** | «ABC» asks `abc` with `class=A`; «Покупці» shows the concentration card; «Товари» hides it. |
-| **SC-14** | «Сезонність» shows the soon banner and the heat table; `enoughData=false` shows the upload hint. |
-| **SC-15** | «Що запропонувати» without `buyer` asks nothing; choosing a buyer asks `buyer-suggestions?buyer=<key>`; a 404 shows its text. |
+| **SC-12** | «Нові й втрачені» asks `buyer-flow` with `lostAfter=3`, `group=lost` by default; changing «Втрачений, якщо не бере» refetches.                                           |
+| **SC-13** | «ABC» asks `abc` with `class=A`; «Покупці» shows the concentration card; «Товари» hides it.                                                                              |
+| **SC-14** | «Сезонність» shows the soon banner and the heat table; `enoughData=false` shows the upload hint.                                                                         |
+| **SC-15** | «Що запропонувати» without `buyer` asks nothing; choosing a buyer asks `buyer-suggestions?buyer=<key>`; a 404 shows its text.                                            |
 
 ## Design (file-role map)
 
-| Layer | Files |
-| --- | --- |
+| Layer       | Files                                                                                                                                                                                                                                                                                           |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | data-access | `api/insights/` — one query hook per endpoint (`use-year-over-year-query`, `use-buyer-flow-query`, `use-sales-abc-query`, `use-seasonality-query`, `use-buyer-suggestions-query`) through the typed `apiClient` + `apiCall`; mappers in `mappers/insights/`; params validators in `validators/` |
-| model | `entities/insights/` (view models), `mappers/period/` (period ↔ address, plate text, month labels «(неповний)»), `mappers/insights/` (bar/heat colors, peak labels, pareto points); each with a spec |
-| ui | `components/period/` (`PeriodBar`, `PeriodPlate`), `details/insights/<page>/` presentational blocks (cards, charts, tables), all ≤ 150 lines |
-| feature | `pages/` new pages `buyer-flow-page`, `sales-abc-page`, `seasonality-page`, `buyer-suggestions-page`; `components/overview/year/` for the «Рік до року» view; `hooks/insights/` one controller hook per page; `reports.paths.ts` and `reports.routes.tsx` new routes |
-| shell | `libs/admin/core/shell` navigation: captions inside a group («Аналіз», «Дані») |
+| model       | `entities/insights/` (view models), `mappers/period/` (period ↔ address, plate text, month labels «(неповний)»), `mappers/insights/` (bar/heat colors, peak labels, pareto points); each with a spec                                                                                            |
+| ui          | `components/period/` (`PeriodBar`, `PeriodPlate`), `details/insights/<page>/` presentational blocks (cards, charts, tables), all ≤ 150 lines                                                                                                                                                    |
+| feature     | `pages/` new pages `buyer-flow-page`, `sales-abc-page`, `seasonality-page`, `buyer-suggestions-page`; `components/overview/year/` for the «Рік до року» view; `hooks/insights/` one controller hook per page; `reports.paths.ts` and `reports.routes.tsx` new routes                            |
+| shell       | `libs/admin/core/shell` navigation: captions inside a group («Аналіз», «Дані»)                                                                                                                                                                                                                  |
+
+Implemented differences (R-17…R-20, R-24): the existing files moved into `sales/` subfolders (`model/entities/sales`, `data-access/{api,validators,mappers}/sales`, `feature/pages/sales`, `feature/components/overview/month`) so the new `insights/` folders sit beside them; data-access mappers are one file per endpoint in `mappers/insights/`; the period hook is `feature/hooks/insights/use-report-period.ts` (exported as `useReportPeriod`) and the «Рік до року» controller is `hooks/overview/use-year-over-year.ts`; shared blocks are `ui/components/cards/` (`ChoiceCard`, `ChoiceCardGrid`, `ChartButton`) and `feature/components/insights/` (pagination, request state, no-months alert). «Графік» opens the deviation panel on the newest month of the period the row sold in (year over year) and on the buyer's last purchase month (buyer flow), because the panel answers 404 for a month without sales. «Нові й втрачені» opens «Втрачені» by default (SC-12); a month period is written `period=month&month=YYYY-MM-01`.
 
 Folders keep at most six production files; anything bigger is split by meaning before it grows (AGENTS.md file size rule).
 
