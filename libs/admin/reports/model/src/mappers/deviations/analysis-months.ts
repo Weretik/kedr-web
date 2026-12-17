@@ -17,3 +17,8 @@ export function monthInYear(months: readonly SalesMonth[], year: number, current
   const ofYear = months.filter((month) => month.month.startsWith(`${year}-`));
   return chosenAnalysisMonth(same, ofYear);
 }
+
+/** The API lists months newest first; the pickers and the default need them oldest first. */
+export function oldestFirst(months: readonly SalesMonth[]): SalesMonth[] {
+  return [...months].sort((a, b) => a.month.localeCompare(b.month));
+}

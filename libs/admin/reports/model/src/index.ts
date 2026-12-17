@@ -75,7 +75,11 @@ export {
   deviationTabTotals,
   formatPositions,
 } from './mappers/deviations/deviation-totals';
-export { chosenAnalysisMonth, monthInYear } from './mappers/deviations/analysis-months';
+export {
+  chosenAnalysisMonth,
+  monthInYear,
+  oldestFirst,
+} from './mappers/deviations/analysis-months';
 export { wholeMonthItem } from './mappers/deviations/whole-month-item';
 export { wholeMonthReport } from './mappers/deviations/whole-month-report';
 export type { DeviationTabTotal } from './mappers/deviations/deviation-totals';

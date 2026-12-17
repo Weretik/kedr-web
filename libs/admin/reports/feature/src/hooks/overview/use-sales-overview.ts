@@ -1,5 +1,6 @@
 import { useGetSalesMonthsQuery, useGetSalesOverviewQuery } from '@admin/reports/data-access';
-import { chosenAnalysisMonth } from '@admin/reports/model';
+import { chosenAnalysisMonth, oldestFirst } from '@admin/reports/model';
+import { useMemo } from 'react';
 
 import { useReportParams } from '../sales/use-report-params';
 
@@ -11,7 +12,7 @@ export function useSalesOverview() {
   const months = useGetSalesMonthsQuery();
   const params = useReportParams();
   // The picker lists every month, the running one marked «неповний»; it opens the newest whole one.
-  const stored = months.data ?? [];
+  const stored = useMemo(() => oldestFirst(months.data ?? []), [months.data]);
   const month = chosenAnalysisMonth(params.month, stored);
   const overview = useGetSalesOverviewQuery({ month, base: 'usual' }, { skip: !month });
 
