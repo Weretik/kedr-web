@@ -35,6 +35,7 @@ const row = (key: string, name: string) => ({
   difference: -60,
   differencePercent: -60,
   monthsSold: 2,
+  stockOut: false,
 });
 
 const report = (subject: string) => ({

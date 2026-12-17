@@ -19,6 +19,7 @@ import {
 import { useState } from 'react';
 
 import { ReportTableContainer } from './report-table-container';
+import { ToneChip } from '../../components/cards/tone-chip';
 import { ProductNameCell } from '../cells/product-name-cell';
 
 import type { DeviationMeasure, DeviationRow, DeviationSubject } from '@admin/reports/model';
@@ -85,6 +86,10 @@ export function DeviationTable({
                     }
                     name={row.name}
                   />
+                  {/* The goods were missing, not the buyers (owner 2026-12-17, spec 001 R-22). */}
+                  {row.stockOut && row.difference < 0 ? (
+                    <ToneChip label="на складі був нуль" tone="bad" />
+                  ) : null}
                 </TableCell>
                 <TableCell align="right" sx={numberCell}>
                   {formatDeviationValue(row.usual, measure)}

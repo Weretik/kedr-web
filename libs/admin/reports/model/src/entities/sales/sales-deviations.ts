@@ -30,6 +30,8 @@ export interface DeviationRow {
   /** Null when there is no usual amount to compare with. */
   differencePercent: number | null;
   monthsSold: number;
+  /** Products only: the stock started or ended the month at zero, so it sold less for lack of goods. */
+  stockOut: boolean;
 }
 
 export interface SalesDeviations {

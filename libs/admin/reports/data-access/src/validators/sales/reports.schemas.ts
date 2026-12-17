@@ -52,6 +52,7 @@ const deviationRowSchema = z.object({
   difference: z.number(),
   differencePercent: z.number().nullable(),
   monthsSold: z.number(),
+  stockOut: z.boolean().default(false),
 });
 
 const measure = z.enum(['quantity', 'turnover']);
