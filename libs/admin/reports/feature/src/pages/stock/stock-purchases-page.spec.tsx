@@ -26,6 +26,7 @@ const report = (filter: StockPurchasesFilter): StockPurchases => {
   const base = {
     month: filter.month,
     from: '2026-01-01',
+    windowMonths: ['2026-01-01'],
     over: amount(3),
     under: amount(2),
     toOrder: amount(1),

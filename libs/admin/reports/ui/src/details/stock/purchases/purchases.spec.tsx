@@ -54,6 +54,7 @@ describe('UnderboughtTable', () => {
   it('blinks the zero months and names the minimum to keep', () => {
     render(
       <UnderboughtTable
+        months={['2026-01-01', '2026-02-01', '2026-03-01']}
         rangeLabel="січ – лис"
         rows={[
           {
@@ -70,6 +71,8 @@ describe('UnderboughtTable', () => {
     );
     expect(screen.getByText('кві')).toBeTruthy();
     expect(screen.getByText(/тримати мінімум 24/)).toBeTruthy();
+    expect(screen.getByText('місяць закінчився з нулем')).toBeTruthy();
+    expect(screen.getByText('лют 2026: 0 шт на кінець місяця, склад закінчився')).toBeTruthy();
   });
 });
 
