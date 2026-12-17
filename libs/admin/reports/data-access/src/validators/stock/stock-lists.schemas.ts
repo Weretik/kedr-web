@@ -32,46 +32,58 @@ export const stockSlowSchema = z.object({
   ),
 });
 
+/** The backend fills only the asked kind's list and sends the other two as null. */
+const orEmpty = <T>(rows: T[] | null): T[] => rows ?? [];
+
 /** `GET stock/purchases` (S-11, S-13, S-14): only the asked kind's list is filled. */
 export const stockPurchasesSchema = z.object({
   month: z.string(),
   windowMonths: z.array(z.string()),
   cards: z.object({ over: countSchema, under: countSchema, toOrder: countSchema }),
   ...pageFields,
-  over: z.array(
-    z.object({
-      ...productRef,
-      incomingMonth: z.string(),
-      incoming: z.number(),
-      averageBefore: z.number(),
-      end: z.number(),
-      monthsOfCover: z.number(),
-      extra: z.number(),
-      extraDollars: z.number(),
-      nextBatchMax: z.number(),
-    }),
-  ),
-  under: z.array(
-    z.object({
-      ...productRef,
-      zeroMonths: z.array(z.string()),
-      ends: z.array(z.number().nullable()),
-      average: z.number(),
-      lost: z.number(),
-      lostDollars: z.number(),
-      keepMinimum: z.number(),
-    }),
-  ),
-  toOrder: z.array(
-    z.object({
-      ...productRef,
-      out: z.array(z.number().nullable()),
-      outTotal: z.number(),
-      activeMonths: z.number(),
-      storedMonths: z.number(),
-      dollars: z.number(),
-    }),
-  ),
+  over: z
+    .array(
+      z.object({
+        ...productRef,
+        incomingMonth: z.string(),
+        incoming: z.number(),
+        averageBefore: z.number(),
+        end: z.number(),
+        monthsOfCover: z.number(),
+        extra: z.number(),
+        extraDollars: z.number(),
+        nextBatchMax: z.number(),
+      }),
+    )
+    .nullable()
+    .transform(orEmpty),
+  under: z
+    .array(
+      z.object({
+        ...productRef,
+        zeroMonths: z.array(z.string()),
+        ends: z.array(z.number().nullable()),
+        average: z.number(),
+        lost: z.number(),
+        lostDollars: z.number(),
+        keepMinimum: z.number(),
+      }),
+    )
+    .nullable()
+    .transform(orEmpty),
+  toOrder: z
+    .array(
+      z.object({
+        ...productRef,
+        out: z.array(z.number().nullable()),
+        outTotal: z.number(),
+        activeMonths: z.number(),
+        storedMonths: z.number(),
+        dollars: z.number(),
+      }),
+    )
+    .nullable()
+    .transform(orEmpty),
 });
 
 /** `GET stock/forecast` (S-16, S-17); `targetChange` is a percent. */
