@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { namesWithoutCodeNote, namesWithoutCodeText, salesUploadText } from './sales-upload-text';
+import { namesWithoutCodeText, salesUploadText } from './sales-upload-text';
 
 const result = {
   months: [
@@ -58,26 +58,5 @@ describe('namesWithoutCodeText', () => {
     expect(namesWithoutCodeText(1)).toBe('1 назва без пари');
     expect(namesWithoutCodeText(4)).toBe('4 назви без пари');
     expect(namesWithoutCodeText(20)).toBe('20 назв без пари');
-  });
-});
-
-describe('namesWithoutCodeNote', () => {
-  it('sums the names of every month that has some', () => {
-    expect(
-      namesWithoutCodeNote([
-        { namesWithoutCode: 0 },
-        { namesWithoutCode: 4 },
-        { namesWithoutCode: 20 },
-      ]),
-    ).toBe(
-      '24 назви без пари у 2 місяцях: їх немає ні в русі товарів, ні в довіднику, тож їхні продажі не потраплять у прогноз, доки не зіставите.',
-    );
-    expect(namesWithoutCodeNote([{ namesWithoutCode: 1 }])).toMatch(
-      /^1 назва без пари в 1 місяці:/,
-    );
-  });
-
-  it('says nothing when every name is found', () => {
-    expect(namesWithoutCodeNote([{ namesWithoutCode: 0 }])).toBeNull();
   });
 });

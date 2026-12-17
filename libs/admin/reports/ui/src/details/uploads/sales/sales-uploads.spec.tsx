@@ -3,9 +3,8 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { SalesMonthsTable } from './sales-months-table';
 import { SalesTurnoverChart } from './sales-turnover-chart';
-import { SalesUploadNote } from './sales-upload-note';
 
-import type { SalesMonth, SalesUpload } from '@admin/reports/model';
+import type { SalesMonth } from '@admin/reports/model';
 
 const chart = vi.hoisted(() => vi.fn());
 vi.mock('../../../components/stock-charts/bars-line-chart', () => ({
@@ -30,18 +29,6 @@ const month = (value: string, extra: Partial<SalesMonth> = {}): SalesMonth => ({
   ...extra,
 });
 
-const upload = (patch: Partial<SalesUpload>): SalesUpload => ({
-  id: 'u1',
-  fileName: 'Sale Kedr.xlsx',
-  size: 1024,
-  status: 'done',
-  receivedAt: '2026-12-17T16:00:00Z',
-  finishedAt: '2026-12-17T16:05:00Z',
-  error: null,
-  result: null,
-  ...patch,
-});
-
 describe('SalesMonthsTable', () => {
   const months = [
     month('2025-11-01', { namesWithoutCode: 20 }),
@@ -54,8 +41,8 @@ describe('SalesMonthsTable', () => {
 
     const rows = screen.getAllByRole('row').slice(1);
     expect(within(rows[0] as HTMLElement).getByText('Грудень 2026')).toBeTruthy();
-    expect(within(rows[0] as HTMLElement).getByText('Неповний місяць')).toBeTruthy();
-    expect(within(rows[0] as HTMLElement).getByText('по 16.12')).toBeTruthy();
+    expect(within(rows[0] as HTMLElement).getByText('Неповний')).toBeTruthy();
+    expect(within(rows[0] as HTMLElement).getByText('по 16 грудня')).toBeTruthy();
     expect(within(rows[0] as HTMLElement).getByText(/^232.832 \$/)).toBeTruthy();
     expect(within(rows[1] as HTMLElement).getByText('Завантажено')).toBeTruthy();
     expect(within(rows[1] as HTMLElement).getByText('усі знайдені')).toBeTruthy();
@@ -102,64 +89,5 @@ describe('SalesTurnoverChart', () => {
       'running',
     ]);
     expect(props.breathing).toEqual(['running']);
-  });
-});
-
-describe('SalesUploadNote', () => {
-  it('shows the newest file while the background task reads it', () => {
-    render(
-      <SalesUploadNote
-        matchingHref="/m"
-        months={[]}
-        nameLinksHref="/n"
-        upload={upload({ status: 'processing' })}
-      />,
-    );
-
-    expect(screen.getByText(/обробляємо, сторінка оновиться сама/)).toBeTruthy();
-  });
-
-  it('shows why a file was refused', () => {
-    render(
-      <SalesUploadNote
-        matchingHref="/m"
-        months={[]}
-        nameLinksHref="/n"
-        upload={upload({ status: 'failed', error: 'Не знайдено рядок «За период с … по …».' })}
-      />,
-    );
-
-    expect(screen.getByText('Не знайдено рядок «За период с … по …».')).toBeTruthy();
-  });
-
-  it('says what the file stored and links to the names without a pair', () => {
-    render(
-      <SalesUploadNote
-        matchingHref="/reports/matching"
-        months={[month('2025-11-01', { namesWithoutCode: 4 })]}
-        nameLinksHref="/reports/name-links"
-        upload={upload({
-          result: {
-            months: [],
-            lines: 120,
-            buyers: 14,
-            products: 80,
-            unlinkedProducts: 3,
-            unlinkedBuyers: 0,
-            skippedRows: 0,
-            skippedExamples: [],
-          },
-        })}
-      />,
-    );
-
-    expect(screen.getByText(/Завантажено 0 вкладок, 120 рядків, 14 покупців/)).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Звʼязати назви →' }).getAttribute('href')).toBe(
-      '/reports/name-links',
-    );
-    expect(screen.getByText(/^4 назви без пари в 1 місяці/)).toBeTruthy();
-    expect(
-      screen.getByRole('link', { name: 'Відкрити «Зіставлення» →' }).getAttribute('href'),
-    ).toBe('/reports/matching');
   });
 });

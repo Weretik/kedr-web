@@ -93,11 +93,26 @@ export { monthOf, monthsOfYear, storedYears, yearCompare } from './mappers/chart
 export type { YearCompareData } from './mappers/charts/year-compare';
 export { itemChartData } from './mappers/charts/item-chart-data';
 export type { ItemChartData } from './mappers/charts/item-chart-data';
+export { namesWithoutCodeText, salesUploadText } from './mappers/uploads/sales-upload-text';
+export { latestSalesUpload, latestStockUpload } from './mappers/uploads/latest-upload';
+export type { LatestUpload, LatestUploadStatus } from './mappers/uploads/latest-upload';
+export { formatDayMonth, uploadedMonths } from './mappers/upload-checks/upload-overview';
+export type {
+  UploadCheck,
+  UploadFigure,
+  UploadHrefs,
+  UploadLink,
+  UploadLinkTarget,
+  UploadedMonths,
+} from './mappers/upload-checks/upload-overview';
 export {
-  namesWithoutCodeNote,
-  namesWithoutCodeText,
-  salesUploadText,
-} from './mappers/uploads/sales-upload-text';
+  salesUploadChecks,
+  salesUploadFigures,
+} from './mappers/upload-checks/sales-upload-overview';
+export {
+  stockUploadChecks,
+  stockUploadFigures,
+} from './mappers/upload-checks/stock-upload-overview';
 export { salesTurnoverYears } from './mappers/charts/sales-turnover-years';
 export type { SalesTurnoverYears } from './mappers/charts/sales-turnover-years';
 export { deviationThresholdIssue } from './validators/threshold-rules';

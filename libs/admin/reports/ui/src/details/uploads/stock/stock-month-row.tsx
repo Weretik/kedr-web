@@ -1,4 +1,4 @@
-import { formatQuantity, formatSalesMonth, shortMonth } from '@admin/reports/model';
+import { formatDayMonth, formatQuantity, formatSalesMonth } from '@admin/reports/model';
 import { Alert, AlertTitle, Box, Collapse, TableCell, TableRow, Typography } from '@mui/material';
 import { useState } from 'react';
 
@@ -7,6 +7,11 @@ import { ToneChip } from '../../../components/cards/tone-chip';
 import type { StockMonth } from '@admin/reports/model';
 
 const numberCell = { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } as const;
+const muted = (text: string) => (
+  <Typography color="text.secondary" variant="body2">
+    {text}
+  </Typography>
+);
 
 /** One month of «Рух товарів»; a month with negative rows opens their examples (R-36). */
 export function StockMonthRow({ month, previous }: { month: StockMonth; previous: string | null }) {
@@ -22,10 +27,17 @@ export function StockMonthRow({ month, previous }: { month: StockMonth; previous
         <TableCell sx={{ fontWeight: 600, whiteSpace: 'nowrap' }}>
           {formatSalesMonth(month.month)}
           {month.isPartial ? (
-            <Typography color="warning.main" component="div" variant="caption">
-              неповний, по {month.periodTo.slice(8, 10)}.{month.periodTo.slice(5, 7)}
+            <Typography color="text.secondary" component="div" variant="caption">
+              по {formatDayMonth(month.periodTo)}
             </Typography>
           ) : null}
+        </TableCell>
+        <TableCell>
+          {month.isPartial ? (
+            <ToneChip label="Неповний" tone="warn" />
+          ) : (
+            <ToneChip label="Завантажено" tone="good" />
+          )}
         </TableCell>
         <TableCell align="right" sx={numberCell}>
           {formatQuantity(month.codes)}
@@ -39,28 +51,25 @@ export function StockMonthRow({ month, previous }: { month: StockMonth; previous
         <TableCell align="right" sx={numberCell}>
           {formatQuantity(month.endStock)}
         </TableCell>
-        <TableCell align="right" sx={numberCell}>
-          {month.newCodes ? formatQuantity(month.newCodes) : '—'}
-        </TableCell>
         <TableCell>
           {month.negativeRows ? (
             <ToneChip
               blink={month.negativeRows > 10}
-              label={`${month.negativeRows} рядків`}
+              label={`${formatQuantity(month.negativeRows)} від’ємних`}
               tone="bad"
             />
           ) : (
-            '—'
+            muted('—')
           )}
         </TableCell>
         <TableCell>
           {month.startMismatches && previous ? (
-            <ToneChip
-              blink
-              label={`${month.startMismatches} не збігається з кінцем ${shortMonth(previous)}`}
-              tone="bad"
-            />
-          ) : null}
+            <ToneChip blink label={`${formatQuantity(month.startMismatches)} кодів`} tone="bad" />
+          ) : month.startMismatches === 0 && previous ? (
+            muted('збігається')
+          ) : (
+            muted('—')
+          )}
         </TableCell>
       </TableRow>
       {canOpen ? (

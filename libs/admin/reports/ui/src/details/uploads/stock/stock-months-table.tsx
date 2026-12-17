@@ -1,11 +1,14 @@
-import { Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
+import { TableCell, Typography } from '@mui/material';
 
 import { StockMonthRow } from './stock-month-row';
-import { ReportTableContainer } from '../../../tables/reports/report-table-container';
+import { PagedReportTable } from '../../../tables/reports/paged-report-table';
 
 import type { StockMonth } from '@admin/reports/model';
 
-/** «Що завантажилось по місяцях», oldest first; problems are red and blink (spec R-36). */
+/**
+ * «Що завантажилось по місяцях» of «Рух товарів», newest first and paged as «Продажі»; problems
+ * are red and blink (spec admin/reports/003 R-36).
+ */
 export function StockMonthsTable({ months }: { months: readonly StockMonth[] }) {
   if (months.length === 0)
     return (
@@ -13,31 +16,29 @@ export function StockMonthsTable({ months }: { months: readonly StockMonth[] }) 
         Ще немає жодного місяця. Завантажте файл «Рух товарів».
       </Typography>
     );
+  const sorted = [...months].sort((a, b) => b.month.localeCompare(a.month));
   return (
-    <ReportTableContainer>
-      <Table size="small" sx={{ minWidth: 760 }}>
-        <TableHead>
-          <TableRow>
-            <TableCell>Місяць</TableCell>
-            <TableCell align="right">Товарів</TableCell>
-            <TableCell align="right">Прихід, шт</TableCell>
-            <TableCell align="right">Розхід, шт</TableCell>
-            <TableCell align="right">Залишок на кінець</TableCell>
-            <TableCell align="right">Нових кодів</TableCell>
-            <TableCell>Від’ємні рядки</TableCell>
-            <TableCell>Початок місяця</TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {months.map((month, index) => (
-            <StockMonthRow
-              key={month.month}
-              month={month}
-              previous={months[index - 1]?.month ?? null}
-            />
-          ))}
-        </TableBody>
-      </Table>
-    </ReportTableContainer>
+    <PagedReportTable
+      head={
+        <>
+          <TableCell>Місяць</TableCell>
+          <TableCell>Стан</TableCell>
+          <TableCell align="right">Товарів</TableCell>
+          <TableCell align="right">Прихід, шт</TableCell>
+          <TableCell align="right">Розхід, шт</TableCell>
+          <TableCell align="right">Залишок</TableCell>
+          <TableCell>Від’ємні</TableCell>
+          <TableCell>Початок = кінець мин.</TableCell>
+        </>
+      }
+      renderRow={(month, index) => (
+        <StockMonthRow
+          key={month.month}
+          month={month}
+          previous={sorted[index + 1]?.month ?? null}
+        />
+      )}
+      rows={sorted}
+    />
   );
 }

@@ -19,3 +19,11 @@ export const reportsPaths = {
   matching: '/reports/matching',
   nameLinks: '/reports/name-links',
 } as const;
+
+/** Where the cards and checks of «Завантаження даних» lead (spec admin/reports/003 R-36). */
+export const uploadLinks = {
+  matching: reportsPaths.matching,
+  codes: `${reportsPaths.matching}?list=codes`,
+  discrepancies: reportsPaths.stockDiscrepancies,
+  nameLinks: reportsPaths.nameLinks,
+} as const;

@@ -1,4 +1,5 @@
 import {
+  formatDayMonth,
   formatDollars,
   formatQuantity,
   formatSalesMonth,
@@ -26,7 +27,7 @@ export function SalesMonthRow({
         {formatSalesMonth(month.month)}
         {month.isWholeMonth ? null : (
           <Typography color="text.secondary" component="div" variant="caption">
-            по {month.periodTo.slice(8, 10)}.{month.periodTo.slice(5, 7)}
+            по {formatDayMonth(month.periodTo)}
           </Typography>
         )}
       </TableCell>
@@ -34,7 +35,7 @@ export function SalesMonthRow({
         {month.isWholeMonth ? (
           <ToneChip label="Завантажено" tone="good" />
         ) : (
-          <ToneChip label="Неповний місяць" tone="warn" />
+          <ToneChip label="Неповний" tone="warn" />
         )}
       </TableCell>
       <TableCell align="right" sx={numberCell}>

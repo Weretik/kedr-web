@@ -48,17 +48,3 @@ export function salesUploadText(result: SalesUploadResult): { title: string; rem
     );
   return { title: `${title}.`, remarks };
 }
-
-/**
- * The warning above the month table when stored months have names without a pair: each month
- * counts its own names, so a name sold in two months counts twice (KedrStore reports/001 R-17).
- */
-export function namesWithoutCodeNote(
-  months: readonly { namesWithoutCode: number }[],
-): string | null {
-  const affected = months.filter((month) => month.namesWithoutCode > 0);
-  if (affected.length === 0) return null;
-  const names = affected.reduce((sum, month) => sum + month.namesWithoutCode, 0);
-  const where = affected.length === 1 ? 'в 1 місяці' : `у ${whole.format(affected.length)} місяцях`;
-  return `${namesWithoutCodeText(names)} ${where}: їх немає ні в русі товарів, ні в довіднику, тож їхні продажі не потраплять у прогноз, доки не зіставите.`;
-}

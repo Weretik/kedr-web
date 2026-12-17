@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -21,7 +21,7 @@ vi.mock('@admin/reports/data-access', () => ({
 const renderPage = () =>
   render(
     <MemoryRouter>
-      <SalesUploadsView />
+      <SalesUploadsView switcher={<button type="button">Продажі</button>} />
     </MemoryRouter>,
   );
 
@@ -88,7 +88,7 @@ describe('SalesUploadsView', () => {
     expect(api.uploads).toHaveBeenCalledWith(undefined, { pollingInterval: 15_000, skip: true });
   });
 
-  it('shows turnover by month and what each month stored, with a way to the matching', () => {
+  it('lays out the plate, the cards, turnover, the checks and the months, with ways to the matching', () => {
     api.months.mockReturnValue({
       data: [month('2025-12-01', 4), month('2026-12-01', 0, false)],
       isError: false,
@@ -96,18 +96,24 @@ describe('SalesUploadsView', () => {
     });
     renderPage();
 
+    const panel = screen.getByRole('region', { name: 'Налаштування звіту' });
+    expect(within(panel).getByText('2 місяці · гру 2025 – гру 2026')).toBeTruthy();
+    const cards = screen.getByRole('group', { name: 'Що завантажено' });
+    expect(within(cards).getByText('2 міс')).toBeTruthy();
+    expect(within(cards).getByText('по 16 грудня, в аналізі блідий')).toBeTruthy();
+    expect(within(cards).getByText('в 1 місяці 2025 — не потраплять у прогноз')).toBeTruthy();
+    expect(within(cards).getByText('Оборот за 1 міс')).toBeTruthy();
     expect(screen.getByRole('img', { name: 'Оборот по місяцях, $' })).toBeTruthy();
+    expect(screen.getAllByText('4 назви без пари')).toHaveLength(2);
+    expect(screen.getByText('Грудень 2026 неповний')).toBeTruthy();
+    expect(screen.getByText('Дозавантажте після 31 грудня — місяць заміниться.')).toBeTruthy();
     expect(screen.getByText('Що завантажилось по місяцях')).toBeTruthy();
-    expect(screen.getByText('Неповний місяць')).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Зіставити →' }).getAttribute('href')).toBe(
-      '/reports/matching',
-    );
-    expect(
-      screen.getByRole('link', { name: 'Відкрити «Зіставлення» →' }).getAttribute('href'),
-    ).toBe('/reports/matching');
+    expect(screen.getByText('Неповний')).toBeTruthy();
+    for (const link of screen.getAllByRole('link', { name: 'Зіставити →' }))
+      expect(link.getAttribute('href')).toBe('/reports/matching');
   });
 
-  it('says what the newest finished file stored', () => {
+  it('says what the newest finished file stored, its months only on «Деталі»', () => {
     api.uploads.mockReturnValue({
       data: [
         upload({
@@ -137,7 +143,11 @@ describe('SalesUploadsView', () => {
     });
     renderPage();
 
-    expect(screen.getByText(/Завантажено 1 вкладку, 120 рядків, 14 покупців/)).toBeTruthy();
+    expect(screen.getByText('Є зауваження')).toBeTruthy();
+    expect(screen.getByText('16 грудня, 20:05 · 1 вкладка · 120 рядків')).toBeTruthy();
+    expect(screen.queryByText(/Грудень 2026 неповний \(по 16\.12\)/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Деталі ▾' }));
+    expect(screen.getByText('120 рядків · 14 покупців · 80 товарів')).toBeTruthy();
     expect(screen.getByText(/Грудень 2026 неповний \(по 16\.12\)/)).toBeTruthy();
   });
 
@@ -148,7 +158,8 @@ describe('SalesUploadsView', () => {
     });
     renderPage();
 
-    expect(screen.getByText('Грудень.xlsx не завантажено')).toBeTruthy();
+    expect(screen.getByText('Не завантажено')).toBeTruthy();
+    expect(screen.getByText('Грудень.xlsx')).toBeTruthy();
     expect(screen.getByText('Не знайдено рядок «За период с … по …».')).toBeTruthy();
   });
 
