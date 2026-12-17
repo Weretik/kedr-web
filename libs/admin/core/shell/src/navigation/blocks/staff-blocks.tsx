@@ -3,7 +3,11 @@ import AdminPanelSettingsOutlinedIcon from '@mui/icons-material/AdminPanelSettin
 import AssessmentOutlinedIcon from '@mui/icons-material/AssessmentOutlined';
 import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
 import BarChartOutlinedIcon from '@mui/icons-material/BarChartOutlined';
+import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
+import DonutLargeOutlinedIcon from '@mui/icons-material/DonutLargeOutlined';
+import GroupAddOutlinedIcon from '@mui/icons-material/GroupAddOutlined';
 import InsightsOutlinedIcon from '@mui/icons-material/InsightsOutlined';
+import LightbulbOutlinedIcon from '@mui/icons-material/LightbulbOutlined';
 import LinkOutlinedIcon from '@mui/icons-material/LinkOutlined';
 import ManageAccountsOutlinedIcon from '@mui/icons-material/ManageAccountsOutlined';
 import ScheduleOutlinedIcon from '@mui/icons-material/ScheduleOutlined';
@@ -38,30 +42,63 @@ export const staffBlocks: NavigationGroup[] = [
         icon: <InsightsOutlinedIcon />,
         label: 'Огляд продажів',
         permission: 'reports.sales:view',
+        section: 'Аналіз',
         to: '/reports/overview',
       },
       {
         icon: <BarChartOutlinedIcon />,
         label: 'Продажі по місяцях',
         permission: 'reports.sales:view',
+        section: 'Аналіз',
         to: '/reports/sales-by-month',
       },
       {
         icon: <TrendingDownOutlinedIcon />,
         label: 'Провисання та понаднорма',
         permission: 'reports.sales:view',
+        section: 'Аналіз',
         to: '/reports/sales-deviations',
+      },
+      {
+        icon: <GroupAddOutlinedIcon />,
+        label: 'Нові й втрачені',
+        permission: 'reports.sales:view',
+        section: 'Аналіз',
+        to: '/reports/buyer-flow',
+      },
+      {
+        icon: <DonutLargeOutlinedIcon />,
+        label: 'ABC і великі покупці',
+        permission: 'reports.sales:view',
+        section: 'Аналіз',
+        to: '/reports/abc',
+      },
+      {
+        icon: <CalendarMonthOutlinedIcon />,
+        label: 'Сезонність',
+        permission: 'reports.sales:view',
+        section: 'Аналіз',
+        to: '/reports/seasonality',
+      },
+      {
+        icon: <LightbulbOutlinedIcon />,
+        label: 'Що запропонувати',
+        permission: 'reports.sales:view',
+        section: 'Аналіз',
+        to: '/reports/buyer-suggestions',
       },
       {
         icon: <UploadFileOutlinedIcon />,
         label: 'Завантаження продажів',
         permission: 'reports.sales:view',
+        section: 'Дані',
         to: '/reports/sales-uploads',
       },
       {
         icon: <LinkOutlinedIcon />,
         label: 'Звʼязки назв',
         permission: 'reports.sales:view',
+        section: 'Дані',
         to: '/reports/name-links',
       },
     ],

@@ -1,4 +1,4 @@
-import type { SalesUpload } from '../../entities/sales-upload';
+import type { SalesUpload } from '../../entities/sales/sales-upload';
 
 /** The file still waits for the background task or is being read. */
 export function isUploadPending(upload: Pick<SalesUpload, 'status'>): boolean {

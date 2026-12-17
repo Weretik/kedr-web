@@ -1,7 +1,8 @@
 import { Box, Collapse } from '@mui/material';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
+import { NavigationCaption } from './navigation-caption';
 import { NavigationGroupButton } from './navigation-group-button';
 import { NavigationLink } from './navigation-link';
 import { sidebarColors } from './sidebar-colors';
@@ -106,8 +107,13 @@ export function AdminNavigation({
             />
             <Collapse id={panelId} in={isOpen} unmountOnExit>
               <Box component="ul" sx={{ ...listSx, gap: 0.125, pb: 0.5, pl: 1.5, pt: 0.5 }}>
-                {group.items.map((item) => (
-                  <NavigationLink isNested item={item} key={item.to} {...linkProps} />
+                {group.items.map((item, index) => (
+                  <Fragment key={item.to}>
+                    {item.section && item.section !== group.items[index - 1]?.section ? (
+                      <NavigationCaption label={item.section} />
+                    ) : null}
+                    <NavigationLink isNested item={item} {...linkProps} />
+                  </Fragment>
                 ))}
               </Box>
             </Collapse>

@@ -1,14 +1,18 @@
 import { useGetSalesBuyersQuery, useGetSalesByMonthQuery } from '@admin/reports/data-access';
-import { monthOf, monthsOfYear, storedYears, yearCompare } from '@admin/reports/model';
+import {
+  insightDefaultPageSize,
+  monthOf,
+  monthsOfYear,
+  storedYears,
+  yearCompare,
+} from '@admin/reports/model';
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
-import { useDelayedValue } from './use-delayed-value';
 import { useReportParams } from './use-report-params';
+import { useDelayedValue } from '../page-state/use-delayed-value';
 
 import type { SalesBuyer } from '@admin/reports/model';
-
-export const salesPageSizes = [25, 50, 100] as const;
 
 /**
  * «Продажі по місяцях»: year and measure in the address, the product search (prefilled from
@@ -22,7 +26,7 @@ export function useSalesByMonth() {
   const [buyer, setBuyer] = useState<SalesBuyer | null>(null);
   const [buyerSearch, setBuyerSearch] = useState('');
   const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState<number>(50);
+  const [pageSize, setPageSize] = useState<number>(insightDefaultPageSize);
   const delayedProduct = useDelayedValue(product);
   const delayedBuyerSearch = useDelayedValue(buyerSearch);
 

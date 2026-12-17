@@ -129,25 +129,63 @@ describe('AdminNavigation by role', () => {
     );
   });
 
-  it('gives an admin the «Звіти» block with the overview and four sales pages, and hides it from a manager', () => {
+  it('gives an admin the «Звіти» block with «Аналіз» and «Дані» captions (SC-9)', () => {
     renderNavigation(true);
-    fireEvent.click(screen.getByRole('button', { name: 'Звіти' }));
+    const reports = screen.getByRole('button', { name: 'Звіти' });
+    fireEvent.click(reports);
 
-    expect(
-      [
-        'Огляд продажів',
-        'Продажі по місяцях',
-        'Провисання та понаднорма',
-        'Завантаження продажів',
-        'Звʼязки назв',
-      ].map((name) => screen.getByRole('link', { name }).getAttribute('href')),
-    ).toEqual([
-      '/reports/overview',
-      '/reports/sales-by-month',
-      '/reports/sales-deviations',
-      '/reports/sales-uploads',
-      '/reports/name-links',
+    const panel = document.getElementById(reports.getAttribute('aria-controls') ?? '');
+    const entries = [...(panel?.querySelectorAll('li') ?? [])].map((item) =>
+      item.querySelector('a') ? item.textContent : `[${item.textContent}]`,
+    );
+    expect(entries).toEqual([
+      '[Аналіз]',
+      'Огляд продажів',
+      'Продажі по місяцях',
+      'Провисання та понаднорма',
+      'Нові й втрачені',
+      'ABC і великі покупці',
+      'Сезонність',
+      'Що запропонувати',
+      '[Дані]',
+      'Завантаження продажів',
+      'Звʼязки назв',
     ]);
+    expect(
+      ['Нові й втрачені', 'ABC і великі покупці', 'Сезонність', 'Що запропонувати'].map((name) =>
+        screen.getByRole('link', { name }).getAttribute('href'),
+      ),
+    ).toEqual([
+      '/reports/buyer-flow',
+      '/reports/abc',
+      '/reports/seasonality',
+      '/reports/buyer-suggestions',
+    ]);
+  });
+
+  it('shows no captions when the drawer is collapsed', () => {
+    render(
+      <MemoryRouter>
+        <AdminShellSessionProvider
+          onLogout={async () => undefined}
+          profileHref="/profile"
+          user={{
+            avatarUrl: null,
+            isAdmin: true,
+            permissions: adminPermissions,
+            email: 'staff@kedr.ua',
+            fullName: 'Staff',
+            roleLabel: 'Роль',
+            roleBadge: 'Role',
+            cabinetTitle: 'Кабінет',
+          }}
+        >
+          <AdminNavigation isCollapsed />
+        </AdminShellSessionProvider>
+      </MemoryRouter>,
+    );
+
+    expect(screen.queryByText('Аналіз')).toBeNull();
   });
 
   it('hides the «Звіти» block from a manager', () => {

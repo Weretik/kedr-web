@@ -1,4 +1,8 @@
-export type { SalesMonth, SalesUploadResult, UploadedSalesMonth } from './entities/sales-month';
+export type {
+  SalesMonth,
+  SalesUploadResult,
+  UploadedSalesMonth,
+} from './entities/sales/sales-month';
 export type {
   CurrencyAmount,
   MonthSales,
@@ -6,15 +10,15 @@ export type {
   SalesBuyer,
   SalesByMonth,
   SalesByMonthFilter,
-} from './entities/sales-by-month';
-export { salesBuyersLimit } from './entities/sales-by-month';
+} from './entities/sales/sales-by-month';
+export { salesBuyersLimit } from './entities/sales/sales-by-month';
 export {
   defaultDeviationThreshold,
   deviationKinds,
   deviationMeasures,
   maxDeviationThreshold,
   minDeviationThreshold,
-} from './entities/sales-deviations';
+} from './entities/sales/sales-deviations';
 export type {
   ComparisonBase,
   DeviationItem,
@@ -27,7 +31,7 @@ export type {
   DeviationsFilter,
   DeviationSubject,
   SalesDeviations,
-} from './entities/sales-deviations';
+} from './entities/sales/sales-deviations';
 export type {
   LostBuyer,
   NewBuyer,
@@ -37,8 +41,8 @@ export type {
   OverviewFilter,
   OverviewMonth,
   SalesOverview,
-} from './entities/sales-overview';
-export { nameLinkKindLabels, notInAdminLabel } from './entities/name-links';
+} from './entities/sales/sales-overview';
+export { nameLinkKindLabels, notInAdminLabel } from './entities/sales/name-links';
 export type {
   LinkCandidate,
   LinkNameInput,
@@ -47,10 +51,8 @@ export type {
   NameLinkRow,
   NameLinksFilter,
   NameLinksPage,
-} from './entities/name-links';
+} from './entities/sales/name-links';
 export {
-  formatAmount,
-  formatAmounts,
   formatDollars,
   formatPercent,
   formatQuantity,
@@ -94,10 +96,104 @@ export type { ItemChartData } from './mappers/charts/item-chart-data';
 export { describeUploadedMonth } from './mappers/uploads/upload-text';
 export { deviationThresholdIssue } from './validators/threshold-rules';
 export { formatAxisNumber, salesValue, valuesByMonth } from './mappers/charts/sales-chart-data';
-export { salesUploadRefreshMs, salesUploadStatuses } from './entities/sales-upload';
-export type { SalesUpload, SalesUploadStatus } from './entities/sales-upload';
+export { salesUploadRefreshMs, salesUploadStatuses } from './entities/sales/sales-upload';
+export type { SalesUpload, SalesUploadStatus } from './entities/sales/sales-upload';
 export {
   describeUploadStatus,
   isUploadPending,
   uploadsFinishedSince,
 } from './mappers/uploads/upload-status';
+export { insightDefaultPageSize, insightPageSizes } from './entities/insights/sales-period';
+export type { InsightPeriod, PeriodKind, SalesPeriod } from './entities/insights/sales-period';
+export type {
+  YearOverYear,
+  YearOverYearFilter,
+  YearOverYearGroup,
+  YearOverYearMonth,
+  YearOverYearRow,
+  YearOverYearSummaryGroup,
+} from './entities/insights/year-over-year';
+export { buyerFlowGroups, lostAfterLimits, lostAfterOptions } from './entities/insights/buyer-flow';
+export type {
+  BuyerFlow,
+  BuyerFlowFilter,
+  BuyerFlowGroup,
+  BuyerFlowMonth,
+  BuyerFlowRow,
+  BuyerFlowSummaryGroup,
+} from './entities/insights/buyer-flow';
+export {
+  changePeriodKind,
+  changePeriodMonth,
+  changePeriodRange,
+  changePeriodYear,
+  monthPeriod,
+  periodMonthOptions,
+  periodYears,
+} from './mappers/period/period-change';
+export type { PeriodMonthOption } from './mappers/period/period-change';
+export {
+  periodLink,
+  periodParamNames,
+  periodParams,
+  readPeriod,
+} from './mappers/period/period-params';
+export {
+  monthOptionLabel,
+  periodFor,
+  periodPlate,
+  periodShort,
+} from './mappers/period/period-text';
+export {
+  buyerFlowGroupLabels,
+  yearOverYearGroupLabels,
+  formatBuyers,
+  formatSubjectCount,
+} from './mappers/insights/insight-text';
+export { differenceBars, pairedMonthBars, rowChartMonth } from './mappers/insights/year-bars';
+export { buyerFlowChartData } from './mappers/insights/buyer-flow-chart';
+export type { BuyerFlowChartData } from './mappers/insights/buyer-flow-chart';
+export { abcClasses } from './entities/insights/sales-abc';
+export type {
+  AbcClass,
+  AbcClassSummary,
+  AbcConcentration,
+  AbcParetoPoint,
+  AbcRow,
+  AbcSubject,
+  AbcTopBuyer,
+  SalesAbc,
+  SalesAbcFilter,
+} from './entities/insights/sales-abc';
+export { seasonViews } from './entities/insights/seasonality';
+export type {
+  SeasonalProduct,
+  Seasonality,
+  SeasonalityFilter,
+  SeasonView,
+} from './entities/insights/seasonality';
+export type {
+  BuyerSuggestion,
+  BuyerSuggestions,
+  StoppedProduct,
+} from './entities/insights/buyer-suggestions';
+export {
+  abcClassChange,
+  abcClassLabels,
+  abcRowCount,
+  abcTableTitle,
+  formatShare,
+} from './mappers/abc/abc-classes';
+export { paretoChartData } from './mappers/abc/pareto-chart';
+export type { ParetoChartData } from './mappers/abc/pareto-chart';
+export { concentrationParts, top10Grew } from './mappers/abc/abc-concentration';
+export type { ConcentrationPart } from './mappers/abc/abc-concentration';
+export { heatCell, overallBars, seasonMonthLabels } from './mappers/season/season-heat';
+export type { HeatCell, HeatLevel, OverallBar } from './mappers/season/season-heat';
+export {
+  buyBeforeLabel,
+  dataYearsLabel,
+  peakLabel,
+  soonHint,
+  soonTitle,
+} from './mappers/season/season-labels';

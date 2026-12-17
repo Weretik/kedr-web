@@ -1,4 +1,4 @@
-import type { DeviationKind, SalesDeviations } from '../../entities/sales-deviations';
+import type { DeviationKind, SalesDeviations } from '../../entities/sales/sales-deviations';
 
 /** What a tab shows next to its name: how many rows and how much they moved. */
 export interface DeviationTabTotal {

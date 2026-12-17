@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { figureDelta, overviewSummary } from './overview-summary';
 
-import type { SalesOverview } from '../../entities/sales-overview';
+import type { SalesOverview } from '../../entities/sales/sales-overview';
 
 const spaces = (text: string) => text.replace(/[\u00a0\u202f]/g, ' ');
 

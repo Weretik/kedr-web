@@ -1,4 +1,4 @@
-import type { SalesMonth } from '../../entities/sales-month';
+import type { SalesMonth } from '../../entities/sales/sales-month';
 
 /**
  * The month «Огляд» and «Провисання» open: the one from the address when it is stored, else the

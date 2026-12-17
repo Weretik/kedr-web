@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { wholeMonthFactor, wholeMonthReport } from './whole-month-report';
 
-import type { SalesDeviations } from '../../entities/sales-deviations';
+import type { SalesDeviations } from '../../entities/sales/sales-deviations';
 
 const row = {
   key: 'a',

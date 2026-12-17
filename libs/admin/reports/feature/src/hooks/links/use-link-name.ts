@@ -7,7 +7,7 @@ import { useState } from 'react';
 
 import { reportErrorMessage } from '../../errors/report-error-message';
 import { initialLinkSearch } from '../../model/link-search';
-import { useDelayedValue } from '../sales/use-delayed-value';
+import { useDelayedValue } from '../page-state/use-delayed-value';
 
 import type { NameLinkKind, NameLinkRow } from '@admin/reports/model';
 

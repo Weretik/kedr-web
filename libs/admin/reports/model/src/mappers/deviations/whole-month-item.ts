@@ -1,4 +1,4 @@
-import type { DeviationItem } from '../../entities/sales-deviations';
+import type { DeviationItem } from '../../entities/sales/sales-deviations';
 
 /**
  * The panel «Графік» speaks in whole months (owner 2026-12-17: monthly analysis, one «зазвичай» as

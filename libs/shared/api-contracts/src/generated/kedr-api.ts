@@ -3616,6 +3616,106 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/reports/sales/year-over-year": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Products or buyers against the same months last year, in dollars
+         * @description `from`, `to`: any days of the first and last month of a period of whole months (at most 24). `subject`: `products` (default) or `buyers`. `group`: `growth`, `decline`, `new` or `all` (default): the rows of the page, the biggest change first. `search`: every word in the name or the code. `page` from 1, `pageSize` 25, 50 (default) or 100. The base is the same months a year earlier; a running last month is compared with the same share of last year's month. Without a stored base month only the current turnover is given. 404 when no month of the period is stored.
+         */
+        get: operations["getAdminSalesYearOverYear"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/sales/buyer-flow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * New, returned, lost and regular buyers of a period, in dollars
+         * @description `from`, `to`: any days of the first and last month of a period of whole months (at most 24). `lostAfter`: a buyer is lost after this many months without a purchase, 2–12 (default 3). `group`: `new` (default), `returned`, `lost` or `regular`: the rows of the page, the biggest turnover first. `search`: every word in the name or the code. `page` from 1, `pageSize` 25, 50 (default) or 100. Over every stored month: new — first purchase in the period; returned — bought in the period after a gap of at least `lostAfter` months; lost — became lost in a month of the period that the stored months already show; regular — the rest that bought in the period. 404 when no month of the period is stored.
+         */
+        get: operations["getAdminSalesBuyerFlow"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/sales/abc": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * ABC classes of products or buyers over a period in dollars
+         * @description `from`, `to`: any day of the first and the last month, at most 24 months. `subject`: `products` (default) or `buyers`. `class`: `A`, `B` or `C` (default: all). `search`: every word in the name or the Admin code. `page` from 1, `pageSize` 25, 50 (default) or 100. Rows by dollar turnover, biggest first: class A while the share before the row is under 80 %, B under 95 %, C the rest; the class over the same months a year earlier; the summary per class and the pareto curve (up to 200 points). For buyers also the share of the top 10, the next 40 and the rest. Shares are percents. 404 when no month of the period is stored.
+         */
+        get: operations["getAdminSalesAbc"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/sales/seasonality": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * When each product sells best over the year in dollars
+         * @description `onlySeasonal`: true (default) lists the seasonal products only. `search`: every word in the name or the Admin code. `page` from 1, `pageSize` 25, 50 (default) or 100. Every whole stored month counts (a running month is left out). A month's index is its dollars, averaged over the years, over the year's monthly mean; a product is seasonal with at least 12 whole months stored, sales in at least 4 of them and a month of 1.30 or more. The peak is the two neighbouring months with the highest indexes; `buyBefore` is the month before it. `soon`: seasonal products whose peak starts in the two months after the newest stored month. Months are 1–12. With fewer than 12 whole months `enoughData` is false and the lists are empty.
+         */
+        get: operations["getAdminSalesSeasonality"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/sales/buyer-suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What else to offer a buyer, from what similar buyers take
+         * @description `buyer`: the buyer's key from the buyers list. Over the 12 newest stored months in dollars: similar buyers took at least half of this buyer's products (the 20 closest); suggestions are products at least two of them took and this buyer did not, with the median dollars a month they spend on it (at most 50); stopped products were taken in at least 3 months but in neither of the last 2 stored months (at most 20). 404 when the buyer bought nothing in dollars in those months.
+         */
+        get: operations["getAdminSalesBuyerSuggestions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/reports/sales/name-links": {
         parameters: {
             query?: never;
@@ -3684,6 +3784,80 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AbcClassDto: {
+            class: string;
+            /** Format: int32 */
+            count: number;
+            /** Format: double */
+            turnover: number;
+            /** Format: double */
+            share: number;
+        };
+        AbcConcentrationDto: {
+            /** Format: double */
+            top10Share: number;
+            /** Format: double */
+            next40Share: number;
+            /** Format: double */
+            restShare: number;
+            /** Format: int32 */
+            restCount: number;
+            /** Format: double */
+            lastYearTop10Share: null | number;
+            topBuyers: components["schemas"]["AbcTopBuyerDto"][];
+        };
+        AbcDto: {
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            subject: string;
+            hasLastYear: boolean;
+            /** Format: double */
+            turnover: number;
+            /** Format: double */
+            lastYearTurnover: null | number;
+            classes: components["schemas"]["AbcClassDto"][];
+            pareto: components["schemas"]["AbcParetoPointDto"][];
+            concentration: null | components["schemas"]["AbcConcentrationDto"];
+            items: components["schemas"]["AbcRowDto"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            total: number;
+        };
+        AbcParetoPointDto: {
+            /** Format: int32 */
+            rank: number;
+            /** Format: double */
+            cumulativeShare: number;
+        };
+        AbcRowDto: {
+            /** Format: int32 */
+            rank: number;
+            key: string;
+            name: string;
+            code: null | string;
+            class: string;
+            /** Format: double */
+            turnover: number;
+            /** Format: double */
+            share: number;
+            /** Format: double */
+            cumulativeShare: number;
+            lastYearClass: null | string;
+        };
+        AbcTopBuyerDto: {
+            key: string;
+            name: string;
+            code: null | string;
+            /** Format: double */
+            turnover: number;
+            /** Format: double */
+            share: number;
+        };
         AcceptSiteModelsRequest: {
             ids?: number[];
         };
@@ -4265,6 +4439,90 @@ export interface components {
         };
         AvatarResponse: {
             avatarUrl: string;
+        };
+        BuyerFlowDto: {
+            period: components["schemas"]["SalesPeriodDto"];
+            /** Format: int32 */
+            lostAfter: number;
+            group: string;
+            /** Format: double */
+            periodTurnover: number;
+            summary: components["schemas"]["BuyerFlowSummaryDto"];
+            months: components["schemas"]["BuyerFlowMonthDto"][];
+            rows: components["schemas"]["BuyerFlowRowDto"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            total: number;
+        };
+        BuyerFlowGroupDto: {
+            /** Format: int32 */
+            count: number;
+            /** Format: double */
+            turnover: number;
+            /** Format: double */
+            share: null | number;
+        };
+        BuyerFlowMonthDto: {
+            /** Format: date */
+            month: string;
+            /** Format: int32 */
+            new: number;
+            /** Format: int32 */
+            lost: number;
+        };
+        BuyerFlowRowDto: {
+            key: string;
+            name: string;
+            code: null | string;
+            /** Format: date */
+            firstMonth: string;
+            /** Format: date */
+            lastMonth: string;
+            /** Format: date */
+            lostMonth: null | string;
+            /** Format: double */
+            turnover: number;
+            /** Format: int32 */
+            monthsBought: number;
+            topProduct: null | string;
+        };
+        BuyerFlowSummaryDto: {
+            new: components["schemas"]["BuyerFlowGroupDto"];
+            returned: components["schemas"]["BuyerFlowGroupDto"];
+            lost: components["schemas"]["BuyerFlowGroupDto"];
+            regular: components["schemas"]["BuyerFlowGroupDto"];
+        };
+        BuyerSuggestionDto: {
+            key: string;
+            name: string;
+            code: null | string;
+            /** Format: int32 */
+            takenBy: number;
+            /** Format: int32 */
+            similarTotal: number;
+            /** Format: double */
+            usualPerMonth: number;
+        };
+        BuyerSuggestionsDto: {
+            key: string;
+            name: string;
+            code: null | string;
+            months: string[];
+            /** Format: double */
+            perMonth: number;
+            /** Format: int32 */
+            products: number;
+            /** Format: int32 */
+            similar: number;
+            /** Format: double */
+            potentialPerMonth: number;
+            suggestions: components["schemas"]["BuyerSuggestionDto"][];
+            /** Format: int32 */
+            suggestionsTotal: number;
+            stopped: components["schemas"]["StoppedProductDto"][];
         };
         CatalogListItemDto: {
             /** Format: int32 */
@@ -5629,6 +5887,19 @@ export interface components {
             /** Format: int32 */
             newBuyersTotal: number;
         };
+        SalesPeriodDto: {
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            /** Format: date */
+            baseFrom: string;
+            /** Format: date */
+            baseTo: string;
+            hasLastYear: boolean;
+            /** Format: date */
+            runningUntil: null | string;
+        };
         SalesUploadDto: {
             /** Format: uuid */
             id: string;
@@ -5798,6 +6069,40 @@ export interface components {
             toHour: null | number;
             times: null | string[];
             days: null | number[];
+        };
+        SeasonalityDto: {
+            enoughData: boolean;
+            /** Format: int32 */
+            wholeMonths: number;
+            /** Format: date */
+            firstMonth: null | string;
+            /** Format: date */
+            lastMonth: null | string;
+            overall: number[];
+            soon: components["schemas"]["SeasonalProductDto"][];
+            /** Format: int32 */
+            soonTotal: number;
+            items: components["schemas"]["SeasonalProductDto"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            total: number;
+        };
+        SeasonalProductDto: {
+            key: string;
+            name: string;
+            code: null | string;
+            index: number[];
+            /** Format: int32 */
+            peakFrom: number;
+            /** Format: int32 */
+            peakTo: number;
+            /** Format: double */
+            peakIndex: number;
+            /** Format: int32 */
+            buyBefore: number;
         };
         SeoReviewItemResponse: {
             kind: string;
@@ -6125,6 +6430,17 @@ export interface components {
             permissions: string[];
             /** Format: uint32 */
             version: number;
+        };
+        StoppedProductDto: {
+            key: string;
+            name: string;
+            code: null | string;
+            /** Format: date */
+            lastMonth: string;
+            /** Format: int32 */
+            monthsBought: number;
+            /** Format: double */
+            perMonth: number;
         };
         StringSegment: {
             buffer: null | string;
@@ -6534,6 +6850,65 @@ export interface components {
         WorkTaskStepInput: {
             title: string;
             isDone: boolean;
+        };
+        YearOverYearDto: {
+            period: components["schemas"]["SalesPeriodDto"];
+            subject: string;
+            group: string;
+            turnover: components["schemas"]["YearOverYearTurnoverDto"];
+            summary: components["schemas"]["YearOverYearSummaryDto"];
+            topGrowth: components["schemas"]["YearOverYearRowDto"][];
+            topDecline: components["schemas"]["YearOverYearRowDto"][];
+            rows: components["schemas"]["YearOverYearRowDto"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            total: number;
+        };
+        YearOverYearGroupDto: {
+            /** Format: int32 */
+            count: number;
+            /** Format: double */
+            difference: number;
+        };
+        YearOverYearMonthDto: {
+            /** Format: date */
+            month: string;
+            /** Format: double */
+            base: number;
+            /** Format: double */
+            current: number;
+        };
+        YearOverYearRowDto: {
+            key: string;
+            name: string;
+            code: null | string;
+            /** Format: double */
+            base: number;
+            /** Format: double */
+            current: number;
+            /** Format: double */
+            difference: number;
+            /** Format: double */
+            percent: null | number;
+            months: components["schemas"]["YearOverYearMonthDto"][];
+        };
+        YearOverYearSummaryDto: {
+            growth: components["schemas"]["YearOverYearGroupDto"];
+            decline: components["schemas"]["YearOverYearGroupDto"];
+            new: components["schemas"]["YearOverYearGroupDto"];
+        };
+        YearOverYearTurnoverDto: {
+            /** Format: double */
+            current: number;
+            /** Format: double */
+            base: null | number;
+            /** Format: double */
+            difference: null | number;
+            /** Format: double */
+            percent: null | number;
         };
         YoutubePreviewResponse: {
             youtubeId: string;
@@ -15829,6 +16204,218 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SalesOverviewDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminSalesYearOverYear: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+                subject?: string;
+                group?: string;
+                search?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["YearOverYearDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminSalesBuyerFlow: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+                lostAfter?: number;
+                group?: string;
+                search?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BuyerFlowDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminSalesAbc: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+                subject?: string;
+                class?: string;
+                search?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AbcDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminSalesSeasonality: {
+        parameters: {
+            query?: {
+                onlySeasonal?: boolean;
+                search?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SeasonalityDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminSalesBuyerSuggestions: {
+        parameters: {
+            query?: {
+                buyer?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BuyerSuggestionsDto"];
                 };
             };
             /** @description Bad Request */

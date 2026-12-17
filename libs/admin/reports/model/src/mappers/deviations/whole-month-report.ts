@@ -1,4 +1,4 @@
-import type { DeviationRow, SalesDeviations } from '../../entities/sales-deviations';
+import type { DeviationRow, SalesDeviations } from '../../entities/sales/sales-deviations';
 
 const dayMs = 24 * 60 * 60 * 1000;
 const dayOf = (date: string) => Date.parse(`${date.slice(0, 10)}T00:00:00Z`);

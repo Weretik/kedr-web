@@ -8,8 +8,8 @@ import {
 } from '@admin/reports/model';
 import { useMemo, useState } from 'react';
 
-import { useDelayedValue } from './use-delayed-value';
 import { useReportParams } from './use-report-params';
+import { useDelayedValue } from '../page-state/use-delayed-value';
 
 /**
  * «Провисання»: month (the newest whole one by default), base, threshold, measure and tab from the address;

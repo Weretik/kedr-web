@@ -5,7 +5,7 @@ import type {
   DeviationItem,
   DeviationMeasure,
   DeviationSubject,
-} from '../../entities/sales-deviations';
+} from '../../entities/sales/sales-deviations';
 
 /** Pieces, or whole dollars for turnover (owner 2026-12-16: no hryvnias). */
 export function formatDeviationValue(value: number, measure: DeviationMeasure): string {

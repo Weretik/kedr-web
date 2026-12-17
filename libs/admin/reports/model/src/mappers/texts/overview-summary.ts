@@ -1,7 +1,7 @@
 import { formatDollars, formatSalesMonth, formatSignedDollars } from './report-format';
 
-import type { ComparisonBase } from '../../entities/sales-deviations';
-import type { OverviewFigure, SalesOverview } from '../../entities/sales-overview';
+import type { ComparisonBase } from '../../entities/sales/sales-deviations';
+import type { OverviewFigure, SalesOverview } from '../../entities/sales/sales-overview';
 
 /** One line of «Головне за місяць»: a short tag and a sentence; good is green, bad is red. */
 export interface SummaryLine {

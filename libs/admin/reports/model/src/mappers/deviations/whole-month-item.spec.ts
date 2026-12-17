@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { wholeMonthItem } from './whole-month-item';
 
-import type { DeviationItem } from '../../entities/sales-deviations';
+import type { DeviationItem } from '../../entities/sales/sales-deviations';
 
 const item = {
   month: '2026-12-01',

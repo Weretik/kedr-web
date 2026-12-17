@@ -7,6 +7,8 @@ export interface NavigationItem {
   activeExcept?: string[];
   icon: ReactNode;
   label: string;
+  /** A small caption shown above the first item of each section inside an open block («Аналіз»). */
+  section?: string;
   to: string;
 }
 

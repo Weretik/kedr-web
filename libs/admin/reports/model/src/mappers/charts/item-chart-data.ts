@@ -1,6 +1,6 @@
 import { formatMonthName, formatShortMonth } from '../texts/report-format';
 
-import type { DeviationItem } from '../../entities/sales-deviations';
+import type { DeviationItem } from '../../entities/sales/sales-deviations';
 
 /**
  * Bars of the panel «Графік»: every stored month, the lowest red and the highest green (owner

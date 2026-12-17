@@ -15,7 +15,8 @@ import type {
 } from '@admin/reports/model';
 
 export interface ChartTarget {
-  row: DeviationRow;
+  /** Any report row: the panel needs only its key, name and code. */
+  row: Pick<DeviationRow, 'key' | 'name' | 'code'>;
   subject: DeviationSubject;
 }
 
