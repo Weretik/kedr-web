@@ -1,3 +1,7 @@
+/** «Сезонні | Усі товари» of «Сезонність» (R-22). */
+export type SeasonView = 'seasonal' | 'all';
+export const seasonViews: readonly SeasonView[] = ['seasonal', 'all'];
+
 /** One product over the calendar year (backend R-20); months are 1–12. */
 export interface SeasonalProduct {
   key: string;

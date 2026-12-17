@@ -7,7 +7,8 @@ import {
 } from '@admin/reports/model';
 
 import { AbcClassBadge } from './abc-class-badge';
-import { ChoiceCard, ChoiceCardGrid } from '../../../components/cards/choice-card';
+import { ChoiceCard } from '../../../components/cards/choice-card';
+import { ChoiceCardGrid } from '../../../components/cards/choice-card-grid';
 
 import type { AbcClass, AbcClassSummary, AbcSubject } from '@admin/reports/model';
 

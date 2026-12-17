@@ -3,11 +3,14 @@ import {
   changePeriodMonth,
   changePeriodRange,
   changePeriodYear,
+  periodMonthOptions,
 } from '@admin/reports/model';
 import { Stack, ToggleButton, ToggleButtonGroup } from '@mui/material';
 
-import { MonthOfYearSelect, RangeSelects, YearSelect } from './period-fields';
+import { MonthSelect } from './month-select';
 import { PeriodPlate } from './period-plate';
+import { RangeSelects } from './range-selects';
+import { YearSelect } from './year-select';
 
 import type { PeriodKind, PeriodMonthOption, SalesPeriod } from '@admin/reports/model';
 
@@ -48,11 +51,11 @@ export function PeriodBar({ hasLastYear, months, onChange, period }: PeriodBarPr
       </ToggleButtonGroup>
       {period.kind === 'month' ? (
         <>
-          <MonthOfYearSelect
-            months={months}
+          <MonthSelect
+            label="Місяць"
             onChange={(month) => onChange(changePeriodMonth(period, month))}
+            options={periodMonthOptions(months, period.year).to}
             value={period.to}
-            year={period.year}
           />
           <YearSelect months={months} onChange={year} value={period.year} />
         </>

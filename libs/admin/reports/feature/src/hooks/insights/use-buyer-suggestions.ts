@@ -42,5 +42,7 @@ export function useBuyerSuggestions() {
     options,
     buyersLoading: buyers.isFetching,
     report,
+    /** The answer of the chosen buyer only, never the previous one while the next loads. */
+    current: key && report.data?.key === key ? report.data : undefined,
   };
 }

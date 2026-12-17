@@ -4,6 +4,10 @@ import { useTheme } from '@mui/material/styles';
 export interface ChartColors {
   /** Bars and lines: the brand green. */
   main: string;
+  /** Pale green: above the mean, class B, a running month. */
+  pale: string;
+  /** The empty track of a bar, a weak heat cell. */
+  track: string;
   /** Earlier months next to the highlighted one. */
   muted: string;
   /** The «зазвичай» line. */
@@ -11,6 +15,9 @@ export interface ChartColors {
   /** A fall: this month's bar of a sagging row. */
   bad: string;
 }
+
+/** A color at 40 %: the pale twin of a bar (a running month, «вище середнього», class B). */
+export const paleColor = (color: string) => `color-mix(in srgb, ${color} 40%, transparent)`;
 
 /**
  * The one place the report charts get their colors (owner 2026-12-16: charts in the project colors).
@@ -21,6 +28,8 @@ export function useChartColors(): ChartColors {
   const palette = (theme.vars ?? theme).palette;
   return {
     main: palette.primary.main,
+    pale: paleColor(palette.primary.main),
+    track: palette.action.hover,
     muted: palette.text.disabled,
     reference: palette.text.secondary,
     bad: palette.error.main,

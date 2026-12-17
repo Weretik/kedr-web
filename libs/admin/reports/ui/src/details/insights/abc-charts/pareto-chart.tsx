@@ -23,8 +23,7 @@ interface ParetoChartProps {
 export function ParetoChart({ classes, points, subject }: ParetoChartProps) {
   const colors = useChartColors();
   const data = paretoChartData(points);
-  const pale = `color-mix(in srgb, ${colors.main} 40%, transparent)`;
-  const classColors = { A: colors.main, B: pale, C: colors.muted } as const;
+  const classColors = { A: colors.main, B: colors.pale, C: colors.muted } as const;
   const share = (value: number | null) => (value === null ? '' : formatShare(value));
   const a = classes.find((item) => item.class === 'A');
   const dashed = { stroke: colors.reference, strokeDasharray: '6 4' };

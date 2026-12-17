@@ -1,5 +1,3 @@
-import type { CurrencyAmount } from '../../entities/sales/sales-by-month';
-
 const monthNames = [
   'Січень',
   'Лютий',
@@ -35,10 +33,6 @@ const partsOf = (date: string) => {
 };
 
 const quantityFormat = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 3 });
-const moneyFormat = new Intl.NumberFormat('uk-UA', {
-  maximumFractionDigits: 2,
-  minimumFractionDigits: 2,
-});
 const percentFormat = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 1 });
 
 /** «Грудень 2026» for `2026-12-01`. */
@@ -75,17 +69,6 @@ export function formatReportPeriod(from: string, to: string): string {
 
 export function formatQuantity(value: number): string {
   return quantityFormat.format(value);
-}
-
-/** «1 453,50 USD»; the hryvnia is written «грн». */
-export function formatAmount(amount: number, currency: string): string {
-  return `${moneyFormat.format(amount)} ${currency === 'UAH' ? 'грн' : currency}`;
-}
-
-/** Each currency apart, «10,00 USD · 5,00 грн»; a dash when nothing sold. */
-export function formatAmounts(amounts: readonly CurrencyAmount[]): string {
-  if (amounts.length === 0) return '—';
-  return amounts.map((item) => formatAmount(item.amount, item.currency)).join(' · ');
 }
 
 /** «+35 %», «−40,5 %»; a dash when there is no usual amount to compare with. */

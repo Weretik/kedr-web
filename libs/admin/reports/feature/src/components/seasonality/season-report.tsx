@@ -3,8 +3,7 @@ import { SectionCard } from '@admin/shared/ui';
 
 import { InsightPagination } from '../insights/insight-pagination';
 
-import type { SeasonView } from '../../hooks/insights/use-seasonality';
-import type { Seasonality } from '@admin/reports/model';
+import type { Seasonality, SeasonView } from '@admin/reports/model';
 
 interface SeasonReportProps {
   report: Seasonality;

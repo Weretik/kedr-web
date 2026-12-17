@@ -1,6 +1,8 @@
 import { formatDollars, formatShortMonth, pairedMonthBars } from '@admin/reports/model';
 import { Box, Tooltip } from '@mui/material';
 
+import { useChartColors } from '../../../components/charts/chart-colors';
+
 import type { YearOverYearMonth } from '@admin/reports/model';
 
 interface PairedMonthBarsProps {
@@ -11,6 +13,7 @@ interface PairedMonthBarsProps {
 /** The small chart of a row: each month last year (grey) beside this year (green). */
 export function PairedMonthBars({ label, months }: PairedMonthBarsProps) {
   const bars = pairedMonthBars(months);
+  const colors = useChartColors();
 
   return (
     <Box
@@ -27,8 +30,8 @@ export function PairedMonthBars({ label, months }: PairedMonthBarsProps) {
           >
             <Box sx={{ alignItems: 'flex-end', display: 'flex', gap: '1px', height: '100%' }}>
               {[
-                { height: bar.base, color: 'text.disabled' },
-                { height: bar.current, color: 'success.main' },
+                { height: bar.base, color: colors.muted },
+                { height: bar.current, color: colors.main },
               ].map((part, partIndex) => (
                 <Box
                   key={partIndex}

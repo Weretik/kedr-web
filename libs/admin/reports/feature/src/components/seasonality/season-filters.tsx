@@ -1,6 +1,6 @@
 import { Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 
-import type { SeasonView } from '../../hooks/insights/use-seasonality';
+import type { SeasonView } from '@admin/reports/model';
 
 interface SeasonFiltersProps {
   /** «Дані: 2025 + 2026»: always every whole month, no period bar (spec R-22). */

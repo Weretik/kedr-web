@@ -1,7 +1,6 @@
+import { lostAfterOptions } from '@admin/reports/model';
 import { PeriodBar } from '@admin/reports/ui';
 import { MenuItem, Stack, TextField } from '@mui/material';
-
-import { lostAfterOptions } from '../../hooks/insights/use-buyer-flow';
 
 import type { useBuyerFlow } from '../../hooks/insights/use-buyer-flow';
 import type { SalesPeriod } from '@admin/reports/model';

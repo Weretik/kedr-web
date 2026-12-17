@@ -1,5 +1,5 @@
 import { useGetSalesBuyerFlowQuery } from '@admin/reports/data-access';
-import { buyerFlowGroups, lostAfterLimits } from '@admin/reports/model';
+import { buyerFlowGroups, lostAfterLimits, lostAfterOptions } from '@admin/reports/model';
 
 import { useAddressValue } from '../page-state/use-address-value';
 import { useInsightPaging } from '../page-state/use-insight-paging';
@@ -7,11 +7,6 @@ import { useReportPeriod } from '../page-state/use-report-period';
 
 import type { SalesPeriod } from '@admin/reports/model';
 
-/** «2»…«12»: the months «Втрачений, якщо не бере» may take. */
-export const lostAfterOptions = Array.from(
-  { length: lostAfterLimits.max - lostAfterLimits.min + 1 },
-  (_, index) => lostAfterLimits.min + index,
-);
 const lostAfterValues = lostAfterOptions.map(String);
 
 /**

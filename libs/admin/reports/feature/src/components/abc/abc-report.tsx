@@ -1,4 +1,4 @@
-import { abcTableTitle, periodFor } from '@admin/reports/model';
+import { abcRowCount, abcTableTitle, periodFor } from '@admin/reports/model';
 import { AbcClassCards, AbcTable, Appear, ConcentrationCard, ParetoChart } from '@admin/reports/ui';
 import { SectionCard } from '@admin/shared/ui';
 import { Box, Stack } from '@mui/material';
@@ -18,9 +18,7 @@ interface AbcReportProps {
 /** The class cards, «Хто робить оборот» (with the buyers' dependence) and the chosen class. */
 export function AbcReport({ fetching, period, report, view }: AbcReportProps) {
   const searching = view.search.trim() !== '';
-  const count = searching
-    ? report.total
-    : (report.classes.find((item) => item.class === view.chosen)?.count ?? report.total);
+  const count = abcRowCount(report, view.chosen, searching);
 
   return (
     <Stack spacing={3} sx={{ opacity: fetching ? 0.6 : 1, transition: 'opacity 200ms' }}>

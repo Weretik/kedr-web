@@ -9,8 +9,8 @@ import { useBuyerSuggestions } from '../../hooks/insights/use-buyer-suggestions'
 /** «Що запропонувати» (spec R-23, concept 5-offer): what similar buyers take and this one does not. */
 export function BuyerSuggestionsPage() {
   const view = useBuyerSuggestions();
-  const { data, error, isError, isFetching, refetch } = view.report;
-  const current = data && data.key === view.buyer?.key ? data : undefined;
+  const { current } = view;
+  const { error, isError, isFetching, refetch } = view.report;
 
   return (
     <Stack component="section" spacing={3}>

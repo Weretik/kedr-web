@@ -18,7 +18,7 @@ export function OverallSeasonChart({ overall }: { overall: readonly number[] }) 
   const bars = overallBars(overall);
   const color = {
     strong: colors.main,
-    above: `color-mix(in srgb, ${colors.main} 40%, transparent)`,
+    above: colors.pale,
     below: colors.muted,
   };
 

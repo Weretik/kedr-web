@@ -1,6 +1,7 @@
 import { differenceBars, formatSignedDollars } from '@admin/reports/model';
 import { Box, Typography } from '@mui/material';
 
+import { useChartColors } from '../../../components/charts/chart-colors';
 import { reportEase } from '../../../components/motion/report-motion';
 
 import type { YearOverYearRow } from '@admin/reports/model';
@@ -13,13 +14,14 @@ interface DifferenceBarsProps {
 
 /** «Найбільше виросли / впали, $»: a name, a bar as long as the change and the dollars. */
 export function DifferenceBars({ emptyText, rows, tone }: DifferenceBarsProps) {
+  const colors = useChartColors();
   if (rows.length === 0)
     return (
       <Typography color="text.secondary" variant="body2">
         {emptyText}
       </Typography>
     );
-  const color = tone === 'good' ? 'success.main' : 'error.main';
+  const color = tone === 'good' ? colors.main : colors.bad;
 
   return (
     <Box

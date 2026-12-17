@@ -8,6 +8,12 @@ export const buyerFlowGroups: readonly BuyerFlowGroup[] = ['new', 'returned', 'l
 /** «Втрачений, якщо не бере» N months: 2–12, 3 by default. */
 export const lostAfterLimits = { min: 2, max: 12, fallback: 3 } as const;
 
+/** «2»…«12»: the months «Втрачений, якщо не бере» may take. */
+export const lostAfterOptions: readonly number[] = Array.from(
+  { length: lostAfterLimits.max - lostAfterLimits.min + 1 },
+  (_, index) => lostAfterLimits.min + index,
+);
+
 export interface BuyerFlowSummaryGroup {
   count: number;
   /** New, returned, regular: their period dollars; lost: the 12 months up to the last purchase. */

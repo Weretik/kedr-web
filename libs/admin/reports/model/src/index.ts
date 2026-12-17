@@ -53,8 +53,6 @@ export type {
   NameLinksPage,
 } from './entities/sales/name-links';
 export {
-  formatAmount,
-  formatAmounts,
   formatDollars,
   formatPercent,
   formatQuantity,
@@ -108,7 +106,7 @@ export type {
   YearOverYearRow,
   YearOverYearSummaryGroup,
 } from './entities/insights/year-over-year';
-export { buyerFlowGroups, lostAfterLimits } from './entities/insights/buyer-flow';
+export { buyerFlowGroups, lostAfterLimits, lostAfterOptions } from './entities/insights/buyer-flow';
 export type {
   BuyerFlow,
   BuyerFlowFilter,
@@ -123,10 +121,8 @@ export {
   changePeriodRange,
   changePeriodYear,
   monthPeriod,
-  newestMonthOf,
   periodMonthOptions,
   periodYears,
-  yearPeriod,
 } from './mappers/period/period-change';
 export type { PeriodMonthOption } from './mappers/period/period-change';
 export {
@@ -145,7 +141,6 @@ export {
   buyerFlowGroupLabels,
   yearOverYearGroupLabels,
   formatBuyers,
-  formatProducts,
   formatSubjectCount,
 } from './mappers/insights/insight-text';
 export { differenceBars, pairedMonthBars, rowChartMonth } from './mappers/insights/year-bars';
@@ -163,10 +158,12 @@ export type {
   SalesAbc,
   SalesAbcFilter,
 } from './entities/insights/sales-abc';
+export { seasonViews } from './entities/insights/seasonality';
 export type {
   SeasonalProduct,
   Seasonality,
   SeasonalityFilter,
+  SeasonView,
 } from './entities/insights/seasonality';
 export type {
   BuyerSuggestion,
@@ -176,6 +173,7 @@ export type {
 export {
   abcClassChange,
   abcClassLabels,
+  abcRowCount,
   abcTableTitle,
   formatShare,
 } from './mappers/abc/abc-classes';

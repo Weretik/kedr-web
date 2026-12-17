@@ -1,7 +1,7 @@
 import { buyerFlowChartData } from '@admin/reports/model';
 import { BarChart } from '@mui/x-charts/BarChart';
 
-import { useChartColors } from '../../../components/charts/chart-colors';
+import { paleColor, useChartColors } from '../../../components/charts/chart-colors';
 
 import type { BuyerFlowMonth } from '@admin/reports/model';
 
@@ -10,7 +10,6 @@ interface BuyerFlowChartProps {
   runningUntil: string | null;
 }
 
-const pale = (color: string) => `color-mix(in srgb, ${color} 40%, transparent)`;
 const label = (item: { value: number | null }) => (item.value ? String(item.value) : null);
 
 /** «Прийшли і пішли по місяцях»: new up in green, lost down in red, a running month pale. */
@@ -25,7 +24,7 @@ export function BuyerFlowChart({ months, runningUntil }: BuyerFlowChartProps) {
     );
   const series = (id: string, values: number[], color: string, name: string, running: boolean) => ({
     barLabel: label,
-    color: running ? pale(color) : color,
+    color: running ? paleColor(color) : color,
     data: split(values, running),
     id,
     label: name,

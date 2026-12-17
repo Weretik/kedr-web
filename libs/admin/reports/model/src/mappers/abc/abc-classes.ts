@@ -1,7 +1,7 @@
 import { formatSubjectCount } from '../insights/insight-text';
 import { periodFor } from '../period/period-text';
 
-import type { AbcClass, AbcSubject } from '../../entities/insights/sales-abc';
+import type { AbcClass, AbcSubject, SalesAbc } from '../../entities/insights/sales-abc';
 import type { SalesPeriod } from '../../entities/insights/sales-period';
 
 /** The class cards of «ABC і великі покупці» (concept 2-abc). */
@@ -19,6 +19,12 @@ export function abcTableTitle(
   period: SalesPeriod,
 ): string {
   return `Клас ${chosen} ${periodFor(period)}: ${formatSubjectCount(count, subject)}`;
+}
+
+/** The rows of the table: the chosen class count, or every match while a search is typed. */
+export function abcRowCount(report: SalesAbc, chosen: AbcClass, searching: boolean): number {
+  if (searching) return report.total;
+  return report.classes.find((item) => item.class === chosen)?.count ?? report.total;
 }
 
 /** «B → A» when the class changed against last year, otherwise nothing (less text). */

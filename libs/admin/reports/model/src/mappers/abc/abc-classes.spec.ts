@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { abcClassChange, abcClassLabels, abcTableTitle, formatShare } from './abc-classes';
+import {
+  abcClassChange,
+  abcClassLabels,
+  abcRowCount,
+  abcTableTitle,
+  formatShare,
+} from './abc-classes';
 
 describe('abc classes', () => {
   it('names the three classes the way the owner reads them', () => {
@@ -13,6 +19,16 @@ describe('abc classes', () => {
     expect(abcTableTitle('B', 3, 'buyers', { ...year, kind: 'month', from: '2026-11-01' })).toBe(
       'Клас B за листопад: 3 покупці',
     );
+  });
+
+  it('counts the chosen class, or every match while searching', () => {
+    const report = {
+      classes: [{ class: 'A' as const, count: 96, turnover: 1, share: 80 }],
+      total: 12,
+    } as Parameters<typeof abcRowCount>[0];
+    expect(abcRowCount(report, 'A', false)).toBe(96);
+    expect(abcRowCount(report, 'A', true)).toBe(12);
+    expect(abcRowCount(report, 'B', false)).toBe(12);
   });
 
   it('shows only a change of class against last year', () => {

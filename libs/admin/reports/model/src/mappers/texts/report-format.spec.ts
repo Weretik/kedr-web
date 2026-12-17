@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  formatAmount,
-  formatAmounts,
   formatDollars,
   formatPercent,
   formatQuantity,
@@ -28,23 +26,6 @@ describe('report format', () => {
   it('groups thousands and keeps up to three decimals of a quantity', () => {
     expect(spaces(formatQuantity(1400))).toBe('1 400');
     expect(spaces(formatQuantity(2.5))).toBe('2,5');
-  });
-
-  it('writes money with two decimals and the hryvnia as «грн»', () => {
-    expect(spaces(formatAmount(1453.5, 'USD'))).toBe('1 453,50 USD');
-    expect(spaces(formatAmount(200, 'UAH'))).toBe('200,00 грн');
-  });
-
-  it('lists each currency apart and shows a dash for no money', () => {
-    expect(
-      spaces(
-        formatAmounts([
-          { currency: 'USD', amount: 10 },
-          { currency: 'UAH', amount: 5 },
-        ]),
-      ),
-    ).toBe('10,00 USD · 5,00 грн');
-    expect(formatAmounts([])).toBe('—');
   });
 
   it('signs a percent and shows a dash when there is nothing to compare with', () => {

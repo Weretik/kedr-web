@@ -6,7 +6,8 @@ import {
   periodShort,
 } from '@admin/reports/model';
 
-import { ChoiceCard, ChoiceCardGrid } from '../../../components/cards/choice-card';
+import { ChoiceCard } from '../../../components/cards/choice-card';
+import { ChoiceCardGrid } from '../../../components/cards/choice-card-grid';
 
 import type { SalesPeriod, YearOverYear, YearOverYearGroup } from '@admin/reports/model';
 

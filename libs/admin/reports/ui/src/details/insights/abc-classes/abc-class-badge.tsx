@@ -1,27 +1,25 @@
 import { Box } from '@mui/material';
 
+import { useChartColors } from '../../../components/charts/chart-colors';
+
 import type { AbcClass } from '@admin/reports/model';
-import type { Theme } from '@mui/material/styles';
 
-/** B is the brand green at a third, like the pale bars of the charts. */
-const paleGreen = (theme: Theme) =>
-  `color-mix(in srgb, ${(theme.vars ?? theme).palette.primary.main} 35%, transparent)`;
-
-/** The small square «A», «B» or «C» (concept 2-abc): A green, B pale green, C grey. */
+/**
+ * The small square «A», «B» or «C» (concept 2-abc): A green, B pale green, C grey, the same
+ * colors as the bars of «Хто робить оборот».
+ */
 export function AbcClassBadge({ value }: { value: AbcClass }) {
+  const colors = useChartColors();
+  const fill = { A: colors.main, B: colors.pale, C: 'action.selected' } as const;
+
   return (
     <Box
       aria-label={`Клас ${value}`}
       component="span"
       role="img"
-      sx={(theme) => ({
+      sx={{
         alignItems: 'center',
-        bgcolor:
-          value === 'A'
-            ? 'primary.main'
-            : value === 'B'
-              ? paleGreen(theme)
-              : (theme.vars ?? theme).palette.action.selected,
+        bgcolor: fill[value],
         borderRadius: 1,
         color: value === 'A' ? 'primary.contrastText' : 'text.primary',
         display: 'inline-flex',
@@ -31,7 +29,7 @@ export function AbcClassBadge({ value }: { value: AbcClass }) {
         height: 22,
         justifyContent: 'center',
         width: 22,
-      })}
+      }}
     >
       {value}
     </Box>

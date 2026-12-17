@@ -15,7 +15,7 @@ export function ConcentrationCard({ value }: { value: AbcConcentration }) {
   const colors = useChartColors();
   const palette = {
     top: colors.main,
-    next: `color-mix(in srgb, ${colors.main} 40%, transparent)`,
+    next: colors.pale,
     rest: colors.muted,
   };
   const parts = concentrationParts(value);

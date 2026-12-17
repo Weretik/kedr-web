@@ -1,33 +1,22 @@
 import { monthPeriod, periodLink } from '@admin/reports/model';
 import { LostBuyersList, NewBuyersList } from '@admin/reports/ui';
 import { SectionCard } from '@admin/shared/ui';
-import { Box, Button } from '@mui/material';
-import { Link as RouterLink } from 'react-router-dom';
+import { Box } from '@mui/material';
 
 import { reportsPaths } from '../../../reports.paths';
+import { AllLink } from '../../insights/all-link';
 
 import type { SalesOverview } from '@admin/reports/model';
 
-/** «Усі →» to «Нові й втрачені» for the same month (spec 002 R-18, R-19). */
-function AllLink({ group, month }: { group: 'lost' | 'new'; month: string }) {
-  return (
-    <Button
-      component={RouterLink}
-      size="small"
-      to={periodLink(reportsPaths.buyerFlow, monthPeriod(month), { group })}
-      variant="outlined"
-    >
-      Усі →
-    </Button>
-  );
-}
+const buyerFlowLink = (group: 'lost' | 'new', month: string) =>
+  periodLink(reportsPaths.buyerFlow, monthPeriod(month), { group });
 
-/** «Перестали брати» and «Нові цього місяця» side by side. */
+/** «Перестали брати» and «Нові цього місяця» side by side, each with «Усі →» to «Нові й втрачені». */
 export function OverviewBuyers({ overview }: { overview: SalesOverview }) {
   return (
     <Box sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: '1fr', lg: '1fr 1fr' } }}>
       <SectionCard
-        action={<AllLink group="lost" month={overview.month} />}
+        action={<AllLink to={buyerFlowLink('lost', overview.month)} />}
         title={`Перестали брати: ${overview.lostBuyersTotal}`}
       >
         <LostBuyersList
@@ -37,7 +26,7 @@ export function OverviewBuyers({ overview }: { overview: SalesOverview }) {
         />
       </SectionCard>
       <SectionCard
-        action={<AllLink group="new" month={overview.month} />}
+        action={<AllLink to={buyerFlowLink('new', overview.month)} />}
         title={`Нові цього місяця: ${overview.newBuyersTotal}`}
       >
         <NewBuyersList buyers={overview.newBuyers} total={overview.newBuyersTotal} />

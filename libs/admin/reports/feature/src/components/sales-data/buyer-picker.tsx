@@ -1,8 +1,9 @@
 import { salesBuyersLimit } from '@admin/reports/model';
-import { Autocomplete, Paper, TextField, Typography } from '@mui/material';
+import { Autocomplete, TextField } from '@mui/material';
+
+import { FirstBuyersPaper } from './first-buyers-paper';
 
 import type { SalesBuyer } from '@admin/reports/model';
-import type { PaperProps } from '@mui/material';
 
 interface BuyerPickerProps {
   value: SalesBuyer | null;
@@ -14,23 +15,6 @@ interface BuyerPickerProps {
   placeholder: string;
   /** Wide on «Що запропонувати», where the buyer is the only field. */
   flex?: number;
-}
-
-/** The list holds only the first names: say so, the search finds the others (owner 2026-12-17). */
-function FirstBuyersPaper({ children, ...rest }: PaperProps) {
-  return (
-    <Paper {...rest}>
-      {children}
-      <Typography
-        color="textSecondary"
-        component="div"
-        sx={{ borderTop: 1, borderColor: 'divider', px: 2, py: 1 }}
-        variant="caption"
-      >
-        Показано перші {salesBuyersLimit}. Почніть вводити назву, щоб знайти інших.
-      </Typography>
-    </Paper>
-  );
 }
 
 /** «Покупець»: the buyers of the uploaded sales with a search by name. */
