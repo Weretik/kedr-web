@@ -1,6 +1,6 @@
 import { Appear, CodesTable } from '@admin/reports/ui';
-import { SectionCard } from '@admin/shared/ui';
-import { Alert, Stack, TextField } from '@mui/material';
+import { NoticeSnackbar, SectionCard } from '@admin/shared/ui';
+import { Alert, Stack, TextField, Typography } from '@mui/material';
 
 import { InsightPagination } from '../insights/insight-pagination';
 import { InsightRequestState } from '../insights/insight-request-state';
@@ -30,9 +30,18 @@ export function CodesView({ view }: { view: ReturnType<typeof useCodesWithoutPro
           }
           title="Нові коди з руху товарів"
         >
+          <Typography color="text.secondary" variant="body2">
+            Спочатку новіші. «Не потрібен» — прибрати зі списку (наприклад, стенди, каталоги).
+          </Typography>
+          {view.error ? <Alert severity="error">{view.error}</Alert> : null}
           {data && !isError ? (
             <>
-              <CodesTable blinkCount={view.page === 1 ? 3 : 0} rows={data.items} />
+              <CodesTable
+                blinkCount={view.page === 1 ? 3 : 0}
+                onHide={view.hide}
+                pending={view.pending}
+                rows={data.items}
+              />
               <InsightPagination
                 onPageChange={view.setPage}
                 onPageSizeChange={view.setPageSize}
@@ -51,6 +60,7 @@ export function CodesView({ view }: { view: ReturnType<typeof useCodesWithoutPro
           )}
         </SectionCard>
       </Appear>
+      <NoticeSnackbar message={view.notice} onClose={view.closeNotice} />
     </Stack>
   );
 }

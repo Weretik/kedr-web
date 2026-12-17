@@ -232,6 +232,8 @@ export type {
 export { matchingLists } from './entities/stock-data/stock-matching';
 export type {
   CodeLinkInput,
+  HideStockCodeInput,
+  NotProductInput,
   CodeLinkRow,
   CodeSuggestion,
   CodeWithoutProduct,

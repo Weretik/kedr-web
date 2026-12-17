@@ -38,6 +38,7 @@ export function CodeLinksView({ view }: { view: ReturnType<typeof useCodeLinks> 
             <>
               <CodeLinksTable
                 onConfirm={view.confirm}
+                onNotProduct={view.notProduct}
                 onOther={view.openOther}
                 pending={view.pending}
                 rows={data.items}

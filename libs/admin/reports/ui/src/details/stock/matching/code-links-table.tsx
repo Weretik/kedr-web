@@ -22,6 +22,8 @@ interface CodeLinksTableProps {
   onConfirm: (row: CodeLinkRow, code: string) => void;
   /** «Інший…»: choose a code by hand. */
   onOther: (row: CodeLinkRow) => void;
+  /** «Не товар»: the name is not a product and stops looking for a code. */
+  onNotProduct: (row: CodeLinkRow) => void;
   /** A link is being saved: the buttons wait (idempotency rules, pending lock). */
   pending: boolean;
 }
@@ -29,7 +31,13 @@ interface CodeLinksTableProps {
 const numberCell = { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } as const;
 
 /** Sales names without a code and the closest movement product (spec admin/reports/003 R-37). */
-export function CodeLinksTable({ onConfirm, onOther, pending, rows }: CodeLinksTableProps) {
+export function CodeLinksTable({
+  onConfirm,
+  onNotProduct,
+  onOther,
+  pending,
+  rows,
+}: CodeLinksTableProps) {
   if (rows.length === 0)
     return (
       <Typography color="text.secondary" variant="body2">
@@ -96,6 +104,14 @@ export function CodeLinksTable({ onConfirm, onOther, pending, rows }: CodeLinksT
                     ) : null}
                     <Button disabled={pending} onClick={() => onOther(row)} size="small">
                       Інший…
+                    </Button>
+                    <Button
+                      color="inherit"
+                      disabled={pending}
+                      onClick={() => onNotProduct(row)}
+                      size="small"
+                    >
+                      Не товар
                     </Button>
                   </Stack>
                 </TableCell>

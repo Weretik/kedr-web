@@ -61,7 +61,7 @@ The stock operations come from KedrStore `feat/stock-purchase-analysis` (commit 
 ## Deviations from the concept
 
 - The ABC switch reads «ABC | Товари: важливість × стабільність»: the existing tab holds both «Товари» and «Покупці», so it is not named «Покупці».
-- «Не товар» («Зіставлення» names) and «Не потрібен» (codes) are not built yet, although the backend now takes `notProduct` and `PUT codes-without-product/{code}`; the link sends `notProduct: null`. «Запустити обмін каталогу» is out of scope.
+- «Запустити обмін каталогу» on «Коди без товару» is out of scope.
 - The name difference highlight of a suggestion is computed in the client (`nameDifference`); the backend's `verdict` and `words` are not read yet.
 - Periods follow the backend window (the stored months among the 12 up to the chosen month), not «з січня»: summary, slow trend, purchases, turnover and discrepancies name the window's first month.
 - «Закупка до» and «Тримати запас» of «Що закупити» are not separate selects: the month bar chooses the stock month, the page buys for the month after it.

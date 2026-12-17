@@ -35,5 +35,7 @@ export {
   useGetCodesWithoutProductQuery,
   useGetStockCodeLinksQuery,
   useGetStockDiscrepanciesQuery,
+  useHideStockCodeMutation,
   useLinkStockCodeMutation,
+  useMarkNotProductMutation,
 } from './api/stock/stock-matching.api';

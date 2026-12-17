@@ -30,6 +30,16 @@ export interface CodeLinkInput {
   code: string | null;
 }
 
+/** «Не товар»: the sales name stops looking for a code (delivery, services and the like). */
+export interface NotProductInput {
+  name: string;
+}
+
+/** «Не потрібен»: the movement code leaves «Коди без товару» (stands, catalogs). */
+export interface HideStockCodeInput {
+  code: string;
+}
+
 /** A movement code that «Каталог → Товари» does not know. */
 export interface CodeWithoutProduct extends StockProductRef {
   firstMonth: string;

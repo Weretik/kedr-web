@@ -5,12 +5,20 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MatchingPage } from './matching-page';
 import { answer } from '../../testing/stock-fixtures';
 
-const api = vi.hoisted(() => ({ links: vi.fn(), codes: vi.fn(), link: vi.fn() }));
+const api = vi.hoisted(() => ({
+  links: vi.fn(),
+  codes: vi.fn(),
+  link: vi.fn(),
+  notProduct: vi.fn(),
+  hide: vi.fn(),
+}));
 
 vi.mock('@admin/reports/data-access', () => ({
   useGetStockCodeLinksQuery: api.links,
   useGetCodesWithoutProductQuery: api.codes,
   useLinkStockCodeMutation: () => [api.link, { isLoading: false }],
+  useMarkNotProductMutation: () => [api.notProduct, { isLoading: false }],
+  useHideStockCodeMutation: () => [api.hide, { isLoading: false }],
 }));
 
 const row = {
@@ -51,6 +59,8 @@ describe('MatchingPage', () => {
       }),
     );
     api.link.mockReset().mockReturnValue({ unwrap: () => Promise.resolve(undefined) });
+    api.notProduct.mockReset().mockReturnValue({ unwrap: () => Promise.resolve(undefined) });
+    api.hide.mockReset().mockReturnValue({ unwrap: () => Promise.resolve(undefined) });
   });
 
   it('links a sales name to the suggested code (SC-24)', async () => {
@@ -64,6 +74,27 @@ describe('MatchingPage', () => {
     show();
     fireEvent.click(screen.getByRole('button', { name: /Коди без товару/ }));
     expect(screen.getByText('Немає в адмінці')).toBeTruthy();
+  });
+
+  it('marks a sales name «Не товар»', async () => {
+    show();
+    fireEvent.click(screen.getByRole('button', { name: 'Не товар' }));
+    await waitFor(() => expect(api.notProduct).toHaveBeenCalledWith({ name: row.name }));
+    expect(await screen.findByText(/більше не шукає пари/)).toBeTruthy();
+  });
+
+  it('hides a code that is not needed', async () => {
+    show('/reports/matching?list=codes');
+    fireEvent.click(screen.getByRole('button', { name: 'Не потрібен' }));
+    await waitFor(() => expect(api.hide).toHaveBeenCalledWith({ code: '9001' }));
+    expect(await screen.findByText(/Код 9001 прибрано/)).toBeTruthy();
+  });
+
+  it('says why hiding a code failed', async () => {
+    api.hide.mockReturnValue({ unwrap: () => Promise.reject({ code: 'NotFound' }) });
+    show('/reports/matching?list=codes');
+    fireEvent.click(screen.getByRole('button', { name: 'Не потрібен' }));
+    expect(await screen.findByText('Такого коду немає в русі товарів.')).toBeTruthy();
   });
 
   it('says why a link failed', async () => {

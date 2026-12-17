@@ -10,6 +10,8 @@ import { toDiscrepanciesQuery, toStockPageQuery } from '../../mappers/stock/stoc
 
 import type {
   CodeLinkInput,
+  HideStockCodeInput,
+  NotProductInput,
   StockCodeLinks,
   StockCodesWithoutProduct,
   StockDiscrepancies,
@@ -65,6 +67,31 @@ export const stockMatchingApi = stockApi.injectEndpoints({
         ),
       invalidatesTags: (_result, error) => (error ? [] : [codeLinksTag, stockTag]),
     }),
+    /** «Не товар»: the name leaves «Продажі без пари»; a repeat sets the same state. */
+    markNotProduct: build.mutation<void, NotProductInput>({
+      queryFn: (input, { signal }) =>
+        apiCall(
+          apiClient.PUT('/api/admin/reports/stock/code-links', {
+            body: { name: input.name, code: null, notProduct: true },
+            signal,
+          }),
+          () => undefined,
+        ),
+      invalidatesTags: (_result, error) => (error ? [] : [codeLinksTag, stockTag]),
+    }),
+    /** «Не потрібен»: the code leaves «Коди без товару»; a repeat sets the same state. */
+    hideStockCode: build.mutation<void, HideStockCodeInput>({
+      queryFn: (input, { signal }) =>
+        apiCall(
+          apiClient.PUT('/api/admin/reports/stock/codes-without-product/{code}', {
+            params: { path: { code: input.code } },
+            body: { hidden: true },
+            signal,
+          }),
+          () => undefined,
+        ),
+      invalidatesTags: (_result, error) => (error ? [] : [codeLinksTag, stockTag]),
+    }),
   }),
 });
 
@@ -72,5 +99,7 @@ export const {
   useGetCodesWithoutProductQuery,
   useGetStockCodeLinksQuery,
   useGetStockDiscrepanciesQuery,
+  useHideStockCodeMutation,
   useLinkStockCodeMutation,
+  useMarkNotProductMutation,
 } = stockMatchingApi;

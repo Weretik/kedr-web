@@ -187,6 +187,37 @@ describe('stock api', () => {
     });
   });
 
+  it('marks a sales name «Не товар» without a code', async () => {
+    const calls = answer({ name: 'Доставка', nameKey: 'k', code: null, notProduct: true });
+
+    const result = await createStore().dispatch(
+      stockMatchingApi.endpoints.markNotProduct.initiate({ name: 'Доставка' }),
+    );
+
+    expect(result.error).toBeUndefined();
+    expect(calls[0]).toMatchObject({ method: 'PUT', url: '/api/admin/reports/stock/code-links' });
+    expect(JSON.parse(calls[0]?.body ?? '')).toEqual({
+      name: 'Доставка',
+      code: null,
+      notProduct: true,
+    });
+  });
+
+  it('hides a code without product by its code', async () => {
+    const calls = answer({ code: '27 339', hidden: true });
+
+    const result = await createStore().dispatch(
+      stockMatchingApi.endpoints.hideStockCode.initiate({ code: '27 339' }),
+    );
+
+    expect(result.error).toBeUndefined();
+    expect(calls[0]).toMatchObject({
+      method: 'PUT',
+      url: '/api/admin/reports/stock/codes-without-product/27%20339',
+    });
+    expect(JSON.parse(calls[0]?.body ?? '')).toEqual({ hidden: true });
+  });
+
   it('asks a product block by its code', async () => {
     const calls = answer({ code: '8311' });
 

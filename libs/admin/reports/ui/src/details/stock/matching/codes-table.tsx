@@ -1,5 +1,6 @@
 import { formatPieces, formatSalesMonth } from '@admin/reports/model';
 import {
+  Button,
   Table,
   TableBody,
   TableCell,
@@ -16,15 +17,18 @@ import type { CodeWithoutProduct } from '@admin/reports/model';
 
 const numberCell = { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } as const;
 
-/** Movement codes that «Каталог → Товари» does not know; the newest three blink (R-37). */
-export function CodesTable({
-  blinkCount = 3,
-  rows,
-}: {
+interface CodesTableProps {
   rows: readonly CodeWithoutProduct[];
+  /** «Не потрібен»: the code leaves the list (stands, catalogs). */
+  onHide: (row: CodeWithoutProduct) => void;
+  /** A code is being hidden: the buttons wait (idempotency rules, pending lock). */
+  pending: boolean;
   /** How many of the first rows blink: 3 on the first page, none further. */
   blinkCount?: number;
-}) {
+}
+
+/** Movement codes that «Каталог → Товари» does not know; the newest three blink (R-37). */
+export function CodesTable({ blinkCount = 3, onHide, pending, rows }: CodesTableProps) {
   if (rows.length === 0)
     return (
       <Typography color="text.secondary" variant="body2">
@@ -40,6 +44,7 @@ export function CodesTable({
             <TableCell>Вперше з’явився</TableCell>
             <TableCell align="right">Залишок</TableCell>
             <TableCell>Стан</TableCell>
+            <TableCell />
           </TableRow>
         </TableHead>
         <TableBody>
@@ -56,6 +61,11 @@ export function CodesTable({
               </TableCell>
               <TableCell>
                 <ToneChip blink={index < blinkCount} label="Немає в адмінці" tone="bad" />
+              </TableCell>
+              <TableCell align="right">
+                <Button color="inherit" disabled={pending} onClick={() => onHide(row)} size="small">
+                  Не потрібен
+                </Button>
               </TableCell>
             </TableRow>
           ))}
