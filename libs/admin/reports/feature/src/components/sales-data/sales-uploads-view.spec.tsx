@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { SalesUploadsPage } from './sales-uploads-page';
+import { SalesUploadsView } from './sales-uploads-view';
 
 import type { SalesUpload } from '@admin/reports/model';
 
@@ -21,7 +21,7 @@ vi.mock('@admin/reports/data-access', () => ({
 const renderPage = () =>
   render(
     <MemoryRouter>
-      <SalesUploadsPage />
+      <SalesUploadsView />
     </MemoryRouter>,
   );
 
@@ -44,7 +44,7 @@ const upload = (patch: Partial<SalesUpload>): SalesUpload => ({
   ...patch,
 });
 
-describe('SalesUploadsPage', () => {
+describe('SalesUploadsView', () => {
   beforeEach(() => {
     api.months.mockReset().mockReturnValue({ data: [], isError: false });
     api.upload.mockReset();

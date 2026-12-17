@@ -1,26 +1,25 @@
 import { useGetSalesMonthsQuery } from '@admin/reports/data-access';
 import { Appear, SalesMonthsList, SalesUploadCard, SalesUploadsList } from '@admin/reports/ui';
 import { CanEdit } from '@admin/shared/access';
-import { AdminPageHeader, SectionCard } from '@admin/shared/ui';
+import { SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Skeleton, Stack } from '@mui/material';
 
-import { UploadResult } from '../../components/sales-data/upload-result';
+import { UploadResult } from './upload-result';
 import { useSalesUpload } from '../../hooks/uploads/use-sales-upload';
 import { useSalesUploads } from '../../hooks/uploads/use-sales-uploads';
 
 /**
- * «Завантаження продажів»: send the 1C report, watch the background task read it (R-13), see the
- * stored months.
+ * «Продажі» of «Завантаження даних»: send the 1C report, watch the background task read it (R-13),
+ * see the stored months (spec admin/reports/003 R-36).
  */
-export function SalesUploadsPage() {
+export function SalesUploadsView() {
   const upload = useSalesUpload();
   const uploads = useSalesUploads();
   const months = useGetSalesMonthsQuery();
   const newest = uploads.newest;
 
   return (
-    <Stack component="section" spacing={3}>
-      <AdminPageHeader title="Завантаження продажів" />
+    <Stack spacing={3}>
       <CanEdit>
         <Appear>
           <SalesUploadCard

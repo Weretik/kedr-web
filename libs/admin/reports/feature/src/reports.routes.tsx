@@ -1,47 +1,54 @@
 import { lazy } from 'react';
+import { Navigate } from 'react-router-dom';
 
+import type { ComponentType } from 'react';
 import type { RouteObject } from 'react-router-dom';
 
-const SalesOverviewPage = lazy(() =>
-  import('./pages/sales/sales-overview-page').then((module) => ({
-    default: module.SalesOverviewPage,
-  })),
+const page = <Name extends string>(load: () => Promise<Record<Name, ComponentType>>, name: Name) =>
+  lazy(() => load().then((module) => ({ default: module[name] })));
+
+const SalesOverviewPage = page(
+  () => import('./pages/sales/sales-overview-page'),
+  'SalesOverviewPage',
 );
-const SalesByMonthPage = lazy(() =>
-  import('./pages/sales/sales-by-month-page').then((module) => ({
-    default: module.SalesByMonthPage,
-  })),
+const SalesByMonthPage = page(
+  () => import('./pages/sales/sales-by-month-page'),
+  'SalesByMonthPage',
 );
-const SalesDeviationsPage = lazy(() =>
-  import('./pages/sales/sales-deviations-page').then((module) => ({
-    default: module.SalesDeviationsPage,
-  })),
+const SalesDeviationsPage = page(
+  () => import('./pages/sales/sales-deviations-page'),
+  'SalesDeviationsPage',
 );
-const SalesUploadsPage = lazy(() =>
-  import('./pages/sales/sales-uploads-page').then((module) => ({
-    default: module.SalesUploadsPage,
-  })),
-);
-const NameLinksPage = lazy(() =>
-  import('./pages/sales/name-links-page').then((module) => ({ default: module.NameLinksPage })),
-);
+const NameLinksPage = page(() => import('./pages/sales/name-links-page'), 'NameLinksPage');
 // Sales insights (spec admin/reports/002 R-20…R-23).
-const BuyerFlowPage = lazy(() =>
-  import('./pages/insights/buyer-flow-page').then((module) => ({ default: module.BuyerFlowPage })),
+const BuyerFlowPage = page(() => import('./pages/insights/buyer-flow-page'), 'BuyerFlowPage');
+const SalesAbcPage = page(() => import('./pages/insights/sales-abc-page'), 'SalesAbcPage');
+const SeasonalityPage = page(() => import('./pages/insights/seasonality-page'), 'SeasonalityPage');
+const BuyerSuggestionsPage = page(
+  () => import('./pages/insights/buyer-suggestions-page'),
+  'BuyerSuggestionsPage',
 );
-const SalesAbcPage = lazy(() =>
-  import('./pages/insights/sales-abc-page').then((module) => ({ default: module.SalesAbcPage })),
+// «Склад» and «Дані» (spec admin/reports/003 R-25).
+const StockSummaryPage = page(() => import('./pages/stock/stock-summary-page'), 'StockSummaryPage');
+const StockSlowPage = page(() => import('./pages/stock/stock-slow-page'), 'StockSlowPage');
+const StockPurchasesPage = page(
+  () => import('./pages/stock/stock-purchases-page'),
+  'StockPurchasesPage',
 );
-const SeasonalityPage = lazy(() =>
-  import('./pages/insights/seasonality-page').then((module) => ({
-    default: module.SeasonalityPage,
-  })),
+const StockForecastPage = page(
+  () => import('./pages/stock/stock-forecast-page'),
+  'StockForecastPage',
 );
-const BuyerSuggestionsPage = lazy(() =>
-  import('./pages/insights/buyer-suggestions-page').then((module) => ({
-    default: module.BuyerSuggestionsPage,
-  })),
+const StockTurnoverPage = page(
+  () => import('./pages/stock/stock-turnover-page'),
+  'StockTurnoverPage',
 );
+const StockDiscrepanciesPage = page(
+  () => import('./pages/stock/stock-discrepancies-page'),
+  'StockDiscrepanciesPage',
+);
+const DataUploadsPage = page(() => import('./pages/data/data-uploads-page'), 'DataUploadsPage');
+const MatchingPage = page(() => import('./pages/data/matching-page'), 'MatchingPage');
 
 /** «Звіти»: AppRouter guards them with the section reports.sales. */
 export const reportsRoutes: RouteObject[] = [
@@ -52,6 +59,14 @@ export const reportsRoutes: RouteObject[] = [
   { path: 'reports/abc', element: <SalesAbcPage /> },
   { path: 'reports/seasonality', element: <SeasonalityPage /> },
   { path: 'reports/buyer-suggestions', element: <BuyerSuggestionsPage /> },
-  { path: 'reports/sales-uploads', element: <SalesUploadsPage /> },
+  { path: 'reports/stock/summary', element: <StockSummaryPage /> },
+  { path: 'reports/stock/slow', element: <StockSlowPage /> },
+  { path: 'reports/stock/purchases', element: <StockPurchasesPage /> },
+  { path: 'reports/stock/forecast', element: <StockForecastPage /> },
+  { path: 'reports/stock/turnover', element: <StockTurnoverPage /> },
+  { path: 'reports/stock/discrepancies', element: <StockDiscrepanciesPage /> },
+  { path: 'reports/uploads', element: <DataUploadsPage /> },
+  { path: 'reports/sales-uploads', element: <Navigate replace to="/reports/uploads" /> },
+  { path: 'reports/matching', element: <MatchingPage /> },
   { path: 'reports/name-links', element: <NameLinksPage /> },
 ];

@@ -1,0 +1,60 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { DataUploadsPage } from './data-uploads-page';
+import { answer, stockMonths } from '../../testing/stock-fixtures';
+
+const api = vi.hoisted(() => ({
+  salesMonths: vi.fn(),
+  salesUploads: vi.fn(),
+  stockMonths: vi.fn(),
+  stockUploads: vi.fn(),
+  upload: vi.fn(),
+}));
+
+vi.mock('@admin/reports/data-access', () => ({
+  useGetSalesMonthsQuery: api.salesMonths,
+  useGetSalesUploadsQuery: api.salesUploads,
+  useUploadSalesFileMutation: () => [vi.fn(), { isLoading: false }],
+  useGetStockMonthsQuery: api.stockMonths,
+  useGetStockUploadsQuery: api.stockUploads,
+  useUploadStockFileMutation: () => [api.upload, { isLoading: false }],
+}));
+vi.mock('@admin/shared/access', () => ({
+  CanEdit: ({ children }: { children: unknown }) => children,
+}));
+vi.mock('@mui/x-charts/ChartsContainer', () => ({ ChartsContainer: () => null }));
+
+const show = (address = '/reports/uploads') =>
+  render(
+    <MemoryRouter initialEntries={[address]}>
+      <DataUploadsPage />
+    </MemoryRouter>,
+  );
+
+describe('DataUploadsPage', () => {
+  beforeEach(() => {
+    api.salesMonths.mockReset().mockReturnValue(answer([]));
+    api.salesUploads.mockReset().mockReturnValue(answer([]));
+    api.stockMonths.mockReset().mockReturnValue(answer(stockMonths));
+    api.stockUploads.mockReset().mockReturnValue(answer([]));
+    api.upload.mockReset().mockReturnValue({ unwrap: () => Promise.resolve({}) });
+  });
+
+  it('opens the sales side by default (SC-24)', () => {
+    show();
+    expect(screen.getByText('Завантажити продажі')).toBeTruthy();
+  });
+
+  it('shows the movement months and sends a movement file (SC-24)', async () => {
+    show();
+    fireEvent.click(screen.getByRole('button', { name: 'Рух товарів' }));
+    expect(screen.getByText('Що завантажилось по місяцях · лис 2025 – гру 2026')).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('Файл руху товарів'), {
+      target: { files: [new File(['x'], 'Рух.xlsx')] },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Завантажити' }));
+    await waitFor(() => expect(api.upload).toHaveBeenCalledTimes(1));
+  });
+});

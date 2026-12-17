@@ -4,10 +4,17 @@ interface NoMonthsAlertProps {
   noMonths: boolean;
   monthsError: boolean;
   onRetry: () => void;
+  /** What to load when nothing is stored: the sales report by default. */
+  emptyText?: string;
 }
 
 /** Nothing stored yet, or the list of months failed. */
-export function NoMonthsAlert({ monthsError, noMonths, onRetry }: NoMonthsAlertProps) {
+export function NoMonthsAlert({
+  emptyText = 'Ще немає жодного місяця. Завантажте звіт 1С у «Завантаження даних».',
+  monthsError,
+  noMonths,
+  onRetry,
+}: NoMonthsAlertProps) {
   if (monthsError)
     return (
       <Alert action={<Button onClick={onRetry}>Повторити</Button>} severity="error">
@@ -15,9 +22,5 @@ export function NoMonthsAlert({ monthsError, noMonths, onRetry }: NoMonthsAlertP
       </Alert>
     );
   if (!noMonths) return null;
-  return (
-    <Alert severity="info">
-      Ще немає жодного місяця. Завантажте звіт 1С у «Завантаження продажів».
-    </Alert>
-  );
+  return <Alert severity="info">{emptyText}</Alert>;
 }

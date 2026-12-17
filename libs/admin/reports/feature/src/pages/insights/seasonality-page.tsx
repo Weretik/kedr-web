@@ -27,7 +27,7 @@ export function SeasonalityPage() {
         <InsightRequestState
           error={error}
           isError={isError}
-          notFound="Ще немає жодного місяця. Завантажте звіт 1С у «Завантаження продажів»."
+          notFound="Ще немає жодного місяця. Завантажте звіт 1С у «Завантаження даних»."
           onRetry={() => void refetch()}
         />
       ) : !data.enoughData ? (

@@ -3,15 +3,26 @@ import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { SalesAbcPage } from './sales-abc-page';
+import { answer, stockMonths } from '../../testing/stock-fixtures';
 
-import type { SalesAbcFilter } from '@admin/reports/model';
+import type { SalesAbcFilter, StockAbcFilter } from '@admin/reports/model';
 
-const api = vi.hoisted(() => ({ months: vi.fn(), abc: vi.fn(), item: vi.fn() }));
+const api = vi.hoisted(() => ({
+  months: vi.fn(),
+  abc: vi.fn(),
+  item: vi.fn(),
+  stockMonths: vi.fn(),
+  matrix: vi.fn(),
+  product: vi.fn(),
+}));
 
 vi.mock('@admin/reports/data-access', () => ({
   useGetSalesMonthsQuery: api.months,
   useGetSalesAbcQuery: api.abc,
   useGetSalesDeviationItemQuery: api.item,
+  useGetStockMonthsQuery: api.stockMonths,
+  useGetStockAbcQuery: api.matrix,
+  useGetStockProductQuery: api.product,
 }));
 vi.mock('@mui/x-charts/ChartsContainer', () => ({ ChartsContainer: () => null }));
 vi.mock('@mui/x-charts/BarChart', () => ({ BarPlot: () => null, BarChart: () => null }));
@@ -180,5 +191,33 @@ describe('SalesAbcPage', () => {
     expect(screen.getByText('За цей період ще нічого не завантажено.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Повторити' }));
     expect(refetch).toHaveBeenCalled();
+  });
+
+  it('shows «Товари: важливість × стабільність» and chooses a cell (SC-23 R-35)', () => {
+    api.stockMonths.mockReturnValue(answer(stockMonths));
+    api.product.mockReturnValue({ isError: false });
+    api.matrix.mockImplementation((filter: StockAbcFilter, options: { skip: boolean }) =>
+      options.skip
+        ? { isError: false }
+        : answer({
+            from: '2024-12-01',
+            to: '2026-11-01',
+            cells: [{ class: 'A', stability: 'even', count: 220, share: 58 }],
+            items: [],
+            page: 1,
+            pageSize: 50,
+            total: 220,
+          }),
+    );
+
+    show('/reports/abc?view=matrix');
+
+    expect(api.abc).toHaveBeenCalledTimes(0);
+    expect(screen.getByText('A · рівно: 220 товарів · грудень 2024 – листопад 2026')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'C · рідко: 0' }));
+    expect(api.matrix).toHaveBeenLastCalledWith(
+      expect.objectContaining({ class: 'C', stability: 'rare', page: 1 }),
+      { skip: false },
+    );
   });
 });
