@@ -326,6 +326,7 @@ export {
 } from './mappers/stock-month/stock-month-text';
 export {
   formatChange,
+  formatSeasonIndex,
   formatCover,
   formatDays,
   formatGroups,

@@ -18,11 +18,13 @@ import { NoMonthsAlert } from '../insights/no-months-alert';
 import { GroupSelect } from '../stock/group-select';
 import { StockProductPanel } from '../stock/stock-product-panel';
 
+import type { ReactNode } from 'react';
+
 /**
  * «Товари: важливість × стабільність» (spec admin/reports/003 R-35, concept 09): the panel holds the
- * search and the plate of the 24 months up to the newest whole month (owner 2026-12-17).
+ * view switch, «Група», the search and the plate of the 24 months up to the newest whole month (owner 2026-12-17).
  */
-export function StockMatrixView() {
+export function StockMatrixView({ lead }: { lead?: ReactNode }) {
   const view = useStockMatrix();
   const { data, error, isError, refetch } = view.query;
   const period = data
@@ -38,14 +40,15 @@ export function StockMatrixView() {
         noMonths={view.noMonths}
         onRetry={view.refetchMonths}
       />
-      {view.month ? (
-        <ReportToolbar
-          plate={period ? <ToolbarPlate>{`24 місяці: ${period}`}</ToolbarPlate> : null}
-        >
-          <GroupSelect groups={view.groups} onChange={view.setGroup} value={view.group} />
-          <SearchField onChange={view.setSearch} value={view.search} />
-        </ReportToolbar>
-      ) : null}
+      <ReportToolbar plate={period ? <ToolbarPlate>{`24 місяці: ${period}`}</ToolbarPlate> : null}>
+        {lead}
+        {view.month ? (
+          <>
+            <GroupSelect groups={view.groups} onChange={view.setGroup} value={view.group} />
+            <SearchField onChange={view.setSearch} value={view.search} />
+          </>
+        ) : null}
+      </ReportToolbar>
       {data && !isError ? (
         <>
           <Appear>

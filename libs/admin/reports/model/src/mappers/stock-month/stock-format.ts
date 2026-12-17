@@ -1,3 +1,4 @@
+import { timesLabel } from '../season/season-labels';
 import { formatPercent } from '../texts/report-format';
 
 const oneDecimal = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 1 });
@@ -36,9 +37,21 @@ export function formatDays(days: number | null): string {
   return `${rounded} ${dayWords[plural.select(rounded)] ?? 'днів'}`;
 }
 
-/** A change given as a fraction: «+8 %», «−12 %». */
+/**
+ * A change given as a fraction: «+8 %», «−12 %»; twice or more in words, «у 3,9 раза більше», not
+ * «+290 %» (owner 2026-12-17, the same words as «Сезонність»).
+ */
 export function formatChange(change: number | null): string {
-  return change === null ? '—' : formatPercent(Math.round(change * 100));
+  if (change === null) return '—';
+  if (change >= 1) return timesLabel(1 + change);
+  return formatPercent(Math.round(change * 100));
+}
+
+/** A month against a usual one (1 = usual): «у 2,9 раза більше», «на 12 % більше», «на 30 % менше». */
+export function formatSeasonIndex(index: number): string {
+  const percent = Math.round((index - 1) * 100);
+  if (percent === 0) return 'як звичайно';
+  return percent > 0 ? timesLabel(index) : `на ${-percent} % менше`;
 }
 
 /** «7 груп», «1 група», «3 групи». */

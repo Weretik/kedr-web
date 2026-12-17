@@ -1,7 +1,19 @@
-import { formatSalesMonth, monthOfAfter, shortMonth, stockForMonth } from '@admin/reports/model';
-import { Appear, ForecastCards, ForecastTable, SeasonChart } from '@admin/reports/ui';
+import {
+  formatMonthTitle,
+  formatSalesMonth,
+  monthOfAfter,
+  shortMonth,
+  stockForMonth,
+} from '@admin/reports/model';
+import {
+  Appear,
+  ForecastCards,
+  ForecastSeasonCard,
+  ForecastTable,
+  SeasonChart,
+} from '@admin/reports/ui';
 import { SectionCard } from '@admin/shared/ui';
-import { Typography } from '@mui/material';
+import { Box } from '@mui/material';
 
 import { InsightPagination } from '../../components/insights/insight-pagination';
 import { InsightRequestState } from '../../components/insights/insight-request-state';
@@ -25,17 +37,25 @@ export function StockForecastPage() {
           <Appear>
             <ForecastCards report={report} />
           </Appear>
-          <Appear order={1}>
-            <SeasonChart
-              report={report}
-              title={`Сезонність: оборот по місяцях · ${formatSalesMonth(report.basedFrom).toLowerCase()} – ${formatSalesMonth(report.basedTo).toLowerCase()}`}
-            />
-          </Appear>
-          <Appear order={2}>
+          <Box
+            data-testid="forecast-season-pair"
+            sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: '1fr', lg: '3fr 2fr' } }}
+          >
+            <Appear order={1}>
+              <SeasonChart
+                report={report}
+                title={`Сезонність: оборот по місяцях · ${formatSalesMonth(report.basedFrom).toLowerCase()} – ${formatSalesMonth(report.basedTo).toLowerCase()}`}
+              />
+            </Appear>
+            <Appear order={2}>
+              <ForecastSeasonCard
+                report={report}
+                title={`Сезон закупки · ${formatMonthTitle(buyMonth).toLowerCase()} – ${formatMonthTitle(monthOfAfter(next)).toLowerCase()}`}
+              />
+            </Appear>
+          </Box>
+          <Appear order={3}>
             <SectionCard title={`Що взяти ${stockForMonth(buyMonth)} ${buyMonth.slice(0, 4)}`}>
-              <Typography color="text.secondary" variant="body2">
-                Прогноз = продаємо за місяць × сезонність. Взяти = прогноз − що є на складі зараз.
-              </Typography>
               <ForecastTable
                 forecastLabel={forecastLabel}
                 lastYearLabel={`${formatSalesMonth(lastYear)} продали`}

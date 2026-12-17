@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -64,5 +64,17 @@ describe('StockForecastPage', () => {
     });
     expect(screen.getByText('Взяти до грудня')).toBeTruthy();
     expect(screen.getByText('Що взяти до грудня 2026')).toBeTruthy();
+  });
+
+  it('puts the season chart and the season in words side by side (owner 2026-12-17)', () => {
+    render(
+      <MemoryRouter initialEntries={['/reports/stock/forecast']}>
+        <StockForecastPage />
+      </MemoryRouter>,
+    );
+    const pair = screen.getByTestId('forecast-season-pair');
+    expect(within(pair).getByText(/^Сезонність: оборот по місяцях/)).toBeTruthy();
+    expect(within(pair).getByText('Сезон закупки · грудень – лютий')).toBeTruthy();
+    expect(within(pair).getByText('на 3 % менше')).toBeTruthy();
   });
 });

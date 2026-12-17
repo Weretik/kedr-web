@@ -1,25 +1,21 @@
 import { Appear, LinkNamePanel, NameLinksTable } from '@admin/reports/ui';
 import { AdminPageHeader, NoticeSnackbar, SectionCard } from '@admin/shared/ui';
-import { Alert, Button, Pagination, Skeleton, Stack, Typography } from '@mui/material';
+import { Alert, Button, Skeleton, Stack, Typography } from '@mui/material';
 
+import { InsightPagination } from '../../components/insights/insight-pagination';
 import { NameLinksFilters } from '../../components/sales-data/name-links-filters';
 import { useLinkName } from '../../hooks/links/use-link-name';
-import { nameLinksPageSize, useNameLinks } from '../../hooks/links/use-name-links';
+import { useNameLinks } from '../../hooks/links/use-name-links';
 
 /** «Звʼязки назв»: report names that found no admin product or client, linked by hand once (R-8). */
 export function NameLinksPage() {
   const view = useNameLinks();
   const panel = useLinkName(view.kind);
   const { data, isError, isFetching, refetch } = view.links;
-  const pages = data ? Math.ceil(data.total / nameLinksPageSize) : 0;
 
   return (
     <Stack component="section" spacing={3}>
       <AdminPageHeader title="Звʼязки назв" />
-      <Typography color="text.secondary" variant="body2">
-        У звіті 1С немає кодів, тому назви зі звіту звʼязуються з товарами та клієнтами адмінки за
-        назвою. Те, що не знайшлося само, звʼяжіть тут один раз — звʼязок запамʼятається.
-      </Typography>
       <NameLinksFilters
         kind={view.kind}
         onKindChange={view.changeKind}
@@ -28,6 +24,10 @@ export function NameLinksPage() {
         onlyUnlinked={view.onlyUnlinked}
         search={view.search}
       />
+      <Typography color="text.secondary" variant="body2">
+        У звіті 1С немає кодів, тому назви зі звіту звʼязуються з товарами та клієнтами адмінки за
+        назвою. Те, що не знайшлося само, звʼяжіть тут один раз — звʼязок запамʼятається.
+      </Typography>
       {isError ? (
         <Alert action={<Button onClick={() => refetch()}>Повторити</Button>} severity="error">
           Не вдалося завантажити назви.
@@ -45,12 +45,13 @@ export function NameLinksPage() {
               <NameLinksTable kind={view.kind} onLink={panel.open} rows={data.items} />
             </Appear>
           )}
-          {pages > 1 ? (
-            <Pagination
-              count={pages}
-              onChange={(_event, value) => view.setPage(value)}
+          {data.total > 0 ? (
+            <InsightPagination
+              onPageChange={view.setPage}
+              onPageSizeChange={view.changePageSize}
               page={view.page}
-              sx={{ mt: 2 }}
+              pageSize={view.pageSize}
+              total={data.total}
             />
           ) : null}
         </SectionCard>

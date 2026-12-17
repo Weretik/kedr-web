@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -45,6 +45,17 @@ describe('DataUploadsPage', () => {
   it('opens the sales side by default (SC-23)', () => {
     show();
     expect(screen.getByText('Завантажити продажі')).toBeTruthy();
+  });
+
+  it('keeps «Продажі | Рух товарів» first in the one panel under the title (owner 2026-12-17)', () => {
+    show();
+    const panel = screen.getByRole('region', { name: 'Налаштування звіту' });
+    const toggle = within(panel).getByRole('group', { name: 'Які дані' });
+    expect(within(toggle).getByRole('button', { name: 'Продажі' })).toBeTruthy();
+    expect(panel.firstElementChild).toBe(toggle);
+    expect(
+      screen.getByRole('heading', { name: 'Завантаження даних' }).parentElement?.contains(toggle),
+    ).toBe(false);
   });
 
   it('shows the movement months and sends a movement file (SC-23)', async () => {

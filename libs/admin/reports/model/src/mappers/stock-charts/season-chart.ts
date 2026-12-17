@@ -1,3 +1,4 @@
+import { formatSeasonIndex } from '../stock-month/stock-format';
 import { shortMonth } from '../stock-month/stock-month-text';
 
 interface SalesMonthDollars {
@@ -44,5 +45,7 @@ export function seasonChartData(
     season: percents,
     buyIndex: indexOf(buyMonth),
     peakIndex: percents.indexOf(peak),
+    /** The peak mark in words: «пік на 20 % більше», «пік у 3,5 раза більше». */
+    peakText: `пік ${formatSeasonIndex(peak / 100)}`,
   };
 }

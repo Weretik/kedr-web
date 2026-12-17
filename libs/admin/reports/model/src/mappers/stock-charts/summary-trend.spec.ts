@@ -31,6 +31,14 @@ describe('summaryTrendNote', () => {
     });
   });
 
+  it('words a stock that grew many times (owner 2026-12-17)', () => {
+    const grown = [
+      ...series.slice(0, 3),
+      { month: '2026-11-01', stockDollars: 900, salesDollars: 132 },
+    ];
+    expect(summaryTrendNote(grown)?.text).toBe('З вересня склад у 4,5 раза більше, продажі −12 %.');
+  });
+
   it('is calm when sales grow faster and quiet with too few months', () => {
     const calm = series.map((item) => ({ ...item, salesDollars: item.stockDollars * 2 }));
     expect(summaryTrendNote(calm)?.tone).toBe('info');

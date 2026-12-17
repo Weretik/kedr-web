@@ -53,6 +53,14 @@ describe('SummaryCards', () => {
     expect(screen.getByText('найбільше за 12 міс')).toBeTruthy();
     expect(screen.getByText(/з грудня 2025/)).toBeTruthy();
   });
+
+  it('words a stock that grew many times, not «+3 850 %» (owner 2026-12-17)', () => {
+    render(
+      <SummaryCards summary={{ ...summary, stock: { ...summary.stock, changeFromFirst: 38.5 } }} />,
+    );
+    expect(screen.getByText('у 39,5 раза більше з грудня 2025')).toBeTruthy();
+    expect(screen.queryByText(/3\s?850/)).toBeNull();
+  });
 });
 
 describe('SummaryActions', () => {

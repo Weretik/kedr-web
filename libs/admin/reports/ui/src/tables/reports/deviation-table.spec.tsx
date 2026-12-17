@@ -60,7 +60,27 @@ describe('DeviationTable', () => {
     expect(onShowChart).toHaveBeenCalledWith(row);
   });
 
-  it('shows ten rows and the rest after «Показати всі»', () => {
+  it('scrolls the rows inside the table and pages a long list, no «Показати всі» (owner 2026-12-17)', () => {
+    render(
+      <DeviationTable
+        monthTitle="Листопад"
+        emptyText="Немає"
+        measure="quantity"
+        onShowChart={vi.fn()}
+        rows={rows(30)}
+        subject="buyers"
+      />,
+    );
+
+    expect(screen.getAllByRole('button', { name: /^Графік/ })).toHaveLength(25);
+    expect(screen.getByRole('columnheader', { name: 'Покупець' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Показати всі/ })).toBeNull();
+    expect(screen.getByText(/1–25 (з|of) 30/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /наступн|next/i }));
+    expect(screen.getAllByRole('button', { name: /^Графік/ })).toHaveLength(5);
+  });
+
+  it('shows no pages for a short list', () => {
     render(
       <DeviationTable
         monthTitle="Листопад"
@@ -72,10 +92,8 @@ describe('DeviationTable', () => {
       />,
     );
 
-    expect(screen.getAllByRole('button', { name: /^Графік/ })).toHaveLength(10);
-    expect(screen.getByRole('columnheader', { name: 'Покупець' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Показати всі 12' }));
     expect(screen.getAllByRole('button', { name: /^Графік/ })).toHaveLength(12);
+    expect(screen.queryByText(/(з|of) 12/)).toBeNull();
   });
 
   it('says so when nothing falls into the tab', () => {

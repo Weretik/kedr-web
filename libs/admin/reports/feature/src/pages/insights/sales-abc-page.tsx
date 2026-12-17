@@ -10,28 +10,27 @@ import type { AbcView } from '@admin/reports/model';
 
 /**
  * «ABC і великі покупці» (spec 002 R-21): the ABC of the period, or «Товари: важливість ×
- * стабільність» (spec 003 R-35) as `view=matrix`.
+ * стабільність» (spec 003 R-35) as `view=matrix`; the switch is the first control of the view's one
+ * panel under the title (owner 2026-12-17).
  */
 export function SalesAbcPage() {
   const [view, setView] = useAddressValue<AbcView>('view', abcViews, 'abc');
+  const views = (
+    <ToggleButtonGroup
+      aria-label="Вид"
+      exclusive
+      onChange={(_event, value: AbcView | null) => value && setView(value)}
+      size="small"
+      value={view}
+    >
+      <ToggleButton value="abc">ABC</ToggleButton>
+      <ToggleButton value="matrix">Товари: важливість × стабільність</ToggleButton>
+    </ToggleButtonGroup>
+  );
   return (
     <Stack component="section" spacing={3}>
-      <AdminPageHeader
-        actions={
-          <ToggleButtonGroup
-            aria-label="Вид"
-            exclusive
-            onChange={(_event, value: AbcView | null) => value && setView(value)}
-            size="small"
-            value={view}
-          >
-            <ToggleButton value="abc">ABC</ToggleButton>
-            <ToggleButton value="matrix">Товари: важливість × стабільність</ToggleButton>
-          </ToggleButtonGroup>
-        }
-        title="ABC і великі покупці"
-      />
-      {view === 'matrix' ? <StockMatrixView /> : <AbcSalesView />}
+      <AdminPageHeader title="ABC і великі покупці" />
+      {view === 'matrix' ? <StockMatrixView lead={views} /> : <AbcSalesView lead={views} />}
     </Stack>
   );
 }

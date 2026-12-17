@@ -1,18 +1,18 @@
 import { useGetNameLinksQuery } from '@admin/reports/data-access';
+import { insightDefaultPageSize } from '@admin/reports/model';
 import { useState } from 'react';
 
 import { useDelayedValue } from '../page-state/use-delayed-value';
 
 import type { NameLinkKind } from '@admin/reports/model';
 
-export const nameLinksPageSize = 50;
-
-/** «Звʼязки назв»: products or buyers, only unlinked by default, a search and the page. */
+/** «Звʼязки назв»: products or buyers, only unlinked by default, a search, the page and its size. */
 export function useNameLinks() {
   const [kind, setKind] = useState<NameLinkKind>('product');
   const [onlyUnlinked, setOnlyUnlinked] = useState(true);
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState<number>(insightDefaultPageSize);
   const delayedSearch = useDelayedValue(search);
 
   const links = useGetNameLinksQuery({
@@ -20,7 +20,7 @@ export function useNameLinks() {
     onlyUnlinked,
     search: delayedSearch,
     page,
-    pageSize: nameLinksPageSize,
+    pageSize,
   });
 
   return {
@@ -42,6 +42,11 @@ export function useNameLinks() {
     },
     page,
     setPage,
+    pageSize,
+    changePageSize: (value: number) => {
+      setPageSize(value);
+      setPage(1);
+    },
     links,
   };
 }

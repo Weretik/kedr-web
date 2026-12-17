@@ -179,6 +179,18 @@ describe('SalesAbcPage', () => {
     expect(screen.getByText('Клас A за листопад: 96 товарів')).toBeTruthy();
   });
 
+  it('keeps «ABC | Товари: важливість × стабільність» first in the one panel (owner 2026-12-17)', () => {
+    show();
+
+    const panel = screen.getByRole('region', { name: 'Налаштування звіту' });
+    const views = within(panel).getByRole('group', { name: 'Вид' });
+    expect(panel.firstElementChild).toBe(views);
+    expect(within(panel).getByRole('button', { name: 'За місяць' })).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { name: 'ABC і великі покупці' }).parentElement?.contains(views),
+    ).toBe(false);
+  });
+
   it('shows the error with «Повторити»', () => {
     const refetch = vi.fn();
     api.abc.mockReturnValue({
@@ -219,6 +231,7 @@ describe('SalesAbcPage', () => {
     expect(screen.getByText('A · рівно: 220 товарів · грудень 2024 – листопад 2026')).toBeTruthy();
     const panel = screen.getByRole('region', { name: 'Налаштування звіту' });
     expect(within(panel).getByLabelText('Пошук')).toBeTruthy();
+    expect(panel.firstElementChild).toBe(within(panel).getByRole('group', { name: 'Вид' }));
     expect(within(panel).getByText('24 місяці: грудень 2024 – листопад 2026')).toBeTruthy();
     fireEvent.mouseDown(within(panel).getByRole('combobox', { name: 'Група' }));
     fireEvent.click(within(screen.getByRole('listbox')).getByText('Петлі'));

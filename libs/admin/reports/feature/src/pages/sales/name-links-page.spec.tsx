@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { NameLinksPage } from './name-links-page';
@@ -48,6 +48,38 @@ describe('NameLinksPage', () => {
     expect(screen.getByText('Назв: 1')).toBeTruthy();
   });
 
+  it('keeps «Товари | Покупці», the search and «Ще» in one panel under the title (owner 2026-12-17)', () => {
+    render(<NameLinksPage />);
+
+    const panel = screen.getByRole('region', { name: 'Налаштування звіту' });
+    expect(panel.firstElementChild).toBe(
+      within(panel).getByRole('group', { name: 'Товари або покупці' }),
+    );
+    expect(screen.queryByRole('tab')).toBeNull();
+    fireEvent.change(within(panel).getByLabelText('Пошук'), { target: { value: 'Ручка' } });
+    expect(within(panel).getByLabelText('Пошук')).toHaveProperty('value', 'Ручка');
+
+    fireEvent.click(within(panel).getByRole('button', { name: 'Ще' }));
+    fireEvent.click(screen.getByLabelText('Лише не звʼязані'));
+    expect(api.links).toHaveBeenLastCalledWith(
+      expect.objectContaining({ onlyUnlinked: false, page: 1 }),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Скинути' }));
+    expect(api.links).toHaveBeenLastCalledWith(expect.objectContaining({ onlyUnlinked: true }));
+  });
+
+  it('pages the names with the admin rows-per-page control', () => {
+    api.links.mockReturnValue({
+      data: { items: [row], page: 1, pageSize: 50, total: 120 },
+      isError: false,
+    });
+    render(<NameLinksPage />);
+
+    expect(screen.getByText(/1–50 (з|of) 120/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /next|наступн/i }));
+    expect(api.links).toHaveBeenLastCalledWith(expect.objectContaining({ page: 2, pageSize: 50 }));
+  });
+
   it('links a name in the side panel, searching without the unit', async () => {
     render(<NameLinksPage />);
 
@@ -71,14 +103,14 @@ describe('NameLinksPage', () => {
   it('switches to buyers', () => {
     render(<NameLinksPage />);
 
-    fireEvent.click(screen.getByRole('tab', { name: 'Покупці' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Покупці' }));
 
     expect(api.links).toHaveBeenLastCalledWith(expect.objectContaining({ kind: 'buyer' }));
   });
 
   it('marks a buyer that 1C does not send', async () => {
     render(<NameLinksPage />);
-    fireEvent.click(screen.getByRole('tab', { name: 'Покупці' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Покупці' }));
 
     fireEvent.click(screen.getByRole('button', { name: 'Звʼязати «Ручка А (шт.)»' }));
     fireEvent.click(screen.getByRole('button', { name: 'Немає на сайті' }));

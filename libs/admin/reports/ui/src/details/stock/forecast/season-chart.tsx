@@ -10,13 +10,12 @@ import type { StockForecast } from '@admin/reports/model';
 
 /**
  * «Сезонність: оборот по місяцях»: last year grey, this year green, the running month pale, the
- * yellow season line; the buy month is marked «закупка», the peak «пік +N %» (R-31).
+ * yellow season line; the buy month is marked «закупка», the peak «пік у 3,5 раза більше» (R-31).
  */
 export function SeasonChart({ report, title }: { report: StockForecast; title: string }) {
   const colors = useChartColors();
   const data = seasonChartData(report.sales, report.season, report.month);
   const [first, second] = data.years.length === 2 ? data.years : [undefined, data.years[0]];
-  const peak = data.season[data.peakIndex] ?? 100;
   return (
     <SectionCard title={title}>
       <Typography color="text.secondary" variant="body2">
@@ -67,7 +66,7 @@ export function SeasonChart({ report, title }: { report: StockForecast; title: s
                 {
                   at: data.labels[data.peakIndex] ?? '',
                   color: colors.warn,
-                  text: `пік +${peak - 100} %`,
+                  text: data.peakText,
                 },
               ]
             : []),

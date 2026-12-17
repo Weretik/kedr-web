@@ -7,6 +7,7 @@ import {
   formatGroups,
   formatPieces,
   formatPerMonth,
+  formatSeasonIndex,
 } from './stock-format';
 
 describe('stock formats', () => {
@@ -30,5 +31,19 @@ describe('stock formats', () => {
     expect(formatChange(null)).toBe('—');
     expect(formatGroups(7)).toBe('7 груп');
     expect(formatGroups(3)).toBe('3 групи');
+  });
+
+  it('words a big growth as a ratio, not «+3 850 %» (owner 2026-12-17)', () => {
+    expect(formatChange(38.5)).toBe('у 39,5 раза більше');
+    expect(formatChange(1)).toBe('у 2,0 раза більше');
+    expect(formatChange(0.99)).toBe('+99 %');
+    expect(formatChange(-0.95)).toBe('−95 %');
+  });
+
+  it('words a season index against a usual month', () => {
+    expect(formatSeasonIndex(2.9)).toBe('у 2,9 раза більше');
+    expect(formatSeasonIndex(1.12)).toBe('на 12 % більше');
+    expect(formatSeasonIndex(0.7)).toBe('на 30 % менше');
+    expect(formatSeasonIndex(1.004)).toBe('як звичайно');
   });
 });

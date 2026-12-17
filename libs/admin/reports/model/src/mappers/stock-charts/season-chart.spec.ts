@@ -24,5 +24,11 @@ describe('seasonChartData', () => {
     expect(data.buyIndex).toBe(0);
     expect(data.peakIndex).toBe(9);
     expect(data.years).toEqual([2025, 2026]);
+    expect(data.peakText).toBe('пік на 20 % більше');
+  });
+
+  it('words a strong peak as a ratio, not «+250 %» (owner 2026-12-17)', () => {
+    const strong = season.map((value, index) => (index === 9 ? 3.5 : value));
+    expect(seasonChartData(sales, strong, '2027-01-01').peakText).toBe('пік у 3,5 раза більше');
   });
 });

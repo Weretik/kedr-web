@@ -1,5 +1,6 @@
 import { nameLinkKindLabels } from '@admin/reports/model';
-import { FormControlLabel, Stack, Switch, Tab, Tabs, TextField } from '@mui/material';
+import { MoreFilters, ReportToolbar, SearchField } from '@admin/reports/ui';
+import { FormControlLabel, Switch, ToggleButton, ToggleButtonGroup } from '@mui/material';
 
 import type { NameLinkKind } from '@admin/reports/model';
 
@@ -14,7 +15,10 @@ interface NameLinksFiltersProps {
 
 const kinds: NameLinkKind[] = ['product', 'buyer'];
 
-/** «Товари / Покупці», «Лише не звʼязані» and the name search. */
+/**
+ * The one panel under the title (owner 2026-12-17): «Товари | Покупці» as the green toggle, the name
+ * search, and «Ще ▾» with «Лише не звʼязані» (on by default; the dot shows when it is off).
+ */
 export function NameLinksFilters({
   kind,
   onKindChange,
@@ -24,23 +28,22 @@ export function NameLinksFilters({
   search,
 }: NameLinksFiltersProps) {
   return (
-    <Stack spacing={2}>
-      <Tabs onChange={(_event, value: NameLinkKind) => onKindChange(value)} value={kind}>
-        {kinds.map((item) => (
-          <Tab key={item} label={nameLinkKindLabels[item]} value={item} />
-        ))}
-      </Tabs>
-      <Stack
-        direction={{ xs: 'column', sm: 'row' }}
-        spacing={2}
-        sx={{ alignItems: { sm: 'center' } }}
+    <ReportToolbar>
+      <ToggleButtonGroup
+        aria-label="Товари або покупці"
+        exclusive
+        onChange={(_event, value: NameLinkKind | null) => value && onKindChange(value)}
+        size="small"
+        value={kind}
       >
-        <TextField
-          label="Пошук назви"
-          onChange={(event) => onSearchChange(event.target.value)}
-          sx={{ flex: 1 }}
-          value={search}
-        />
+        {kinds.map((item) => (
+          <ToggleButton key={item} value={item}>
+            {nameLinkKindLabels[item]}
+          </ToggleButton>
+        ))}
+      </ToggleButtonGroup>
+      <SearchField onChange={onSearchChange} placeholder="Назва зі звіту 1С" value={search} />
+      <MoreFilters changed={!onlyUnlinked} onReset={() => onOnlyUnlinkedChange(true)}>
         <FormControlLabel
           control={
             <Switch
@@ -50,7 +53,7 @@ export function NameLinksFilters({
           }
           label="Лише не звʼязані"
         />
-      </Stack>
-    </Stack>
+      </MoreFilters>
+    </ReportToolbar>
   );
 }

@@ -48,6 +48,7 @@ export { PurchaseCards } from './details/stock/purchases/purchase-cards';
 export { ToOrderTable } from './details/stock/purchases/to-order-table';
 export { UnderboughtTable } from './details/stock/purchases/underbought-table';
 export { ForecastCards } from './details/stock/forecast/forecast-cards';
+export { ForecastSeasonCard } from './details/stock/forecast/forecast-season-card';
 export { ForecastTable } from './details/stock/forecast/forecast-table';
 export { SeasonChart } from './details/stock/forecast/season-chart';
 export { CoverBarsList } from './details/stock/turnover/cover-bars-list';

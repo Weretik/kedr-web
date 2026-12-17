@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ForecastCards } from './forecast-cards';
+import { ForecastSeasonCard } from './forecast-season-card';
 import { ForecastTable } from './forecast-table';
 import { SeasonChart } from './season-chart';
 
@@ -44,6 +45,30 @@ describe('ForecastCards', () => {
     render(<ForecastCards report={report} />);
     expect(screen.getByText('Взяти до листопада')).toBeTruthy();
     expect(screen.getByText('+12 %')).toBeTruthy();
+  });
+});
+
+describe('ForecastSeasonCard', () => {
+  it('words the buy month and the next two against a usual month (owner 2026-12-17)', () => {
+    render(
+      <ForecastSeasonCard
+        report={{ ...report, seasonIndex: 2.9, nextIndexes: [1.12, 0.7] }}
+        title="Сезон закупки"
+      />,
+    );
+    expect(screen.getByText('у 2,9 раза більше')).toBeTruthy();
+    expect(screen.getByText('на 12 % більше')).toBeTruthy();
+    expect(screen.getByText('на 30 % менше')).toBeTruthy();
+    expect(screen.getByText('Листопад')).toBeTruthy();
+    expect(screen.getByText('Січень')).toBeTruthy();
+  });
+});
+
+describe('ForecastCards with a strong season', () => {
+  it('words a big season change instead of «+190 %»', () => {
+    render(<ForecastCards report={{ ...report, seasonIndex: 2.9 }} />);
+    expect(screen.getByText('у 2,9 раза більше')).toBeTruthy();
+    expect(screen.queryByText('+190 %')).toBeNull();
   });
 });
 

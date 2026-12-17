@@ -2,6 +2,7 @@ import {
   formatDeviationDifference,
   formatDeviationValue,
   formatPercent,
+  insightPageSizes,
 } from '@admin/reports/model';
 import BarChartOutlinedIcon from '@mui/icons-material/BarChartOutlined';
 import {
@@ -11,6 +12,7 @@ import {
   TableBody,
   TableCell,
   TableHead,
+  TablePagination,
   TableRow,
   Typography,
 } from '@mui/material';
@@ -31,8 +33,6 @@ interface DeviationTableProps {
   emptyText: string;
   /** Opens the panel «Графік» of the row. */
   onShowChart: (row: DeviationRow) => void;
-  /** Rows shown before «Показати всі» (owner: 10 rows, no inner scroll). */
-  initialRows?: number;
 }
 
 const numberCell = { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } as const;
@@ -40,25 +40,26 @@ const numberCell = { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } 
 /** One tab of «Провисання» for products or buyers: compact rows, so two tables fit side by side. */
 export function DeviationTable({
   emptyText,
-  initialRows = 10,
   measure,
   monthTitle,
   onShowChart,
   rows,
   subject,
 }: DeviationTableProps) {
-  const [showAll, setShowAll] = useState(false);
+  const [page, setPage] = useState(0);
+  const [pageSize, setPageSize] = useState<number>(insightPageSizes[0]);
   if (rows.length === 0)
     return (
       <Typography color="text.secondary" variant="body2">
         {emptyText}
       </Typography>
     );
-  const visible = showAll ? rows : rows.slice(0, initialRows);
+  const shown = Math.min(page, Math.ceil(rows.length / pageSize) - 1);
+  const visible = rows.slice(shown * pageSize, (shown + 1) * pageSize);
 
   return (
     <Stack spacing={1}>
-      {/* No inner scroll (owner): the theme caps tables at the viewport height. */}
+      {/* About ten rows, then the table scrolls inside; a long list gets pages (owner 2026-12-17). */}
       <ReportTableContainer>
         <Table size="small">
           <TableHead>
@@ -126,10 +127,19 @@ export function DeviationTable({
           </TableBody>
         </Table>
       </ReportTableContainer>
-      {rows.length > initialRows ? (
-        <Button onClick={() => setShowAll((value) => !value)} sx={{ alignSelf: 'flex-start' }}>
-          {showAll ? 'Згорнути' : `Показати всі ${rows.length}`}
-        </Button>
+      {rows.length > insightPageSizes[0] ? (
+        <TablePagination
+          component="div"
+          count={rows.length}
+          onPageChange={(_event, value) => setPage(value)}
+          onRowsPerPageChange={(event) => {
+            setPageSize(Number(event.target.value));
+            setPage(0);
+          }}
+          page={shown}
+          rowsPerPage={pageSize}
+          rowsPerPageOptions={[...insightPageSizes]}
+        />
       ) : null}
     </Stack>
   );
