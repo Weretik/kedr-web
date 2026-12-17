@@ -7,16 +7,14 @@ import type { ReactNode } from 'react';
 interface AbcFiltersProps {
   view: ReturnType<typeof useSalesAbc>;
   period: SalesPeriod;
-  hasLastYear?: boolean;
   /** The page's view switch, first in the panel. */
   lead?: ReactNode;
 }
 
 /** One panel: the view switch, the period and «Товари | Покупці»; the search under it (R-18, R-21). */
-export function AbcFilters({ hasLastYear, lead, period, view }: AbcFiltersProps) {
+export function AbcFilters({ lead, period, view }: AbcFiltersProps) {
   return (
     <PeriodBar
-      hasLastYear={hasLastYear}
       lead={lead}
       months={view.months}
       onChange={view.setPeriod}

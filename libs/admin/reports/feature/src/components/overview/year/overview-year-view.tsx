@@ -36,7 +36,6 @@ export function OverviewYearView({ onKindChange }: { onKindChange: (kind: Period
       />
       {period ? (
         <PeriodBar
-          hasLastYear={current?.period.hasLastYear}
           months={view.months}
           onChange={view.setPeriod}
           onKindChange={onKindChange}

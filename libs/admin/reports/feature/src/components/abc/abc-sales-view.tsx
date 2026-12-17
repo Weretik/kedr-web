@@ -25,7 +25,7 @@ export function AbcSalesView({ lead }: { lead?: ReactNode }) {
         onRetry={view.refetchMonths}
       />
       {period ? (
-        <AbcFilters hasLastYear={current?.hasLastYear} lead={lead} period={period} view={view} />
+        <AbcFilters lead={lead} period={period} view={view} />
       ) : (
         <ReportToolbar>{lead}</ReportToolbar>
       )}

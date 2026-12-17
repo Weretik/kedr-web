@@ -28,9 +28,7 @@ export function BuyerFlowPage() {
         noMonths={view.noMonths}
         onRetry={view.refetchMonths}
       />
-      {period ? (
-        <BuyerFlowFilters hasLastYear={current?.period.hasLastYear} period={period} view={view} />
-      ) : null}
+      {period ? <BuyerFlowFilters period={period} view={view} /> : null}
       {period && current ? (
         <Stack spacing={3} sx={{ opacity: isFetching ? 0.6 : 1, transition: 'opacity 200ms' }}>
           <Appear key={`${period.from}|${period.to}|${view.lostAfter}`}>

@@ -8,14 +8,12 @@ import type { SalesPeriod } from '@admin/reports/model';
 interface BuyerFlowFiltersProps {
   view: ReturnType<typeof useBuyerFlow>;
   period: SalesPeriod;
-  hasLastYear?: boolean;
 }
 
 /** One panel: the period and «Втрачений, якщо не бере» (R-20); the buyer search under it. */
-export function BuyerFlowFilters({ hasLastYear, period, view }: BuyerFlowFiltersProps) {
+export function BuyerFlowFilters({ period, view }: BuyerFlowFiltersProps) {
   return (
     <PeriodBar
-      hasLastYear={hasLastYear}
       months={view.months}
       onChange={view.setPeriod}
       period={period}
