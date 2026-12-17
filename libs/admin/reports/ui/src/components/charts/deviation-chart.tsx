@@ -57,7 +57,7 @@ export function DeviationChart({ data, format }: DeviationChartProps) {
     >
       <ChartsReferenceLine
         label={`зазвичай ${format(data.usual)}`}
-        lineStyle={{ stroke: colors.reference, strokeDasharray: '6 4' }}
+        lineStyle={{ stroke: colors.usual, strokeDasharray: '6 4', strokeWidth: 2 }}
         y={data.usual}
       />
     </BarChart>

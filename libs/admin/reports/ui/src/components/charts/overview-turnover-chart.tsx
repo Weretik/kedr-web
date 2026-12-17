@@ -67,7 +67,7 @@ export function OverviewTurnoverChart({ data }: { data: OverviewChartData }) {
     { color: colors.main, label: String(data.year) },
     ...(running >= 0 ? [{ color: colors.main, dashed: true, label: projectionLabel }] : []),
     ...(data.hasLastYear ? [{ color: colors.muted, label: String(data.year - 1) }] : []),
-    { color: colors.reference, dashed: true, label: `зазвичай ${formatDollars(data.usual)}` },
+    { color: colors.usual, dashed: true, label: `зазвичай ${formatDollars(data.usual)}` },
   ];
 
   return (
@@ -100,7 +100,7 @@ export function OverviewTurnoverChart({ data }: { data: OverviewChartData }) {
         yAxis={[{ min: 0, valueFormatter: formatAxisNumber, width: 64 }]}
       >
         <ChartsReferenceLine
-          lineStyle={{ stroke: colors.reference, strokeDasharray: '6 4' }}
+          lineStyle={{ stroke: colors.usual, strokeDasharray: '6 4', strokeWidth: 2 }}
           y={data.usual}
         />
         {runningValue !== null && runningValue !== undefined ? (
