@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { buyBeforeLabel, dataYearsLabel, peakLabel, soonHint, soonTitle } from './season-labels';
+import {
+  buyBeforeLabel,
+  dataYearsLabel,
+  peakLabel,
+  seasonSentence,
+  soonHint,
+  soonTitle,
+  timesLabel,
+} from './season-labels';
 
 describe('season labels', () => {
   it('names the peak by its two months, wrapping December to January', () => {
@@ -40,5 +48,15 @@ describe('dataYearsLabel', () => {
     expect(dataYearsLabel('2025-01-01', '2026-11-01')).toBe('2025 + 2026');
     expect(dataYearsLabel('2026-01-01', '2026-11-01')).toBe('2026');
     expect(dataYearsLabel(null, null)).toBe('');
+  });
+});
+
+describe('seasonSentence', () => {
+  it('says until when to buy and how much the peak beats a usual month', () => {
+    expect(seasonSentence({ peakFrom: 2, peakTo: 3, peakIndex: 3.9, buyBefore: 1 })).toEqual({
+      buy: 'Закупити до січня.',
+      why: 'У лютому–березні продають у 3,9 раза більше, ніж у звичайний місяць.',
+    });
+    expect(timesLabel(1.48)).toBe('на 48 % більше');
   });
 });

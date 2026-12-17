@@ -16,6 +16,7 @@ describe('buyerFlowChartData', () => {
       labels: ['лис', 'гру'],
       newValues: [3, 1],
       lostValues: [-2, 0],
+      differences: { лис: '+1', гру: '+1' },
       running: 'гру',
     });
   });

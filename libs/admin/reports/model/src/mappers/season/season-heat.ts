@@ -46,3 +46,20 @@ export function overallBars(overall: readonly number[]): OverallBar[] {
     return { label, percent, level, text: formatPercent(percent) };
   });
 }
+
+/** A month of «Загальний сезон» for a card: «вересень», «+22 % до середнього». */
+export interface SeasonMonthFigure {
+  month: number;
+  percent: number;
+}
+
+/** The strongest, the weakest and the given (current) month of the general season. */
+export function seasonFigures(overall: readonly number[], currentMonth: number) {
+  const months = overall.map((index, month) => ({ month: month + 1, percent: percentOf(index) }));
+  const sorted = [...months].sort((a, b) => b.percent - a.percent);
+  return {
+    strongest: sorted[0] ?? null,
+    weakest: sorted[sorted.length - 1] ?? null,
+    current: months[currentMonth - 1] ?? null,
+  };
+}

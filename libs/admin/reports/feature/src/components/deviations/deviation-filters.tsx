@@ -1,4 +1,6 @@
-import { InputAdornment, MenuItem, Stack, TextField } from '@mui/material';
+import { defaultDeviationThreshold } from '@admin/reports/model';
+import { MoreFilters, ReportToolbar } from '@admin/reports/ui';
+import { InputAdornment, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
 
 import { BaseSelect } from '../period/base-select';
 import { MonthPicker } from '../period/month-picker';
@@ -18,40 +20,48 @@ interface DeviationFiltersProps {
   onMeasureChange: (value: DeviationMeasure) => void;
 }
 
-/** One row of same-sized fields: month, base, «Показувати» and the threshold (owner 2026-12-17). */
+/**
+ * One panel (owner 2026-12-17): the month and «Оборот, $ | Кількість, шт.» in sight; «Порівнювати з»
+ * and «Поріг» under «Ще», a green dot when they differ from the usual.
+ */
 export function DeviationFilters(props: DeviationFiltersProps) {
+  const usualThreshold = String(defaultDeviationThreshold);
+
   return (
-    <Stack
-      direction={{ xs: 'column', md: 'row' }}
-      spacing={2}
-      sx={{ alignItems: { md: 'flex-start' }, flexWrap: 'wrap', rowGap: 2 }}
-    >
+    <ReportToolbar>
       <MonthPicker month={props.month} months={props.months} onChange={props.onMonthChange} />
-      <BaseSelect onChange={props.onBaseChange} value={props.base} />
-      <TextField
-        label="Показувати"
-        onChange={(event) => props.onMeasureChange(event.target.value as DeviationMeasure)}
-        select
+      <ToggleButtonGroup
+        aria-label="Показувати"
+        exclusive
+        onChange={(_event, value: DeviationMeasure | null) => value && props.onMeasureChange(value)}
         size="small"
-        sx={{ minWidth: 160 }}
         value={props.measure}
       >
-        <MenuItem value="turnover">Оборот, $</MenuItem>
-        <MenuItem value="quantity">Кількість, шт.</MenuItem>
-      </TextField>
-      <TextField
-        error={props.thresholdIssue !== null}
-        helperText={props.thresholdIssue ?? undefined}
-        label="Поріг"
-        onChange={(event) => props.onThresholdChange(event.target.value)}
-        size="small"
-        slotProps={{
-          htmlInput: { inputMode: 'numeric' },
-          input: { endAdornment: <InputAdornment position="end">%</InputAdornment> },
+        <ToggleButton value="turnover">Оборот, $</ToggleButton>
+        <ToggleButton value="quantity">Кількість, шт.</ToggleButton>
+      </ToggleButtonGroup>
+      <MoreFilters
+        changed={props.base !== 'usual' || props.threshold !== usualThreshold}
+        onReset={() => {
+          props.onBaseChange('usual');
+          props.onThresholdChange(usualThreshold);
         }}
-        sx={{ width: 120 }}
-        value={props.threshold}
-      />
-    </Stack>
+      >
+        <BaseSelect onChange={props.onBaseChange} value={props.base} />
+        <TextField
+          error={props.thresholdIssue !== null}
+          helperText={props.thresholdIssue ?? undefined}
+          label="Поріг"
+          onChange={(event) => props.onThresholdChange(event.target.value)}
+          size="small"
+          slotProps={{
+            htmlInput: { inputMode: 'numeric' },
+            input: { endAdornment: <InputAdornment position="end">%</InputAdornment> },
+          }}
+          sx={{ width: 140 }}
+          value={props.threshold}
+        />
+      </MoreFilters>
+    </ReportToolbar>
   );
 }

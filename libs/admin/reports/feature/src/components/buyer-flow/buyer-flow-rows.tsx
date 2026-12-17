@@ -1,7 +1,7 @@
 import { buyerFlowGroupLabels, formatBuyers, periodFor } from '@admin/reports/model';
 import { Appear, BuyerFlowTable } from '@admin/reports/ui';
 import { SectionCard } from '@admin/shared/ui';
-import { Stack, TextField, Typography } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 
 import { InsightPagination } from '../insights/insight-pagination';
 
@@ -15,19 +15,13 @@ interface BuyerFlowRowsProps {
   onShowChart: (row: BuyerFlowRow) => void;
 }
 
-/** «Втрачені за листопад: 27 покупців»: search, the buyers and the pages (R-20). */
+/** «Втрачені за листопад: 27 покупців»: the buyers and the pages; the search is in the panel. */
 export function BuyerFlowRows({ data, onShowChart, period, view }: BuyerFlowRowsProps) {
   return (
     <SectionCard
       title={`${buyerFlowGroupLabels[view.group]} ${periodFor(period)}: ${formatBuyers(data.total)}`}
     >
       <Stack spacing={2}>
-        <TextField
-          label="Пошук покупця"
-          onChange={(event) => view.setSearch(event.target.value)}
-          size="small"
-          value={view.search}
-        />
         {data.rows.length === 0 ? (
           <Typography color="text.secondary" variant="body2">
             Нікого не знайдено.

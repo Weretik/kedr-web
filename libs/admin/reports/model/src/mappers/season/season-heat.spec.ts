@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { heatCell, overallBars } from './season-heat';
+import { heatCell, overallBars, seasonFigures } from './season-heat';
 
 describe('season heat', () => {
   it('marks a strong month with its percent above the mean', () => {
@@ -23,5 +23,16 @@ describe('season heat', () => {
     expect(bars[0]).toEqual({ label: 'січ', percent: -28, level: 'below', text: '−28 %' });
     expect(bars[2]).toEqual({ label: 'бер', percent: 5, level: 'above', text: '+5 %' });
     expect(bars[4]).toEqual({ label: 'тра', percent: 28, level: 'strong', text: '+28 %' });
+  });
+});
+
+describe('seasonFigures', () => {
+  it('finds the strongest, the weakest and the current month', () => {
+    const overall = [0.93, 0.82, 1, 1, 1, 1, 1.12, 1, 1.22, 1, 1, 0.77];
+    expect(seasonFigures(overall, 12)).toEqual({
+      strongest: { month: 9, percent: 22 },
+      weakest: { month: 12, percent: -23 },
+      current: { month: 12, percent: -23 },
+    });
   });
 });

@@ -188,12 +188,24 @@ export { paretoChartData } from './mappers/abc/pareto-chart';
 export type { ParetoChartData } from './mappers/abc/pareto-chart';
 export { concentrationParts, top10Grew } from './mappers/abc/abc-concentration';
 export type { ConcentrationPart } from './mappers/abc/abc-concentration';
-export { heatCell, overallBars, seasonMonthLabels } from './mappers/season/season-heat';
-export type { HeatCell, HeatLevel, OverallBar } from './mappers/season/season-heat';
+export {
+  heatCell,
+  overallBars,
+  seasonFigures,
+  seasonMonthLabels,
+} from './mappers/season/season-heat';
+export type {
+  HeatCell,
+  HeatLevel,
+  OverallBar,
+  SeasonMonthFigure,
+} from './mappers/season/season-heat';
 export {
   buyBeforeLabel,
   dataYearsLabel,
   peakLabel,
+  seasonSentence,
   soonHint,
+  timesLabel,
   soonTitle,
 } from './mappers/season/season-labels';

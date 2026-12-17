@@ -91,6 +91,7 @@ describe('BuyerFlowPage (SC-12)', () => {
   it('refetches when «Втрачений, якщо не бере» changes', () => {
     show();
 
+    fireEvent.click(screen.getByRole('button', { name: 'Ще' }));
     fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Втрачений, якщо не бере' }));
     fireEvent.click(screen.getByRole('option', { name: '6 міс.' }));
 

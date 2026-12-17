@@ -1,29 +1,19 @@
 import { DriversList } from '@admin/reports/ui';
 import { SectionCard } from '@admin/shared/ui';
-import { ToggleButton, ToggleButtonGroup } from '@mui/material';
-import { useState } from 'react';
 
 import type { DeviationSubject, SalesOverview } from '@admin/reports/model';
 
-/** «Хто дав ріст і хто падіння»: products or buyers, the largest changes in dollars. */
-export function OverviewDrivers({ overview }: { overview: SalesOverview }) {
-  const [subject, setSubject] = useState<DeviationSubject>('products');
+interface OverviewDriversProps {
+  overview: SalesOverview;
+  /** «Товари | Покупці» of the page panel. */
+  subject: DeviationSubject;
+}
 
+/** «Хто дав ріст і хто падіння»: products or buyers, the largest changes in dollars. */
+export function OverviewDrivers({ overview, subject }: OverviewDriversProps) {
   return (
     <SectionCard
-      action={
-        <ToggleButtonGroup
-          aria-label="Товари або покупці"
-          exclusive
-          onChange={(_event, value: DeviationSubject | null) => value && setSubject(value)}
-          size="small"
-          value={subject}
-        >
-          <ToggleButton value="products">Товари</ToggleButton>
-          <ToggleButton value="buyers">Покупці</ToggleButton>
-        </ToggleButtonGroup>
-      }
-      title="Хто дав ріст і хто падіння"
+      title={`Хто дав ріст і хто падіння: ${subject === 'products' ? 'товари' : 'покупці'}`}
     >
       <DriversList
         drivers={subject === 'products' ? overview.productDrivers : overview.buyerDrivers}
