@@ -12,6 +12,9 @@ import { adminMotion } from '../foundation/motion';
  */
 const tableViewportHeight = 'calc(100dvh - 140px)';
 
+/** A cell of a row whose height follows its content (`getRowHeight={() => 'auto'}`). */
+export const dynamicRowCell = '& .MuiDataGrid-row--dynamicHeight > .MuiDataGrid-cell';
+
 /** Data grids and tables. */
 export const adminTableComponents = {
   MuiDataGrid: {
@@ -26,6 +29,10 @@ export const adminTableComponents = {
         height: tableViewportHeight,
         maxWidth: '100%',
         minHeight: 320,
+        // Rows that grow with their content put plain values at the top of the cell while rendered
+        // cells centre themselves: centre every cell's content vertically and keep its horizontal
+        // alignment (a column flex box still stretches text to the full width for text-align).
+        [dynamicRowCell]: { display: 'flex', flexDirection: 'column', justifyContent: 'center' },
         '& .MuiTablePagination-toolbar': { paddingInline: theme.spacing(2) },
         [theme.breakpoints.down('sm')]: {
           '& .MuiTablePagination-selectLabel': { display: 'none' },
