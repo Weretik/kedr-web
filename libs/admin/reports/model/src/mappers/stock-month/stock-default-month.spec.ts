@@ -16,12 +16,9 @@ const year2026 = [
 ];
 
 describe('stockMonthOptions', () => {
-  it('lists the months oldest first and marks the running one', () => {
+  it('lists only whole months, oldest first: the server does not analyse a running one', () => {
     const options = stockMonthOptions([month('2026-12-01', true), month('2026-11-01')]);
-    expect(options).toEqual([
-      { month: '2026-11-01', isWholeMonth: true },
-      { month: '2026-12-01', isWholeMonth: false },
-    ]);
+    expect(options).toEqual([{ month: '2026-11-01', isWholeMonth: true }]);
   });
 });
 
@@ -35,9 +32,9 @@ describe('defaultStockMonth', () => {
     expect(defaultStockMonth(options, '2027-01-10')).toBe('2026-11-01');
   });
 
-  it('takes a running month only when nothing else is stored', () => {
+  it('has no month when only a running one is stored', () => {
     expect(defaultStockMonth(stockMonthOptions([month('2026-01-01', true)]), '2026-01-10')).toBe(
-      '2026-01-01',
+      '',
     );
     expect(defaultStockMonth([], '2026-01-10')).toBe('');
   });

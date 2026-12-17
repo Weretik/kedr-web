@@ -21,7 +21,7 @@ export function MonthPicker({ month, months, onChange }: MonthPickerProps) {
   const next = index >= 0 && index < months.length - 1 ? months[index + 1] : undefined;
   const years = storedYears(months.map((item) => item.month));
   const year = index >= 0 ? Number(month.slice(0, 4)) : '';
-  const ofYear = months.filter((item) => item.month.startsWith(`${year}-`)).reverse();
+  const ofYear = months.filter((item) => item.month.startsWith(`${year}-`));
 
   return (
     <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
