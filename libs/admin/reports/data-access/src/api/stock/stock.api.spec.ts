@@ -108,14 +108,14 @@ describe('stock api', () => {
     expect(result.data?.noSales3).toEqual({ count: 1, quantity: 2, dollars: 3 });
   });
 
-  it('reads the rows of the asked purchases kind (SC-20)', async () => {
+  it('reads the rows of the asked purchases kind while the other lists are null (SC-20)', async () => {
     const calls = answer({
       month: '2026-11-01',
       windowMonths: ['2025-12-01', '2026-11-01'],
       cards: { over: card, under: card, toOrder: card },
       ...page,
       total: 1,
-      over: [],
+      over: null,
       under: [
         {
           code: '19135',
@@ -129,7 +129,7 @@ describe('stock api', () => {
           keepMinimum: 15,
         },
       ],
-      toOrder: [],
+      toOrder: null,
     });
 
     const result = await createStore().dispatch(
