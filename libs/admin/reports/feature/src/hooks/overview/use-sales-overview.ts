@@ -1,5 +1,5 @@
 import { useGetSalesMonthsQuery, useGetSalesOverviewQuery } from '@admin/reports/data-access';
-import { analysisMonths, chosenAnalysisMonth } from '@admin/reports/model';
+import { chosenAnalysisMonth } from '@admin/reports/model';
 
 import { useReportParams } from '../sales/use-report-params';
 
@@ -7,8 +7,8 @@ import { useReportParams } from '../sales/use-report-params';
 export function useSalesOverview() {
   const months = useGetSalesMonthsQuery();
   const params = useReportParams();
-  // Whole months only: the running month is not analysed (owner 2026-12-17).
-  const stored = analysisMonths(months.data ?? []);
+  // The picker lists every month, the running one marked «неповний»; it opens the newest whole one.
+  const stored = months.data ?? [];
   const month = chosenAnalysisMonth(params.month, stored);
   const overview = useGetSalesOverviewQuery({ month, base: params.base }, { skip: !month });
 

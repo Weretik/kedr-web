@@ -74,7 +74,9 @@ export {
   deviationTabTotals,
   formatPositions,
 } from './mappers/deviations/deviation-totals';
-export { analysisMonths, chosenAnalysisMonth } from './mappers/deviations/analysis-months';
+export { chosenAnalysisMonth, monthInYear } from './mappers/deviations/analysis-months';
+export { wholeMonthItem } from './mappers/deviations/whole-month-item';
+export { wholeMonthReport } from './mappers/deviations/whole-month-report';
 export type { DeviationTabTotal } from './mappers/deviations/deviation-totals';
 export { figureDelta, overviewSummary } from './mappers/texts/overview-summary';
 export type { SummaryLine } from './mappers/texts/overview-summary';

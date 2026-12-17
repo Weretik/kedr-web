@@ -1,5 +1,7 @@
-import { formatDollars, formatShortMonth } from '@admin/reports/model';
+import { formatDollars, formatMonthName } from '@admin/reports/model';
 import { Box, Stack, Tooltip, Typography } from '@mui/material';
+
+import { blink } from '../../components/motion/report-motion';
 
 import type { LostBuyer } from '@admin/reports/model';
 
@@ -42,18 +44,25 @@ export function LostBuyersList({ buyers, months, total }: LostBuyersListProps) {
             direction="row"
             spacing={0.5}
           >
-            {months.map((month) => (
-              <Tooltip key={month} title={formatShortMonth(month)}>
-                <Box
-                  sx={{
-                    bgcolor: buyer.monthsBought.includes(month) ? 'primary.main' : 'divider',
-                    borderRadius: '50%',
-                    height: 8,
-                    width: 8,
-                  }}
-                />
-              </Tooltip>
-            ))}
+            {months.map((month, index) => {
+              const bought = buyer.monthsBought.includes(month);
+              return (
+                <Tooltip key={month} title={formatMonthName(month)}>
+                  <Box
+                    sx={{
+                      // A month without purchases blinks softly in red, one after another (owner 2026-12-17).
+                      animation: bought
+                        ? undefined
+                        : `${blink} 1.6s ease-in-out ${index * 0.12}s infinite`,
+                      bgcolor: bought ? 'primary.main' : 'error.main',
+                      borderRadius: '50%',
+                      height: 8,
+                      width: 8,
+                    }}
+                  />
+                </Tooltip>
+              );
+            })}
           </Stack>
           <Typography align="right" color="error.main" sx={{ fontWeight: 800 }} variant="body2">
             −{formatDollars(buyer.usual)}

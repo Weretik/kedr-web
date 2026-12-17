@@ -29,3 +29,9 @@ export const flowDash = keyframes`
   from { stroke-dashoffset: 16; }
   to { stroke-dashoffset: 0; }
 `;
+
+/** A gap (a month without purchases) blinks softly. */
+export const blink = keyframes`
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.9; }
+`;
