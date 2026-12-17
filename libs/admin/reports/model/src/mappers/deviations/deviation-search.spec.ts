@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { searchDeviationRows } from './deviation-search';
 
-import type { DeviationRow } from '../../entities/sales-deviations';
+import type { DeviationRow } from '../../entities/sales/sales-deviations';
 
 const row = (key: string, name: string, code: string | null): DeviationRow => ({
   key,

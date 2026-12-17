@@ -4,9 +4,9 @@ import { CanEdit } from '@admin/shared/access';
 import { AdminPageHeader, SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Skeleton, Stack } from '@mui/material';
 
-import { UploadResult } from '../components/sales-data/upload-result';
-import { useSalesUpload } from '../hooks/uploads/use-sales-upload';
-import { useSalesUploads } from '../hooks/uploads/use-sales-uploads';
+import { UploadResult } from '../../components/sales-data/upload-result';
+import { useSalesUpload } from '../../hooks/uploads/use-sales-upload';
+import { useSalesUploads } from '../../hooks/uploads/use-sales-uploads';
 
 /**
  * «Завантаження продажів»: send the 1C report, watch the background task read it (R-13), see the

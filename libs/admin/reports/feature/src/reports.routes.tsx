@@ -3,21 +3,21 @@ import { lazy } from 'react';
 import type { RouteObject } from 'react-router-dom';
 
 const SalesOverviewPage = lazy(() =>
-  import('./pages/sales-overview-page').then((module) => ({ default: module.SalesOverviewPage })),
+  import('./pages/sales/sales-overview-page').then((module) => ({ default: module.SalesOverviewPage })),
 );
 const SalesByMonthPage = lazy(() =>
-  import('./pages/sales-by-month-page').then((module) => ({ default: module.SalesByMonthPage })),
+  import('./pages/sales/sales-by-month-page').then((module) => ({ default: module.SalesByMonthPage })),
 );
 const SalesDeviationsPage = lazy(() =>
-  import('./pages/sales-deviations-page').then((module) => ({
+  import('./pages/sales/sales-deviations-page').then((module) => ({
     default: module.SalesDeviationsPage,
   })),
 );
 const SalesUploadsPage = lazy(() =>
-  import('./pages/sales-uploads-page').then((module) => ({ default: module.SalesUploadsPage })),
+  import('./pages/sales/sales-uploads-page').then((module) => ({ default: module.SalesUploadsPage })),
 );
 const NameLinksPage = lazy(() =>
-  import('./pages/name-links-page').then((module) => ({ default: module.NameLinksPage })),
+  import('./pages/sales/name-links-page').then((module) => ({ default: module.NameLinksPage })),
 );
 
 /** «Звіти»: AppRouter guards them with the section reports.sales. */

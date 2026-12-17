@@ -2,8 +2,8 @@ import { Appear, SalesByMonthTable, YearSalesChart } from '@admin/reports/ui';
 import { AdminPageHeader, SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Skeleton, Stack, TablePagination, Typography } from '@mui/material';
 
-import { SalesFilters } from '../components/sales-data/sales-filters';
-import { salesPageSizes, useSalesByMonth } from '../hooks/sales/use-sales-by-month';
+import { SalesFilters } from '../../components/sales-data/sales-filters';
+import { salesPageSizes, useSalesByMonth } from '../../hooks/sales/use-sales-by-month';
 
 /** «Продажі по місяцях» (concept 2026-12-16): the year next to last year, then every product. */
 export function SalesByMonthPage() {

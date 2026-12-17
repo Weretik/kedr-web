@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { describeUploadStatus, isUploadPending, uploadsFinishedSince } from './upload-status';
 
-import type { SalesUpload } from '../../entities/sales-upload';
+import type { SalesUpload } from '../../entities/sales/sales-upload';
 
 const upload = (patch: Partial<SalesUpload>): SalesUpload => ({
   id: 'a',

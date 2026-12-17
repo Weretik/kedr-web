@@ -9,5 +9,5 @@ export {
   useGetSalesMonthsQuery,
   useLinkNameMutation,
   useMarkNameNotInAdminMutation,
-} from './api/reports.api';
-export { useGetSalesUploadsQuery, useUploadSalesFileMutation } from './api/sales-uploads.api';
+} from './api/sales/reports.api';
+export { useGetSalesUploadsQuery, useUploadSalesFileMutation } from './api/sales/sales-uploads.api';

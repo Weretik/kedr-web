@@ -1,4 +1,4 @@
-import type { SalesOverview } from '../../entities/sales-overview';
+import type { SalesOverview } from '../../entities/sales/sales-overview';
 
 const shortNames = [
   'січ',

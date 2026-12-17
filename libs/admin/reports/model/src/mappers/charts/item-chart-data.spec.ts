@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { itemChartData } from './item-chart-data';
 
-import type { DeviationItem } from '../../entities/sales-deviations';
+import type { DeviationItem } from '../../entities/sales/sales-deviations';
 
 describe('itemChartData', () => {
   it('uses whole-month values and marks the chosen month', () => {

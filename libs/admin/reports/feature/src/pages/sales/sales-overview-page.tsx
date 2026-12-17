@@ -3,13 +3,13 @@ import { Appear, OverviewFigures } from '@admin/reports/ui';
 import { AdminPageHeader } from '@admin/shared/ui';
 import { Alert, Button, Skeleton, Stack } from '@mui/material';
 
-import { OverviewBuyers } from '../components/overview/overview-buyers';
-import { OverviewDrivers } from '../components/overview/overview-drivers';
-import { OverviewTrend } from '../components/overview/overview-trend';
-import { BaseSelect } from '../components/period/base-select';
-import { MonthPicker } from '../components/period/month-picker';
-import { reportErrorMessage } from '../errors/report-error-message';
-import { useSalesOverview } from '../hooks/overview/use-sales-overview';
+import { OverviewBuyers } from '../../components/overview/overview-buyers';
+import { OverviewDrivers } from '../../components/overview/overview-drivers';
+import { OverviewTrend } from '../../components/overview/overview-trend';
+import { BaseSelect } from '../../components/period/base-select';
+import { MonthPicker } from '../../components/period/month-picker';
+import { reportErrorMessage } from '../../errors/report-error-message';
+import { useSalesOverview } from '../../hooks/overview/use-sales-overview';
 
 /** «Огляд»: the month in dollars at a glance (concept A with the line chart of B, backend R-14). */
 export function SalesOverviewPage() {

@@ -12,9 +12,9 @@ import {
   mapSalesOverview,
   toNameLinksQuery,
   toSalesByMonthQuery,
-} from '../mappers/reports.mapper';
+} from '../../mappers/sales/reports.mapper';
 
-import type { LinkNameBody, MarkNotInAdminBody } from '../contracts/reports.contract';
+import type { LinkNameBody, MarkNotInAdminBody } from '../../contracts/reports.contract';
 import type {
   DeviationItem,
   DeviationItemFilter,

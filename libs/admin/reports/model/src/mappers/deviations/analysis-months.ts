@@ -1,4 +1,4 @@
-import type { SalesMonth } from '../../entities/sales-month';
+import type { SalesMonth } from '../../entities/sales/sales-month';
 
 /**
  * Months «Огляд» and «Провисання» analyse: whole months only (owner 2026-12-17: monthly analysis,
