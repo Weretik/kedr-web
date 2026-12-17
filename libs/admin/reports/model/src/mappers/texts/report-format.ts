@@ -108,9 +108,11 @@ export function formatUploadedAt(value: string): string {
 
 const dollarFormat = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 0 });
 
-/** «41 200 $»: whole dollars, the way the owner reads the reports. */
+/** «41 200 $»: whole dollars, thousands split by a narrow no-break space (spec 002 R-24). */
 export function formatDollars(value: number): string {
-  return `${dollarFormat.format(Math.round(value))} $`;
+  const rounded = Math.round(value);
+  const digits = dollarFormat.format(Math.abs(rounded)).replace(/\s/g, '\u202f');
+  return `${rounded < 0 ? '−' : ''}${digits} $`;
 }
 
 /** «+1 200 $», «−1 910 $», «0 $». */

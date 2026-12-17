@@ -1,4 +1,4 @@
-import { formatShortMonth, formatWholeDollars } from '@admin/reports/model';
+import { formatDollars, formatShortMonth } from '@admin/reports/model';
 import {
   Chip,
   Table,
@@ -58,7 +58,7 @@ export function BuyerFlowTable({ group, onShowChart, rows }: BuyerFlowTableProps
                 )}
               </TableCell>
               <TableCell align="right" sx={{ ...number, fontWeight: 700 }}>
-                {formatWholeDollars(row.turnover)}
+                {formatDollars(row.turnover)}
               </TableCell>
               <TableCell align="right" sx={number}>
                 {row.monthsBought} з 12

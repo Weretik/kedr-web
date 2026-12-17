@@ -1,4 +1,4 @@
-import { formatRowCount, formatShare, paretoChartData } from '@admin/reports/model';
+import { formatShare, formatSubjectCount, paretoChartData } from '@admin/reports/model';
 import { Stack, Typography } from '@mui/material';
 import { BarPlot } from '@mui/x-charts/BarChart';
 import { ChartsContainer } from '@mui/x-charts/ChartsContainer';
@@ -33,7 +33,7 @@ export function ParetoChart({ classes, points, subject }: ParetoChartProps) {
     <Stack spacing={1}>
       {a ? (
         <Typography color="primary" sx={{ fontWeight: 600 }} variant="body2">
-          A: {formatRowCount(a.count, subject)} дають {formatShare(Math.round(a.share))}
+          A: {formatSubjectCount(a.count, subject)} дають {formatShare(Math.round(a.share))}
         </Typography>
       ) : null}
       <ChartsContainer

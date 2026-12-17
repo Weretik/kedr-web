@@ -1,7 +1,8 @@
 import {
+  formatDollars,
   formatPercent,
+  formatSignedDollars,
   formatSubjectCount,
-  formatWholeDollars,
   periodShort,
 } from '@admin/reports/model';
 
@@ -30,11 +31,11 @@ export function YearOverYearCards({ data, group, onGroupChange, period }: YearOv
         note={
           turnover.base === null
             ? 'минулого року ще немає'
-            : `торік ${formatWholeDollars(turnover.base)}`
+            : `торік ${formatDollars(turnover.base)}`
         }
         onSelect={() => onGroupChange('all')}
         selected={group === 'all'}
-        value={formatWholeDollars(turnover.current)}
+        value={formatDollars(turnover.current)}
       />
       <ChoiceCard
         chip={count(summary.growth.count)}
@@ -42,7 +43,7 @@ export function YearOverYearCards({ data, group, onGroupChange, period }: YearOv
         onSelect={() => onGroupChange('growth')}
         selected={group === 'growth'}
         tone="good"
-        value={formatWholeDollars(summary.growth.difference, true)}
+        value={formatSignedDollars(summary.growth.difference)}
       />
       <ChoiceCard
         chip={count(summary.decline.count)}
@@ -50,14 +51,14 @@ export function YearOverYearCards({ data, group, onGroupChange, period }: YearOv
         onSelect={() => onGroupChange('decline')}
         selected={group === 'decline'}
         tone="bad"
-        value={formatWholeDollars(summary.decline.difference, true)}
+        value={formatSignedDollars(summary.decline.difference)}
       />
       <ChoiceCard
         chip={count(summary.new.count)}
         label="Нові цього року"
         onSelect={() => onGroupChange('new')}
         selected={group === 'new'}
-        value={formatWholeDollars(summary.new.difference, true)}
+        value={formatSignedDollars(summary.new.difference)}
       />
     </ChoiceCardGrid>
   );

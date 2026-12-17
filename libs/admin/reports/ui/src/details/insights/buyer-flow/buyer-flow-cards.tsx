@@ -1,4 +1,10 @@
-import { formatBuyers, formatWholeDollars, periodFor } from '@admin/reports/model';
+import {
+  formatBuyers,
+  formatDollars,
+  formatShare,
+  formatSignedDollars,
+  periodFor,
+} from '@admin/reports/model';
 
 import { ChoiceCard, ChoiceCardGrid } from '../../../components/cards/choice-card';
 
@@ -28,27 +34,27 @@ export function BuyerFlowCards({ data, group, onGroupChange, period }: BuyerFlow
         label="Нові"
         note={`вперше купили ${periodFor(period)}`}
         tone="good"
-        value={formatWholeDollars(summary.new.turnover, true)}
+        value={formatSignedDollars(summary.new.turnover)}
       />
       <ChoiceCard
         {...card('returned')}
         label="Повернулися"
         note={`не брали ${data.lostAfter}+ міс.`}
         tone="good"
-        value={formatWholeDollars(summary.returned.turnover, true)}
+        value={formatSignedDollars(summary.returned.turnover)}
       />
       <ChoiceCard
         {...card('lost')}
         label="Втрачені"
         note="брали за рік до зупинки"
         tone="bad"
-        value={formatWholeDollars(-summary.lost.turnover, true)}
+        value={formatSignedDollars(-summary.lost.turnover)}
       />
       <ChoiceCard
         {...card('regular')}
         label="Постійні"
-        note={formatWholeDollars(summary.regular.turnover)}
-        value={share === null ? '—' : `${share.toLocaleString('uk-UA')} % обороту`}
+        note={formatDollars(summary.regular.turnover)}
+        value={share === null ? '—' : `${formatShare(share)} обороту`}
       />
     </ChoiceCardGrid>
   );

@@ -1,4 +1,4 @@
-import { formatPercent, formatWholeDollars } from '@admin/reports/model';
+import { formatDollars, formatPercent, formatSignedDollars } from '@admin/reports/model';
 import {
   Chip,
   Table,
@@ -56,10 +56,10 @@ export function YearOverYearTable({ onShowChart, rows, subject, year }: YearOver
                   <PairedMonthBars label={`${row.name} по місяцях`} months={row.months} />
                 </TableCell>
                 <TableCell align="right" sx={number}>
-                  {formatWholeDollars(row.base)}
+                  {formatDollars(row.base)}
                 </TableCell>
                 <TableCell align="right" sx={number}>
-                  {formatWholeDollars(row.current)}
+                  {formatDollars(row.current)}
                 </TableCell>
                 <TableCell
                   align="right"
@@ -69,7 +69,7 @@ export function YearOverYearTable({ onShowChart, rows, subject, year }: YearOver
                     fontWeight: 700,
                   }}
                 >
-                  {formatWholeDollars(row.difference, true)}
+                  {formatSignedDollars(row.difference)}
                 </TableCell>
                 <TableCell align="right">
                   {row.percent === null ? null : (

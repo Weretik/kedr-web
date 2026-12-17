@@ -5,7 +5,8 @@ import type { ReactNode } from 'react';
 export type ChoiceTone = 'good' | 'bad' | 'neutral';
 
 interface ChoiceCardProps {
-  label: string;
+  /** The card name; a class square may stand before it. */
+  label: ReactNode;
   /** The small count chip, «214 товарів». */
   chip?: string;
   /** The big figure, «+96 210 $». */
@@ -37,7 +38,12 @@ export function ChoiceCard({
         spacing={1}
         sx={{ alignItems: 'center', justifyContent: 'space-between' }}
       >
-        <Typography color="text.secondary" variant="subtitle2">
+        <Typography
+          color="text.secondary"
+          component="div"
+          sx={{ alignItems: 'center', display: 'flex', gap: 1 }}
+          variant="subtitle2"
+        >
           {label}
         </Typography>
         {chip ? <Chip label={chip} size="small" sx={{ fontWeight: 700 }} /> : null}
@@ -76,11 +82,28 @@ export function ChoiceCard({
   );
 }
 
-/** Four cards in a row on wide screens, two on phones. */
-export function ChoiceCardGrid({ children }: { children: ReactNode }) {
+interface ChoiceCardGridProps {
+  children: ReactNode;
+  /** Cards in a row on wide screens: four, or three for the ABC classes. */
+  columns?: 3 | 4;
+  label?: string;
+}
+
+/** The cards in a row on wide screens, two (or one for three cards) on phones. */
+export function ChoiceCardGrid({ children, columns = 4, label }: ChoiceCardGridProps) {
   return (
     <Box
-      sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr 1fr', lg: 'repeat(4, 1fr)' } }}
+      aria-label={label}
+      role={label ? 'group' : undefined}
+      sx={{
+        display: 'grid',
+        gap: 2,
+        gridTemplateColumns: {
+          xs: columns === 4 ? '1fr 1fr' : '1fr',
+          md: columns === 4 ? '1fr 1fr' : 'repeat(3, 1fr)',
+          lg: `repeat(${columns}, 1fr)`,
+        },
+      }}
     >
       {children}
     </Box>

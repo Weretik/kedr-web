@@ -1,7 +1,7 @@
 import { useGetNameLinksQuery } from '@admin/reports/data-access';
 import { useState } from 'react';
 
-import { useDelayedValue } from '../sales/use-delayed-value';
+import { useDelayedValue } from '../page-state/use-delayed-value';
 
 import type { NameLinkKind } from '@admin/reports/model';
 

@@ -1,4 +1,8 @@
+import { formatSubjectCount } from '../insights/insight-text';
+import { periodFor } from '../period/period-text';
+
 import type { AbcClass, AbcSubject } from '../../entities/insights/sales-abc';
+import type { SalesPeriod } from '../../entities/insights/sales-period';
 
 /** The class cards of «ABC і великі покупці» (concept 2-abc). */
 export const abcClassLabels: Record<AbcClass, string> = {
@@ -7,21 +11,14 @@ export const abcClassLabels: Record<AbcClass, string> = {
   C: 'Майже без продажів',
 };
 
-const plural = new Intl.PluralRules('uk-UA');
-const words: Record<AbcSubject, Partial<Record<Intl.LDMLPluralRule, string>>> = {
-  products: { one: 'товар', few: 'товари', many: 'товарів' },
-  buyers: { one: 'покупець', few: 'покупці', many: 'покупців' },
-};
-
-/** «96 товарів», «3 покупці». */
-export function formatRowCount(count: number, subject: AbcSubject): string {
-  const word = words[subject][plural.select(count)] ?? words[subject].many;
-  return `${count} ${word}`;
-}
-
-/** «Клас A: 96 товарів». */
-export function abcTableTitle(chosen: AbcClass, count: number, subject: AbcSubject): string {
-  return `Клас ${chosen}: ${formatRowCount(count, subject)}`;
+/** «Клас A за 2026: 96 товарів»: the table title names its period (R-18). */
+export function abcTableTitle(
+  chosen: AbcClass,
+  count: number,
+  subject: AbcSubject,
+  period: SalesPeriod,
+): string {
+  return `Клас ${chosen} ${periodFor(period)}: ${formatSubjectCount(count, subject)}`;
 }
 
 /** «B → A» when the class changed against last year, otherwise nothing (less text). */

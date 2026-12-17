@@ -3,12 +3,13 @@ import { Stack, ToggleButton, ToggleButtonGroup } from '@mui/material';
 
 import { OverviewMonthView } from '../../components/overview/month/overview-month-view';
 import { OverviewYearView } from '../../components/overview/year/overview-year-view';
-import { useReportParams } from '../../hooks/sales/use-report-params';
+import { useAddressValue } from '../../hooks/page-state/use-address-value';
+
+const views = ['month', 'year'] as const;
 
 /** «Огляд продажів»: «За місяць» (backend 001 R-14) or «Рік до року» (`view=year`, 002 R-19). */
 export function SalesOverviewPage() {
-  const params = useReportParams();
-  const isYear = params.value('view') === 'year';
+  const [view, setView] = useAddressValue('view', views, 'month');
 
   return (
     <Stack component="section" spacing={3}>
@@ -17,11 +18,9 @@ export function SalesOverviewPage() {
           <ToggleButtonGroup
             aria-label="Вигляд огляду"
             exclusive
-            onChange={(_event, value: string | null) =>
-              value && params.setValue('view', value === 'year' ? 'year' : '')
-            }
+            onChange={(_event, value: (typeof views)[number] | null) => value && setView(value)}
             size="small"
-            value={isYear ? 'year' : 'month'}
+            value={view}
           >
             <ToggleButton value="month">За місяць</ToggleButton>
             <ToggleButton value="year">Рік до року</ToggleButton>
@@ -29,7 +28,7 @@ export function SalesOverviewPage() {
         }
         title="Огляд продажів"
       />
-      {isYear ? <OverviewYearView /> : <OverviewMonthView />}
+      {view === 'year' ? <OverviewYearView /> : <OverviewMonthView />}
     </Stack>
   );
 }

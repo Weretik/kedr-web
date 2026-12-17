@@ -1,7 +1,7 @@
-import { insightPageSizes } from '@admin/reports/model';
 import { Appear, HeatLegend, OverallSeasonChart, SeasonTable, SoonBanner } from '@admin/reports/ui';
 import { SectionCard } from '@admin/shared/ui';
-import { TablePagination } from '@mui/material';
+
+import { InsightPagination } from '../insights/insight-pagination';
 
 import type { SeasonView } from '../../hooks/insights/use-seasonality';
 import type { Seasonality } from '@admin/reports/model';
@@ -13,6 +13,7 @@ interface SeasonReportProps {
   fetching: boolean;
   searching: boolean;
   page: number;
+  pageSize: number;
   onPageChange: (page: number) => void;
   onPageSizeChange: (size: number) => void;
 }
@@ -48,14 +49,12 @@ export function SeasonReport(props: SeasonReportProps) {
               soonKeys={soonKeys}
             />
           </Appear>
-          <TablePagination
-            component="div"
-            count={report.total}
-            onPageChange={(_event, page) => props.onPageChange(page + 1)}
-            onRowsPerPageChange={(event) => props.onPageSizeChange(Number(event.target.value))}
-            page={props.page - 1}
-            rowsPerPage={report.pageSize}
-            rowsPerPageOptions={[...insightPageSizes]}
+          <InsightPagination
+            onPageChange={props.onPageChange}
+            onPageSizeChange={props.onPageSizeChange}
+            page={props.page}
+            pageSize={props.pageSize}
+            total={report.total}
           />
         </SectionCard>
       </Appear>

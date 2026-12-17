@@ -9,8 +9,4 @@ export const reportsPaths = {
   buyerSuggestions: '/reports/buyer-suggestions',
   uploads: '/reports/sales-uploads',
   nameLinks: '/reports/name-links',
-  buyerFlow: '/reports/buyer-flow',
-  abc: '/reports/abc',
-  seasonality: '/reports/seasonality',
-  buyerSuggestions: '/reports/buyer-suggestions',
 } as const;

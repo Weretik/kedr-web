@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import {
-  formatBuyers,
-  formatProducts,
-  formatSubjectCount,
-  formatWholeDollars,
-} from './insight-text';
+import { formatBuyers, formatProducts, formatSubjectCount } from './insight-text';
 
 describe('insight texts', () => {
   it('counts products and buyers in Ukrainian', () => {
@@ -16,12 +11,5 @@ describe('insight texts', () => {
     expect(formatBuyers(2)).toBe('2 покупці');
     expect(formatBuyers(21)).toBe('21 покупець');
     expect(formatSubjectCount(5, 'buyers')).toBe('5 покупців');
-  });
-
-  it('writes whole dollars with a narrow space and a sign when asked', () => {
-    expect(formatWholeDollars(12340)).toBe('12\u202f340 $');
-    expect(formatWholeDollars(-52000, true)).toBe('−52\u202f000 $');
-    expect(formatWholeDollars(96210.4, true)).toBe('+96\u202f210 $');
-    expect(formatWholeDollars(0, true)).toBe('0 $');
   });
 });

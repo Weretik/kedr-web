@@ -116,7 +116,7 @@ describe('SalesAbcPage', () => {
       },
       { skip: false },
     );
-    expect(screen.getByText('Клас A: 96 товарів')).toBeTruthy();
+    expect(screen.getByText('Клас A за 2026: 96 товарів')).toBeTruthy();
     expect(screen.getByText('B → A')).toBeTruthy();
     expect(screen.queryByText('Залежність від великих покупців')).toBeNull();
   });
@@ -138,7 +138,7 @@ describe('SalesAbcPage', () => {
   it('filters the table by the chosen class card', () => {
     show();
 
-    fireEvent.click(screen.getByRole('tab', { name: /Середні/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Середні/ }));
 
     expect(api.abc).toHaveBeenLastCalledWith(expect.objectContaining({ class: 'B', page: 1 }), {
       skip: false,
@@ -146,12 +146,24 @@ describe('SalesAbcPage', () => {
   });
 
   it('takes the period from the address', () => {
-    show('/reports/abc?period=month&year=2025&month=11');
+    show('/reports/abc?period=month&month=2025-11-01');
 
     expect(api.abc).toHaveBeenLastCalledWith(
       expect.objectContaining({ from: '2025-11-01', to: '2025-11-01' }),
       { skip: false },
     );
+  });
+
+  it('switches to a month with the shared period bar (R-18)', () => {
+    show();
+
+    fireEvent.click(screen.getByRole('button', { name: 'За місяць' }));
+
+    expect(api.abc).toHaveBeenLastCalledWith(
+      expect.objectContaining({ from: '2026-11-01', to: '2026-11-01', page: 1 }),
+      { skip: false },
+    );
+    expect(screen.getByText('Клас A за листопад: 96 товарів')).toBeTruthy();
   });
 
   it('shows the error with «Повторити»', () => {

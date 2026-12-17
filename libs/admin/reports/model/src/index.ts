@@ -98,7 +98,7 @@ export {
   isUploadPending,
   uploadsFinishedSince,
 } from './mappers/uploads/upload-status';
-export { insightPageSizes } from './entities/insights/sales-period';
+export { insightDefaultPageSize, insightPageSizes } from './entities/insights/sales-period';
 export type { InsightPeriod, PeriodKind, SalesPeriod } from './entities/insights/sales-period';
 export type {
   YearOverYear,
@@ -147,7 +147,6 @@ export {
   formatBuyers,
   formatProducts,
   formatSubjectCount,
-  formatWholeDollars,
 } from './mappers/insights/insight-text';
 export { differenceBars, pairedMonthBars, rowChartMonth } from './mappers/insights/year-bars';
 export { buyerFlowChartData } from './mappers/insights/buyer-flow-chart';
@@ -178,7 +177,6 @@ export {
   abcClassChange,
   abcClassLabels,
   abcTableTitle,
-  formatRowCount,
   formatShare,
 } from './mappers/abc/abc-classes';
 export { paretoChartData } from './mappers/abc/pareto-chart';

@@ -2,11 +2,8 @@ import { useSearchParams } from 'react-router-dom';
 
 import type { ComparisonBase, DeviationKind, DeviationMeasure } from '@admin/reports/model';
 
-export const pick = <T extends string>(
-  value: string | null,
-  allowed: readonly T[],
-  fallback: T,
-): T => (allowed.includes(value as T) ? (value as T) : fallback);
+const pick = <T extends string>(value: string | null, allowed: readonly T[], fallback: T): T =>
+  allowed.includes(value as T) ? (value as T) : fallback;
 
 /**
  * Month, year, base, measure, tab and threshold of the report pages kept in the address, so a
@@ -26,9 +23,6 @@ export function useReportParams() {
     );
 
   return {
-    /** Any other value of a page, such as `group` or `subject`; an empty value is removed. */
-    value: (name: string) => params.get(name) ?? '',
-    setValue: set,
     month: params.get('month') ?? '',
     year: params.get('year') ?? '',
     setYear: (value: string) => set('year', value),

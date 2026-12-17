@@ -26,12 +26,12 @@ describe('AbcClassCards', () => {
     const onChange = vi.fn();
     render(<AbcClassCards classes={classes} onChange={onChange} subject="products" value="A" />);
 
-    expect(screen.getByRole('tab', { name: /Головні/, selected: true })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Головні/, pressed: true })).toBeTruthy();
     expect(screen.getByText('96 товарів')).toBeTruthy();
     expect(screen.getByText('80 % обороту')).toBeTruthy();
     expect(screen.getByText('0 товарів')).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('tab', { name: /Середні/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Середні/ }));
     expect(onChange).toHaveBeenCalledWith('B');
   });
 });

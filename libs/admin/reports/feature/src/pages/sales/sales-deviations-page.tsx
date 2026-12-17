@@ -1,13 +1,14 @@
 import { deviationTabTotals } from '@admin/reports/model';
 import { DeviationTabs } from '@admin/reports/ui';
 import { AdminPageHeader } from '@admin/shared/ui';
-import { Alert, Box, Button, Stack } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 import { useState } from 'react';
 
 import { DeviationChartPanel } from '../../components/deviations/deviation-chart-panel';
 import { DeviationColumn } from '../../components/deviations/deviation-column';
 import { DeviationFilters } from '../../components/deviations/deviation-filters';
 import { DeviationRules } from '../../components/deviations/deviation-rules';
+import { NoMonthsAlert } from '../../components/insights/no-months-alert';
 import { useSalesDeviations } from '../../hooks/sales/use-sales-deviations';
 
 import type { ChartTarget } from '../../components/deviations/deviation-chart-panel';
@@ -22,11 +23,12 @@ export function SalesDeviationsPage() {
   return (
     <Stack component="section" spacing={3}>
       <AdminPageHeader title="Провисання та понаднорма" />
-      {noMonths ? (
-        <Alert severity="info">
-          Ще немає жодного місяця. Завантажте звіт 1С у «Завантаження продажів».
-        </Alert>
-      ) : (
+      <NoMonthsAlert
+        monthsError={view.monthsError}
+        noMonths={noMonths}
+        onRetry={view.refetchMonths}
+      />
+      {noMonths ? null : (
         <DeviationFilters
           base={view.base}
           measure={view.measure}
@@ -40,11 +42,6 @@ export function SalesDeviationsPage() {
           thresholdIssue={view.thresholdIssue}
         />
       )}
-      {view.monthsError ? (
-        <Alert action={<Button onClick={view.refetchMonths}>Повторити</Button>} severity="error">
-          Не вдалося завантажити список місяців.
-        </Alert>
-      ) : null}
       {products && !view.products.isError ? (
         <DeviationTabs
           measure={view.measure}

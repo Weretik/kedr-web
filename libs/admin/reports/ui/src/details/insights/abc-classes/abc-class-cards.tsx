@@ -1,7 +1,13 @@
-import { abcClasses } from '@admin/reports/model';
-import { Box } from '@mui/material';
+import {
+  abcClasses,
+  abcClassLabels,
+  formatDollars,
+  formatShare,
+  formatSubjectCount,
+} from '@admin/reports/model';
 
-import { AbcClassCard } from './abc-class-card';
+import { AbcClassBadge } from './abc-class-badge';
+import { ChoiceCard, ChoiceCardGrid } from '../../../components/cards/choice-card';
 
 import type { AbcClass, AbcClassSummary, AbcSubject } from '@admin/reports/model';
 
@@ -12,31 +18,39 @@ interface AbcClassCardsProps {
   onChange: (value: AbcClass) => void;
 }
 
-/** A «Головні», B «Середні», C «Майже без продажів»: the chosen card filters the table. */
+const empty = (name: AbcClass): AbcClassSummary => ({
+  class: name,
+  count: 0,
+  turnover: 0,
+  share: 0,
+});
+
+/**
+ * A «Головні», B «Середні», C «Майже без продажів»: the row count, «80 % обороту» large and the
+ * dollars small; the chosen card filters the table.
+ */
 export function AbcClassCards({ classes, onChange, subject, value }: AbcClassCardsProps) {
   return (
-    <Box
-      aria-label="Класи"
-      role="tablist"
-      sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' } }}
-    >
-      {abcClasses.map((name, order) => (
-        <AbcClassCard
-          key={name}
-          onSelect={() => onChange(name)}
-          order={order}
-          selected={name === value}
-          subject={subject}
-          summary={
-            classes.find((item) => item.class === name) ?? {
-              class: name,
-              count: 0,
-              turnover: 0,
-              share: 0,
+    <ChoiceCardGrid columns={3} label="Класи">
+      {abcClasses.map((name) => {
+        const summary = classes.find((item) => item.class === name) ?? empty(name);
+        return (
+          <ChoiceCard
+            chip={formatSubjectCount(summary.count, subject)}
+            key={name}
+            label={
+              <>
+                <AbcClassBadge value={name} />
+                {abcClassLabels[name]}
+              </>
             }
-          }
-        />
-      ))}
-    </Box>
+            note={formatDollars(summary.turnover)}
+            onSelect={() => onChange(name)}
+            selected={name === value}
+            value={`${formatShare(Math.round(summary.share))} обороту`}
+          />
+        );
+      })}
+    </ChoiceCardGrid>
   );
 }

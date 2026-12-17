@@ -1,4 +1,4 @@
-import { formatShortMonth, formatWholeDollars, pairedMonthBars } from '@admin/reports/model';
+import { formatDollars, formatShortMonth, pairedMonthBars } from '@admin/reports/model';
 import { Box, Tooltip } from '@mui/material';
 
 import type { YearOverYearMonth } from '@admin/reports/model';
@@ -23,7 +23,7 @@ export function PairedMonthBars({ label, months }: PairedMonthBarsProps) {
         return (
           <Tooltip
             key={bar.month}
-            title={`${formatShortMonth(bar.month)}: ${formatWholeDollars(source?.base ?? 0)} → ${formatWholeDollars(source?.current ?? 0)}`}
+            title={`${formatShortMonth(bar.month)}: ${formatDollars(source?.base ?? 0)} → ${formatDollars(source?.current ?? 0)}`}
           >
             <Box sx={{ alignItems: 'flex-end', display: 'flex', gap: '1px', height: '100%' }}>
               {[

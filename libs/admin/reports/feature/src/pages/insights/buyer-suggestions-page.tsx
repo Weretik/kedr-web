@@ -1,9 +1,9 @@
 import { StoppedTable, SuggestionFigures, SuggestionsTable, Appear } from '@admin/reports/ui';
 import { AdminPageHeader, SectionCard } from '@admin/shared/ui';
-import { Alert, Box, Button, Skeleton, Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 
+import { InsightRequestState } from '../../components/insights/insight-request-state';
 import { BuyerPicker } from '../../components/sales-data/buyer-picker';
-import { reportErrorMessage } from '../../errors/report-error-message';
 import { useBuyerSuggestions } from '../../hooks/insights/use-buyer-suggestions';
 
 /** «Що запропонувати» (spec R-23, concept 5-offer): what similar buyers take and this one does not. */
@@ -36,12 +36,13 @@ export function BuyerSuggestionsPage() {
       </Stack>
       {!view.buyer ? (
         <Typography color="textSecondary">Виберіть покупця.</Typography>
-      ) : isError ? (
-        <Alert action={<Button onClick={() => refetch()}>Повторити</Button>} severity="error">
-          {reportErrorMessage(error, 'Цей покупець не купував за останні 12 місяців.')}
-        </Alert>
-      ) : !current ? (
-        <Skeleton height={420} variant="rounded" />
+      ) : isError || !current ? (
+        <InsightRequestState
+          error={error}
+          isError={isError}
+          notFound="Цей покупець не купував за останні 12 місяців."
+          onRetry={() => void refetch()}
+        />
       ) : (
         <Stack
           key={current.key}

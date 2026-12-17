@@ -1,11 +1,12 @@
+import type { DeviationSubject } from '../sales/sales-deviations';
+
 /** Rows of «ABC і великі покупці»: products or buyers (backend R-19). */
-export type AbcSubject = 'products' | 'buyers';
+export type AbcSubject = DeviationSubject;
 
 /** A: the rows before 80 % of the turnover, B: before 95 %, C: the rest. */
 export type AbcClass = 'A' | 'B' | 'C';
 
 export const abcClasses: readonly AbcClass[] = ['A', 'B', 'C'];
-
 
 export interface AbcClassSummary {
   class: AbcClass;

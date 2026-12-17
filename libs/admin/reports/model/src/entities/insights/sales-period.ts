@@ -25,3 +25,6 @@ export interface InsightPeriod {
 
 /** Rows per page of the insight tables (R-24). */
 export const insightPageSizes = [25, 50, 100] as const;
+
+/** The rows per page a report table opens with. */
+export const insightDefaultPageSize = 50;

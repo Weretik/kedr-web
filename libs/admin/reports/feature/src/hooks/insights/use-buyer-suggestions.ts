@@ -2,7 +2,7 @@ import { useGetBuyerSuggestionsQuery, useGetSalesBuyersQuery } from '@admin/repo
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
-import { useDelayedValue } from '../sales/use-delayed-value';
+import { useDelayedValue } from '../page-state/use-delayed-value';
 
 import type { SalesBuyer } from '@admin/reports/model';
 

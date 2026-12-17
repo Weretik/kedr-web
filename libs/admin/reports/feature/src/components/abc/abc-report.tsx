@@ -1,40 +1,37 @@
-import { abcTableTitle, insightPageSizes } from '@admin/reports/model';
+import { abcTableTitle, periodFor } from '@admin/reports/model';
 import { AbcClassCards, AbcTable, Appear, ConcentrationCard, ParetoChart } from '@admin/reports/ui';
 import { SectionCard } from '@admin/shared/ui';
-import { Box, TablePagination } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 
-import type { AbcClass, AbcRow, SalesAbc } from '@admin/reports/model';
+import { InsightPagination } from '../insights/insight-pagination';
+
+import type { useSalesAbc } from '../../hooks/insights/use-sales-abc';
+import type { SalesAbc, SalesPeriod } from '@admin/reports/model';
 
 interface AbcReportProps {
+  view: ReturnType<typeof useSalesAbc>;
   report: SalesAbc;
-  chosen: AbcClass;
-  onChoose: (value: AbcClass) => void;
-  /** «за січ–лис 2026»: the period of the block titles. */
-  periodLabel: string;
+  period: SalesPeriod;
   fetching: boolean;
-  searching: boolean;
-  page: number;
-  onPageChange: (page: number) => void;
-  onPageSizeChange: (size: number) => void;
-  onShowChart: (row: AbcRow) => void;
 }
 
 /** The class cards, «Хто робить оборот» (with the buyers' dependence) and the chosen class. */
-export function AbcReport(props: AbcReportProps) {
-  const { report } = props;
-  const count = props.searching
+export function AbcReport({ fetching, period, report, view }: AbcReportProps) {
+  const searching = view.search.trim() !== '';
+  const count = searching
     ? report.total
-    : (report.classes.find((item) => item.class === props.chosen)?.count ?? report.total);
-  const fading = { opacity: props.fetching ? 0.6 : 1, transition: 'opacity 200ms' };
+    : (report.classes.find((item) => item.class === view.chosen)?.count ?? report.total);
 
   return (
-    <>
-      <AbcClassCards
-        classes={report.classes}
-        onChange={props.onChoose}
-        subject={report.subject}
-        value={props.chosen}
-      />
+    <Stack spacing={3} sx={{ opacity: fetching ? 0.6 : 1, transition: 'opacity 200ms' }}>
+      <Appear key={`${period.from}|${period.to}|${report.subject}`}>
+        <AbcClassCards
+          classes={report.classes}
+          onChange={view.setChosen}
+          subject={report.subject}
+          value={view.chosen}
+        />
+      </Appear>
       <Appear order={1}>
         <Box
           sx={{
@@ -43,7 +40,7 @@ export function AbcReport(props: AbcReportProps) {
             gridTemplateColumns: { xs: '1fr', lg: report.concentration ? '3fr 2fr' : '1fr' },
           }}
         >
-          <SectionCard title={`Хто робить оборот · ${props.periodLabel}`}>
+          <SectionCard title={`Хто робить оборот ${periodFor(period)}`}>
             <ParetoChart classes={report.classes} points={report.pareto} subject={report.subject} />
           </SectionCard>
           {report.concentration ? (
@@ -54,26 +51,24 @@ export function AbcReport(props: AbcReportProps) {
         </Box>
       </Appear>
       <Appear order={2}>
-        <SectionCard sx={fading} title={abcTableTitle(props.chosen, count, report.subject)}>
-          <Appear key={`${props.chosen}|${report.subject}|${report.page}|${report.items[0]?.key}`}>
+        <SectionCard title={abcTableTitle(view.chosen, count, report.subject, period)}>
+          <Appear key={`${view.chosen}|${report.subject}|${report.page}|${report.items[0]?.key}`}>
             <AbcTable
-              emptyText={props.searching ? 'Нічого не знайдено.' : 'У цьому класі нікого немає.'}
-              onShowChart={props.onShowChart}
+              emptyText={searching ? 'Нічого не знайдено.' : 'У цьому класі нікого немає.'}
+              onShowChart={view.showChart}
               rows={report.items}
               subject={report.subject}
             />
           </Appear>
-          <TablePagination
-            component="div"
-            count={report.total}
-            onPageChange={(_event, page) => props.onPageChange(page + 1)}
-            onRowsPerPageChange={(event) => props.onPageSizeChange(Number(event.target.value))}
-            page={props.page - 1}
-            rowsPerPage={report.pageSize}
-            rowsPerPageOptions={[...insightPageSizes]}
+          <InsightPagination
+            onPageChange={view.setPage}
+            onPageSizeChange={view.setPageSize}
+            page={view.page}
+            pageSize={view.pageSize}
+            total={report.total}
           />
         </SectionCard>
       </Appear>
-    </>
+    </Stack>
   );
 }

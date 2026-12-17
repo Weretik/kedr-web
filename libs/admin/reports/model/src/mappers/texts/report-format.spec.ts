@@ -3,11 +3,13 @@ import { describe, expect, it } from 'vitest';
 import {
   formatAmount,
   formatAmounts,
+  formatDollars,
   formatPercent,
   formatQuantity,
   formatReportPeriod,
   formatSalesMonth,
   formatShortMonth,
+  formatSignedDollars,
   formatUploadedAt,
 } from '../texts/report-format';
 
@@ -49,6 +51,14 @@ describe('report format', () => {
     expect(formatPercent(35)).toBe('+35 %');
     expect(formatPercent(-40.5)).toBe('−40,5 %');
     expect(formatPercent(null)).toBe('—');
+  });
+
+  it('writes whole dollars with a narrow space and a sign when asked', () => {
+    expect(formatDollars(12340)).toBe('12\u202f340 $');
+    expect(formatDollars(-52000)).toBe('−52\u202f000 $');
+    expect(formatSignedDollars(-52000)).toBe('−52\u202f000 $');
+    expect(formatSignedDollars(96210.4)).toBe('+96\u202f210 $');
+    expect(formatSignedDollars(0)).toBe('0 $');
   });
 
   it('writes the upload time in Kyiv', () => {

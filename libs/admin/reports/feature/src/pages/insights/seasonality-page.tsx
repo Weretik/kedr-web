@@ -1,10 +1,10 @@
 import { dataYearsLabel } from '@admin/reports/model';
 import { AdminPageHeader } from '@admin/shared/ui';
-import { Alert, Button, Skeleton, Stack } from '@mui/material';
+import { Alert, Stack } from '@mui/material';
 
+import { InsightRequestState } from '../../components/insights/insight-request-state';
 import { SeasonFilters } from '../../components/seasonality/season-filters';
 import { SeasonReport } from '../../components/seasonality/season-report';
-import { reportErrorMessage } from '../../errors/report-error-message';
 import { useSeasonality } from '../../hooks/insights/use-seasonality';
 
 /** «Сезонність» (spec R-22, concept 4-season): when each product sells best over the year. */
@@ -23,12 +23,13 @@ export function SeasonalityPage() {
         search={view.search}
         view={view.view}
       />
-      {isError ? (
-        <Alert action={<Button onClick={() => refetch()}>Повторити</Button>} severity="error">
-          {reportErrorMessage(error, 'Ще немає жодного місяця.')}
-        </Alert>
-      ) : !data ? (
-        <Skeleton height={420} variant="rounded" />
+      {isError || !data ? (
+        <InsightRequestState
+          error={error}
+          isError={isError}
+          notFound="Ще немає жодного місяця. Завантажте звіт 1С у «Завантаження продажів»."
+          onRetry={() => void refetch()}
+        />
       ) : !data.enoughData ? (
         <Alert severity="info">
           Для сезонності потрібен повний рік: завантажте продажі хоча б за 12 місяців.
@@ -40,6 +41,7 @@ export function SeasonalityPage() {
           onPageChange={view.setPage}
           onPageSizeChange={view.setPageSize}
           page={view.page}
+          pageSize={view.pageSize}
           report={data}
           searching={view.search.trim() !== ''}
           view={view.view}

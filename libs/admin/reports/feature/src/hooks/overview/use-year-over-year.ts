@@ -1,9 +1,8 @@
 import { useGetSalesYearOverYearQuery } from '@admin/reports/data-access';
-import { useState } from 'react';
 
-import { useReportPeriod } from '../insights/use-report-period';
-import { useDelayedValue } from '../sales/use-delayed-value';
-import { pick, useReportParams } from '../sales/use-report-params';
+import { useAddressValue } from '../page-state/use-address-value';
+import { useInsightPaging } from '../page-state/use-insight-paging';
+import { useReportPeriod } from '../page-state/use-report-period';
 
 import type { DeviationSubject, SalesPeriod, YearOverYearGroup } from '@admin/reports/model';
 
@@ -16,13 +15,9 @@ const subjects: readonly DeviationSubject[] = ['products', 'buyers'];
  */
 export function useYearOverYear() {
   const report = useReportPeriod('year');
-  const params = useReportParams();
-  const group = pick(params.value('group'), groups, 'growth');
-  const subject = pick(params.value('subject'), subjects, 'products');
-  const [search, setSearch] = useState('');
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(50);
-  const delayedSearch = useDelayedValue(search);
+  const paging = useInsightPaging();
+  const [group, setGroup] = useAddressValue('group', groups, 'growth');
+  const [subject, setSubject] = useAddressValue('subject', subjects, 'products');
   const period = report.period;
 
   const query = useGetSalesYearOverYearQuery(
@@ -31,36 +26,21 @@ export function useYearOverYear() {
       to: period?.to ?? '',
       subject,
       group,
-      search: delayedSearch,
-      page,
-      pageSize,
+      search: paging.delayedSearch,
+      page: paging.page,
+      pageSize: paging.pageSize,
     },
     { skip: !period },
   );
-  const restart =
-    <T>(apply: (value: T) => void) =>
-    (value: T) => {
-      apply(value);
-      setPage(1);
-    };
 
   return {
     ...report,
-    setPeriod: restart((value: SalesPeriod) => report.setPeriod(value)),
+    ...paging,
+    setPeriod: paging.restart((value: SalesPeriod) => report.setPeriod(value)),
     group,
-    setGroup: restart((value: YearOverYearGroup) =>
-      params.setValue('group', value === 'growth' ? '' : value),
-    ),
+    setGroup: paging.restart(setGroup),
     subject,
-    setSubject: restart((value: DeviationSubject) =>
-      params.setValue('subject', value === 'products' ? '' : value),
-    ),
-    search,
-    setSearch: restart(setSearch),
-    page,
-    setPage,
-    pageSize,
-    setPageSize: restart(setPageSize),
+    setSubject: paging.restart(setSubject),
     query,
   };
 }

@@ -1,9 +1,10 @@
 import { Appear, SalesByMonthTable, YearSalesChart } from '@admin/reports/ui';
 import { AdminPageHeader, SectionCard } from '@admin/shared/ui';
-import { Alert, Button, Skeleton, Stack, TablePagination, Typography } from '@mui/material';
+import { Alert, Button, Skeleton, Stack, Typography } from '@mui/material';
 
+import { InsightPagination } from '../../components/insights/insight-pagination';
 import { SalesFilters } from '../../components/sales-data/sales-filters';
-import { salesPageSizes, useSalesByMonth } from '../../hooks/sales/use-sales-by-month';
+import { useSalesByMonth } from '../../hooks/sales/use-sales-by-month';
 
 /** «Продажі по місяцях» (concept 2026-12-16): the year next to last year, then every product. */
 export function SalesByMonthPage() {
@@ -70,14 +71,12 @@ export function SalesByMonthPage() {
                   />
                 </Appear>
               )}
-              <TablePagination
-                component="div"
-                count={data.totalProducts}
-                onPageChange={(_event, page) => view.setPage(page + 1)}
-                onRowsPerPageChange={(event) => view.changePageSize(Number(event.target.value))}
-                page={view.page - 1}
-                rowsPerPage={view.pageSize}
-                rowsPerPageOptions={[...salesPageSizes]}
+              <InsightPagination
+                onPageChange={view.setPage}
+                onPageSizeChange={view.changePageSize}
+                page={view.page}
+                pageSize={view.pageSize}
+                total={data.totalProducts}
               />
             </SectionCard>
           </Appear>

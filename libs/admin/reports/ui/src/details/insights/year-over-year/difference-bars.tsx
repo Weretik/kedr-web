@@ -1,4 +1,4 @@
-import { differenceBars, formatWholeDollars } from '@admin/reports/model';
+import { differenceBars, formatSignedDollars } from '@admin/reports/model';
 import { Box, Typography } from '@mui/material';
 
 import { reportEase } from '../../../components/motion/report-motion';
@@ -60,7 +60,7 @@ export function DifferenceBars({ emptyText, rows, tone }: DifferenceBarsProps) {
             sx={{ fontVariantNumeric: 'tabular-nums', fontWeight: 700, whiteSpace: 'nowrap' }}
             variant="body2"
           >
-            {formatWholeDollars(row.difference, true)}
+            {formatSignedDollars(row.difference)}
           </Typography>
         </Box>
       ))}
