@@ -1,4 +1,4 @@
-import { formatDollars, formatMonthName } from '@admin/reports/model';
+import { formatDollars, formatMonthName, formatSalesMonth } from '@admin/reports/model';
 import { Box, Stack, Tooltip, Typography } from '@mui/material';
 
 import { blink } from '../../components/motion/report-motion';
@@ -12,6 +12,16 @@ interface LostBuyersListProps {
   months: readonly string[];
 }
 
+const row = {
+  alignItems: 'center',
+  borderBottom: 1,
+  borderColor: 'divider',
+  display: 'grid',
+  gap: 1.5,
+  gridTemplateColumns: 'minmax(0, 1fr) auto 120px',
+  py: 1,
+} as const;
+
 /** «Перестали брати»: regular buyers with nothing this month, the costliest first (concept A). */
 export function LostBuyersList({ buyers, months, total }: LostBuyersListProps) {
   if (buyers.length === 0)
@@ -21,21 +31,26 @@ export function LostBuyersList({ buyers, months, total }: LostBuyersListProps) {
       </Typography>
     );
 
+  const first = months[0];
+  const last = months[months.length - 1];
+  const range =
+    first && last
+      ? `${formatSalesMonth(first).toLowerCase()} – ${formatSalesMonth(last).toLowerCase()}`
+      : '';
+
   return (
     <Stack spacing={1}>
+      <Box sx={{ ...row, borderBottom: 0, py: 0 }}>
+        <span />
+        <Typography color="text.secondary" variant="caption">
+          Купував: {range}
+        </Typography>
+        <Typography align="right" color="text.secondary" variant="caption">
+          Зазвичай за місяць
+        </Typography>
+      </Box>
       {buyers.map((buyer) => (
-        <Box
-          key={buyer.key}
-          sx={{
-            alignItems: 'center',
-            borderBottom: 1,
-            borderColor: 'divider',
-            display: 'grid',
-            gap: 1.5,
-            gridTemplateColumns: 'minmax(0, 1fr) auto 96px',
-            py: 1,
-          }}
-        >
+        <Box key={buyer.key} sx={row}>
           <Typography noWrap sx={{ fontWeight: 600 }} title={buyer.name} variant="body2">
             {buyer.name}
           </Typography>
@@ -50,6 +65,8 @@ export function LostBuyersList({ buyers, months, total }: LostBuyersListProps) {
                 <Tooltip key={month} title={formatMonthName(month)}>
                   <Box
                     sx={{
+                      // A wider gap where a new year starts, so the two years read apart.
+                      ml: index > 0 && month.slice(0, 4) !== months[index - 1]?.slice(0, 4) ? 1 : 0,
                       // A month without purchases blinks softly in red, one after another (owner 2026-12-17).
                       animation: bought
                         ? undefined

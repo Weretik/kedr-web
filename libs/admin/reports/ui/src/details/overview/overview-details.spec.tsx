@@ -98,7 +98,7 @@ describe('overview details', () => {
           buyers={[
             { key: 'x', name: 'Магазин Х', code: null, usual: 900, monthsBought: ['2026-09'] },
           ]}
-          months={['2026-09', '2026-10']}
+          months={['2025-12', '2026-10']}
           total={1}
         />
         <NewBuyersList
@@ -109,6 +109,9 @@ describe('overview details', () => {
     );
 
     expect(screen.getByText('Магазин Х')).toBeTruthy();
+    // The dots say which months they are and what the money means (owner 2026-12-17).
+    expect(screen.getByText('Купував: грудень 2025 – жовтень 2026')).toBeTruthy();
+    expect(screen.getByText('Зазвичай за місяць')).toBeTruthy();
     expect(screen.getByText('Новий')).toBeTruthy();
   });
 });
