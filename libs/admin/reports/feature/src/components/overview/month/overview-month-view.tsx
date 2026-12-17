@@ -2,6 +2,7 @@ import { formatReportPeriod, formatSalesMonth } from '@admin/reports/model';
 import { Appear, OverviewFigures } from '@admin/reports/ui';
 import { Alert, Button, Skeleton, Stack } from '@mui/material';
 
+<<<<<<<< HEAD:libs/admin/reports/feature/src/components/overview/month/overview-month-view.tsx
 import { OverviewBuyers } from './overview-buyers';
 import { OverviewDrivers } from './overview-drivers';
 import { OverviewTrend } from './overview-trend';
@@ -9,6 +10,15 @@ import { reportErrorMessage } from '../../../errors/report-error-message';
 import { useSalesOverview } from '../../../hooks/overview/use-sales-overview';
 import { BaseSelect } from '../../period/base-select';
 import { MonthPicker } from '../../period/month-picker';
+========
+import { OverviewBuyers } from '../../components/overview/overview-buyers';
+import { OverviewDrivers } from '../../components/overview/overview-drivers';
+import { OverviewTrend } from '../../components/overview/overview-trend';
+import { BaseSelect } from '../../components/period/base-select';
+import { MonthPicker } from '../../components/period/month-picker';
+import { reportErrorMessage } from '../../errors/report-error-message';
+import { useSalesOverview } from '../../hooks/overview/use-sales-overview';
+>>>>>>>> work/front-b:libs/admin/reports/feature/src/pages/sales/sales-overview-page.tsx
 
 /** «Огляд» · «За місяць»: the month in dollars at a glance (concept A with the line chart of B, backend R-14). */
 export function OverviewMonthView() {

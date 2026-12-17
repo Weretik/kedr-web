@@ -30,6 +30,26 @@ const BuyerFlowPage = lazy(() =>
   import('./pages/insights/buyer-flow-page').then((module) => ({ default: module.BuyerFlowPage })),
 );
 
+// Sales insights (spec 002 R-21…R-23): ABC, seasonality and what to offer a buyer.
+const SalesAbcPage = lazy(() =>
+  import('./pages/insights/sales-abc-page').then((module) => ({ default: module.SalesAbcPage })),
+);
+const SeasonalityPage = lazy(() =>
+  import('./pages/insights/seasonality-page').then((module) => ({
+    default: module.SeasonalityPage,
+  })),
+);
+const BuyerSuggestionsPage = lazy(() =>
+  import('./pages/insights/buyer-suggestions-page').then((module) => ({
+    default: module.BuyerSuggestionsPage,
+  })),
+);
+const insightRoutes: RouteObject[] = [
+  { path: 'reports/abc', element: <SalesAbcPage /> },
+  { path: 'reports/seasonality', element: <SeasonalityPage /> },
+  { path: 'reports/buyer-suggestions', element: <BuyerSuggestionsPage /> },
+];
+
 /** «Звіти»: AppRouter guards them with the section reports.sales. */
 export const reportsRoutes: RouteObject[] = [
   { path: 'reports/overview', element: <SalesOverviewPage /> },
@@ -38,4 +58,5 @@ export const reportsRoutes: RouteObject[] = [
   { path: 'reports/buyer-flow', element: <BuyerFlowPage /> },
   { path: 'reports/sales-uploads', element: <SalesUploadsPage /> },
   { path: 'reports/name-links', element: <NameLinksPage /> },
+  ...insightRoutes,
 ];
