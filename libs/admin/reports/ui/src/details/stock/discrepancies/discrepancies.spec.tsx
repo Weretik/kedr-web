@@ -23,7 +23,8 @@ const row: DiscrepancyRow = {
   sold: 10,
   difference: 110,
   dollars: 1300,
-  months: [{ month: '2026-01-01', outgoing: 120, sold: 10 }],
+  reason: 'bigOutWithoutSale',
+  months: [{ month: '2026-01-01', difference: 110 }],
 };
 const total = { count: 3, quantity: 200, dollars: 2000 };
 const report: StockDiscrepancies = {

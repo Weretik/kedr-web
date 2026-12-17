@@ -24,8 +24,10 @@ const row: SlowRow = {
   dollars: 2100,
   lastSale: '2026-02-01',
   monthsWithoutSales: 9,
+  average: 0.5,
   sales: [1, 0, 2, 0],
   lastBatch: null,
+  incomingWithoutSales: false,
   coverMonths: null,
 };
 const report: StockSlow = {

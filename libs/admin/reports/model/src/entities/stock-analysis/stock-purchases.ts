@@ -23,7 +23,7 @@ export interface OverboughtRow extends StockProductRef {
 
 export interface UnderboughtRow extends StockProductRef {
   zeroMonths: string[];
-  /** End stock January to the chosen month. */
+  /** End stock of every window month; null without a row. */
   endStocks: (number | null)[];
   average: number;
   lostQuantity: number;
@@ -32,15 +32,18 @@ export interface UnderboughtRow extends StockProductRef {
 }
 
 export interface ToOrderRow extends StockProductRef {
-  /** Outgoing January to the chosen month. */
+  /** Outgoing of every window month; 0 without a row. */
   outgoing: number[];
   outgoingTotal: number;
   activeMonths: number;
+  /** The stored months of the window. */
+  storedMonths: number;
   dollars: number;
 }
 
 interface PurchasesBase {
   month: string;
+  /** The first stored month of the window of 12 months up to `month`. */
   from: string;
   over: StockAmount;
   under: StockAmount;

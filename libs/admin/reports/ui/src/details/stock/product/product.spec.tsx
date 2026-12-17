@@ -34,7 +34,8 @@ const product: StockProduct = {
   coverMonths: 20,
   status: 'overbought',
   lastSale: '2026-11-01',
-  lastBatch: { month: '2026-10-01', quantity: 380, averageBefore: 20 },
+  monthsWithoutSales: 0,
+  lastBatch: { month: '2026-10-01', quantity: 380 },
   buyAfter: '2027-06-01',
   nextBatchMax: 60,
   keepMinimum: null,
@@ -53,7 +54,7 @@ describe('ProductStockView', () => {
 
   it('marks the last batch on the chart and keeps the older year pale', () => {
     render(<ProductStockView product={product} />);
-    const props = chart.mock.calls.at(-1)?.[0];
+    const props = chart.mock.calls[chart.mock.calls.length - 1]?.[0];
     expect(props.marks[0].text).toBe('+380 шт');
     expect(props.bars[0].data.filter((v: number | null) => v !== null)).toHaveLength(12);
   });

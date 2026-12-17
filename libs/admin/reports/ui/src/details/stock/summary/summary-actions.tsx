@@ -12,6 +12,7 @@ const targetLabels: Record<SummaryTarget, string> = {
   over: 'Закупки',
   under: 'Не докупили',
   discrepancies: 'Розбіжності',
+  matching: 'Зіставлення',
 };
 
 interface SummaryActionsProps {

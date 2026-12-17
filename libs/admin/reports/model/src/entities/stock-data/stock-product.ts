@@ -11,12 +11,10 @@ export const stockStatuses = [
 ] as const;
 export type StockStatus = (typeof stockStatuses)[number];
 
-/** The last incoming batch and what sold per month before it. */
+/** The last incoming batch. */
 export interface StockBatch {
   month: string;
   quantity: number;
-  /** Sold per month before the batch; null when nothing sold. */
-  averageBefore: number | null;
 }
 
 export interface StockProductMonth {
@@ -44,6 +42,8 @@ export interface StockProduct extends StockProductRef {
   coverMonths: number | null;
   status: StockStatus;
   lastSale: string | null;
+  /** Whole months without a sale counting back from `month`. */
+  monthsWithoutSales: number;
   lastBatch: StockBatch | null;
   /** Do not buy before this month; null when buying is fine. */
   buyAfter: string | null;

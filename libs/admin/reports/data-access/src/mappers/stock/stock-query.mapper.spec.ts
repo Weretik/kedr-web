@@ -28,7 +28,8 @@ describe('stock query mappers', () => {
       group: 'KEDR',
       kind: 'under',
     });
-    expect(toDiscrepanciesQuery({ ...list, direction: 'less' }).direction).toBe('less');
+    expect(toDiscrepanciesQuery({ ...list, direction: 'less' }).direction).toBe('moreSold');
+    expect(toDiscrepanciesQuery({ ...list, direction: 'more' }).direction).toBe('moreOut');
     expect(toStockAbcQuery({ ...list, class: 'C', stability: 'rare' })).toMatchObject({
       class: 'C',
       stability: 'rare',

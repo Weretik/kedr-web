@@ -1,21 +1,22 @@
-import { apiCall } from '@admin/shared/api-client';
+import { apiCall, apiClient } from '@admin/shared/api-client';
 
-import { stockClient } from './stock-client';
 import { stockApi, stockTag } from './stock-data.api';
+import {
+  mapStockForecast,
+  mapStockSummary,
+  mapStockTurnover,
+} from '../../mappers/stock/stock-analysis.mapper';
+import {
+  mapStockAbc,
+  mapStockPurchases,
+  mapStockSlow,
+} from '../../mappers/stock/stock-lists.mapper';
 import {
   toPurchasesQuery,
   toSlowQuery,
   toStockAbcQuery,
   toStockListQuery,
 } from '../../mappers/stock/stock-query.mapper';
-import {
-  mapStockAbc,
-  mapStockForecast,
-  mapStockPurchases,
-  mapStockSlow,
-  mapStockSummary,
-  mapStockTurnover,
-} from '../../mappers/stock/stock-response.mapper';
 
 import type {
   StockAbc,
@@ -31,13 +32,16 @@ import type {
   StockTurnover,
 } from '@admin/reports/model';
 
+/** Every group on one page: the cover bars and the table show all of them (the backend allows 100 a page). */
+const turnoverGroupsPage = 100;
+
 /** The «Склад» pages (KedrStore spec reports/003 R-28…R-32, R-35), each for the end of one month. */
 export const stockAnalysisApi = stockApi.injectEndpoints({
   endpoints: (build) => ({
     getStockSummary: build.query<StockSummary, StockMonthFilter>({
       queryFn: ({ month }, { signal }) =>
         apiCall(
-          stockClient.GET('/api/admin/reports/stock/summary', {
+          apiClient.GET('/api/admin/reports/stock/summary', {
             params: { query: { month } },
             signal,
           }),
@@ -48,7 +52,7 @@ export const stockAnalysisApi = stockApi.injectEndpoints({
     getStockSlow: build.query<StockSlow, StockSlowFilter>({
       queryFn: (filter, { signal }) =>
         apiCall(
-          stockClient.GET('/api/admin/reports/stock/slow', {
+          apiClient.GET('/api/admin/reports/stock/slow', {
             params: { query: toSlowQuery(filter) },
             signal,
           }),
@@ -59,18 +63,18 @@ export const stockAnalysisApi = stockApi.injectEndpoints({
     getStockPurchases: build.query<StockPurchases, StockPurchasesFilter>({
       queryFn: (filter, { signal }) =>
         apiCall(
-          stockClient.GET('/api/admin/reports/stock/purchases', {
+          apiClient.GET('/api/admin/reports/stock/purchases', {
             params: { query: toPurchasesQuery(filter) },
             signal,
           }),
-          mapStockPurchases,
+          mapStockPurchases(filter.kind),
         ),
       providesTags: [stockTag],
     }),
     getStockForecast: build.query<StockForecast, StockForecastFilter>({
       queryFn: (filter, { signal }) =>
         apiCall(
-          stockClient.GET('/api/admin/reports/stock/forecast', {
+          apiClient.GET('/api/admin/reports/stock/forecast', {
             params: { query: toStockListQuery(filter) },
             signal,
           }),
@@ -81,8 +85,8 @@ export const stockAnalysisApi = stockApi.injectEndpoints({
     getStockTurnover: build.query<StockTurnover, StockMonthFilter>({
       queryFn: ({ month }, { signal }) =>
         apiCall(
-          stockClient.GET('/api/admin/reports/stock/turnover', {
-            params: { query: { month } },
+          apiClient.GET('/api/admin/reports/stock/turnover', {
+            params: { query: { month, page: 1, pageSize: turnoverGroupsPage } },
             signal,
           }),
           mapStockTurnover,
@@ -92,7 +96,7 @@ export const stockAnalysisApi = stockApi.injectEndpoints({
     getStockAbc: build.query<StockAbc, StockAbcFilter>({
       queryFn: (filter, { signal }) =>
         apiCall(
-          stockClient.GET('/api/admin/reports/stock/abc', {
+          apiClient.GET('/api/admin/reports/stock/abc', {
             params: { query: toStockAbcQuery(filter) },
             signal,
           }),

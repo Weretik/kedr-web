@@ -216,10 +216,14 @@ export type {
   UploadDataKind,
   UploadedStockMonth,
 } from './entities/stock-data/stock-month';
-export { discrepancyDirections } from './entities/stock-data/stock-discrepancies';
+export {
+  discrepancyDirections,
+  discrepancyReasons,
+} from './entities/stock-data/stock-discrepancies';
 export type {
   DiscrepancyDirection,
   DiscrepancyMonth,
+  DiscrepancyReason,
   DiscrepancyRow,
   DiscrepancyTotal,
   StockDiscrepancies,
@@ -326,13 +330,7 @@ export {
   stabilityTexts,
 } from './mappers/stock-texts/matrix-advice';
 export { indexSeries, lastChange, summaryTrendNote } from './mappers/stock-charts/summary-trend';
-export {
-  coverBar,
-  coverTone,
-  discrepancyCells,
-  longestGroup,
-  pageOf,
-} from './mappers/stock-charts/cover-bars';
+export { coverBar, coverTone, discrepancyCells, pageOf } from './mappers/stock-charts/cover-bars';
 export type { DiscrepancyTone } from './mappers/stock-charts/cover-bars';
 export { seasonChartData } from './mappers/stock-charts/season-chart';
 export { matchVerdictLabels, nameDifference } from './mappers/stock-matching/name-difference';

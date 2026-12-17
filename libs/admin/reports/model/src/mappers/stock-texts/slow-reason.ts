@@ -18,17 +18,14 @@ export function slowReason(row: SlowRow, mode: SlowMode): string {
   const batch = row.lastBatch;
   if (mode === 'overYear') {
     if (!batch) return 'Приходів не було — давній запас.';
-    const sold = perMonth.format(batch.averageBefore ?? 0);
+    const sold = perMonth.format(row.average);
     return `Партія ${batch.quantity} шт у ${monthIn(batch.month)} при продажах ${sold}/міс — вистачить на ${formatCover(row.coverMonths)}.`;
   }
   const last = row.lastSale
     ? `Останній продаж — ${shortMonthYear(row.lastSale)}.`
     : 'Не продавався за 2 роки.';
   if (!batch) return `${last} Приходів не було — лишок старої партії.`;
-  const sold =
-    batch.averageBefore === null
-      ? ', хоча продажів не було'
-      : `, коли продавали ${perMonth.format(batch.averageBefore)}/міс`;
+  const sold = row.incomingWithoutSales ? ', а продажів за рік не було' : '';
   return `${last} Прихід ${batch.quantity} шт у ${monthIn(batch.month)}${sold}.`;
 }
 

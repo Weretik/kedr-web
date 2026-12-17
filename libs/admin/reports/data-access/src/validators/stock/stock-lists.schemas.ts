@@ -1,134 +1,129 @@
+import { stabilities } from '@admin/reports/model';
 import { z } from 'zod';
 
-import { amountSchema, batchSchema, pageFields, productRef } from './stock-common.schemas';
+import { countSchema, pageFields, productRef } from './stock-common.schemas';
 
-/** `GET stock/slow` (spec admin/reports/003 R-29). */
+/** `GET stock/slow` (KedrStore reports/003 S-12). */
 export const stockSlowSchema = z.object({
   month: z.string(),
-  noSales3: amountSchema,
-  noSales6: amountSchema,
-  noSales12: amountSchema,
-  overYear: amountSchema,
+  cards: z.object({
+    noSales3: countSchema,
+    noSales6: countSchema,
+    noSales12: countSchema,
+    overYear: countSchema,
+  }),
   trend: z.array(z.object({ month: z.string(), dollars: z.number(), count: z.number() })),
-  usualDollars: z.number().nullable(),
-  items: z.array(
+  usualDollars: z.number(),
+  ...pageFields,
+  rows: z.array(
     z.object({
       ...productRef,
       stock: z.number(),
       dollars: z.number(),
-      lastSale: z.string().nullable(),
+      lastSaleMonth: z.string().nullable(),
       monthsWithoutSales: z.number(),
-      sales: z.array(z.number()),
-      lastBatch: batchSchema.nullable(),
-      coverMonths: z.number().nullable(),
+      averagePerMonth: z.number(),
+      monthsOfCover: z.number().nullable(),
+      lastIncomingMonth: z.string().nullable(),
+      lastIncomingQuantity: z.number().nullable(),
+      incomingWithoutSales: z.boolean(),
+      sold: z.array(z.number()),
     }),
   ),
-  ...pageFields,
 });
 
-const purchasesBase = {
+/** `GET stock/purchases` (S-11, S-13, S-14): only the asked kind's list is filled. */
+export const stockPurchasesSchema = z.object({
   month: z.string(),
-  from: z.string(),
-  over: amountSchema,
-  under: amountSchema,
-  toOrder: amountSchema,
+  windowMonths: z.array(z.string()),
+  cards: z.object({ over: countSchema, under: countSchema, toOrder: countSchema }),
   ...pageFields,
-};
-
-/** `GET stock/purchases` (R-30): the rows of the asked kind. */
-export const stockPurchasesSchema = z.discriminatedUnion('kind', [
-  z.object({
-    ...purchasesBase,
-    kind: z.literal('over'),
-    items: z.array(
-      z.object({
-        ...productRef,
-        month: z.string(),
-        incoming: z.number(),
-        averageBefore: z.number(),
-        endStock: z.number(),
-        coverMonths: z.number().nullable(),
-        extraQuantity: z.number(),
-        extraDollars: z.number(),
-        nextBatchMax: z.number(),
-      }),
-    ),
-  }),
-  z.object({
-    ...purchasesBase,
-    kind: z.literal('under'),
-    items: z.array(
-      z.object({
-        ...productRef,
-        zeroMonths: z.array(z.string()),
-        endStocks: z.array(z.number().nullable()),
-        average: z.number(),
-        lostQuantity: z.number(),
-        lostDollars: z.number(),
-        keepMinimum: z.number(),
-      }),
-    ),
-  }),
-  z.object({
-    ...purchasesBase,
-    kind: z.literal('toOrder'),
-    items: z.array(
-      z.object({
-        ...productRef,
-        outgoing: z.array(z.number()),
-        outgoingTotal: z.number(),
-        activeMonths: z.number(),
-        dollars: z.number(),
-      }),
-    ),
-  }),
-]);
-
-/** `GET stock/forecast` (R-31). */
-export const stockForecastSchema = z.object({
-  month: z.string(),
-  basedFrom: z.string(),
-  basedTo: z.string(),
-  buy: z.object({ count: z.number(), quantity: z.number(), dollars: z.number() }),
-  seasonIndex: z.number(),
-  nextIndexes: z.array(z.number()),
-  skipped: z.object({ toOrder: z.number(), slow: z.number() }),
-  season: z.array(z.number()),
-  sales: z.array(z.object({ month: z.string(), dollars: z.number(), isPartial: z.boolean() })),
-  items: z.array(
+  over: z.array(
     z.object({
       ...productRef,
-      stock: z.number(),
+      incomingMonth: z.string(),
+      incoming: z.number(),
+      averageBefore: z.number(),
+      end: z.number(),
+      monthsOfCover: z.number(),
+      extra: z.number(),
+      extraDollars: z.number(),
+      nextBatchMax: z.number(),
+    }),
+  ),
+  under: z.array(
+    z.object({
+      ...productRef,
+      zeroMonths: z.array(z.string()),
+      ends: z.array(z.number().nullable()),
       average: z.number(),
-      sameMonthLastYear: z.number().nullable(),
+      lost: z.number(),
+      lostDollars: z.number(),
+      keepMinimum: z.number(),
+    }),
+  ),
+  toOrder: z.array(
+    z.object({
+      ...productRef,
+      out: z.array(z.number().nullable()),
+      outTotal: z.number(),
+      activeMonths: z.number(),
+      storedMonths: z.number(),
+      dollars: z.number(),
+    }),
+  ),
+});
+
+/** `GET stock/forecast` (S-16, S-17); `targetChange` is a percent. */
+export const stockForecastSchema = z.object({
+  targetMonth: z.string(),
+  baseMonth: z.string(),
+  cards: z.object({
+    count: z.number(),
+    pieces: z.number(),
+    dollars: z.number(),
+    targetChange: z.number(),
+    toOrderLeftOut: z.number(),
+    slowLeftOut: z.number(),
+  }),
+  seasonality: z.object({
+    index: z.array(z.number()),
+    years: z.array(z.object({ year: z.number(), dollars: z.array(z.number().nullable()) })),
+  }),
+  ...pageFields,
+  rows: z.array(
+    z.object({
+      ...productRef,
+      stockNow: z.number(),
+      averagePerMonth: z.number(),
+      soldSameMonthLastYear: z.number().nullable(),
       forecast: z.array(z.number()),
       daysOfStock: z.number().nullable(),
       buy: z.number(),
-      dollars: z.number(),
+      buyDollars: z.number(),
     }),
   ),
-  ...pageFields,
 });
 
 const abcClass = z.enum(['A', 'B', 'C']);
-const stability = z.enum(['even', 'jumpy', 'rare']);
+const stability = z.enum(stabilities);
 
-/** `GET stock/abc`: the importance × stability matrix (R-35). */
+/** `GET stock/abc`: the importance × stability matrix (S-19); share is a percent. */
 export const stockAbcSchema = z.object({
-  from: z.string(),
-  to: z.string(),
-  cells: z.array(z.object({ class: abcClass, stability, count: z.number(), share: z.number() })),
-  items: z.array(
+  month: z.string(),
+  seriesMonths: z.array(z.string()),
+  matrix: z.array(z.object({ class: abcClass, stability, count: z.number(), share: z.number() })),
+  ...pageFields,
+  rows: z.array(
     z.object({
       ...productRef,
       class: abcClass,
       stability,
-      turnover: z.number(),
-      average: z.number(),
-      sales: z.array(z.number()),
+      dollars: z.number(),
+      averagePerMonth: z.number(),
       stock: z.number(),
       toOrder: z.boolean(),
+      sold: z.array(z.number()),
     }),
   ),
-  ...pageFields,
 });

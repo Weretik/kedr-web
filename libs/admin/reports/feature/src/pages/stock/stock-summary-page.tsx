@@ -27,6 +27,7 @@ export function StockSummaryPage() {
     over: view.link(reportsPaths.stockPurchases),
     under: view.link(reportsPaths.stockPurchases, { kind: 'under' }),
     discrepancies: view.link(reportsPaths.stockDiscrepancies),
+    matching: reportsPaths.matching,
   };
   const summary = data && !isError && data.month === month ? data : null;
 
@@ -51,7 +52,7 @@ export function StockSummaryPage() {
             <Appear order={1}>
               <SummaryTrendCard
                 summary={summary}
-                title={`Склад і продажі · січень – ${formatSalesMonth(month).toLowerCase()}`}
+                title={`Склад і продажі · ${formatSalesMonth(summary.from).toLowerCase()} – ${formatSalesMonth(month).toLowerCase()}`}
               />
             </Appear>
             <Appear order={2}>

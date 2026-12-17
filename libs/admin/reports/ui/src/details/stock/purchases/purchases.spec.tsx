@@ -77,7 +77,16 @@ describe('ToOrderTable', () => {
   it('marks a product bought to order', () => {
     render(
       <ToOrderTable
-        rows={[{ ...product, outgoing: [1, 0, 2], outgoingTotal: 3, activeMonths: 2, dollars: 90 }]}
+        rows={[
+          {
+            ...product,
+            outgoing: [1, 0, 2],
+            outgoingTotal: 3,
+            activeMonths: 2,
+            storedMonths: 3,
+            dollars: 90,
+          },
+        ]}
         year={2026}
       />,
     );

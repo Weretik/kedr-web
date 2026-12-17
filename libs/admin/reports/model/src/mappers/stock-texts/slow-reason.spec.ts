@@ -12,8 +12,10 @@ const row = (patch: Partial<SlowRow> = {}): SlowRow => ({
   dollars: 1461,
   lastSale: '2025-12-01',
   monthsWithoutSales: 11,
+  average: 0,
   sales: [],
-  lastBatch: { month: '2026-11-01', quantity: 20, averageBefore: null },
+  lastBatch: { month: '2026-11-01', quantity: 20 },
+  incomingWithoutSales: true,
   coverMonths: null,
   ...patch,
 });
@@ -21,14 +23,14 @@ const row = (patch: Partial<SlowRow> = {}): SlowRow => ({
 describe('slowReason', () => {
   it('says the last sale and the batch that came without sales', () => {
     expect(slowReason(row(), 'noSales')).toBe(
-      'Останній продаж — гру 2025. Прихід 20 шт у листопаді, хоча продажів не було.',
+      'Останній продаж — гру 2025. Прихід 20 шт у листопаді, а продажів за рік не було.',
     );
   });
 
   it('says the batch came while it sold slowly, or that no batch came', () => {
-    const batch = { month: '2026-02-01', quantity: 60, averageBefore: 1.5 };
-    expect(slowReason(row({ lastBatch: batch }), 'noSales')).toContain(
-      'Прихід 60 шт у лютому, коли продавали 1,5/міс.',
+    const batch = { month: '2026-02-01', quantity: 60 };
+    expect(slowReason(row({ lastBatch: batch, incomingWithoutSales: false }), 'noSales')).toContain(
+      'Прихід 60 шт у лютому.',
     );
     expect(slowReason(row({ lastBatch: null, lastSale: null }), 'noSales')).toBe(
       'Не продавався за 2 роки. Приходів не було — лишок старої партії.',
@@ -36,10 +38,10 @@ describe('slowReason', () => {
   });
 
   it('says how long a batch lasts for a stock over a year', () => {
-    const batch = { month: '2026-10-01', quantity: 170, averageBefore: 13.2 };
-    expect(slowReason(row({ lastBatch: batch, coverMonths: 12.9 }), 'overYear')).toBe(
-      'Партія 170 шт у жовтні при продажах 13,2/міс — вистачить на 12,9 міс.',
-    );
+    const batch = { month: '2026-10-01', quantity: 170 };
+    expect(
+      slowReason(row({ lastBatch: batch, average: 13.2, coverMonths: 12.9 }), 'overYear'),
+    ).toBe('Партія 170 шт у жовтні при продажах 13,2/міс — вистачить на 12,9 міс.');
     expect(slowReason(row({ lastBatch: null }), 'overYear')).toBe(
       'Приходів не було — давній запас.',
     );

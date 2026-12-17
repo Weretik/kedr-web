@@ -1,10 +1,4 @@
-import {
-  formatCover,
-  formatDays,
-  formatDollars,
-  formatGroups,
-  longestGroup,
-} from '@admin/reports/model';
+import { formatCover, formatDays, formatDollars, formatGroups } from '@admin/reports/model';
 
 import { ChoiceCard } from '../../../components/cards/choice-card';
 import { ChoiceCardGrid } from '../../../components/cards/choice-card-grid';
@@ -13,7 +7,7 @@ import type { StockTurnover } from '@admin/reports/model';
 
 /** «Весь склад», «Групи довше 3 місяців», «Найдовша група» (spec admin/reports/003 R-32). */
 export function TurnoverCards({ report }: { report: StockTurnover }) {
-  const longest = longestGroup(report.groups);
+  const longest = report.slowest;
   return (
     <ChoiceCardGrid columns={3} label="Оборотність">
       <ChoiceCard

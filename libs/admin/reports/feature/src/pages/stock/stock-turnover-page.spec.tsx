@@ -27,8 +27,13 @@ describe('StockTurnoverPage', () => {
           : answer({
               month: filter.month,
               store: { days: 21, stockDollars: 335_000, salesPerMonth: 465_000 },
+              from: '2025-12-01',
               longGroups: { count: 0, dollars: 0 },
+              slowest: null,
               groups: [],
+              page: 1,
+              pageSize: 100,
+              total: 0,
             }),
       );
   });

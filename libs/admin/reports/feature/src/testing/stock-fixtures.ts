@@ -40,20 +40,27 @@ export const amount = (count: number) => ({ count, quantity: count * 10, dollars
 
 export const stockSummary = (month: string): StockSummary => ({
   month,
-  stock: { quantity: 120_000, dollars: 335_000, change: 0.08, changeSinceJanuary: 0.4 },
-  slow: { ...amount(12), change: 0.1, highestOfYear: false },
+  from: '2025-12-01',
+  stock: { quantity: 120_000, dollars: 335_000, change: 0.08, changeFromFirst: 0.4 },
+  slow: { count: 12, dollars: 1200, change: 0.1, highestOfWindow: false },
   lost: amount(5),
   overbought: amount(7),
-  discrepancies: { count: 233, quantity: 900 },
   series: [
-    { month: '2026-10-01', stockDollars: 310_000, salesDollars: 492_000, slowDollars: 30_000 },
-    { month, stockDollars: 335_000, salesDollars: 465_000, slowDollars: 33_000 },
+    { month: '2026-10-01', stockDollars: 310_000, salesDollars: 492_000 },
+    { month, stockDollars: 335_000, salesDollars: 465_000 },
   ],
-  days: { now: 21, before: 18 },
   storeCoverMonths: 0.7,
   groups: [{ group: 'KEDR Циліндри GWK', coverMonths: 20.3, stockDollars: 18_419 }],
   actions: [
-    { kind: 'stopBuying', count: 7, dollars: 35_087, example: null, months: null, quantity: null },
+    {
+      kind: 'slowGroup',
+      count: 7,
+      pieces: null,
+      dollars: 35_087,
+      example: 'KEDR Циліндри GWK',
+      month: null,
+      monthsOfCover: 20.3,
+    },
   ],
   top: { slow: [], overbought: [], underbought: [], discrepancies: [] },
 });

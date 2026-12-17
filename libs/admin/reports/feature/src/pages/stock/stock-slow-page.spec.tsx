@@ -29,7 +29,7 @@ const report = (filter: StockSlowFilter): StockSlow => ({
   noSales12: amount(10),
   overYear: amount(5),
   trend: [{ month: filter.month, dollars: 33_000, count: 30 }],
-  usualDollars: null,
+  usualDollars: 30_000,
   items: [
     {
       code: '7319',
@@ -41,6 +41,8 @@ const report = (filter: StockSlowFilter): StockSlow => ({
       monthsWithoutSales: 9,
       sales: [1, 0],
       lastBatch: null,
+      incomingWithoutSales: false,
+      average: 0.5,
       coverMonths: null,
     },
   ],

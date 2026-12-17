@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { coverBar, coverTone, discrepancyCells, longestGroup, pageOf } from './cover-bars';
+import { coverBar, coverTone, discrepancyCells, pageOf } from './cover-bars';
 
 describe('cover bars', () => {
   it('colors the months of stock: red past 6, amber past 2', () => {
@@ -22,9 +22,9 @@ describe('discrepancyCells', () => {
     const months = ['2026-01-01', '2026-02-01', '2026-03-01', '2026-04-01'];
     const row = {
       months: [
-        { month: '2026-01-01', outgoing: 500, sold: 0 },
-        { month: '2026-02-01', outgoing: 2, sold: 1 },
-        { month: '2026-04-01', outgoing: 0, sold: 35 },
+        { month: '2026-01-01', difference: 500 },
+        { month: '2026-02-01', difference: 1 },
+        { month: '2026-04-01', difference: -35 },
       ],
     };
     expect(discrepancyCells(row, months)).toEqual([
@@ -39,17 +39,5 @@ describe('discrepancyCells', () => {
 describe('pageOf', () => {
   it('cuts the rows of a page counted from 1', () => {
     expect(pageOf([1, 2, 3, 4, 5], 2, 2)).toEqual([3, 4]);
-  });
-});
-
-describe('longestGroup', () => {
-  it('takes the group with the most months of stock', () => {
-    const groups = [
-      { group: 'A', coverMonths: 2 },
-      { group: 'B', coverMonths: null },
-      { group: 'C', coverMonths: 20.3 },
-    ];
-    expect(longestGroup(groups)?.group).toBe('C');
-    expect(longestGroup([{ group: 'B', coverMonths: null }])).toBeNull();
   });
 });

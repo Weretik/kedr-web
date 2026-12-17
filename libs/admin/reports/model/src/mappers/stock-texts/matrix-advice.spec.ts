@@ -22,6 +22,6 @@ describe('matrixRowAdvice', () => {
   });
 
   it('gives the cell advice to the others', () => {
-    expect(matrixRowAdvice({ ...row, stability: 'jumpy' }).label).toBe('тримати із запасом');
+    expect(matrixRowAdvice({ ...row, stability: 'jumps' }).label).toBe('тримати із запасом');
   });
 });

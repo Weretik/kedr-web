@@ -36,11 +36,11 @@ const answer = (body: unknown) => {
   return calls;
 };
 
-const amount = { count: 1, quantity: 2, dollars: 3 };
-const page = { page: 1, pageSize: 50, total: 0, items: [] };
+const card = { count: 1, pieces: 2, dollars: 3 };
+const page = { page: 1, pageSize: 50, total: 0 };
 
 describe('stock api', () => {
-  it('reads the movement months and fills the checks the backend may leave out', async () => {
+  it('reads the movement months with in, out and end as the page names them', async () => {
     const calls = answer([
       {
         month: '2026-12-01',
@@ -50,32 +50,44 @@ describe('stock api', () => {
         rows: 1171,
         codes: 1171,
         newCodes: 18,
-        negativeRows: 14,
+        negativeRows: 1,
+        negativeExamples: [{ code: '7', name: 'Ручка', start: 0, in: -2, out: 0, end: -2 }],
         skippedRows: 0,
-        incoming: 89961,
-        outgoing: 90493,
-        endStock: 136386,
+        in: 89961,
+        out: 90493,
+        end: 136386,
         discrepancies: 3,
+        startMismatches: null,
+        sourceName: 'рух.xlsx',
+        uploadedAt: '2026-12-17T10:00:00Z',
       },
     ]);
 
     const result = await createStore().dispatch(stockApi.endpoints.getStockMonths.initiate());
 
     expect(calls[0]?.url).toBe('/api/admin/reports/stock/months');
-    expect(result.data?.[0]).toMatchObject({ isPartial: true, startMismatches: 0 });
-    expect(result.data?.[0]?.negativeExamples).toEqual([]);
+    expect(result.data?.[0]).toMatchObject({
+      isPartial: true,
+      incoming: 89961,
+      outgoing: 90493,
+      endStock: 136386,
+      startMismatches: null,
+    });
+    expect(result.data?.[0]?.negativeExamples).toEqual([
+      { code: '7', name: 'Ручка', incoming: -2, outgoing: 0 },
+    ]);
   });
 
   it('asks «Залежі» with the mode and the months (SC-19)', async () => {
     const calls = answer({
       month: '2026-11-01',
-      noSales3: amount,
-      noSales6: amount,
-      noSales12: amount,
-      overYear: amount,
+      windowMonths: [],
+      seriesMonths: [],
+      cards: { noSales3: card, noSales6: card, noSales12: card, overYear: card },
       trend: [],
-      usualDollars: null,
+      usualDollars: 0,
       ...page,
+      rows: [],
     });
 
     const result = await createStore().dispatch(
@@ -93,33 +105,31 @@ describe('stock api', () => {
     expect(calls[0]?.url).toBe(
       '/api/admin/reports/stock/slow?month=2026-11-01&page=1&pageSize=50&mode=noSales&minMonths=3',
     );
-    expect(result.data?.noSales3.dollars).toBe(3);
+    expect(result.data?.noSales3).toEqual({ count: 1, quantity: 2, dollars: 3 });
   });
 
   it('reads the rows of the asked purchases kind (SC-20)', async () => {
     const calls = answer({
-      kind: 'under',
       month: '2026-11-01',
-      from: '2026-01-01',
-      over: amount,
-      under: amount,
-      toOrder: amount,
-      page: 1,
-      pageSize: 50,
+      windowMonths: ['2025-12-01', '2026-11-01'],
+      cards: { over: card, under: card, toOrder: card },
+      ...page,
       total: 1,
-      items: [
+      over: [],
+      under: [
         {
           code: '19135',
           name: 'CLASS Ущільнювач',
           group: null,
           zeroMonths: ['2026-01-01'],
-          endStocks: [0, 5],
+          ends: [0, null],
           average: 15,
-          lostQuantity: 21,
+          lost: 21,
           lostDollars: 382,
           keepMinimum: 15,
         },
       ],
+      toOrder: [],
     });
 
     const result = await createStore().dispatch(
@@ -134,18 +144,47 @@ describe('stock api', () => {
     );
 
     expect(calls[0]?.url).toContain('kind=under');
-    expect(result.data?.kind === 'under' && result.data.items[0]?.lostQuantity).toBe(21);
+    expect(result.data).toMatchObject({ kind: 'under', from: '2025-12-01' });
+    expect(result.data?.kind === 'under' && result.data.items[0]).toMatchObject({
+      lostQuantity: 21,
+      endStocks: [0, null],
+    });
+  });
+
+  it('reads every turnover group on one page', async () => {
+    const calls = answer({
+      month: '2026-11-01',
+      windowMonths: [],
+      store: { stockDollars: 1, salesPerMonth: 1, months: 1, days: 30 },
+      slowGroups: { count: 2, stockDollars: 900 },
+      slowest: null,
+      ...page,
+      groups: [],
+    });
+
+    const result = await createStore().dispatch(
+      stockAnalysisApi.endpoints.getStockTurnover.initiate({ month: '2026-11-01' }),
+    );
+
+    expect(calls[0]?.url).toBe(
+      '/api/admin/reports/stock/turnover?month=2026-11-01&page=1&pageSize=100',
+    );
+    expect(result.data?.longGroups).toEqual({ count: 2, dollars: 900 });
   });
 
   it('saves a code link with the name and the code (SC-24)', async () => {
-    const calls = answer(null);
+    const calls = answer({ name: 'Завіса 100*75', nameKey: 'k', code: '26657', notProduct: false });
 
     await createStore().dispatch(
       stockMatchingApi.endpoints.linkStockCode.initiate({ name: 'Завіса 100*75', code: '26657' }),
     );
 
     expect(calls[0]).toMatchObject({ method: 'PUT', url: '/api/admin/reports/stock/code-links' });
-    expect(JSON.parse(calls[0]?.body ?? '')).toEqual({ name: 'Завіса 100*75', code: '26657' });
+    expect(JSON.parse(calls[0]?.body ?? '')).toEqual({
+      name: 'Завіса 100*75',
+      code: '26657',
+      notProduct: null,
+    });
   });
 
   it('asks a product block by its code', async () => {

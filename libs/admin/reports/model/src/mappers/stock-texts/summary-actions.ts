@@ -1,11 +1,13 @@
 import { formatProducts } from '../insights/insight-text';
+import { formatCover, formatPieces } from '../stock-month/stock-format';
+import { monthIn } from '../stock-month/stock-month-text';
 import { formatDollars } from '../texts/report-format';
 
 import type { StockTone } from './slow-reason';
 import type { SummaryAction } from '../../entities/stock-analysis/stock-summary';
 
-/** The page a decision opens: «Залежі», «Закупки» (over or under) or «Розбіжності». */
-export type SummaryTarget = 'slow' | 'over' | 'under' | 'discrepancies';
+/** The page a decision opens: «Залежі», «Закупки» (over or under), «Розбіжності» or «Зіставлення». */
+export type SummaryTarget = 'slow' | 'over' | 'under' | 'discrepancies' | 'matching';
 
 export interface SummaryActionText {
   title: string;
@@ -24,55 +26,70 @@ const money = (action: SummaryAction, approx = false) =>
   action.dollars === null
     ? String(action.count)
     : `${approx ? '≈ ' : ''}${formatDollars(action.dollars)}`;
+const biggest = (action: SummaryAction) =>
+  action.example ? ` Найбільше — ${action.example}.` : '';
 
 /** «Що вирішити»: the title, one line and the money of a decision (spec admin/reports/003 R-28). */
 export function summaryActionText(action: SummaryAction): SummaryActionText {
   switch (action.kind) {
-    case 'stopBuying':
+    case 'slowGroup':
       return {
         title: `Не закуповувати ${action.example ?? ''}`.trim(),
-        text: `Запасу на ${words(action.months ?? 0, 'місяць', 'місяці', 'місяців')} продажів.`,
+        text:
+          action.monthsOfCover === null
+            ? 'Група лежить без продажів.'
+            : `Запасу на ${formatCover(action.monthsOfCover)} продажів.`,
         figure: money(action),
         tone: 'bad',
         target: 'slow',
       };
-    case 'smallerBatches':
+    case 'overbought':
       return {
         title: `Зменшити партії: перекупили ${formatProducts(action.count)}`,
-        text: `${action.example ? `Найбільше — ${action.example}. ` : ''}Наступні партії — не більше 3 міс продажів.`,
+        text: `${biggest(action).trim()} Наступні партії — не більше 3 міс продажів.`.trim(),
         figure: money(action),
         tone: 'warn',
         target: 'over',
       };
-    case 'sellSlow': {
-      const year = action.months ?? 0;
+    case 'slowOverYear':
       return {
-        title: 'Розпродати або запропонувати залежі',
-        text: `${formatProducts(year)} не продавались рік і більше, ще ${action.count - year} — 3–12 міс. Запропонуйте тим, хто брав.`,
+        title: 'Розпродати залежі',
+        text: `${formatProducts(action.count)} не продавались рік і більше.${biggest(action)}`,
         figure: money(action),
         tone: 'bad',
         target: 'slow',
       };
-    }
-    case 'keepMinimum':
+    case 'slowMonths':
+      return {
+        title: 'Запропонувати залежі покупцям',
+        text: `${formatProducts(action.count)} не продавались 3–12 міс. Запропонуйте тим, хто брав.`,
+        figure: money(action),
+        tone: 'warn',
+        target: 'slow',
+      };
+    case 'underbought':
       return {
         title: `Тримати мінімум для ${ofProducts(action.count)}, що закінчувались`,
-        text: action.example
-          ? `Наприклад, ${action.example} — беруть ${action.quantity ?? 0} шт на місяць.`
-          : 'На складі був нуль, а товар беруть щомісяця.',
+        text: `Через нуль не продали ≈ ${formatPieces(action.pieces ?? 0)}.${biggest(action)}`,
         figure: money(action, true),
         tone: 'warn',
         target: 'under',
       };
-    case 'checkData': {
-      const names = action.quantity ?? 0;
+    case 'discrepancies':
       return {
         title: 'Доручити перевірити дані',
-        text: `У ${ofProducts(action.count)} розхід не дорівнює продажам.${names ? ` ${words(names, 'назва', 'назви', 'назв')} з продажів не зіставлені.` : ''}`,
-        figure: names ? `${action.count} + ${names}` : String(action.count),
+        text: `${action.month ? `У ${monthIn(action.month)} у` : 'У'} ${ofProducts(action.count)} розхід не дорівнює продажам.`,
+        figure: String(action.count),
         tone: 'info',
         target: 'discrepancies',
       };
-    }
+    case 'namesWithoutCode':
+      return {
+        title: 'Зіставити назви з продажів',
+        text: `${words(action.count, 'назва', 'назви', 'назв')} з продажів без коду 1С.${biggest(action)}`,
+        figure: money(action),
+        tone: 'info',
+        target: 'matching',
+      };
   }
 }

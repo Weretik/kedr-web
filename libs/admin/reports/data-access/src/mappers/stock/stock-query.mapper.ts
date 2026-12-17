@@ -1,11 +1,11 @@
 import type {
-  DiscrepanciesQuery,
-  PurchasesQuery,
-  SlowQuery,
   StockAbcQuery,
+  StockDiscrepanciesQuery,
   StockListQuery,
   StockPageQuery,
-} from '../../contracts/stock-paths.contract';
+  StockPurchasesQuery,
+  StockSlowQuery,
+} from '../../contracts/stock.contract';
 import type {
   StockAbcFilter,
   StockDiscrepanciesFilter,
@@ -24,20 +24,23 @@ export const toStockListQuery = (filter: StockListFilter): StockListQuery => ({
   pageSize: filter.pageSize,
 });
 
-export const toSlowQuery = (filter: StockSlowFilter): SlowQuery => ({
+export const toSlowQuery = (filter: StockSlowFilter): StockSlowQuery => ({
   ...toStockListQuery(filter),
   mode: filter.mode,
-  minMonths: Number(filter.minMonths) as SlowQuery['minMonths'],
+  minMonths: Number(filter.minMonths),
 });
 
-export const toPurchasesQuery = (filter: StockPurchasesFilter): PurchasesQuery => ({
+export const toPurchasesQuery = (filter: StockPurchasesFilter): StockPurchasesQuery => ({
   ...toStockListQuery(filter),
   kind: filter.kind,
 });
 
-export const toDiscrepanciesQuery = (filter: StockDiscrepanciesFilter): DiscrepanciesQuery => ({
+/** «Розхід більший» is the backend's `moreOut`, «Продано більше» its `moreSold`. */
+export const toDiscrepanciesQuery = (
+  filter: StockDiscrepanciesFilter,
+): StockDiscrepanciesQuery => ({
   ...toStockListQuery(filter),
-  direction: filter.direction,
+  direction: filter.direction === 'more' ? 'moreOut' : 'moreSold',
 });
 
 export const toStockAbcQuery = (filter: StockAbcFilter): StockAbcQuery => ({

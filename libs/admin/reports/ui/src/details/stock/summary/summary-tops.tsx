@@ -20,7 +20,7 @@ const lists: TopList[] = [
     title: 'Найбільші залежі',
     target: 'slow',
     tone: 'bad',
-    value: (row) => formatDollars(row.value),
+    value: (row) => formatDollars(row.dollars),
   },
   {
     key: 'overbought',

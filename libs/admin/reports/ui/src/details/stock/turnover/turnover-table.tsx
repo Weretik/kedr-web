@@ -17,7 +17,7 @@ import type { TurnoverGroup } from '@admin/reports/model';
 
 const numberCell = { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } as const;
 
-/** «Групи»: the cover trend from January, the last bar colored; only problems get an action (R-32). */
+/** «Групи»: the cover trend over the window, the last bar colored; only problems get an action (R-32). */
 export function TurnoverTable({
   groups,
   trendLabel,

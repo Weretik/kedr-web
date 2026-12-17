@@ -1,4 +1,4 @@
-import { indexSeries, summaryTrendNote } from '@admin/reports/model';
+import { formatSalesMonth, indexSeries, summaryTrendNote } from '@admin/reports/model';
 import { SectionCard } from '@admin/shared/ui';
 import { Alert, Stack, Typography } from '@mui/material';
 
@@ -8,15 +8,16 @@ import { IndexLinesChart } from '../../../components/stock-charts/index-lines-ch
 
 import type { StockSummary } from '@admin/reports/model';
 
-/** «Склад і продажі»: January = 100 % and the note of the last change (spec admin/reports/003 R-28). */
+/** «Склад і продажі»: the first window month = 100 % and the note of the last change (spec admin/reports/003 R-28). */
 export function SummaryTrendCard({ summary, title }: { summary: StockSummary; title: string }) {
   const colors = useChartColors();
   const data = indexSeries(summary.series);
-  const note = summaryTrendNote(summary.series, summary.days);
+  const note = summaryTrendNote(summary.series);
   return (
     <SectionCard title={title}>
       <Typography color="text.secondary" variant="body2">
-        Січень = 100 %. Червона — гроші в складі, зелена — оборот за місяць.
+        {formatSalesMonth(summary.from)} = 100 %. Червона — гроші в складі, зелена — оборот за
+        місяць.
       </Typography>
       <Stack spacing={1}>
         <ChartLegend

@@ -7,7 +7,7 @@ import type { MatrixRow, Stability } from '../../entities/stock-analysis/stock-a
 /** The column heads of the matrix: what «Рівно», «Скаче», «Рідко» mean (spec admin/reports/003 R-35). */
 export const stabilityTexts: Record<Stability, { title: string; text: string; short: string }> = {
   even: { title: 'Рівно', text: 'беруть щомісяця приблизно стільки ж', short: 'рівно' },
-  jumpy: { title: 'Скаче', text: 'беруть щомісяця, але то багато, то мало', short: 'скаче' },
+  jumps: { title: 'Скаче', text: 'беруть щомісяця, але то багато, то мало', short: 'скаче' },
   rare: { title: 'Рідко', text: '8+ місяців з 24 без продажів', short: 'рідко' },
 };
 
@@ -20,13 +20,13 @@ export const abcClassShares: Record<AbcClass, string> = {
 
 const cellAdvice: Record<`${AbcClass}-${Stability}`, StockChipText> = {
   'A-even': { label: 'тримати завжди', tone: 'good' },
-  'A-jumpy': { label: 'тримати із запасом', tone: 'warn' },
+  'A-jumps': { label: 'тримати із запасом', tone: 'warn' },
   'A-rare': { label: 'під замовлення', tone: 'info' },
   'B-even': { label: 'тримати завжди', tone: 'good' },
-  'B-jumpy': { label: 'закупати під прогноз', tone: 'warn' },
+  'B-jumps': { label: 'закупати під прогноз', tone: 'warn' },
   'B-rare': { label: 'під замовлення', tone: 'info' },
   'C-even': { label: 'малими партіями', tone: 'neutral' },
-  'C-jumpy': { label: 'малими партіями', tone: 'neutral' },
+  'C-jumps': { label: 'малими партіями', tone: 'neutral' },
   'C-rare': { label: 'під замовлення або вивести', tone: 'bad' },
 };
 

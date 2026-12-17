@@ -6,8 +6,8 @@ import type { StockProduct } from '../../entities/stock-data/stock-product';
 
 const asSlowRow = (product: StockProduct) => ({
   ...product,
-  monthsWithoutSales: 0,
   sales: [],
+  incomingWithoutSales: false,
 });
 
 /** The problem note of the block «Склад» (spec admin/reports/003 R-34); no note when all is fine. */

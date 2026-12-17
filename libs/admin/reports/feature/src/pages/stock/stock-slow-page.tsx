@@ -34,7 +34,7 @@ export function StockSlowPage() {
           <Appear order={1}>
             <SlowTrendChart
               report={report}
-              title={`Залежі по місяцях · січень – ${formatSalesMonth(month).toLowerCase()}`}
+              title={`Залежі по місяцях · ${formatSalesMonth(report.trend[0]?.month ?? month).toLowerCase()} – ${formatSalesMonth(month).toLowerCase()}`}
             />
           </Appear>
           <Appear order={2}>

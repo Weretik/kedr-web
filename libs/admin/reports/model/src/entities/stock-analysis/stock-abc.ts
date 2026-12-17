@@ -2,7 +2,7 @@ import type { AbcClass } from '../insights/sales-abc';
 import type { StockListFilter, StockPage, StockProductRef } from '../stock-data/stock-filter';
 
 /** «Рівно», «Скаче», «Рідко» over 24 months (spec admin/reports/003 R-35). */
-export const stabilities = ['even', 'jumpy', 'rare'] as const;
+export const stabilities = ['even', 'jumps', 'rare'] as const;
 export type Stability = (typeof stabilities)[number];
 
 /** A cell of the matrix, `A-even` … `C-rare`. */

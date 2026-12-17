@@ -3,14 +3,14 @@ import { describe, expect, it } from 'vitest';
 import { indexSeries, lastChange, summaryTrendNote } from './summary-trend';
 
 const series = [
-  { month: '2026-01-01', stockDollars: 200, salesDollars: 100, slowDollars: 10 },
-  { month: '2026-09-01', stockDollars: 200, salesDollars: 150, slowDollars: 10 },
-  { month: '2026-10-01', stockDollars: 260, salesDollars: 140, slowDollars: 10 },
-  { month: '2026-11-01', stockDollars: 302, salesDollars: 132, slowDollars: 12 },
+  { month: '2026-01-01', stockDollars: 200, salesDollars: 100 },
+  { month: '2026-09-01', stockDollars: 200, salesDollars: 150 },
+  { month: '2026-10-01', stockDollars: 260, salesDollars: 140 },
+  { month: '2026-11-01', stockDollars: 302, salesDollars: 132 },
 ];
 
 describe('indexSeries', () => {
-  it('counts every month against January = 100 %', () => {
+  it('counts every month against the first = 100 %', () => {
     expect(indexSeries(series)).toEqual({
       labels: ['січ', 'вер', 'жов', 'лис'],
       stock: [100, 100, 130, 151],
@@ -18,23 +18,23 @@ describe('indexSeries', () => {
     });
   });
 
-  it('leaves a series without January money at 100', () => {
+  it('leaves a series without money in the first month at 100', () => {
     expect(indexSeries([{ ...series[0], stockDollars: 0 }]).stock).toEqual([100]);
   });
 });
 
 describe('summaryTrendNote', () => {
-  it('compares the last two months with the month before them and names the days', () => {
-    expect(summaryTrendNote(series, { now: 23, before: 15 })).toEqual({
-      text: 'З вересня склад +51 %, продажі −12 %. Товару на складі — на 23 дні продажів (у вересні було 15).',
+  it('compares the last two months with the month before them', () => {
+    expect(summaryTrendNote(series)).toEqual({
+      text: 'З вересня склад +51 %, продажі −12 %.',
       tone: 'bad',
     });
   });
 
   it('is calm when sales grow faster and quiet with too few months', () => {
     const calm = series.map((item) => ({ ...item, salesDollars: item.stockDollars * 2 }));
-    expect(summaryTrendNote(calm, { now: null, before: null })?.tone).toBe('info');
-    expect(summaryTrendNote(series.slice(0, 2), { now: null, before: null })).toBeNull();
+    expect(summaryTrendNote(calm)?.tone).toBe('info');
+    expect(summaryTrendNote(series.slice(0, 2))).toBeNull();
   });
 });
 

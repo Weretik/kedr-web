@@ -23,8 +23,8 @@ export interface StockMonth {
   outgoing: number;
   endStock: number;
   discrepancies: number;
-  /** Codes whose start is not the end of the month before. */
-  startMismatches: number;
+  /** Codes whose start is not the end of the month before; null without the month before. */
+  startMismatches: number | null;
   negativeExamples: StockNegativeRow[];
 }
 

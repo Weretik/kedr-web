@@ -1,15 +1,13 @@
-import { apiCall } from '@admin/shared/api-client';
+import { apiCall, apiClient } from '@admin/shared/api-client';
 
-import { stockClient } from './stock-client';
 import { codeLinksTag, stockApi, stockTag } from './stock-data.api';
-import { toDiscrepanciesQuery, toStockPageQuery } from '../../mappers/stock/stock-query.mapper';
 import {
   mapCodesWithoutProduct,
   mapStockCodeLinks,
   mapStockDiscrepancies,
-} from '../../mappers/stock/stock-response.mapper';
+} from '../../mappers/stock/stock-checks.mapper';
+import { toDiscrepanciesQuery, toStockPageQuery } from '../../mappers/stock/stock-query.mapper';
 
-import type { CodeLinkBody } from '../../contracts/stock-paths.contract';
 import type {
   CodeLinkInput,
   StockCodeLinks,
@@ -25,7 +23,7 @@ export const stockMatchingApi = stockApi.injectEndpoints({
     getStockDiscrepancies: build.query<StockDiscrepancies, StockDiscrepanciesFilter>({
       queryFn: (filter, { signal }) =>
         apiCall(
-          stockClient.GET('/api/admin/reports/stock/discrepancies', {
+          apiClient.GET('/api/admin/reports/stock/discrepancies', {
             params: { query: toDiscrepanciesQuery(filter) },
             signal,
           }),
@@ -36,7 +34,7 @@ export const stockMatchingApi = stockApi.injectEndpoints({
     getStockCodeLinks: build.query<StockCodeLinks, StockMatchingFilter>({
       queryFn: (filter, { signal }) =>
         apiCall(
-          stockClient.GET('/api/admin/reports/stock/code-links', {
+          apiClient.GET('/api/admin/reports/stock/code-links', {
             params: { query: toStockPageQuery(filter) },
             signal,
           }),
@@ -47,7 +45,7 @@ export const stockMatchingApi = stockApi.injectEndpoints({
     getCodesWithoutProduct: build.query<StockCodesWithoutProduct, StockMatchingFilter>({
       queryFn: (filter, { signal }) =>
         apiCall(
-          stockClient.GET('/api/admin/reports/stock/codes-without-product', {
+          apiClient.GET('/api/admin/reports/stock/codes-without-product', {
             params: { query: toStockPageQuery(filter) },
             signal,
           }),
@@ -59,8 +57,8 @@ export const stockMatchingApi = stockApi.injectEndpoints({
     linkStockCode: build.mutation<void, CodeLinkInput>({
       queryFn: (input, { signal }) =>
         apiCall(
-          stockClient.PUT('/api/admin/reports/stock/code-links', {
-            body: { name: input.name, code: input.code } satisfies CodeLinkBody,
+          apiClient.PUT('/api/admin/reports/stock/code-links', {
+            body: { name: input.name, code: input.code, notProduct: null },
             signal,
           }),
           () => undefined,

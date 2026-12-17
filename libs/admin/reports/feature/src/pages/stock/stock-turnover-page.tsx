@@ -41,7 +41,10 @@ export function StockTurnoverPage() {
           </Appear>
           <Appear order={2}>
             <SectionCard title={`Групи · ${stockEndTitle(month)}`}>
-              <TurnoverTable groups={report.groups} trendLabel={`січ → ${shortMonth(month)}`} />
+              <TurnoverTable
+                groups={report.groups}
+                trendLabel={`${shortMonth(report.from)} → ${shortMonth(month)}`}
+              />
             </SectionCard>
           </Appear>
         </>

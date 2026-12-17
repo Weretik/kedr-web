@@ -1,6 +1,7 @@
+import { salesUploadStatuses } from '@admin/reports/model';
 import { z } from 'zod';
 
-/** `GET stock/months`: one stored movement month; checks the brief did not list default to empty. */
+/** `GET stock/months`: one stored movement month (KedrStore reports/003 S-5). */
 export const stockMonthSchema = z.object({
   month: z.string(),
   periodFrom: z.string(),
@@ -10,32 +11,25 @@ export const stockMonthSchema = z.object({
   codes: z.number(),
   newCodes: z.number(),
   negativeRows: z.number(),
+  negativeExamples: z.array(
+    z.object({ code: z.string(), name: z.string(), in: z.number(), out: z.number() }),
+  ),
   skippedRows: z.number(),
-  incoming: z.number(),
-  outgoing: z.number(),
-  endStock: z.number(),
+  in: z.number(),
+  out: z.number(),
+  end: z.number(),
   discrepancies: z.number(),
-  startMismatches: z.number().default(0),
-  negativeExamples: z
-    .array(
-      z.object({
-        code: z.string(),
-        name: z.string(),
-        incoming: z.number(),
-        outgoing: z.number(),
-      }),
-    )
-    .default([]),
+  startMismatches: z.number().nullable(),
 });
 
 export const stockMonthListSchema = z.array(stockMonthSchema);
 
-/** `stock/uploads`: one movement file of the background queue, statuses as the sales upload. */
+/** `stock/uploads`: one movement file of the background queue, statuses as the sales upload (S-2, S-3). */
 export const stockUploadSchema = z.object({
   id: z.string(),
   fileName: z.string(),
   size: z.number(),
-  status: z.enum(['queued', 'processing', 'done', 'failed']),
+  status: z.enum(salesUploadStatuses),
   receivedAt: z.string(),
   finishedAt: z.string().nullable(),
   error: z.string().nullable(),

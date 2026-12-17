@@ -19,9 +19,13 @@ export interface SlowRow extends StockProductRef {
   dollars: number;
   lastSale: string | null;
   monthsWithoutSales: number;
+  /** Sold per month over the 12 months up to the chosen one. */
+  average: number;
   /** Sold pieces per month, 24 months up to the chosen one, oldest first. */
   sales: number[];
   lastBatch: StockBatch | null;
+  /** An incoming in the 12 months up to the chosen one with no sale in them. */
+  incomingWithoutSales: boolean;
   coverMonths: number | null;
 }
 
@@ -38,7 +42,7 @@ export interface StockSlow extends StockPage<SlowRow> {
   noSales12: StockAmount;
   overYear: StockAmount;
   trend: SlowTrendMonth[];
-  /** The usual slow money (the average of the trend); null with too few months. */
+  /** The usual slow money: the average of the trend. */
   usualDollars: number | null;
 }
 

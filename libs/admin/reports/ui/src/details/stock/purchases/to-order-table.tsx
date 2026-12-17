@@ -48,7 +48,7 @@ export function ToOrderTable({ rows, year }: { rows: readonly ToOrderRow[]; year
                 {formatPieces(row.outgoingTotal)}
               </TableCell>
               <TableCell align="right" sx={numberCell}>
-                {row.activeMonths} з {row.outgoing.length}
+                {row.activeMonths} з {row.storedMonths}
               </TableCell>
               <TableCell align="right" sx={{ ...numberCell, color: 'info.main', fontWeight: 700 }}>
                 {formatDollars(row.dollars)}

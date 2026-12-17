@@ -1,44 +1,56 @@
+import { summaryActionKinds } from '@admin/reports/model';
 import { z } from 'zod';
 
-import { amountSchema } from './stock-common.schemas';
+import { countSchema } from './stock-common.schemas';
 
-const change = z.number().nullable();
-const topRow = z.object({ code: z.string(), name: z.string(), value: z.number() });
+const percent = z.number().nullable();
+const topRow = z.object({
+  code: z.string(),
+  name: z.string(),
+  value: z.number(),
+  dollars: z.number(),
+});
 
-/** `GET stock/summary` (spec admin/reports/003 R-28). */
+/** `GET stock/summary` (KedrStore reports/003 S-20); changes are percents. */
 export const stockSummarySchema = z.object({
   month: z.string(),
-  stock: z.object({
-    quantity: z.number(),
-    dollars: z.number(),
-    change,
-    changeSinceJanuary: change,
+  windowMonths: z.array(z.string()),
+  tiles: z.object({
+    stock: z.object({
+      dollars: z.number(),
+      pieces: z.number(),
+      changeFromPrevious: percent,
+      changeFromFirst: percent,
+    }),
+    slow: z.object({
+      count: z.number(),
+      dollars: z.number(),
+      change: percent,
+      isWindowHighest: z.boolean(),
+    }),
+    underbought: countSchema,
+    overbought: countSchema,
   }),
-  slow: amountSchema.extend({ change, highestOfYear: z.boolean() }),
-  lost: amountSchema,
-  overbought: amountSchema,
-  discrepancies: z.object({ count: z.number(), quantity: z.number() }),
   series: z.array(
+    z.object({ month: z.string(), stockDollars: z.number(), salesDollars: z.number() }),
+  ),
+  groups: z.array(
     z.object({
-      month: z.string(),
+      group: z.string(),
       stockDollars: z.number(),
-      salesDollars: z.number(),
-      slowDollars: z.number(),
+      monthsOfCover: z.number().nullable(),
     }),
   ),
-  days: z.object({ now: z.number().nullable(), before: z.number().nullable() }),
-  storeCoverMonths: z.number().nullable(),
-  groups: z.array(
-    z.object({ group: z.string(), coverMonths: z.number(), stockDollars: z.number() }),
-  ),
+  storeMonthsOfCover: z.number().nullable(),
   actions: z.array(
     z.object({
-      kind: z.enum(['stopBuying', 'smallerBatches', 'sellSlow', 'keepMinimum', 'checkData']),
+      kind: z.enum(summaryActionKinds),
       count: z.number(),
+      pieces: z.number().nullable(),
       dollars: z.number().nullable(),
       example: z.string().nullable(),
-      months: z.number().nullable(),
-      quantity: z.number().nullable(),
+      month: z.string().nullable(),
+      monthsOfCover: z.number().nullable(),
     }),
   ),
   top: z.object({
@@ -49,23 +61,29 @@ export const stockSummarySchema = z.object({
   }),
 });
 
-/** `GET stock/turnover` (R-32). */
+export const turnoverGroupSchema = z.object({
+  group: z.string(),
+  products: z.number(),
+  stockDollars: z.number(),
+  salesPerMonth: z.number(),
+  monthsOfCover: z.number().nullable(),
+  slowDollars: z.number(),
+  trend: z.array(z.number().nullable()),
+});
+
+/** `GET stock/turnover` (S-18). */
 export const stockTurnoverSchema = z.object({
   month: z.string(),
+  windowMonths: z.array(z.string()),
   store: z.object({
-    days: z.number().nullable(),
     stockDollars: z.number(),
     salesPerMonth: z.number(),
+    days: z.number().nullable(),
   }),
-  longGroups: z.object({ count: z.number(), dollars: z.number() }),
-  groups: z.array(
-    z.object({
-      group: z.string(),
-      products: z.number(),
-      stockDollars: z.number(),
-      salesPerMonth: z.number(),
-      coverMonths: z.number().nullable(),
-      trend: z.array(z.number().nullable()),
-    }),
-  ),
+  slowGroups: z.object({ count: z.number(), stockDollars: z.number() }),
+  slowest: turnoverGroupSchema.nullable(),
+  page: z.number(),
+  pageSize: z.number(),
+  total: z.number(),
+  groups: z.array(turnoverGroupSchema),
 });

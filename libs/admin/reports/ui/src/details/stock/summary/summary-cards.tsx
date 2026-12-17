@@ -37,6 +37,8 @@ const changeChip = (change: StockChange, text: string) =>
 export function SummaryCards({ summary }: { summary: StockSummary }) {
   const previous = summary.series[summary.series.length - 2]?.month;
   const toPrevious = previous ? `до ${monthGenitive(previous)}` : '';
+  const sameYear = summary.from.slice(0, 4) === summary.month.slice(0, 4);
+  const sinceFirst = `з ${sameYear ? monthGenitive(summary.from) : monthYearGenitive(summary.from)}`;
   return (
     <ChoiceCardGrid label="Підсумок складу">
       <ChoiceCard
@@ -46,7 +48,7 @@ export function SummaryCards({ summary }: { summary: StockSummary }) {
             chips={
               <>
                 {changeChip(summary.stock.change, toPrevious)}
-                {changeChip(summary.stock.changeSinceJanuary, 'з січня')}
+                {changeChip(summary.stock.changeFromFirst, sinceFirst)}
               </>
             }
           >
@@ -63,8 +65,8 @@ export function SummaryCards({ summary }: { summary: StockSummary }) {
             chips={
               <>
                 {changeChip(summary.slow.change, toPrevious)}
-                {summary.slow.highestOfYear ? (
-                  <ToneChip label="найбільше за рік" tone="bad" />
+                {summary.slow.highestOfWindow ? (
+                  <ToneChip label="найбільше за 12 міс" tone="bad" />
                 ) : null}
               </>
             }

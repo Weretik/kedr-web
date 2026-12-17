@@ -8,20 +8,14 @@ export const productRef = {
 };
 
 /** Products, pieces and dollars of one card. */
-export const amountSchema = z.object({
+export const countSchema = z.object({
   count: z.number(),
-  quantity: z.number(),
+  pieces: z.number(),
   dollars: z.number(),
 });
 
 /** The page fields of a list paged in SQL. */
 export const pageFields = { page: z.number(), pageSize: z.number(), total: z.number() };
 
-/** A last incoming batch. */
-export const batchSchema = z.object({
-  month: z.string(),
-  quantity: z.number(),
-  averageBefore: z.number().nullable(),
-});
-
-export const groupsSchema = z.array(z.string());
+/** `GET stock/groups`: a group and its codes. */
+export const groupsSchema = z.array(z.object({ group: z.string(), products: z.number() }));

@@ -15,36 +15,43 @@ vi.mock('../../../components/stock-charts/index-lines-chart', () => ({
 const amount = { count: 12, quantity: 340, dollars: 4200 };
 const summary: StockSummary = {
   month: '2026-11-01',
-  stock: { quantity: 120_000, dollars: 335_000, change: 0.08, changeSinceJanuary: 0.4 },
-  slow: { ...amount, change: 0.1, highestOfYear: true },
+  from: '2025-12-01',
+  stock: { quantity: 120_000, dollars: 335_000, change: 0.08, changeFromFirst: 0.4 },
+  slow: { count: 12, dollars: 4200, change: 0.1, highestOfWindow: true },
   lost: { count: 5, quantity: 90, dollars: 1300 },
   overbought: amount,
-  discrepancies: { count: 233, quantity: 900 },
   series: [
-    { month: '2026-10-01', stockDollars: 310_000, salesDollars: 492_000, slowDollars: 30_000 },
-    { month: '2026-11-01', stockDollars: 335_000, salesDollars: 465_000, slowDollars: 33_000 },
+    { month: '2026-10-01', stockDollars: 310_000, salesDollars: 492_000 },
+    { month: '2026-11-01', stockDollars: 335_000, salesDollars: 465_000 },
   ],
-  days: { now: 21, before: 18 },
   storeCoverMonths: 0.7,
   groups: [{ group: 'KEDR Циліндри GWK', coverMonths: 20.3, stockDollars: 18_419 }],
   actions: [
-    { kind: 'stopBuying', count: 7, dollars: 35_087, example: null, months: null, quantity: null },
+    {
+      kind: 'slowGroup',
+      count: 7,
+      pieces: null,
+      dollars: 35_087,
+      example: 'KEDR Циліндри GWK',
+      month: null,
+      monthsOfCover: 20.3,
+    },
   ],
   top: {
-    slow: [{ code: '7319', name: 'Циліндр GWK 70 (шт.)', value: 2100 }],
+    slow: [{ code: '7319', name: 'Циліндр GWK 70 (шт.)', value: 35, dollars: 2100 }],
     overbought: [],
     underbought: [],
     discrepancies: [],
   },
 };
-const hrefs = { slow: '/s', over: '/o', under: '/u', discrepancies: '/d' };
+const hrefs = { slow: '/s', over: '/o', under: '/u', discrepancies: '/d', matching: '/m' };
 
 describe('SummaryCards', () => {
-  it('shows the stock money and marks the slow money as the highest of the year', () => {
+  it('shows the stock money and marks the slow money as the highest of the window', () => {
     render(<SummaryCards summary={summary} />);
     expect(screen.getByText('Гроші в складі')).toBeTruthy();
-    expect(screen.getByText('найбільше за рік')).toBeTruthy();
-    expect(screen.getByText(/з січня/)).toBeTruthy();
+    expect(screen.getByText('найбільше за 12 міс')).toBeTruthy();
+    expect(screen.getByText(/з грудня 2025/)).toBeTruthy();
   });
 });
 
