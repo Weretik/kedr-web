@@ -35,7 +35,11 @@ import { AdminShellRoute } from './admin-shell-route';
 import { guardSection } from './section-guard';
 import { CustomerPicker } from '../slots/customer-picker/customer-picker';
 import { CustomerPriceTypes } from '../slots/customer-price-types/customer-price-types';
-import { RetailPricesAction, SiteRefreshAction } from '../slots/session/permission-actions';
+import {
+  ProductStockSection,
+  RetailPricesAction,
+  SiteRefreshAction,
+} from '../slots/session/permission-actions';
 import {
   useCanEditCatalog,
   useDashboardQuickActions,
@@ -83,6 +87,7 @@ export function AppRouter() {
           createProductsRoutes({
             onAddProduct: (productId) => addProductToCurrentOrder(String(productId)),
             renderSiteModel: (productId) => <ProductSiteModelSection productId={productId} />,
+            renderStock: (productId) => <ProductStockSection productId={productId} />,
             listActions: <RetailPricesAction />,
             useCanEditCatalog,
           }),

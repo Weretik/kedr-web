@@ -275,6 +275,22 @@ describe('products navigation context', () => {
     expect(screen.getByText(/^Модель товару \d+$/u)).toBeTruthy();
   });
 
+  it('shows the stock block the app gives for the product (reports spec 003 SC-23)', () => {
+    const renderStock = vi.fn((productId: number) => <p>Склад товару {productId}</p>);
+    render(
+      <MemoryRouter initialEntries={['/catalog/cable']}>
+        <Routes>
+          <Route
+            element={<ProductDetailsPage renderStock={renderStock} />}
+            path="/catalog/:productSlug"
+          />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(/^Склад товару \d+$/u)).toBeTruthy();
+  });
+
   it('shows the missing-product state for the normalized 404 error', () => {
     api.details.mockReturnValue({
       error: { code: 'NotFound', status: 404 },

@@ -14,6 +14,8 @@ export interface ProductsRouteOptions {
   useCanEditCatalog?: () => boolean;
   /** The product's site model block from the site models feature («Модель на сайті»). */
   renderSiteModel?: (productId: number) => ReactNode;
+  /** The product's block «Склад» from the stock reports (spec admin/reports/003 R-34). */
+  renderStock?: (productId: number) => ReactNode;
   /** Header actions of «Каталог товарів» from other features («Завантажити роздрібні ціни»). */
   listActions?: ReactNode;
 }
@@ -22,6 +24,7 @@ export function createProductsRoutes({
   onAddProduct,
   useCanEditCatalog = () => false,
   renderSiteModel,
+  renderStock,
   listActions,
 }: ProductsRouteOptions): RouteObject[] {
   /** A product address takes the special action and the edit of «Товари». */
@@ -49,6 +52,7 @@ export function createProductsRoutes({
         canEditSlug={useCanEditSlug().canEditSlug}
         onAddProduct={onAddProduct}
         renderSiteModel={renderSiteModel}
+        renderStock={renderStock}
       />
     );
   }
