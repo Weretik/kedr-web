@@ -88,6 +88,20 @@ describe('SalesOverviewPage', () => {
     expect(screen.getByText('Магазин Х')).toBeTruthy();
   });
 
+  it('opens the newest month when the API lists months newest first', () => {
+    api.months.mockReturnValue({
+      data: [month('2026-11-01'), month('2026-10-01')],
+      isError: false,
+    });
+    show();
+
+    expect(api.overview).toHaveBeenLastCalledWith(
+      { month: '2026-11-01', base: 'usual' },
+      { skip: false },
+    );
+    expect(screen.getByRole('combobox', { name: 'Рік' }).textContent).toBe('2026');
+  });
+
   it('switches the drivers to buyers', () => {
     show();
 

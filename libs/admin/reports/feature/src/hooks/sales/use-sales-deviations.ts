@@ -1,6 +1,7 @@
 import { useGetSalesDeviationsQuery, useGetSalesMonthsQuery } from '@admin/reports/data-access';
 import {
   chosenAnalysisMonth,
+  oldestFirst,
   wholeMonthReport,
   defaultDeviationThreshold,
   deviationThresholdIssue,
@@ -23,7 +24,7 @@ export function useSalesDeviations() {
   const delayedThreshold = useDelayedValue(threshold);
 
   // The picker lists every month, the running one marked «неповний»; it opens the newest whole one.
-  const stored = months.data ?? [];
+  const stored = useMemo(() => oldestFirst(months.data ?? []), [months.data]);
   const month = chosenAnalysisMonth(params.month, stored);
   const thresholdIssue = deviationThresholdIssue(Number(threshold.replace(',', '.')));
   const value = Number(delayedThreshold.replace(',', '.'));

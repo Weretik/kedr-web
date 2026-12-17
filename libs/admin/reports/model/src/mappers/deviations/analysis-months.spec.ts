@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { chosenAnalysisMonth, monthInYear } from './analysis-months';
+import { chosenAnalysisMonth, monthInYear, oldestFirst } from './analysis-months';
 
 import type { SalesMonth } from '../../entities/sales-month';
 
@@ -36,5 +36,17 @@ describe('monthInYear', () => {
   it('opens the newest whole month of the year otherwise', () => {
     expect(monthInYear(twoYears, 2025, '2026-10-01')).toBe('2025-11-01');
     expect(monthInYear(twoYears, 2026, '2025-03-01')).toBe('2026-11-01');
+  });
+});
+
+describe('oldestFirst', () => {
+  it('orders the months the API sends newest first, so the newest whole month opens', () => {
+    const newestFirst = [...months].reverse();
+    expect(oldestFirst(newestFirst).map((month) => month.month)).toEqual([
+      '2026-10-01',
+      '2026-11-01',
+      '2026-12-01',
+    ]);
+    expect(chosenAnalysisMonth('', oldestFirst(newestFirst))).toBe('2026-11-01');
   });
 });

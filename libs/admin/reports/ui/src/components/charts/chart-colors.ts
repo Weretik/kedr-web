@@ -6,11 +6,15 @@ export interface ChartColors {
   main: string;
   /** Earlier months next to the highlighted one. */
   muted: string;
-  /** The «зазвичай» line. */
+  /** The chosen month's bar: dark grey. */
   reference: string;
+  /** The dashed «зазвичай» line: yellow, a third color next to green (owner 2026-12-17); readable on both schemes. */
+  usual: string;
   /** A fall: this month's bar of a sagging row. */
   bad: string;
 }
+
+const usualYellow = '#E0A800';
 
 /**
  * The one place the report charts get their colors (owner 2026-12-16: charts in the project colors).
@@ -23,6 +27,7 @@ export function useChartColors(): ChartColors {
     main: palette.primary.main,
     muted: palette.text.disabled,
     reference: palette.text.secondary,
+    usual: usualYellow,
     bad: palette.error.main,
   };
 }

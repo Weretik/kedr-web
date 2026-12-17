@@ -76,7 +76,7 @@ export function DeviationItemView({ actions, item: stored }: DeviationItemViewPr
         </Box>
       </Stack>
       <Typography color="text.secondary" variant="body2">
-        Стовпчики — продажі по місяцях, пунктир — «{usualLabel.toLowerCase()}». Червоний —
+        Стовпчики — продажі по місяцях, жовтий пунктир — «{usualLabel.toLowerCase()}». Червоний —
         найменший, зелений — найбільший, темно-сірий — обраний
         {item.months.some((month) => !month.isWholeMonth) ? ', блідий — місяць ще йде.' : '.'}
       </Typography>
