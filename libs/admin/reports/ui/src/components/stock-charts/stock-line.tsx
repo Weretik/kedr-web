@@ -12,7 +12,7 @@ interface StockLineProps {
   label: string;
   width?: number;
   height?: number;
-  /** Zero points blink on the first rows only (spec admin/reports/003 R-30). */
+  /** Zero points blink (spec admin/reports/003 R-30). */
   blink?: boolean;
 }
 

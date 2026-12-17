@@ -18,7 +18,7 @@ interface UnderboughtTableProps {
 
 /**
  * «Не докупили»: months that ended at zero while the product usually sells; «Недопродали» = the
- * usual month − what sold. Zeros blink on the first three rows (spec admin/reports/003 R-30).
+ * usual month − what sold. Zeros blink on every row (owner 2026-12-17; spec admin/reports/003 R-30).
  */
 export function UnderboughtTable({ rangeLabel, rows }: UnderboughtTableProps) {
   return (
@@ -36,7 +36,7 @@ export function UnderboughtTable({ rangeLabel, rows }: UnderboughtTableProps) {
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows.map((row, index) => (
+          {rows.map((row) => (
             <TableRow key={row.code}>
               <TableCell>
                 <StockProductCell code={row.code} group={row.group} name={row.name} />
@@ -44,16 +44,12 @@ export function UnderboughtTable({ rangeLabel, rows }: UnderboughtTableProps) {
               <TableCell>
                 <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
                   {row.zeroMonths.map((month) => (
-                    <ToneChip blink={index < 3} key={month} label={shortMonth(month)} tone="bad" />
+                    <ToneChip blink key={month} label={shortMonth(month)} tone="bad" />
                   ))}
                 </Box>
               </TableCell>
               <TableCell>
-                <StockLine
-                  blink={index < 3}
-                  label={`Залишок «${row.name}»`}
-                  values={row.endStocks}
-                />
+                <StockLine blink label={`Залишок «${row.name}»`} values={row.endStocks} />
               </TableCell>
               <TableCell align="right" sx={numberCell}>
                 {Math.round(row.average)}
