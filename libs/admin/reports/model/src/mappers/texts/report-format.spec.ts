@@ -53,3 +53,11 @@ describe('formatMonthTitle', () => {
     expect(formatMonthTitle('2026-11-01')).toBe('Листопад');
   });
 });
+
+describe('formatToMonth', () => {
+  it('names the month with its year after «до»', async () => {
+    const { formatToMonth } = await import('./report-format');
+    expect(formatToMonth('2025-11-01')).toBe('до листопада 2025');
+    expect(formatToMonth('2025-03-01')).toBe('до березня 2025');
+  });
+});

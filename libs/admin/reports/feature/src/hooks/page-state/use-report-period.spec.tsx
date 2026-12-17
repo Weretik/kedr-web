@@ -27,7 +27,13 @@ const render = (address: string) =>
 describe('useReportPeriod', () => {
   beforeEach(() => {
     api.months.mockReset().mockReturnValue({
-      data: [month('2025-11-01'), month('2026-11-01'), month('2026-12-01', false)],
+      // The API order: newest first (kedr-web #218); the default is still the newest whole month.
+      data: [
+        month('2026-12-01', false),
+        month('2026-11-01'),
+        month('2026-10-01'),
+        month('2025-11-01'),
+      ],
       isError: false,
       isLoading: false,
     });

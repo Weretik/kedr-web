@@ -98,6 +98,20 @@ describe('SalesOverviewPage', () => {
     ]);
   });
 
+  it('opens the newest month when the API lists months newest first', () => {
+    api.months.mockReturnValue({
+      data: [month('2026-11-01'), month('2026-10-01')],
+      isError: false,
+    });
+    show();
+
+    expect(api.overview).toHaveBeenLastCalledWith(
+      { month: '2026-11-01', base: 'usual' },
+      { skip: false },
+    );
+    expect(screen.getByRole('combobox', { name: 'Рік' }).textContent).toBe('2026');
+  });
+
   it('switches the drivers to buyers', () => {
     show();
 
@@ -106,30 +120,27 @@ describe('SalesOverviewPage', () => {
     expect(screen.getByText('Магазин Б')).toBeTruthy();
   });
 
-  it('goes to the previous month and to last year', () => {
-    show();
+  it('goes to the previous month; there is no base switch, both bases are on the cards', () => {
+    show('/reports/overview?base=lastYear');
 
+    expect(screen.queryByRole('combobox', { name: 'Порівнювати з' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Попередній місяць' }));
-    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Порівнювати з' }));
-    fireEvent.click(screen.getByRole('option', { name: 'Минулим роком' }));
 
     expect(api.overview).toHaveBeenLastCalledWith(
-      { month: '2026-10-01', base: 'lastYear' },
+      { month: '2026-10-01', base: 'usual' },
       { skip: false },
     );
   });
 
-  it('asks to upload last year when it is missing', () => {
+  it('asks to upload the month when it is missing', () => {
     api.overview.mockReturnValue({
       error: { code: 'NotFound' },
       isError: true,
       isFetching: false,
       refetch: vi.fn(),
     });
-    show('/reports/overview?base=lastYear');
+    show();
 
-    expect(
-      screen.getByText('Того самого місяця минулого року ще немає: завантажте минулий рік.'),
-    ).toBeTruthy();
+    expect(screen.getByText('Цей місяць ще не завантажено.')).toBeTruthy();
   });
 });

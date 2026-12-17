@@ -1,11 +1,12 @@
 import { useGetSalesDeviationsQuery, useGetSalesMonthsQuery } from '@admin/reports/data-access';
 import {
-  analysisMonths,
   chosenAnalysisMonth,
+  oldestFirst,
+  wholeMonthReport,
   defaultDeviationThreshold,
   deviationThresholdIssue,
 } from '@admin/reports/model';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { useReportParams } from './use-report-params';
 import { useDelayedValue } from '../page-state/use-delayed-value';
@@ -22,15 +23,26 @@ export function useSalesDeviations() {
   );
   const delayedThreshold = useDelayedValue(threshold);
 
-  // Whole months only: the running month is not analysed (owner 2026-12-17).
-  const stored = analysisMonths(months.data ?? []);
+  // The picker lists every month, the running one marked «неповний»; it opens the newest whole one.
+  const stored = useMemo(() => oldestFirst(months.data ?? []), [months.data]);
   const month = chosenAnalysisMonth(params.month, stored);
   const thresholdIssue = deviationThresholdIssue(Number(threshold.replace(',', '.')));
   const value = Number(delayedThreshold.replace(',', '.'));
   const skip = !month || deviationThresholdIssue(value) !== null;
   const filter = { month, threshold: value, measure: params.measure, base: params.base };
-  const products = useGetSalesDeviationsQuery({ ...filter, subject: 'products' }, { skip });
-  const buyers = useGetSalesDeviationsQuery({ ...filter, subject: 'buyers' }, { skip });
+  const productsQuery = useGetSalesDeviationsQuery({ ...filter, subject: 'products' }, { skip });
+  const buyersQuery = useGetSalesDeviationsQuery({ ...filter, subject: 'buyers' }, { skip });
+  // A running month is shown in whole months, as the panel «Графік» (owner 2026-12-17).
+  const productsData = useMemo(
+    () => productsQuery.data && wholeMonthReport(productsQuery.data),
+    [productsQuery.data],
+  );
+  const buyersData = useMemo(
+    () => buyersQuery.data && wholeMonthReport(buyersQuery.data),
+    [buyersQuery.data],
+  );
+  const products = { ...productsQuery, data: productsData };
+  const buyers = { ...buyersQuery, data: buyersData };
 
   return {
     months: stored,

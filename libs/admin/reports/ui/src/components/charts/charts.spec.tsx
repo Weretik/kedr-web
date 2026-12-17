@@ -158,12 +158,20 @@ describe('OverviewTurnoverChart', () => {
       expect.objectContaining({
         series: [
           expect.objectContaining({ label: '2026' }),
-          expect.objectContaining({ id: 'projection' }),
+          expect.objectContaining({ id: 'projection', label: 'лютий на повний місяць' }),
           expect.objectContaining({ label: '2025' }),
         ],
       }),
     );
+    // The legend names every line, «зазвичай» with its number; the tooltip names the month in full.
+    expect(screen.getByText('2026')).toBeTruthy();
+    expect(screen.getByText('лютий на повний місяць')).toBeTruthy();
     expect(screen.getByText(/зазвичай 11/)).toBeTruthy();
+    const props = charts.lineChart.mock.calls[charts.lineChart.mock.calls.length - 1]?.[0] as {
+      xAxis: { valueFormatter: (label: string, context: { location: string }) => string }[];
+    };
+    expect(props.xAxis[0]?.valueFormatter('лют', { location: 'tooltip' })).toBe('Лютий 2026');
+    expect(props.xAxis[0]?.valueFormatter('лют', { location: 'tick' })).toBe('лют');
     const points = document.querySelectorAll('circle');
     expect(points).toHaveLength(2);
     expect(points[1]?.getAttribute('cx')).toBe('40');

@@ -70,14 +70,14 @@ describe('overviewSummary', () => {
 
   it('writes a figure against usual or last year', () => {
     expect(figureDelta({ current: 110, usual: 100, lastYear: 120 }, 'usual', 'money')).toEqual({
-      text: '+10 % до звичайного',
+      text: '+10 %',
       good: true,
     });
     expect(figureDelta({ current: 86, usual: 90, lastYear: 84 }, 'usual', 'count')?.text).toBe(
-      '−4 до звичайного',
+      '−4',
     );
     expect(figureDelta({ current: 86, usual: 90, lastYear: 84 }, 'lastYear', 'count')?.text).toBe(
-      '+2 рік до року',
+      '+2',
     );
     expect(figureDelta({ current: 1, usual: 0, lastYear: null }, 'lastYear', 'money')).toBeNull();
   });

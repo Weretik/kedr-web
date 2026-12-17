@@ -1,5 +1,12 @@
 import { useGetSalesMonthsQuery } from '@admin/reports/data-access';
-import { periodLink, periodParamNames, periodParams, readPeriod } from '@admin/reports/model';
+import {
+  oldestFirst,
+  periodLink,
+  periodParamNames,
+  periodParams,
+  readPeriod,
+} from '@admin/reports/model';
+import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import type { PeriodKind, SalesPeriod } from '@admin/reports/model';
@@ -13,7 +20,8 @@ import type { PeriodKind, SalesPeriod } from '@admin/reports/model';
 export function useReportPeriod(fallbackKind: PeriodKind = 'month') {
   const months = useGetSalesMonthsQuery();
   const [params, setParams] = useSearchParams();
-  const stored = months.data ?? [];
+  // The API lists months newest first; the period model reads them oldest first (kedr-web #218).
+  const stored = useMemo(() => oldestFirst(months.data ?? []), [months.data]);
   const period = readPeriod(params, stored, fallbackKind);
 
   const setPeriod = (next: SalesPeriod) =>

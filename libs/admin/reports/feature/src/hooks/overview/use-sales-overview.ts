@@ -1,16 +1,20 @@
 import { useGetSalesMonthsQuery, useGetSalesOverviewQuery } from '@admin/reports/data-access';
-import { analysisMonths, chosenAnalysisMonth } from '@admin/reports/model';
+import { chosenAnalysisMonth, oldestFirst } from '@admin/reports/model';
+import { useMemo } from 'react';
 
 import { useReportParams } from '../sales/use-report-params';
 
-/** «Огляд»: the month (the newest whole one by default) and the base, both kept in the address. */
+/**
+ * «Огляд»: the month (the newest whole one by default) kept in the address. The cards show «зазвичай»
+ * and last year at once (owner 2026-12-17), so the growth and decline are always against «зазвичай».
+ */
 export function useSalesOverview() {
   const months = useGetSalesMonthsQuery();
   const params = useReportParams();
-  // Whole months only: the running month is not analysed (owner 2026-12-17).
-  const stored = analysisMonths(months.data ?? []);
+  // The picker lists every month, the running one marked «неповний»; it opens the newest whole one.
+  const stored = useMemo(() => oldestFirst(months.data ?? []), [months.data]);
   const month = chosenAnalysisMonth(params.month, stored);
-  const overview = useGetSalesOverviewQuery({ month, base: params.base }, { skip: !month });
+  const overview = useGetSalesOverviewQuery({ month, base: 'usual' }, { skip: !month });
 
   return {
     months: stored,
@@ -19,8 +23,6 @@ export function useSalesOverview() {
     refetchMonths: () => void months.refetch(),
     month,
     setMonth: params.setMonth,
-    base: params.base,
-    setBase: params.setBase,
     overview,
   };
 }

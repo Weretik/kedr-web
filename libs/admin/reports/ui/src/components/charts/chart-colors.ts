@@ -10,14 +10,17 @@ export interface ChartColors {
   track: string;
   /** Earlier months next to the highlighted one. */
   muted: string;
-  /** The «зазвичай» line. */
+  /** The chosen month's bar: dark grey. */
   reference: string;
+  /** The dashed «зазвичай» line: yellow, a third color next to green (owner 2026-12-17); readable on both schemes. */
+  usual: string;
   /** A fall: this month's bar of a sagging row. */
   bad: string;
 }
 
 /** A color at 40 %: the pale twin of a bar (a running month, «вище середнього», class B). */
 export const paleColor = (color: string) => `color-mix(in srgb, ${color} 40%, transparent)`;
+const usualYellow = '#E0A800';
 
 /**
  * The one place the report charts get their colors (owner 2026-12-16: charts in the project colors).
@@ -32,6 +35,7 @@ export function useChartColors(): ChartColors {
     track: palette.action.hover,
     muted: palette.text.disabled,
     reference: palette.text.secondary,
+    usual: usualYellow,
     bad: palette.error.main,
   };
 }

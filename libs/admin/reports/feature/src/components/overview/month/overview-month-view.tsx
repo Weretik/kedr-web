@@ -8,7 +8,6 @@ import { OverviewTrend } from './overview-trend';
 import { reportErrorMessage } from '../../../errors/report-error-message';
 import { useSalesOverview } from '../../../hooks/overview/use-sales-overview';
 import { NoMonthsAlert } from '../../insights/no-months-alert';
-import { BaseSelect } from '../../period/base-select';
 import { MonthPicker } from '../../period/month-picker';
 
 /** «Огляд» · «За місяць»: the month in dollars at a glance (concept A with the line chart of B, backend R-14). */
@@ -25,28 +24,16 @@ export function OverviewMonthView() {
         onRetry={view.refetchMonths}
       />
       {noMonths ? null : (
-        <Stack
-          direction={{ xs: 'column', md: 'row' }}
-          spacing={2}
-          sx={{ alignItems: { md: 'center' } }}
-        >
-          <MonthPicker month={view.month} months={view.months} onChange={view.setMonth} />
-          <BaseSelect onChange={view.setBase} value={view.base} />
-        </Stack>
+        <MonthPicker month={view.month} months={view.months} onChange={view.setMonth} />
       )}
       {isError ? (
         <Alert action={<Button onClick={() => refetch()}>Повторити</Button>} severity="error">
-          {reportErrorMessage(
-            error,
-            view.base === 'lastYear'
-              ? 'Того самого місяця минулого року ще немає: завантажте минулий рік.'
-              : 'Цей місяць ще не завантажено.',
-          )}
+          {reportErrorMessage(error, 'Цей місяць ще не завантажено.')}
         </Alert>
       ) : null}
       {data && !isError ? (
         <Stack
-          key={`${data.month}|${view.base}`}
+          key={data.month}
           spacing={3}
           sx={{ opacity: isFetching ? 0.6 : 1, transition: 'opacity 200ms' }}
         >
