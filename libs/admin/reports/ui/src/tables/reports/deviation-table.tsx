@@ -1,12 +1,5 @@
+import { insightPageSizes } from '@admin/reports/model';
 import {
-  formatDeviationDifference,
-  formatDeviationValue,
-  formatPercent,
-  insightPageSizes,
-} from '@admin/reports/model';
-import BarChartOutlinedIcon from '@mui/icons-material/BarChartOutlined';
-import {
-  Button,
   Stack,
   Table,
   TableBody,
@@ -18,8 +11,8 @@ import {
 } from '@mui/material';
 import { useState } from 'react';
 
+import { DeviationTableRow } from './deviation-table-row';
 import { ReportTableContainer } from './report-table-container';
-import { ProductNameCell } from '../cells/product-name-cell';
 
 import type { DeviationMeasure, DeviationRow, DeviationSubject } from '@admin/reports/model';
 
@@ -34,8 +27,6 @@ interface DeviationTableProps {
   /** Opens the panel «Графік» of the row. */
   onShowChart: (row: DeviationRow) => void;
 }
-
-const numberCell = { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } as const;
 
 /** One tab of «Провисання» for products or buyers: compact rows, so two tables fit side by side. */
 export function DeviationTable({
@@ -75,54 +66,13 @@ export function DeviationTable({
           </TableHead>
           <TableBody>
             {visible.map((row) => (
-              <TableRow key={row.key}>
-                <TableCell>
-                  <ProductNameCell
-                    code={row.code}
-                    minWidth={140}
-                    missingText={
-                      subject === 'products' ? 'Не звʼязано з товаром' : 'Немає на сайті'
-                    }
-                    name={row.name}
-                  />
-                </TableCell>
-                <TableCell align="right" sx={numberCell}>
-                  {formatDeviationValue(row.usual, measure)}
-                </TableCell>
-                <TableCell align="right" sx={numberCell}>
-                  {formatDeviationValue(row.current, measure)}
-                </TableCell>
-                <TableCell align="right" sx={numberCell}>
-                  <Typography
-                    color={
-                      row.difference < 0
-                        ? 'error.main'
-                        : row.difference > 0
-                          ? 'success.main'
-                          : 'text.primary'
-                    }
-                    sx={{ fontWeight: 700 }}
-                    variant="body2"
-                  >
-                    {formatDeviationDifference(row.difference, measure)}
-                  </Typography>
-                  {row.differencePercent === null ? null : (
-                    <Typography color="text.secondary" variant="caption">
-                      {formatPercent(row.differencePercent)}
-                    </Typography>
-                  )}
-                </TableCell>
-                <TableCell align="right">
-                  <Button
-                    aria-label={`Графік «${row.name}»`}
-                    onClick={() => onShowChart(row)}
-                    size="small"
-                    startIcon={<BarChartOutlinedIcon fontSize="small" />}
-                  >
-                    Графік
-                  </Button>
-                </TableCell>
-              </TableRow>
+              <DeviationTableRow
+                key={row.key}
+                measure={measure}
+                onShowChart={onShowChart}
+                row={row}
+                subject={subject}
+              />
             ))}
           </TableBody>
         </Table>

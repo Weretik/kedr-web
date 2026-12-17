@@ -17868,7 +17868,8 @@
           "current",
           "difference",
           "differencePercent",
-          "monthsSold"
+          "monthsSold",
+          "stockOut"
         ],
         "type": "object",
         "properties": {
@@ -17903,6 +17904,9 @@
           "monthsSold": {
             "type": "integer",
             "format": "int32"
+          },
+          "stockOut": {
+            "type": "boolean"
           }
         }
       },

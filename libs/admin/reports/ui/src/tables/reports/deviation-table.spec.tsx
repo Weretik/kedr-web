@@ -17,6 +17,7 @@ const row: DeviationRow = {
   difference: -60,
   differencePercent: -60,
   monthsSold: 5,
+  stockOut: false,
 };
 
 const rows = (count: number): DeviationRow[] =>
@@ -41,6 +42,24 @@ describe('DeviationTable', () => {
 
     const cells = screen.getAllByRole('cell').map((cell) => plain(cell.textContent));
     expect(cells).toEqual(['Ручка А (шт.)Код 101', '100 $', '40 $', '−60 $−60 %', 'Графік']);
+  });
+
+  it('says the stock was zero when a product sagged for lack of goods', () => {
+    render(
+      <DeviationTable
+        monthTitle="Листопад"
+        emptyText="Немає"
+        measure="turnover"
+        onShowChart={vi.fn()}
+        rows={[
+          { ...row, stockOut: true },
+          { ...row, key: 'b', name: 'Б', stockOut: false },
+        ]}
+        subject="products"
+      />,
+    );
+
+    expect(screen.getAllByText('на складі був нуль')).toHaveLength(1);
   });
 
   it('opens the chart of a row', () => {
