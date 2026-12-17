@@ -40,22 +40,22 @@ describe('readPeriod', () => {
       from: '2026-01-01',
       to: '2026-11-01',
     });
-    expect(readPeriod(address(''), months, 'year').kind).toBe('year');
+    expect(readPeriod(address(''), months, 'year')?.kind).toBe('year');
   });
 
   it('keeps a stored month, even a running one, and a stored year range', () => {
-    expect(readPeriod(address('month=2026-12-01'), months).to).toBe('2026-12-01');
+    expect(readPeriod(address('month=2026-12-01'), months)?.to).toBe('2026-12-01');
     expect(
       readPeriod(address('period=year&year=2025&from=2025-11-01&to=2025-12-01'), months),
     ).toEqual({ kind: 'year', year: 2025, from: '2025-11-01', to: '2025-12-01' });
   });
 
   it('falls back when the address names a month that is not stored or a broken range', () => {
-    expect(readPeriod(address('month=2024-01-01'), months).to).toBe('2026-11-01');
+    expect(readPeriod(address('month=2024-01-01'), months)?.to).toBe('2026-11-01');
     expect(
       readPeriod(address('period=year&year=2026&from=2026-11-01&to=2026-10-01'), months),
     ).toEqual({ kind: 'year', year: 2026, from: '2026-01-01', to: '2026-10-01' });
-    expect(readPeriod(address('period=year&year=2019'), months).year).toBe(2026);
+    expect(readPeriod(address('period=year&year=2019'), months)?.year).toBe(2026);
   });
 
   it('takes December as the end of a past year', () => {
