@@ -3471,7 +3471,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Uploaded months of the sales report, newest first */
+        /** Uploaded months of the sales report with their totals, newest first */
         get: operations["getAdminSalesMonths"];
         put?: never;
         /**
@@ -6348,6 +6348,14 @@ export interface components {
             uploadedAt: string;
             /** Format: int32 */
             lines: number;
+            /** Format: int32 */
+            buyers: number;
+            /** Format: double */
+            quantity: number;
+            /** Format: double */
+            dollars: number;
+            /** Format: int32 */
+            namesWithoutCode: number;
         };
         SalesOverviewDto: {
             /** Format: date */

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { SalesUploadsView } from './sales-uploads-view';
 
-import type { SalesUpload } from '@admin/reports/model';
+import type { SalesMonth, SalesUpload } from '@admin/reports/model';
 
 const api = vi.hoisted(() => ({
   upload: vi.fn(),
@@ -32,6 +32,26 @@ const chooseAndUpload = () => {
   fireEvent.click(screen.getByRole('button', { name: 'Завантажити' }));
 };
 
+vi.mock('@mui/x-charts/ChartsContainer', () => ({
+  ChartsContainer: (props: { 'aria-label': string }) => (
+    <div aria-label={props['aria-label']} role="img" />
+  ),
+}));
+
+const month = (value: string, namesWithoutCode: number, isWholeMonth = true): SalesMonth => ({
+  month: value,
+  periodFrom: value,
+  periodTo: isWholeMonth ? `${value.slice(0, 8)}31` : `${value.slice(0, 8)}16`,
+  isWholeMonth,
+  sourceName: 'Sale Kedr.xlsx',
+  uploadedAt: '2026-12-17T10:00:00Z',
+  lines: 9594,
+  buyers: 445,
+  quantity: 137_410,
+  dollars: 361_496,
+  namesWithoutCode,
+});
+
 const upload = (patch: Partial<SalesUpload>): SalesUpload => ({
   id: 'u1',
   fileName: 'Грудень.xlsx',
@@ -46,20 +66,19 @@ const upload = (patch: Partial<SalesUpload>): SalesUpload => ({
 
 describe('SalesUploadsView', () => {
   beforeEach(() => {
-    api.months.mockReset().mockReturnValue({ data: [], isError: false });
+    api.months.mockReset().mockReturnValue({ data: [], isError: false, isLoading: false });
     api.upload.mockReset();
     api.uploads.mockReset().mockReturnValue({ data: [], isError: false });
   });
 
-  it('says the file is accepted while the background task reads it', async () => {
+  it('shows the newest file while the background task reads it', async () => {
     api.upload.mockReturnValue({ unwrap: () => Promise.resolve(upload({ status: 'queued' })) });
     renderPage();
     api.uploads.mockReturnValue({ data: [upload({ status: 'queued' })], isError: false });
 
     chooseAndUpload();
 
-    expect(await screen.findByText(/Файл прийнято/)).toBeTruthy();
-    expect(screen.getByText('У черзі')).toBeTruthy();
+    expect(await screen.findByText(/обробляємо, сторінка оновиться сама/)).toBeTruthy();
     expect(api.uploads).toHaveBeenCalledWith(undefined, { pollingInterval: 15_000, skip: false });
   });
 
@@ -69,11 +88,31 @@ describe('SalesUploadsView', () => {
     expect(api.uploads).toHaveBeenCalledWith(undefined, { pollingInterval: 15_000, skip: true });
   });
 
-  it('reports what the newest finished file stored and links to the unlinked names', () => {
+  it('shows turnover by month and what each month stored, with a way to the matching', () => {
+    api.months.mockReturnValue({
+      data: [month('2025-12-01', 4), month('2026-12-01', 0, false)],
+      isError: false,
+      isLoading: false,
+    });
+    renderPage();
+
+    expect(screen.getByRole('img', { name: 'Оборот по місяцях, $' })).toBeTruthy();
+    expect(screen.getByText('Що завантажилось по місяцях')).toBeTruthy();
+    expect(screen.getByText('Неповний місяць')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Зіставити →' }).getAttribute('href')).toBe(
+      '/reports/matching',
+    );
+    expect(
+      screen.getByRole('link', { name: 'Відкрити «Зіставлення» →' }).getAttribute('href'),
+    ).toBe('/reports/matching');
+  });
+
+  it('says what the newest finished file stored', () => {
     api.uploads.mockReturnValue({
       data: [
         upload({
           status: 'done',
+          finishedAt: '2026-12-16T18:05:00Z',
           result: {
             months: [
               {
@@ -87,12 +126,10 @@ describe('SalesUploadsView', () => {
             lines: 120,
             buyers: 14,
             products: 80,
-            unlinkedProducts: 3,
-            unlinkedBuyers: 2,
-            skippedRows: 1,
-            skippedExamples: [
-              'Вкладка «Грудень»: Рядок 9: не вдалося прочитати кількість «багато».',
-            ],
+            unlinkedProducts: 0,
+            unlinkedBuyers: 0,
+            skippedRows: 0,
+            skippedExamples: [],
           },
         }),
       ],
@@ -100,14 +137,8 @@ describe('SalesUploadsView', () => {
     });
     renderPage();
 
-    expect(
-      screen.getByText('Грудень 2026 (01.12.2026 – 16.12.2026): замінено, рядків 120'),
-    ).toBeTruthy();
-    expect(screen.getByText(/Усього: рядків 120/)).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Звʼязати назви' }).getAttribute('href')).toBe(
-      '/reports/name-links',
-    );
-    expect(screen.getByText('Пропущено рядків, які не вдалося прочитати: 1.')).toBeTruthy();
+    expect(screen.getByText(/Завантажено 1 вкладку, 120 рядків, 14 покупців/)).toBeTruthy();
+    expect(screen.getByText(/Грудень 2026 неповний \(по 16\.12\)/)).toBeTruthy();
   });
 
   it('shows why the background task refused the newest file', () => {
@@ -117,9 +148,8 @@ describe('SalesUploadsView', () => {
     });
     renderPage();
 
-    expect(
-      screen.getByText('Файл «Грудень.xlsx» не збережено: Не знайдено рядок «За период с … по …».'),
-    ).toBeTruthy();
+    expect(screen.getByText('Грудень.xlsx не завантажено')).toBeTruthy();
+    expect(screen.getByText('Не знайдено рядок «За период с … по …».')).toBeTruthy();
   });
 
   it('shows why the backend refused the file', async () => {

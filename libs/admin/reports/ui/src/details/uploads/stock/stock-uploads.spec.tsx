@@ -8,7 +8,7 @@ import { StockUploadNote } from './stock-upload-note';
 import type { StockMonth, StockUpload } from '@admin/reports/model';
 
 const chart = vi.hoisted(() => vi.fn());
-vi.mock('../../components/stock-charts/bars-line-chart', () => ({
+vi.mock('../../../components/stock-charts/bars-line-chart', () => ({
   BarsLineChart: (props: { label: string }) => {
     chart(props);
     return <div aria-label={props.label} role="img" />;

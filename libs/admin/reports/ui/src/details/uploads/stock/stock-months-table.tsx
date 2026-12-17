@@ -1,7 +1,7 @@
 import { Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 
 import { StockMonthRow } from './stock-month-row';
-import { ReportTableContainer } from '../../tables/reports/report-table-container';
+import { ReportTableContainer } from '../../../tables/reports/report-table-container';
 
 import type { StockMonth } from '@admin/reports/model';
 

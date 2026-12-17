@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { describeUploadStatus, isUploadPending, uploadsFinishedSince } from './upload-status';
+import { isUploadPending, uploadsFinishedSince } from './upload-status';
 
 import type { SalesUpload } from '../../entities/sales/sales-upload';
 
@@ -41,32 +41,5 @@ describe('uploadsFinishedSince', () => {
     ];
     expect(uploadsFinishedSince(before, after)).toBe(false);
     expect(uploadsFinishedSince([], after)).toBe(false);
-  });
-});
-
-describe('describeUploadStatus', () => {
-  it('names a waiting file, the reason of a refused one and the size of a stored one', () => {
-    expect(describeUploadStatus(upload({ status: 'queued' }))).toBe('У черзі');
-    expect(describeUploadStatus(upload({ status: 'processing' }))).toBe('Обробляється');
-    expect(
-      describeUploadStatus(upload({ status: 'failed', error: 'У звіті немає періоду.' })),
-    ).toBe('У звіті немає періоду.');
-    expect(
-      describeUploadStatus(
-        upload({
-          status: 'done',
-          result: {
-            months: [],
-            lines: 120,
-            buyers: 1,
-            products: 2,
-            unlinkedProducts: 0,
-            unlinkedBuyers: 0,
-            skippedRows: 0,
-            skippedExamples: [],
-          },
-        }),
-      ),
-    ).toBe('Місяців: 0, рядків: 120');
   });
 });

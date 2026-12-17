@@ -93,17 +93,19 @@ export { monthOf, monthsOfYear, storedYears, yearCompare } from './mappers/chart
 export type { YearCompareData } from './mappers/charts/year-compare';
 export { itemChartData } from './mappers/charts/item-chart-data';
 export type { ItemChartData } from './mappers/charts/item-chart-data';
-export { describeUploadedMonth } from './mappers/uploads/upload-text';
+export {
+  namesWithoutCodeNote,
+  namesWithoutCodeText,
+  salesUploadText,
+} from './mappers/uploads/sales-upload-text';
+export { salesTurnoverYears } from './mappers/charts/sales-turnover-years';
+export type { SalesTurnoverYears } from './mappers/charts/sales-turnover-years';
 export { deviationThresholdIssue } from './validators/threshold-rules';
 export { formatAxisNumber, salesValue, valuesByMonth } from './mappers/charts/sales-chart-data';
 export { barNumber } from './mappers/charts/bar-number';
 export { salesUploadRefreshMs, salesUploadStatuses } from './entities/sales/sales-upload';
 export type { SalesUpload, SalesUploadStatus } from './entities/sales/sales-upload';
-export {
-  describeUploadStatus,
-  isUploadPending,
-  uploadsFinishedSince,
-} from './mappers/uploads/upload-status';
+export { isUploadPending, uploadsFinishedSince } from './mappers/uploads/upload-status';
 export { stockUploadText } from './mappers/uploads/stock-upload-text';
 export { insightDefaultPageSize, insightPageSizes } from './entities/insights/sales-period';
 export type { InsightPeriod, PeriodKind, SalesPeriod } from './entities/insights/sales-period';

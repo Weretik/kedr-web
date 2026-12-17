@@ -9,6 +9,14 @@ export interface SalesMonth {
   sourceName: string;
   uploadedAt: string;
   lines: number;
+  /** Distinct buyers of the month. */
+  buyers: number;
+  /** Pieces sold, every line. */
+  quantity: number;
+  /** USD turnover only; hryvnia lines are never added. */
+  dollars: number;
+  /** Product names without a 1C code, neither in «Рух товарів» nor linked (KedrStore reports/001 R-17). */
+  namesWithoutCode: number;
 }
 
 /** One month stored by an upload; a month uploaded again replaces the earlier file. */

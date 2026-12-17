@@ -16,19 +16,3 @@ export function uploadsFinishedSince(
   const waiting = new Set(before.filter(isUploadPending).map((upload) => upload.id));
   return after.some((upload) => waiting.has(upload.id) && !isUploadPending(upload));
 }
-
-/** Short status for the list: only a waiting file and a refused one need words. */
-export function describeUploadStatus(upload: SalesUpload): string {
-  switch (upload.status) {
-    case 'queued':
-      return 'У черзі';
-    case 'processing':
-      return 'Обробляється';
-    case 'failed':
-      return upload.error ?? 'Помилка';
-    case 'done': {
-      const result = upload.result;
-      return result ? `Місяців: ${result.months.length}, рядків: ${result.lines}` : '';
-    }
-  }
-}

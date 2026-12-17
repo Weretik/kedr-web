@@ -2,7 +2,7 @@ import { formatQuantity, formatSalesMonth, shortMonth } from '@admin/reports/mod
 import { Alert, AlertTitle, Box, Collapse, TableCell, TableRow, Typography } from '@mui/material';
 import { useState } from 'react';
 
-import { ToneChip } from '../../components/cards/tone-chip';
+import { ToneChip } from '../../../components/cards/tone-chip';
 
 import type { StockMonth } from '@admin/reports/model';
 

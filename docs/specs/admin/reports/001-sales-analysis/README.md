@@ -62,7 +62,7 @@ libs/admin/reports/
 ├── data-access/src/mappers/reports.mapper.ts   answers → model, filters → query
 ├── ui/src/tables/{sales-by-month-table,sales-cell,deviation-table,name-links-table,product-name-cell}.tsx
 ├── ui/src/forms/sales-upload-card.tsx
-├── ui/src/details/uploads/{sales-months-list,sales-uploads-list}.tsx
+├── ui/src/details/uploads/sales/   (since 003 R-36: month table, turnover chart, upload note)
 ├── ui/src/details/overview/{overview-figures,overview-summary-list,drivers-list,lost-buyers-list,new-buyers-list}.tsx   «Огляд» blocks (R-12)
 ├── ui/src/details/deviations/{deviation-tabs,deviation-tab-card,deviation-item-view,deviation-parts-list}.tsx   cards and the panel «Графік» (R-13)
 ├── ui/src/components/charts/{year-sales-chart,overview-turnover-chart,sales-sparkline,deviation-chart,chart-colors}   charts in theme colors (R-8, R-11, R-14)
@@ -74,7 +74,7 @@ libs/admin/reports/
     ├── hooks/overview/use-sales-overview.ts
     ├── hooks/uploads/{use-sales-upload,use-sales-uploads}.ts
     ├── hooks/links/{use-name-links,use-link-name}.ts
-    ├── components/sales-data/{upload-result,sales-filters,name-links-filters}.tsx
+    ├── components/sales-data/{sales-uploads-view,sales-filters,name-links-filters}.tsx
     ├── components/period/{month-picker,base-select}.tsx
     ├── components/deviations/{deviation-filters,deviation-column,deviation-rules,deviation-chart-panel}.tsx
     ├── components/overview/{overview-trend,overview-drivers,overview-buyers}.tsx

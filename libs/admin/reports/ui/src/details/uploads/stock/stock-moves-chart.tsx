@@ -1,7 +1,7 @@
 import { formatAxisNumber, formatQuantity, shortMonth } from '@admin/reports/model';
 
-import { paleColor, softColor, useChartColors } from '../../components/charts/chart-colors';
-import { BarsLineChart } from '../../components/stock-charts/bars-line-chart';
+import { paleColor, softColor, useChartColors } from '../../../components/charts/chart-colors';
+import { BarsLineChart } from '../../../components/stock-charts/bars-line-chart';
 
 import type { StockMonth } from '@admin/reports/model';
 
