@@ -1,6 +1,6 @@
-import { lostAfterOptions } from '@admin/reports/model';
-import { PeriodBar } from '@admin/reports/ui';
-import { MenuItem, Stack, TextField } from '@mui/material';
+import { lostAfterLimits, lostAfterOptions } from '@admin/reports/model';
+import { MoreFilters, PeriodBar, SearchField } from '@admin/reports/ui';
+import { MenuItem, TextField } from '@mui/material';
 
 import type { useBuyerFlow } from '../../hooks/insights/use-buyer-flow';
 import type { SalesPeriod } from '@admin/reports/model';
@@ -11,30 +11,34 @@ interface BuyerFlowFiltersProps {
   hasLastYear?: boolean;
 }
 
-/** The period bar and «Втрачений, якщо не бере» N місяців (R-20). */
+/** One panel: the period, the buyer search and «Ще» with «Втрачений, якщо не бере» (R-20). */
 export function BuyerFlowFilters({ hasLastYear, period, view }: BuyerFlowFiltersProps) {
   return (
-    <Stack spacing={2}>
-      <PeriodBar
-        hasLastYear={hasLastYear}
-        months={view.months}
-        onChange={view.setPeriod}
-        period={period}
-      />
-      <TextField
-        label="Втрачений, якщо не бере"
-        onChange={(event) => view.setLostAfter(Number(event.target.value))}
-        select
-        size="small"
-        sx={{ maxWidth: 240 }}
-        value={view.lostAfter}
+    <PeriodBar
+      hasLastYear={hasLastYear}
+      months={view.months}
+      onChange={view.setPeriod}
+      period={period}
+    >
+      <SearchField onChange={view.setSearch} placeholder="Назва покупця" value={view.search} />
+      <MoreFilters
+        changed={view.lostAfter !== lostAfterLimits.fallback}
+        onReset={() => view.setLostAfter(lostAfterLimits.fallback)}
       >
-        {lostAfterOptions.map((months) => (
-          <MenuItem key={months} value={months}>
-            {months} міс.
-          </MenuItem>
-        ))}
-      </TextField>
-    </Stack>
+        <TextField
+          label="Втрачений, якщо не бере"
+          onChange={(event) => view.setLostAfter(Number(event.target.value))}
+          select
+          size="small"
+          value={view.lostAfter}
+        >
+          {lostAfterOptions.map((months) => (
+            <MenuItem key={months} value={months}>
+              {months} міс.
+            </MenuItem>
+          ))}
+        </TextField>
+      </MoreFilters>
+    </PeriodBar>
   );
 }

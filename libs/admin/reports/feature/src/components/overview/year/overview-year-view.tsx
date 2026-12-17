@@ -1,5 +1,11 @@
 import { rowChartMonth } from '@admin/reports/model';
-import { Appear, PeriodBar, YearOverYearCards } from '@admin/reports/ui';
+import {
+  Appear,
+  PeriodBar,
+  SearchField,
+  SubjectToggle,
+  YearOverYearCards,
+} from '@admin/reports/ui';
 import { Alert, Stack } from '@mui/material';
 import { useState } from 'react';
 
@@ -11,9 +17,10 @@ import { InsightRequestState } from '../../insights/insight-request-state';
 import { NoMonthsAlert } from '../../insights/no-months-alert';
 
 import type { ChartTarget } from '../../deviations/deviation-chart-panel';
+import type { PeriodKind } from '@admin/reports/model';
 
 /** «Огляд продажів» · «Рік до року» (spec admin/reports/002 R-19). */
-export function OverviewYearView() {
+export function OverviewYearView({ onKindChange }: { onKindChange: (kind: PeriodKind) => void }) {
   const view = useYearOverYear();
   const { data, error, isError, isFetching, refetch } = view.query;
   const [chart, setChart] = useState<{ target: ChartTarget; month: string } | null>(null);
@@ -32,8 +39,12 @@ export function OverviewYearView() {
           hasLastYear={current?.period.hasLastYear}
           months={view.months}
           onChange={view.setPeriod}
+          onKindChange={onKindChange}
           period={period}
-        />
+        >
+          <SubjectToggle onChange={view.setSubject} value={view.subject} />
+          <SearchField onChange={view.setSearch} value={view.search} />
+        </PeriodBar>
       ) : null}
       {period && current ? (
         <Stack spacing={3} sx={{ opacity: isFetching ? 0.6 : 1, transition: 'opacity 200ms' }}>

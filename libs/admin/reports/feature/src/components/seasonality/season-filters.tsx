@@ -1,9 +1,10 @@
-import { Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { ReportToolbar, SearchField, ToolbarPlate } from '@admin/reports/ui';
+import { ToggleButton, ToggleButtonGroup } from '@mui/material';
 
 import type { SeasonView } from '@admin/reports/model';
 
 interface SeasonFiltersProps {
-  /** «Дані: 2025 + 2026»: always every whole month, no period bar (spec R-22). */
+  /** «2025 + 2026»: always every whole month, no period choice (spec R-22). */
   dataYears: string;
   view: SeasonView;
   onViewChange: (value: SeasonView) => void;
@@ -11,19 +12,12 @@ interface SeasonFiltersProps {
   onSearchChange: (value: string) => void;
 }
 
-/** «Сезонні | Усі товари» and the product search (concept 4-season). */
+/** One panel: «Сезонні | Усі товари», the search and the plate «дані: 2025 + 2026». */
 export function SeasonFilters(props: SeasonFiltersProps) {
   return (
-    <Stack
-      direction={{ xs: 'column', md: 'row' }}
-      spacing={2}
-      sx={{ alignItems: { md: 'center' } }}
+    <ReportToolbar
+      plate={props.dataYears ? <ToolbarPlate>{`дані: ${props.dataYears}`}</ToolbarPlate> : null}
     >
-      {props.dataYears ? (
-        <Typography color="textSecondary" sx={{ whiteSpace: 'nowrap' }} variant="body2">
-          Дані: {props.dataYears}
-        </Typography>
-      ) : null}
       <ToggleButtonGroup
         aria-label="Які товари"
         exclusive
@@ -34,14 +28,7 @@ export function SeasonFilters(props: SeasonFiltersProps) {
         <ToggleButton value="seasonal">Сезонні</ToggleButton>
         <ToggleButton value="all">Усі товари</ToggleButton>
       </ToggleButtonGroup>
-      <TextField
-        label="Пошук"
-        onChange={(event) => props.onSearchChange(event.target.value)}
-        placeholder="Назва або код товару"
-        size="small"
-        sx={{ flex: 1 }}
-        value={props.search}
-      />
-    </Stack>
+      <SearchField onChange={props.onSearchChange} value={props.search} />
+    </ReportToolbar>
   );
 }

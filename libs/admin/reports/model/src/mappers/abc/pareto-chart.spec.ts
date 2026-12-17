@@ -2,24 +2,38 @@ import { describe, expect, it } from 'vitest';
 
 import { paretoChartData } from './pareto-chart';
 
-describe('paretoChartData', () => {
-  it('turns the cumulative points into bars colored by class and the cumulative line', () => {
-    const data = paretoChartData([
-      { rank: 1, cumulativeShare: 50 },
-      { rank: 2, cumulativeShare: 82 },
-      { rank: 4, cumulativeShare: 96 },
-      { rank: 5, cumulativeShare: 100 },
-    ]);
+const classes = [
+  { class: 'A' as const, count: 10, turnover: 800, share: 80 },
+  { class: 'B' as const, count: 15, turnover: 150, share: 15 },
+  { class: 'C' as const, count: 75, turnover: 50, share: 5 },
+];
 
-    expect(data.labels).toEqual(['1', '2', '4', '5']);
-    expect(data.cumulative).toEqual([50, 82, 96, 100]);
-    // A while the share before the row is under 80 %, B under 95 %, C the rest.
-    expect(data.bars.A).toEqual([50, 32, null, null]);
-    expect(data.bars.B).toEqual([null, null, 7, null]);
-    expect(data.bars.C).toEqual([null, null, null, 4]);
+describe('paretoChartData', () => {
+  it('puts the curve over the share of rows and the class zones under it', () => {
+    const data = paretoChartData(
+      [
+        { rank: 10, cumulativeShare: 80 },
+        { rank: 25, cumulativeShare: 95 },
+        { rank: 100, cumulativeShare: 100 },
+      ],
+      classes,
+    );
+
+    expect(data.curve).toEqual([
+      { x: 0, y: 0 },
+      { x: 10, y: 80 },
+      { x: 25, y: 95 },
+      { x: 100, y: 100 },
+    ]);
+    expect(data.zones).toEqual([
+      { name: 'A', from: 0, to: 10 },
+      { name: 'B', from: 10, to: 25 },
+      { name: 'C', from: 25, to: 100 },
+    ]);
+    expect(data.aRowShare).toBe(10);
   });
 
-  it('gives nothing to draw for an empty period', () => {
-    expect(paretoChartData([]).labels).toEqual([]);
+  it('draws nothing without rows', () => {
+    expect(paretoChartData([], []).curve).toEqual([]);
   });
 });

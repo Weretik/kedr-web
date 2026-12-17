@@ -1,7 +1,7 @@
 import { buyerFlowChartData } from '@admin/reports/model';
 import { BarChart } from '@mui/x-charts/BarChart';
 
-import { paleColor, useChartColors } from '../../../components/charts/chart-colors';
+import { paleColor, softColor, useChartColors } from '../../../components/charts/chart-colors';
 
 import type { BuyerFlowMonth } from '@admin/reports/model';
 
@@ -12,9 +12,15 @@ interface BuyerFlowChartProps {
 
 const label = (item: { value: number | null }) => (item.value ? String(item.value) : null);
 
-/** «Прийшли і пішли по місяцях»: new up in green, lost down in red, a running month pale. */
+/**
+ * «Прийшли і пішли по місяцях»: new up, lost down, in soft green and red with bold white numbers
+ * inside; under each month the difference (owner 2026-12-17); a running month pale. The bars grow
+ * once on the first draw (x-charts animation).
+ */
 export function BuyerFlowChart({ months, runningUntil }: BuyerFlowChartProps) {
   const colors = useChartColors();
+  const good = softColor(colors.main);
+  const bad = softColor(colors.bad);
   const data = buyerFlowChartData(months, runningUntil);
   const last = data.labels.length - 1;
   // The running month goes to its own pale series, so only its column is lighter.
@@ -38,26 +44,31 @@ export function BuyerFlowChart({ months, runningUntil }: BuyerFlowChartProps) {
       aria-label="Нові й втрачені покупці по місяцях"
       height={280}
       series={[
-        series('new', data.newValues, colors.main, 'нові', false),
-        series('lost', data.lostValues, colors.bad, 'втрачені', false),
+        series('new', data.newValues, good, 'нові', false),
+        series('lost', data.lostValues, bad, 'втрачені', false),
         ...(data.running === null
           ? []
           : [
-              series(
-                'new-running',
-                data.newValues,
-                colors.main,
-                `${data.running} ще не повний`,
-                true,
-              ),
+              series('new-running', data.newValues, good, `${data.running} ще не повний`, true),
               {
-                ...series('lost-running', data.lostValues, colors.bad, '', true),
+                ...series('lost-running', data.lostValues, bad, '', true),
                 label: undefined,
               },
             ]),
       ]}
       slotProps={{ legend: { position: { vertical: 'top', horizontal: 'center' } } }}
-      xAxis={[{ data: data.labels, height: 32, scaleType: 'band' }]}
+      sx={{
+        '& .MuiBarLabel-root': { fill: '#fff', fontSize: 15, fontWeight: 800 },
+      }}
+      xAxis={[
+        {
+          data: data.labels,
+          height: 48,
+          scaleType: 'band',
+          tickLabelStyle: { fontWeight: 700 },
+          valueFormatter: (month: string) => `${month}\n${data.differences[month] ?? ''}`,
+        },
+      ]}
       yAxis={[{ tickMinStep: 1, width: 40 }]}
     />
   );

@@ -35,3 +35,15 @@ export const blink = keyframes`
   0%, 100% { opacity: 0.25; }
   50% { opacity: 0.9; }
 `;
+
+/** A line draws itself once (the path has `pathLength={1}` and `strokeDasharray: 1`). */
+export const drawLine = keyframes`
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+`;
+
+/** A bar grows from the zero line once (`transform-origin` on the zero line). */
+export const growBar = keyframes`
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+`;

@@ -55,3 +55,37 @@ export function dataYearsLabel(first: string | null, last: string | null): strin
   const to = Number(last.slice(0, 4));
   return Array.from({ length: to - from + 1 }, (_, index) => from + index).join(' + ');
 }
+
+const locative = [
+  'січні',
+  'лютому',
+  'березні',
+  'квітні',
+  'травні',
+  'червні',
+  'липні',
+  'серпні',
+  'вересні',
+  'жовтні',
+  'листопаді',
+  'грудні',
+];
+const at = (month: number) => locative[(month + 11) % 12] ?? '';
+
+/** «у 3,9 раза» / «на 48 %»: how much a peak month beats a usual one, in words (owner 2026-12-17). */
+export function timesLabel(index: number): string {
+  if (index >= 2) return `у ${index.toFixed(1).replace('.', ',')} раза більше`;
+  return `на ${Math.round((index - 1) * 100)} % більше`;
+}
+
+/** The sentence over a product's season: «Закупити до січня. У лютому–березні продають у 3,9 раза більше, ніж у звичайний місяць.» */
+export function seasonSentence(product: SoonProduct): { buy: string; why: string } {
+  const months =
+    product.peakFrom === product.peakTo
+      ? at(product.peakFrom)
+      : `${at(product.peakFrom)}–${at(product.peakTo)}`;
+  return {
+    buy: buyBeforeLabel(product.buyBefore).replace('до', 'Закупити до') + '.',
+    why: `У ${months} продають ${timesLabel(product.peakIndex)}, ніж у звичайний місяць.`,
+  };
+}

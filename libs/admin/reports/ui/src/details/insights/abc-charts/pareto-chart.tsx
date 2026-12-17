@@ -1,86 +1,105 @@
-import { formatShare, formatSubjectCount, paretoChartData } from '@admin/reports/model';
-import { Stack, Typography } from '@mui/material';
-import { BarPlot } from '@mui/x-charts/BarChart';
-import { ChartsContainer } from '@mui/x-charts/ChartsContainer';
-import { ChartsReferenceLine } from '@mui/x-charts/ChartsReferenceLine';
-import { ChartsYAxis } from '@mui/x-charts/ChartsYAxis';
-import { LinePlot } from '@mui/x-charts/LineChart';
+import {
+  abcClassLabels,
+  formatShare,
+  formatSubjectCount,
+  paretoChartData,
+} from '@admin/reports/model';
+import { Box, Stack, Typography } from '@mui/material';
 
 import { useChartColors } from '../../../components/charts/chart-colors';
+import { drawLine, reportEase } from '../../../components/motion/report-motion';
 
-import type { AbcClassSummary, AbcParetoPoint, AbcSubject } from '@admin/reports/model';
+import type { AbcClass, AbcClassSummary, AbcParetoPoint, AbcSubject } from '@admin/reports/model';
 
 interface ParetoChartProps {
   points: readonly AbcParetoPoint[];
   classes: readonly AbcClassSummary[];
   subject: AbcSubject;
+  /** The class chosen above the table: its zone is the bright one. */
+  chosen: AbcClass;
 }
 
+const height = 200;
+const shareY = (share: number) => height - (share / 100) * height;
+
 /**
- * «Хто робить оборот» (concept 2-abc): a bar per row from the biggest to the smallest, colored by
- * class, the cumulative share as a line and dashed 80 % and 95 %.
+ * «Хто робить оборот» (owner 2026-12-17): how much turnover the first N % of rows make, the zones
+ * A/B/C under the curve, the chosen class bright, a dashed 80 %; the curve draws itself once.
  */
-export function ParetoChart({ classes, points, subject }: ParetoChartProps) {
+export function ParetoChart({ chosen, classes, points, subject }: ParetoChartProps) {
   const colors = useChartColors();
-  const data = paretoChartData(points);
-  const classColors = { A: colors.main, B: colors.pale, C: colors.muted } as const;
-  const share = (value: number | null) => (value === null ? '' : formatShare(value));
+  const data = paretoChartData(points, classes);
   const a = classes.find((item) => item.class === 'A');
-  const dashed = { stroke: colors.reference, strokeDasharray: '6 4' };
+  const line = data.curve.map((p) => `${p.x * 10},${shareY(p.y)}`).join(' L');
+  const area = `M0,${height} L${line} L1000,${height} Z`;
 
   return (
     <Stack spacing={1}>
       {a ? (
-        <Typography color="primary" sx={{ fontWeight: 600 }} variant="body2">
-          A: {formatSubjectCount(a.count, subject)} дають {formatShare(Math.round(a.share))}
+        <Typography sx={{ fontWeight: 600 }} variant="body2">
+          <Box component="span" sx={{ color: 'primary.main', fontWeight: 800 }}>
+            {formatSubjectCount(a.count, subject)} ({data.aRowShare} %)
+          </Box>{' '}
+          дають {formatShare(Math.round(a.share))} обороту
         </Typography>
       ) : null}
-      <ChartsContainer
+      <Box
         aria-label="Хто робить оборот"
-        height={280}
-        series={[
-          ...(['A', 'B', 'C'] as const).map((name) => ({
-            color: classColors[name],
-            data: data.bars[name],
-            id: `class-${name}`,
-            label: `Клас ${name}`,
-            stack: 'rows',
-            type: 'bar' as const,
-            valueFormatter: share,
-            yAxisId: 'rows',
-          })),
-          {
-            color: colors.reference,
-            data: data.cumulative,
-            id: 'cumulative',
-            label: 'Накопичено',
-            showMark: false,
-            type: 'line' as const,
-            valueFormatter: share,
-            yAxisId: 'share',
-          },
-        ]}
-        xAxis={[{ data: data.labels, id: 'rank', scaleType: 'band', categoryGapRatio: 0.2 }]}
-        yAxis={[
-          {
-            id: 'share',
-            max: 100,
-            min: 0,
-            position: 'left',
-            valueFormatter: (v: number) => `${v}%`,
-            width: 48,
-          },
-          { id: 'rows', min: 0, position: 'none' },
-        ]}
+        component="svg"
+        preserveAspectRatio="none"
+        role="img"
+        sx={{ display: 'block', height, overflow: 'visible', width: '100%' }}
+        viewBox={`0 0 1000 ${height}`}
       >
-        <BarPlot />
-        <LinePlot />
-        <ChartsReferenceLine axisId="share" label="80 %" lineStyle={dashed} y={80} />
-        <ChartsReferenceLine axisId="share" label="95 %" lineStyle={dashed} y={95} />
-        <ChartsYAxis axisId="share" />
-      </ChartsContainer>
+        {data.zones.map((zone) => (
+          <rect
+            fill={zone.name === chosen ? colors.pale : colors.track}
+            height={height}
+            key={zone.name}
+            opacity={zone.name === chosen ? 0.7 : 0.5}
+            width={(zone.to - zone.from) * 10}
+            x={zone.from * 10}
+            y={0}
+          />
+        ))}
+        <path d={area} fill={colors.main} opacity={0.12} />
+        <line
+          stroke={colors.usual}
+          strokeDasharray="6 4"
+          vectorEffect="non-scaling-stroke"
+          x1={0}
+          x2={1000}
+          y1={shareY(80)}
+          y2={shareY(80)}
+        />
+        <Box
+          component="path"
+          d={`M${line}`}
+          fill="none"
+          pathLength={1}
+          stroke={colors.main}
+          strokeWidth={3}
+          sx={{ animation: `${drawLine} 900ms ${reportEase} both`, strokeDasharray: 1 }}
+          vectorEffect="non-scaling-stroke"
+        />
+      </Box>
+      <Box sx={{ display: 'flex', fontSize: 13, fontWeight: 800 }}>
+        {data.zones.map((zone) => (
+          <Box
+            key={zone.name}
+            sx={{
+              color: zone.name === chosen ? 'primary.main' : 'text.secondary',
+              textAlign: 'center',
+              width: `${zone.to - zone.from}%`,
+            }}
+          >
+            {zone.to - zone.from >= 6 ? `${zone.name} · ${abcClassLabels[zone.name]}` : zone.name}
+          </Box>
+        ))}
+      </Box>
       <Typography color="textSecondary" variant="caption">
-        {subject === 'products' ? 'товари' : 'покупці'} від найбільшого обороту до найменшого →
+        {subject === 'products' ? 'товари' : 'покупці'} від найбільшого обороту до найменшого → ·
+        жовта лінія — 80 % обороту
       </Typography>
     </Stack>
   );

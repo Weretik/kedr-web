@@ -1,4 +1,11 @@
-import { StoppedTable, SuggestionFigures, SuggestionsTable, Appear } from '@admin/reports/ui';
+import {
+  Appear,
+  ReportToolbar,
+  StoppedTable,
+  SuggestionFigures,
+  SuggestionsTable,
+  ToolbarPlate,
+} from '@admin/reports/ui';
 import { AdminPageHeader, SectionCard } from '@admin/shared/ui';
 import { Box, Stack, Typography } from '@mui/material';
 
@@ -15,11 +22,7 @@ export function BuyerSuggestionsPage() {
   return (
     <Stack component="section" spacing={3}>
       <AdminPageHeader title="Що запропонувати" />
-      <Stack
-        direction={{ xs: 'column', md: 'row' }}
-        spacing={2}
-        sx={{ alignItems: { md: 'center' } }}
-      >
+      <ReportToolbar plate={<ToolbarPlate>останні 12 місяців</ToolbarPlate>}>
         <BuyerPicker
           flex={1}
           loading={view.buyersLoading}
@@ -30,10 +33,7 @@ export function BuyerSuggestionsPage() {
           search={view.search}
           value={view.buyer}
         />
-        <Typography color="textSecondary" sx={{ whiteSpace: 'nowrap' }} variant="body2">
-          Дані: останні 12 місяців
-        </Typography>
-      </Stack>
+      </ReportToolbar>
       {!view.buyer ? (
         <Typography color="textSecondary">Виберіть покупця.</Typography>
       ) : isError || !current ? (

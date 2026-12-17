@@ -5,14 +5,16 @@ import {
   changePeriodYear,
   periodMonthOptions,
 } from '@admin/reports/model';
-import { Stack, ToggleButton, ToggleButtonGroup } from '@mui/material';
 
 import { MonthSelect } from './month-select';
+import { PeriodKindToggle } from './period-kind-toggle';
 import { PeriodPlate } from './period-plate';
 import { RangeSelects } from './range-selects';
 import { YearSelect } from './year-select';
+import { ReportToolbar } from '../toolbar/report-toolbar';
 
 import type { PeriodKind, PeriodMonthOption, SalesPeriod } from '@admin/reports/model';
+import type { ReactNode } from 'react';
 
 interface PeriodBarProps {
   /** The stored months (`useGetSalesMonthsQuery`), oldest first. */
@@ -21,34 +23,28 @@ interface PeriodBarProps {
   onChange: (period: SalesPeriod) => void;
   /** From the answer's `period.hasLastYear`; the plate says when last year is missing. */
   hasLastYear?: boolean;
+  /** The page's own controls after the period: «Товари | Покупці», search, «Ще». */
+  children?: ReactNode;
+  /** Set where «За місяць» and «За рік» are two views of one page («Огляд продажів»). */
+  onKindChange?: (kind: PeriodKind) => void;
 }
 
 /**
  * One period bar on every period page (spec admin/reports/002 R-18): «За місяць | За рік», then
- * «Місяць» + «Рік» or «Рік» + «Від»–«До», and the green plate saying what is compared.
+ * «Місяць» + «Рік» or «Рік» + «Від»–«До», the page's own controls, and the green plate saying what
+ * is compared — every control of the page in one panel (owner 2026-12-17).
  */
-export function PeriodBar({ hasLastYear, months, onChange, period }: PeriodBarProps) {
+export function PeriodBar(props: PeriodBarProps) {
+  const { children, hasLastYear, months, onChange, period } = props;
   const year = (value: number) => onChange(changePeriodYear(period, value, months));
+  const kind = (value: PeriodKind) =>
+    props.onKindChange
+      ? props.onKindChange(value)
+      : onChange(changePeriodKind(period, value, months));
 
   return (
-    <Stack
-      direction={{ xs: 'column', md: 'row' }}
-      spacing={1.5}
-      sx={{ alignItems: { md: 'center' }, flexWrap: 'wrap', rowGap: 1.5 }}
-      useFlexGap
-    >
-      <ToggleButtonGroup
-        aria-label="Період"
-        exclusive
-        onChange={(_event, value: PeriodKind | null) =>
-          value && onChange(changePeriodKind(period, value, months))
-        }
-        size="small"
-        value={period.kind}
-      >
-        <ToggleButton value="month">За місяць</ToggleButton>
-        <ToggleButton value="year">За рік</ToggleButton>
-      </ToggleButtonGroup>
+    <ReportToolbar plate={<PeriodPlate hasLastYear={hasLastYear} period={period} />}>
+      <PeriodKindToggle onChange={kind} value={period.kind} />
       {period.kind === 'month' ? (
         <>
           <MonthSelect
@@ -71,7 +67,7 @@ export function PeriodBar({ hasLastYear, months, onChange, period }: PeriodBarPr
           />
         </>
       )}
-      <PeriodPlate hasLastYear={hasLastYear} period={period} />
-    </Stack>
+      {children}
+    </ReportToolbar>
   );
 }

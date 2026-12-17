@@ -1,39 +1,41 @@
-import { Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { periodParamNames } from '@admin/reports/model';
+import { AdminPageHeader } from '@admin/shared/ui';
+import { Stack } from '@mui/material';
+import { useSearchParams } from 'react-router-dom';
 
 import { OverviewMonthView } from '../../components/overview/month/overview-month-view';
 import { OverviewYearView } from '../../components/overview/year/overview-year-view';
-import { useAddressValue } from '../../hooks/page-state/use-address-value';
 
-const views = ['month', 'year'] as const;
+import type { PeriodKind } from '@admin/reports/model';
 
 /**
- * «Огляд продажів»: «За місяць» (backend 001 R-14) or «Рік до року» (`view=year`, 002 R-19).
- * The switch stands right after the title (owner 2026-12-17: far right it was not seen).
+ * «Огляд продажів»: «За місяць» (backend 001 R-14) or «За рік» = year to year (`view=year`,
+ * 002 R-19). One «За місяць | За рік» in the page panel switches the two views (owner
+ * 2026-12-17: the separate «Рік до року» switch repeated it).
  */
 export function SalesOverviewPage() {
-  const [view, setView] = useAddressValue('view', views, 'month');
+  const [params, setParams] = useSearchParams();
+  const view: PeriodKind = params.get('view') === 'year' ? 'year' : 'month';
+  const changeView = (kind: PeriodKind) =>
+    setParams(
+      (current) => {
+        const address = new URLSearchParams(current);
+        periodParamNames.forEach((name) => address.delete(name));
+        if (kind === 'year') address.set('view', 'year');
+        else address.delete('view');
+        return address;
+      },
+      { replace: true },
+    );
 
   return (
     <Stack component="section" spacing={3}>
-      <Stack
-        direction={{ xs: 'column', sm: 'row' }}
-        spacing={{ xs: 1.5, sm: 3 }}
-        sx={{ alignItems: { sm: 'center' } }}
-      >
-        <Typography component="h1" variant="h4">
-          Огляд продажів
-        </Typography>
-        <ToggleButtonGroup
-          aria-label="Вигляд огляду"
-          exclusive
-          onChange={(_event, value: (typeof views)[number] | null) => value && setView(value)}
-          value={view}
-        >
-          <ToggleButton value="month">За місяць</ToggleButton>
-          <ToggleButton value="year">Рік до року</ToggleButton>
-        </ToggleButtonGroup>
-      </Stack>
-      {view === 'year' ? <OverviewYearView /> : <OverviewMonthView />}
+      <AdminPageHeader title="Огляд продажів" />
+      {view === 'year' ? (
+        <OverviewYearView onKindChange={changeView} />
+      ) : (
+        <OverviewMonthView onKindChange={changeView} />
+      )}
     </Stack>
   );
 }

@@ -7,6 +7,8 @@ export interface BuyerFlowChartData {
   newValues: number[];
   /** Below zero, so the lost buyers hang down. */
   lostValues: number[];
+  /** Under each month label: new minus lost, «+3», «−1» or «0». */
+  differences: Record<string, string>;
   /** The label of a running last month (drawn pale), else null. */
   running: string | null;
 }
@@ -24,6 +26,12 @@ export function buyerFlowChartData(
     labels,
     newValues: months.map((item) => item.new),
     lostValues: months.map((item) => (item.lost > 0 ? -item.lost : 0)),
+    differences: Object.fromEntries(
+      months.map((item, index) => {
+        const net = item.new - item.lost;
+        return [labels[index], net > 0 ? `+${net}` : net < 0 ? `−${-net}` : '0'];
+      }),
+    ),
     running: runningUntil && last ? label(last.month) : null,
   };
 }
