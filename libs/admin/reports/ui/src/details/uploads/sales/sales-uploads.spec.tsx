@@ -95,7 +95,7 @@ describe('SalesTurnoverChart', () => {
 
     expect(screen.getByRole('img', { name: 'Оборот по місяцях, $' })).toBeTruthy();
     expect(screen.getByText('2025 сірим, 2026 зеленим. Грудень 2026 ще не повний.')).toBeTruthy();
-    const props = chart.mock.calls.at(-1)?.[0];
+    const props = chart.mock.calls[chart.mock.calls.length - 1]?.[0];
     expect(props.bars.map((bar: { id: string }) => bar.id)).toEqual([
       'lastYear',
       'current',
