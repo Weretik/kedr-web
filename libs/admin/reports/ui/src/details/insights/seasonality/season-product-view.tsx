@@ -28,7 +28,7 @@ export function SeasonProductView({ product }: { product: SeasonalProduct }) {
       <Box
         sx={(theme) => ({
           bgcolor: `color-mix(in srgb, ${(theme.vars ?? theme).palette.warning.main} 12%, transparent)`,
-          borderRadius: 3,
+          borderRadius: 2,
           px: 2,
           py: 1.5,
         })}

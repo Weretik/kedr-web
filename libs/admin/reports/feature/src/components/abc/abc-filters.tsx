@@ -12,7 +12,7 @@ interface AbcFiltersProps {
   lead?: ReactNode;
 }
 
-/** One panel: the view switch, the period, «Товари | Покупці» and the search (R-18, R-21). */
+/** One panel: the view switch, the period and «Товари | Покупці»; the search under it (R-18, R-21). */
 export function AbcFilters({ hasLastYear, lead, period, view }: AbcFiltersProps) {
   return (
     <PeriodBar
@@ -21,9 +21,9 @@ export function AbcFilters({ hasLastYear, lead, period, view }: AbcFiltersProps)
       months={view.months}
       onChange={view.setPeriod}
       period={period}
+      search={<SearchField onChange={view.setSearch} value={view.search} />}
     >
       <SubjectToggle onChange={view.setSubject} value={view.subject} />
-      <SearchField onChange={view.setSearch} value={view.search} />
     </PeriodBar>
   );
 }

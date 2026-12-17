@@ -23,12 +23,13 @@ export function MatrixCellCard({ cell, index, onSelect, selected }: MatrixCellCa
     cell.share < 1 ? cell.share.toFixed(1).replace('.', ',') : String(Math.round(cell.share));
   return (
     <Card
-      sx={{
-        borderColor: selected ? 'success.main' : 'divider',
-        borderStyle: 'solid',
-        borderWidth: selected ? 2 : 1,
+      sx={(theme) => ({
+        borderColor: selected ? 'primary.main' : 'divider',
+        boxShadow: selected
+          ? `inset 0 0 0 1px ${(theme.vars ?? theme).palette.primary.main}`
+          : 'none',
         height: '100%',
-      }}
+      })}
       variant="outlined"
     >
       <CardActionArea

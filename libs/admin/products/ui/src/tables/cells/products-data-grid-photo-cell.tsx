@@ -8,7 +8,7 @@ const tileSx = {
   bgcolor: 'background.default',
   border: 1,
   borderColor: 'divider',
-  borderRadius: '12px',
+  borderRadius: '8px',
   display: 'flex',
   height: 56,
   justifyContent: 'center',

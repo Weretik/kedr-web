@@ -157,7 +157,6 @@ describe('DataUploadsLayout', () => {
       hrefs={hrefs}
       latest={latest}
       monthsState={monthsState}
-      plate="24 місяці · січ 2025 – гру 2026"
       switcher={<button type="button">Продажі</button>}
       table={<div>таблиця</div>}
       upload={<div>картка файлу</div>}
@@ -165,12 +164,12 @@ describe('DataUploadsLayout', () => {
     />
   );
 
-  it('puts the switch and the plate in one panel, then the upload, cards, chart, checks and table', () => {
+  it('puts the switch alone in the panel, then the upload, cards, chart, checks and table', () => {
     render(layout());
 
     const panel = screen.getByRole('region', { name: 'Налаштування звіту' });
     expect(within(panel).getByRole('button', { name: 'Продажі' })).toBeTruthy();
-    expect(within(panel).getByText('24 місяці · січ 2025 – гру 2026')).toBeTruthy();
+    expect(within(panel).queryByText(/місяці/)).toBeNull();
     expect(screen.getByRole('heading', { name: 'Завантажити продажі' })).toBeTruthy();
     expect(screen.getByText('Останнє завантаження')).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Оборот по місяцях, $' })).toBeTruthy();

@@ -70,14 +70,17 @@ describe('MatchingPage', () => {
     expect(await screen.findByText(/рахується на код 1201/)).toBeTruthy();
   });
 
-  it('keeps the list switch and the search in one panel on top (owner 2026-12-17)', () => {
+  it('keeps the list switch in the panel and the search under it (owner 2026-12-17)', () => {
     show();
     const panel = screen.getByRole('region', { name: 'Налаштування звіту' });
     expect(within(panel).getByRole('button', { name: /Продажі без пари/ })).toBeTruthy();
-    fireEvent.change(within(panel).getByLabelText('Пошук'), { target: { value: 'Rio' } });
-    expect(within(panel).getByLabelText('Пошук')).toHaveProperty('value', 'Rio');
+    expect(within(panel).queryByRole('searchbox')).toBeNull();
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Пошук' }), {
+      target: { value: 'Rio' },
+    });
+    expect(screen.getByRole('searchbox', { name: 'Пошук' })).toHaveProperty('value', 'Rio');
     fireEvent.click(within(panel).getByRole('button', { name: /Коди без товару/ }));
-    expect(within(panel).getByLabelText('Пошук')).toHaveProperty('value', '');
+    expect(screen.getByRole('searchbox', { name: 'Пошук' })).toHaveProperty('value', '');
   });
 
   it('opens the codes the catalog does not know (SC-24)', () => {

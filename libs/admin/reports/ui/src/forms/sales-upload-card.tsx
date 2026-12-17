@@ -55,7 +55,7 @@ export function SalesUploadCard({
           : 'action.hover',
         border: 2,
         borderColor: over ? 'primary.main' : 'divider',
-        borderRadius: 3,
+        borderRadius: 2,
         borderStyle: 'dashed',
         p: 2,
         transition: theme.transitions.create(['border-color', 'background-color']),

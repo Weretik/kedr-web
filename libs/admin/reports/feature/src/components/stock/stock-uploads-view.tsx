@@ -1,9 +1,4 @@
-import {
-  latestStockUpload,
-  stockUploadChecks,
-  stockUploadFigures,
-  uploadedMonths,
-} from '@admin/reports/model';
+import { latestStockUpload, stockUploadChecks, stockUploadFigures } from '@admin/reports/model';
 import {
   DataUploadsLayout,
   SalesUploadCard,
@@ -47,7 +42,6 @@ export function StockUploadsView({ switcher }: { switcher: ReactNode }) {
         ) : null
       }
       notices={view.error ? <Alert severity="error">{view.error}</Alert> : null}
-      plate={uploadedMonths(months.map((item) => item.month))?.plate ?? null}
       switcher={switcher}
       table={<StockMonthsTable months={months} />}
       upload={

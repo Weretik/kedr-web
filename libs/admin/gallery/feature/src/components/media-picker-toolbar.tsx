@@ -1,4 +1,5 @@
 import { mediaAcceptedTypes, mediaScopeFromValue, mediaScopeValue } from '@admin/media/model';
+import { SearchField } from '@admin/shared/ui';
 import UploadOutlinedIcon from '@mui/icons-material/UploadOutlined';
 import { Button, MenuItem, Stack, TextField } from '@mui/material';
 
@@ -49,10 +50,10 @@ export function MediaPickerToolbar({
           </MenuItem>
         ))}
       </TextField>
-      <TextField
+      <SearchField
         fullWidth
         label="Пошук за назвою файлу"
-        onChange={(event) => onSearchChange(event.target.value)}
+        onChange={onSearchChange}
         value={search}
       />
       <Button

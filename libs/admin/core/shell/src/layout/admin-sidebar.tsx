@@ -73,7 +73,7 @@ export function AdminSidebar({
               bgcolor: sidebarColors.hover,
               border: 1,
               borderColor: sidebarColors.border,
-              borderRadius: '16px',
+              borderRadius: '8px',
               display: 'flex',
               flexDirection: 'column',
               gap: 1.25,

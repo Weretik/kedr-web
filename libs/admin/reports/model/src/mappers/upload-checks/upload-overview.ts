@@ -1,4 +1,4 @@
-import { monthGenitive, shortMonth } from '../stock-month/stock-month-text';
+import { monthGenitive } from '../stock-month/stock-month-text';
 
 /** Where a card or a check leads: «Зіставлення», its codes list, «Розбіжності», «Звʼязати назви». */
 export type UploadLinkTarget = 'matching' | 'codes' | 'discrepancies' | 'nameLinks';
@@ -79,8 +79,6 @@ export const monthsPeriod = (first: string, last: string) => range(first, last, 
 
 export interface UploadedMonths {
   count: number;
-  /** The green plate: «24 місяці · січ 2025 – гру 2026». */
-  plate: string;
   /** «січень 2025 – грудень 2026». */
   period: string;
 }
@@ -93,7 +91,6 @@ export function uploadedMonths(months: readonly string[]): UploadedMonths | null
   const last = sorted[sorted.length - 1] ?? '';
   return {
     count: sorted.length,
-    plate: `${countOf(sorted.length, 'місяць', 'місяці', 'місяців')} · ${range(first, last, shortMonth)}`,
     period: monthsPeriod(first, last),
   };
 }

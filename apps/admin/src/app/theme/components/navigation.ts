@@ -34,7 +34,7 @@ export const adminNavigationComponents = {
     styleOverrides: {
       // The selected item looks like the active navigation item: soft green surface, accent text.
       content: ({ theme }) => ({
-        borderRadius: 10,
+        borderRadius: 6,
         paddingBottom: theme.spacing(0.75),
         paddingTop: theme.spacing(0.75),
         '&[data-selected], &[data-selected]:hover, &[data-selected][data-focused]': {

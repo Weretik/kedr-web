@@ -2,7 +2,8 @@ import { Box, Stack, Typography } from '@mui/material';
 
 import type { SummaryLine } from '@admin/reports/model';
 
-/** «Головне за місяць» (concept B): each line a colored tag and one plain sentence. */
+/** «Головне за місяць» (concept B): each line a coloured tag and one plain sentence
+ * on a plain outlined line, no tinted fill (owner 2026-12-17). */
 export function OverviewSummaryList({ lines }: { lines: readonly SummaryLine[] }) {
   if (lines.length === 0)
     return (
@@ -18,8 +19,9 @@ export function OverviewSummaryList({ lines }: { lines: readonly SummaryLine[] }
           component="li"
           key={line.text}
           sx={{
-            bgcolor: line.tone === 'good' ? 'success.light' : 'error.light',
-            borderRadius: 2,
+            border: 1,
+            borderColor: 'divider',
+            borderRadius: 1,
             display: 'flex',
             gap: 1.5,
             px: 2,
@@ -27,7 +29,7 @@ export function OverviewSummaryList({ lines }: { lines: readonly SummaryLine[] }
           }}
         >
           <Typography
-            color={line.tone === 'good' ? 'success.dark' : 'error.dark'}
+            color={line.tone === 'good' ? 'success.main' : 'error.main'}
             sx={{ flex: '0 0 auto', fontWeight: 800 }}
             variant="body2"
           >

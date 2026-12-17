@@ -10,7 +10,7 @@ export function AdminLogo({ isCollapsed }: { isCollapsed: boolean }) {
         alt="Логотип Class Kedr"
         component="img"
         src="/assets/logo/kedr-emblem.svg"
-        sx={{ borderRadius: '10px', display: 'block', height: 40, width: 40 }}
+        sx={{ borderRadius: '8px', display: 'block', height: 40, width: 40 }}
       />
     );
 

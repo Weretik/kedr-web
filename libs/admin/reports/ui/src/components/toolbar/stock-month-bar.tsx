@@ -1,8 +1,7 @@
-import { changeStockYear, periodMonthOptions, stockPlate } from '@admin/reports/model';
+import { changeStockYear, periodMonthOptions, stockNote } from '@admin/reports/model';
 
 import { ReportToolbar } from './report-toolbar';
 import { MonthSelect } from '../period/month-select';
-import { PeriodPlate } from '../period/period-plate';
 import { YearSelect } from '../period/year-select';
 
 import type { PeriodMonthOption } from '@admin/reports/model';
@@ -13,20 +12,21 @@ interface StockMonthBarProps {
   months: readonly PeriodMonthOption[];
   month: string;
   onChange: (month: string) => void;
-  /** The page's own controls after the month, in the panel order: group or mode → search → «Ще». */
+  /** The page's own settings after the month: group, mode. */
   children?: ReactNode;
+  /** The search box, shown on its own row under the panel. */
+  search?: ReactNode;
 }
 
 /**
- * The panel of a «Склад» page (spec admin/reports/003 R-26): «Місяць» + «Рік», a running month
- * «(неповний)», the page's controls, and the plate «На кінець листопада 2026 · грудень ще не
- * повний» — the same `ReportToolbar` as the «Аналіз» pages (owner 2026-12-17).
+ * The panel of a «Склад» page (spec admin/reports/003 R-26): «Місяць» + «Рік» and the page's
+ * settings; a note only for a running month (owner 2026-12-17: no plate repeating the month).
  */
-export function StockMonthBar({ children, month, months, onChange }: StockMonthBarProps) {
+export function StockMonthBar({ children, month, months, onChange, search }: StockMonthBarProps) {
   const year = Number(month.slice(0, 4));
 
   return (
-    <ReportToolbar plate={<PeriodPlate text={stockPlate(month, months)} />}>
+    <ReportToolbar note={stockNote(month, months)} search={search}>
       <MonthSelect
         label="Місяць"
         onChange={onChange}

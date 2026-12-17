@@ -1,4 +1,4 @@
-import { formatSalesMonth } from '@admin/reports/model';
+import { discrepancyMonths, formatSalesMonth } from '@admin/reports/model';
 import {
   Appear,
   DiscrepancyCards,
@@ -14,7 +14,7 @@ import { useStockDiscrepancies } from '../../hooks/stock/use-stock-discrepancies
 
 const titles = { more: 'Розхід більший за продаж', less: 'Продано більше, ніж розхід' } as const;
 
-/** «Розбіжності» (spec admin/reports/003 R-33, concept 08): January to the chosen month. */
+/** «Розбіжності» (spec admin/reports/003 R-33, concept 08): the 12 stored months up to the chosen one. */
 export function StockDiscrepanciesPage() {
   const view = useStockDiscrepancies();
   const { data, error, isError, refetch } = view.query;
@@ -35,12 +35,14 @@ export function StockDiscrepanciesPage() {
               report={report}
             />
           </Appear>
-          <Appear order={1}>
-            <DiscrepancyMonthChart
-              report={report}
-              title={`Товари з розбіжностями по місяцях · ${period}`}
-            />
-          </Appear>
+          {discrepancyMonths(report).showChart ? (
+            <Appear order={1}>
+              <DiscrepancyMonthChart
+                report={report}
+                title={`Товари з розбіжностями по місяцях · ${period}`}
+              />
+            </Appear>
+          ) : null}
           <Appear order={2}>
             <SectionCard title={`${titles[view.direction]} · ${period}`}>
               <DiscrepancyTable

@@ -20,7 +20,7 @@ export const adminTheme = createTheme(
     components: adminComponents,
     cssVariables: { colorSchemeSelector: 'data' },
     shadows: adminShadows,
-    shape: { borderRadius: 12 },
+    shape: { borderRadius: 4 },
     transitions: {
       duration: {
         shortest: adminMotion.duration.fast,

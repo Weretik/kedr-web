@@ -38,7 +38,7 @@ export const adminBaseComponents = {
   },
   MuiAlert: {
     styleOverrides: {
-      root: { alignItems: 'center', borderRadius: 12, fontWeight: 500 },
+      root: { alignItems: 'center', borderRadius: 8, fontWeight: 500 },
       action: { paddingTop: 0 },
     },
     variants: (['success', 'info', 'warning', 'error'] as const).map((severity) => ({
@@ -57,7 +57,7 @@ export const adminBaseComponents = {
     styleOverrides: { badge: { fontWeight: 800 } },
   },
   MuiChip: {
-    styleOverrides: { root: { borderRadius: 999, fontWeight: 700 } },
+    styleOverrides: { root: { borderRadius: 6, fontWeight: 700 } },
   },
   MuiTooltip: {
     styleOverrides: {

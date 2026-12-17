@@ -19,7 +19,7 @@ export function SeasonChart({ report, title }: { report: StockForecast; title: s
   return (
     <SectionCard title={title}>
       <Typography color="text.secondary" variant="body2">
-        Жовта лінія — місяць проти середнього (100 %), по двох роках.
+        100 % — середній місяць, по двох роках.
       </Typography>
       <ChartLegend
         items={[

@@ -11,14 +11,14 @@ import { useCodesWithoutProduct } from '../../hooks/stock-checks/use-codes-witho
 
 import type { MatchingList } from '@admin/reports/model';
 
-/** A red pill with white digits: readable on the white and on the chosen green part of the switch. */
+/** A red count with white digits: readable on the white and on the chosen green part of the switch. */
 const Count = ({ value }: { value: number | undefined }) =>
   value ? (
     <Box
       component="b"
       sx={{
         bgcolor: 'error.main',
-        borderRadius: 999,
+        borderRadius: 1,
         color: 'common.white',
         fontSize: '0.75rem',
         lineHeight: '20px',
@@ -33,7 +33,7 @@ const Count = ({ value }: { value: number | undefined }) =>
 
 /**
  * «Зіставлення» (spec admin/reports/003 R-37): one panel on top with «Продажі без пари | Коди без
- * товару» (`list`) and the search of the open list (owner 2026-12-17: switches in one place).
+ * товару» (`list`); the search of the open list on its own row under it (owner 2026-12-17).
  */
 export function MatchingPage() {
   const [list, setList] = useAddressValue<MatchingList>('list', matchingLists, 'names');
@@ -43,7 +43,15 @@ export function MatchingPage() {
   return (
     <Stack component="section" spacing={3}>
       <AdminPageHeader title="Зіставлення" />
-      <ReportToolbar>
+      <ReportToolbar
+        search={
+          <SearchField
+            onChange={open.setSearch}
+            placeholder={list === 'names' ? 'Назва з продажів' : 'Код або назва'}
+            value={open.search}
+          />
+        }
+      >
         <ToggleButtonGroup
           aria-label="Який список"
           exclusive
@@ -60,11 +68,6 @@ export function MatchingPage() {
             <Count value={codes.query.data?.total} />
           </ToggleButton>
         </ToggleButtonGroup>
-        <SearchField
-          onChange={open.setSearch}
-          placeholder={list === 'names' ? 'Назва з продажів' : 'Код або назва'}
-          value={open.search}
-        />
       </ReportToolbar>
       {list === 'names' ? <CodeLinksView view={names} /> : <CodesView view={codes} />}
     </Stack>

@@ -1,10 +1,5 @@
 import { useGetSalesMonthsQuery } from '@admin/reports/data-access';
-import {
-  latestSalesUpload,
-  salesUploadChecks,
-  salesUploadFigures,
-  uploadedMonths,
-} from '@admin/reports/model';
+import { latestSalesUpload, salesUploadChecks, salesUploadFigures } from '@admin/reports/model';
 import {
   DataUploadsLayout,
   SalesMonthsTable,
@@ -64,7 +59,6 @@ export function SalesUploadsView({ switcher }: { switcher: ReactNode }) {
           ) : null}
         </>
       }
-      plate={uploadedMonths(stored.map((item) => item.month))?.plate ?? null}
       switcher={switcher}
       table={<SalesMonthsTable matchingHref={uploadLinks.matching} months={stored} />}
       upload={

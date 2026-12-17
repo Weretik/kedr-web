@@ -1,4 +1,5 @@
 import {
+  discrepancyMonths,
   formatDollars,
   formatMonthTitle,
   formatPieces,
@@ -16,8 +17,12 @@ interface DiscrepancyCardsProps {
   onSelect: (direction: DiscrepancyDirection) => void;
 }
 
-/** «Розхід більший», «Продано більше» and the peak month (spec admin/reports/003 R-33). */
+/**
+ * «Розхід більший», «Продано більше» and the peak month (spec admin/reports/003 R-33); the peak
+ * only when the window has two months or more to compare (owner 2026-12-17).
+ */
 export function DiscrepancyCards({ direction, onSelect, report }: DiscrepancyCardsProps) {
+  const { peak } = discrepancyMonths(report);
   return (
     <ChoiceCardGrid columns={3} label="Розбіжності">
       <ChoiceCard
@@ -38,14 +43,14 @@ export function DiscrepancyCards({ direction, onSelect, report }: DiscrepancyCar
         tone="info"
         value={formatDollars(report.less.dollars)}
       />
-      {report.peak ? (
+      {peak ? (
         <ChoiceCard
           attention
-          chip={formatProducts(report.peak.count)}
+          chip={formatProducts(peak.count)}
           label="Найбільше розбіжностей"
-          note={`${Math.round(report.peak.share)} % усіх розбіжностей періоду`}
+          note={`${Math.round(peak.share)} % усіх розбіжностей періоду`}
           tone="bad"
-          value={formatMonthTitle(report.peak.month)}
+          value={formatMonthTitle(peak.month)}
         />
       ) : null}
     </ChoiceCardGrid>

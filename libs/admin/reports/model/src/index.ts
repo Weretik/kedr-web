@@ -54,6 +54,7 @@ export type {
 } from './entities/sales/name-links';
 export {
   formatDollars,
+  formatDollarsAxis,
   formatPercent,
   formatQuantity,
   formatReportPeriod,
@@ -157,12 +158,7 @@ export {
   periodParams,
   readPeriod,
 } from './mappers/period/period-params';
-export {
-  monthOptionLabel,
-  periodFor,
-  periodPlate,
-  periodShort,
-} from './mappers/period/period-text';
+export { monthOptionLabel, periodFor, periodNote, periodShort } from './mappers/period/period-text';
 export {
   buyerFlowGroupLabels,
   yearOverYearGroupLabels,
@@ -213,15 +209,20 @@ export {
   overallBars,
   seasonFigures,
   seasonMonthLabels,
+  wholeCalendarMonths,
 } from './mappers/season/season-heat';
 export type {
   HeatCell,
   HeatLevel,
   OverallBar,
+  RunningMonthFigure,
+  SeasonFigures,
   SeasonMonthFigure,
 } from './mappers/season/season-heat';
 export {
   buyBeforeLabel,
+  buyMonth,
+  runningMonthCard,
   dataYearsLabel,
   peakLabel,
   seasonSentence,
@@ -230,6 +231,11 @@ export {
   soonTitle,
 } from './mappers/season/season-labels';
 // «Склад» (spec admin/reports/003).
+export {
+  discrepancyChartMonths,
+  discrepancyMonths,
+} from './mappers/stock-discrepancies/discrepancy-months';
+export type { DiscrepancyMonthsView } from './mappers/stock-discrepancies/discrepancy-months';
 export type {
   StockAmount,
   StockListFilter,
@@ -339,7 +345,7 @@ export {
   shortMonthYear,
   stockEndTitle,
   stockForMonth,
-  stockPlate,
+  stockNote,
 } from './mappers/stock-month/stock-month-text';
 export {
   formatChange,
@@ -362,7 +368,7 @@ export {
   matrixRowAdvice,
   stabilityTexts,
 } from './mappers/stock-texts/matrix-advice';
-export { indexSeries, lastChange, summaryTrendNote } from './mappers/stock-charts/summary-trend';
+export { dollarSeries, lastChange, summaryTrendNote } from './mappers/stock-charts/summary-trend';
 export { coverBar, coverTone, discrepancyCells, pageOf } from './mappers/stock-charts/cover-bars';
 export type { DiscrepancyTone } from './mappers/stock-charts/cover-bars';
 export { seasonChartData } from './mappers/stock-charts/season-chart';

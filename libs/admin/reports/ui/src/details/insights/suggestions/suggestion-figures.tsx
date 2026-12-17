@@ -1,5 +1,7 @@
 import { formatDollars } from '@admin/reports/model';
-import { Box, Card, CardContent, Typography } from '@mui/material';
+import { Box } from '@mui/material';
+
+import { FigureCard } from '../../../components/cards/figure-card';
 
 import type { BuyerSuggestions } from '@admin/reports/model';
 
@@ -29,23 +31,13 @@ export function SuggestionFigures({ value }: { value: BuyerSuggestions }) {
       sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr 1fr', lg: 'repeat(4, 1fr)' } }}
     >
       {figures.map((figure) => (
-        <Card key={figure.label} variant="outlined">
-          <CardContent>
-            <Typography color="text.secondary" variant="subtitle2">
-              {figure.label}
-            </Typography>
-            <Typography
-              color={figure.good ? 'success.main' : 'text.primary'}
-              sx={{ fontVariantNumeric: 'tabular-nums', fontWeight: 800 }}
-              variant="h5"
-            >
-              {figure.value}
-            </Typography>
-            <Typography color="text.secondary" variant="caption">
-              {figure.hint}
-            </Typography>
-          </CardContent>
-        </Card>
+        <FigureCard
+          key={figure.label}
+          label={figure.label}
+          note={figure.hint}
+          tone={figure.good ? 'good' : 'neutral'}
+          value={figure.value}
+        />
       ))}
     </Box>
   );

@@ -230,9 +230,10 @@ describe('SalesAbcPage', () => {
     expect(api.abc).toHaveBeenCalledTimes(0);
     expect(screen.getByText('A · рівно: 220 товарів · грудень 2024 – листопад 2026')).toBeTruthy();
     const panel = screen.getByRole('region', { name: 'Налаштування звіту' });
-    expect(within(panel).getByLabelText('Пошук')).toBeTruthy();
+    expect(within(panel).queryByRole('searchbox')).toBeNull();
+    expect(screen.getByRole('searchbox', { name: 'Пошук' })).toBeTruthy();
     expect(panel.firstElementChild).toBe(within(panel).getByRole('group', { name: 'Вид' }));
-    expect(within(panel).getByText('24 місяці: грудень 2024 – листопад 2026')).toBeTruthy();
+    expect(screen.getByText('Дані за 24 місяці: грудень 2024 – листопад 2026.')).toBeTruthy();
     fireEvent.mouseDown(within(panel).getByRole('combobox', { name: 'Група' }));
     fireEvent.click(within(screen.getByRole('listbox')).getByText('Петлі'));
     expect(api.matrix).toHaveBeenLastCalledWith(

@@ -1,5 +1,6 @@
 import { minCandidateSearchLength } from '@admin/users/model';
-import { Autocomplete, Box, TextField, Typography } from '@mui/material';
+import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
+import { Autocomplete, Box, InputAdornment, TextField, Typography } from '@mui/material';
 
 import type { StaffCandidate } from '@admin/users/model';
 
@@ -42,6 +43,17 @@ export function StaffCandidatePicker({
           helperText={error ?? (value ? `Email для входу: ${value.email}` : undefined)}
           label="Користувач із бази"
           required
+          slotProps={{
+            ...params.slotProps,
+            input: {
+              ...params.slotProps.input,
+              startAdornment: (
+                <InputAdornment position="start">
+                  <SearchOutlinedIcon aria-hidden="true" fontSize="small" />
+                </InputAdornment>
+              ),
+            },
+          }}
         />
       )}
       renderOption={({ key, ...props }, candidate) => (

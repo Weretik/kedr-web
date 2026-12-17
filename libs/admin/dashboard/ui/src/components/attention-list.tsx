@@ -52,7 +52,7 @@ export function AttentionList({ items }: { items: readonly AttentionItem[] }) {
             sx={{
               alignItems: 'center',
               bgcolor: item.tone === 'note' ? 'action.hover' : `${item.tone}.light`,
-              borderRadius: 3,
+              borderRadius: 2,
               display: 'flex',
               flexWrap: { xs: 'wrap', sm: 'nowrap' },
               gap: 2,
@@ -64,7 +64,7 @@ export function AttentionList({ items }: { items: readonly AttentionItem[] }) {
               sx={{
                 alignItems: 'center',
                 bgcolor: 'background.paper',
-                borderRadius: 2.5,
+                borderRadius: 2,
                 color: toneColor[item.tone],
                 display: 'flex',
                 flex: '0 0 auto',

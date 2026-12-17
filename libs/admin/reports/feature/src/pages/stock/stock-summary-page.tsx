@@ -48,8 +48,14 @@ export function StockSummaryPage() {
           <Appear>
             <SummaryCards summary={summary} />
           </Appear>
-          <Box sx={{ display: 'grid', gap: 3, gridTemplateColumns: { xs: '1fr', lg: '3fr 2fr' } }}>
-            <Appear order={1}>
+          <Box
+            sx={{
+              display: 'grid',
+              gap: 3,
+              gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'minmax(0, 3fr) minmax(0, 2fr)' },
+            }}
+          >
+            <Appear order={1} sx={{ position: 'relative', zIndex: 1 }}>
               <SummaryTrendCard
                 summary={summary}
                 title={`Склад і продажі · ${formatSalesMonth(summary.from).toLowerCase()} – ${formatSalesMonth(month).toLowerCase()}`}

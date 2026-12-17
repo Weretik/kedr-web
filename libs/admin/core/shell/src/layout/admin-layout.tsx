@@ -36,7 +36,7 @@ const drawerPaperSx = {
   '&::-webkit-scrollbar-track': { background: 'transparent' },
   '&::-webkit-scrollbar-thumb': {
     backgroundColor: sidebarColors.scrollbarThumb,
-    borderRadius: 3,
+    borderRadius: 2,
     '&:hover': { backgroundColor: sidebarColors.scrollbarThumbHover },
   },
 } as const;

@@ -13,7 +13,7 @@ interface ProductImageCardProps {
 const frameSx = {
   aspectRatio: '1 / 1',
   bgcolor: 'background.default',
-  borderRadius: '14px',
+  borderRadius: '8px',
   display: 'block',
   overflow: 'hidden',
   width: '100%',

@@ -48,7 +48,7 @@ describe('NameLinksPage', () => {
     expect(screen.getByText('Назв: 1')).toBeTruthy();
   });
 
-  it('keeps «Товари | Покупці», the search and «Ще» in one panel under the title (owner 2026-12-17)', () => {
+  it('keeps «Товари | Покупці» and «Лише не звʼязані» in the panel and the search under it (owner 2026-12-17)', () => {
     render(<NameLinksPage />);
 
     const panel = screen.getByRole('region', { name: 'Налаштування звіту' });
@@ -56,15 +56,16 @@ describe('NameLinksPage', () => {
       within(panel).getByRole('group', { name: 'Товари або покупці' }),
     );
     expect(screen.queryByRole('tab')).toBeNull();
-    fireEvent.change(within(panel).getByLabelText('Пошук'), { target: { value: 'Ручка' } });
-    expect(within(panel).getByLabelText('Пошук')).toHaveProperty('value', 'Ручка');
+    expect(within(panel).queryByRole('searchbox')).toBeNull();
+    const search = screen.getByRole('searchbox', { name: 'Пошук' });
+    fireEvent.change(search, { target: { value: 'Ручка' } });
+    expect(search).toHaveProperty('value', 'Ручка');
 
-    fireEvent.click(within(panel).getByRole('button', { name: 'Ще' }));
-    fireEvent.click(screen.getByLabelText('Лише не звʼязані'));
+    fireEvent.click(within(panel).getByLabelText('Лише не звʼязані'));
     expect(api.links).toHaveBeenLastCalledWith(
       expect.objectContaining({ onlyUnlinked: false, page: 1 }),
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Скинути' }));
+    fireEvent.click(within(panel).getByLabelText('Лише не звʼязані'));
     expect(api.links).toHaveBeenLastCalledWith(expect.objectContaining({ onlyUnlinked: true }));
   });
 

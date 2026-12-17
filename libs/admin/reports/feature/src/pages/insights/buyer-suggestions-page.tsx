@@ -4,7 +4,6 @@ import {
   StoppedTable,
   SuggestionFigures,
   SuggestionsTable,
-  ToolbarPlate,
 } from '@admin/reports/ui';
 import { AdminPageHeader, SectionCard } from '@admin/shared/ui';
 import { Box, Stack, Typography } from '@mui/material';
@@ -22,7 +21,7 @@ export function BuyerSuggestionsPage() {
   return (
     <Stack component="section" spacing={3}>
       <AdminPageHeader title="Що запропонувати" />
-      <ReportToolbar plate={<ToolbarPlate>останні 12 місяців</ToolbarPlate>}>
+      <ReportToolbar note="За останні 12 місяців.">
         <BuyerPicker
           flex={1}
           loading={view.buyersLoading}

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { formatDayMonth, loadedFigure, runningFigure, uploadedMonths } from './upload-overview';
 
 describe('uploadedMonths', () => {
-  it('counts the stored months and names their range for the plate and the card', () => {
+  it('counts the stored months and names their range for the card', () => {
     const months = Array.from({ length: 24 }, (_value, index) => {
       const year = 2025 + Math.floor(index / 12);
       return `${year}-${String((index % 12) + 1).padStart(2, '0')}-01`;
@@ -11,7 +11,6 @@ describe('uploadedMonths', () => {
 
     expect(uploadedMonths(months.reverse())).toEqual({
       count: 24,
-      plate: '24 місяці · січ 2025 – гру 2026',
       period: 'січень 2025 – грудень 2026',
     });
   });
@@ -19,10 +18,8 @@ describe('uploadedMonths', () => {
   it('names the year once when every month is of one year', () => {
     expect(uploadedMonths(['2026-01-01', '2026-12-01', '2026-06-01'])).toEqual({
       count: 3,
-      plate: '3 місяці · січ – гру 2026',
       period: 'січень – грудень 2026',
     });
-    expect(uploadedMonths(['2026-12-01'])?.plate).toBe('1 місяць · гру 2026');
     expect(uploadedMonths(['2026-12-01'])?.period).toBe('грудень 2026');
   });
 

@@ -1,5 +1,5 @@
 import { seasonMonthLabels } from './season-heat';
-import { formatPercent } from '../texts/report-format';
+import { formatMonthTitle, formatPercent } from '../texts/report-format';
 
 import type { SeasonalProduct } from '../../entities/insights/seasonality';
 
@@ -32,14 +32,36 @@ export function buyBeforeLabel(month: number): string {
 
 type SoonProduct = Pick<SeasonalProduct, 'peakFrom' | 'peakTo' | 'peakIndex' | 'buyBefore'>;
 
-/** The banner title takes the product whose peak comes first. */
-export function soonTitle(soon: readonly SoonProduct[]): string {
-  // «Soon» spans two months, so December comes before January.
-  const late = soon.some((product) => product.peakFrom >= 11);
-  const order = (product: SoonProduct) =>
-    product.peakFrom + (late && product.peakFrom <= 2 ? 12 : 0);
-  const first = [...soon].sort((a, b) => order(a) - order(b))[0];
-  return first ? `Скоро сезон — закупити ${buyBeforeLabel(first.buyBefore)}` : 'Скоро сезон';
+/** Months from `current` forward to `month`, both 1–12: 0 for the same month. */
+const ahead = (current: number, month: number) => (month - current + 12) % 12;
+
+/**
+ * The month to buy before, always ahead of the running one (owner 2026-12-17): the month before the
+ * peak while it is still to come, else the coming season start, else its second month.
+ */
+export function buyMonth(product: SoonProduct, currentMonth: number): number {
+  const buy = ahead(currentMonth, product.buyBefore);
+  if (buy > 0 && buy < ahead(currentMonth, product.peakFrom)) return product.buyBefore;
+  return ahead(currentMonth, product.peakFrom) > 0 ? product.peakFrom : product.peakTo;
+}
+
+/** The banner title names the nearest month to buy before, never the running month. */
+export function soonTitle(soon: readonly SoonProduct[], currentMonth: number): string {
+  const months = soon.map((product) => buyMonth(product, currentMonth));
+  const first = [...months].sort((a, b) => ahead(currentMonth, a) - ahead(currentMonth, b))[0];
+  return first ? `Скоро сезон — закупити ${buyBeforeLabel(first)}` : 'Скоро сезон';
+}
+
+/** «Грудень (неповний)» and its whole-month comparison, or «ще не закінчився» without one. */
+export function runningMonthCard(current: { month: number; percent: number | null }) {
+  const name = formatMonthTitle(`2000-${String(current.month).padStart(2, '0')}-01`);
+  return {
+    value: `${name} (неповний)`,
+    note:
+      current.percent === null
+        ? 'ще не закінчився'
+        : `зазвичай ${formatPercent(current.percent)} до звичайного місяця`,
+  };
 }
 
 /** «пік бер–кві · +48 %» on a pill. */
@@ -48,12 +70,12 @@ export function soonHint(product: SoonProduct): string {
   return `пік ${peakLabel(product.peakFrom, product.peakTo)} · ${formatPercent(percent)}`;
 }
 
-/** «2025 + 2026»: the years whose whole months the seasons are made of. */
+/** «2025 – 2026», or «2026»: the years whose whole months the seasons are made of. */
 export function dataYearsLabel(first: string | null, last: string | null): string {
   if (!first || !last) return '';
-  const from = Number(first.slice(0, 4));
-  const to = Number(last.slice(0, 4));
-  return Array.from({ length: to - from + 1 }, (_, index) => from + index).join(' + ');
+  const from = first.slice(0, 4);
+  const to = last.slice(0, 4);
+  return from === to ? to : `${from} – ${to}`;
 }
 
 const locative = [

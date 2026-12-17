@@ -62,7 +62,7 @@ describe('DataUploadsPage', () => {
     show();
     fireEvent.click(screen.getByRole('button', { name: 'Рух товарів' }));
     const panel = screen.getByRole('region', { name: 'Налаштування звіту' });
-    expect(within(panel).getByText('4 місяці · лис 2025 – гру 2026')).toBeTruthy();
+    expect(within(panel).getByRole('button', { name: 'Рух товарів' })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Завантажити рух товарів' })).toBeTruthy();
     expect(screen.getByText('Від’ємні рядки')).toBeTruthy();
     expect(screen.getByText('Прихід і розхід по місяцях, шт')).toBeTruthy();

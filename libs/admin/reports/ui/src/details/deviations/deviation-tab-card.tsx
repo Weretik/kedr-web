@@ -1,5 +1,4 @@
 import { ButtonBase, Stack, Typography } from '@mui/material';
-import { alpha } from '@mui/material/styles';
 
 import { reportEase, riseIn } from '../../components/motion/report-motion';
 
@@ -14,7 +13,10 @@ interface DeviationTabCardProps {
   order: number;
 }
 
-/** One card of «Провисання / Понаднорма / Рідкісні»: name and count on top, the money below. */
+/**
+ * One card of «Провисання / Понаднорма / Рідкісні»: name and count on top, the money below; the
+ * standard figure look, chosen = a 2px primary border, no fill (owner 2026-12-17).
+ */
 export function DeviationTabCard(props: DeviationTabCardProps) {
   const { amount, count, onSelect, order, selected, title, tone } = props;
   return (
@@ -24,16 +26,16 @@ export function DeviationTabCard(props: DeviationTabCardProps) {
       role="tab"
       sx={(theme) => ({
         animation: `${riseIn} 300ms ${reportEase} ${order * 60}ms both`,
-        bgcolor: selected ? alpha(theme.palette.primary.main, 0.06) : 'background.paper',
+        bgcolor: 'background.paper',
         border: 1,
         borderColor: selected ? 'primary.main' : 'divider',
-        borderRadius: 2,
+        borderRadius: 1,
         boxShadow: selected ? `inset 0 0 0 1px ${theme.palette.primary.main}` : 'none',
         display: 'block',
         px: 2.25,
         py: 1.75,
         textAlign: 'left',
-        transition: 'background-color 200ms, border-color 200ms, box-shadow 200ms, transform 200ms',
+        transition: 'border-color 200ms, box-shadow 200ms, transform 200ms',
         '&:hover': { borderColor: 'primary.main', transform: 'translateY(-1px)' },
       })}
     >
@@ -46,13 +48,13 @@ export function DeviationTabCard(props: DeviationTabCardProps) {
           {title}
         </Typography>
         <Typography
-          sx={(theme) => ({
-            bgcolor: selected ? alpha(theme.palette.primary.main, 0.14) : 'action.hover',
-            borderRadius: 99,
-            color: selected ? 'primary.dark' : 'text.secondary',
+          sx={{
+            bgcolor: 'action.hover',
+            borderRadius: 1,
+            color: 'text.secondary',
             px: 1,
             py: 0.25,
-          })}
+          }}
           variant="caption"
         >
           {count}

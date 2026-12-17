@@ -10,7 +10,7 @@ export const adminSurfaceComponents = {
     styleOverrides: {
       root: ({ theme }) => ({
         border: `1px solid ${(theme.vars ?? theme).palette.divider}`,
-        borderRadius: 18,
+        borderRadius: 8,
         boxShadow: theme.shadows[1],
         transition: surfaceTransition,
       }),
@@ -26,10 +26,10 @@ export const adminSurfaceComponents = {
     },
   },
   MuiPaper: {
-    styleOverrides: { rounded: { borderRadius: 18 } },
+    styleOverrides: { rounded: { borderRadius: 8 } },
   },
   MuiDialog: {
-    styleOverrides: { paper: { borderRadius: 20 } },
+    styleOverrides: { paper: { borderRadius: 12 } },
   },
   MuiDialogActions: {
     styleOverrides: { root: { padding: '16px 24px 24px' } },

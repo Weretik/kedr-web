@@ -53,7 +53,7 @@ describe('SeasonalityPage', () => {
       page: 1,
       pageSize: 50,
     });
-    expect(screen.getByText('дані: 2025 + 2026')).toBeTruthy();
+    expect(screen.getByText('Дані: 2025 – 2026.')).toBeTruthy();
     expect(screen.getByText('закупити до лютого')).toBeTruthy();
     expect(screen.getByText('Сезонні товари: 64')).toBeTruthy();
     expect(screen.getByRole('img', { name: 'кві: сильний' })).toBeTruthy();

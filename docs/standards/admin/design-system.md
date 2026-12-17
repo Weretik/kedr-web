@@ -14,7 +14,7 @@ All tokens are code in `apps/admin/src/app/theme/`; this page describes them, th
 | `foundation/typography.ts`            | Manrope and the type scale                                                |
 | `foundation/shadows.ts`               | Two-layer soft shadows                                                    |
 | `foundation/motion.ts`                | Durations and easing; mapped onto `theme.transitions` in `admin-theme.ts` |
-| `foundation/admin-theme.ts`           | Assembles the theme, breakpoints, `shape.borderRadius: 12`, locales       |
+| `foundation/admin-theme.ts`           | Assembles the theme, breakpoints, `shape.borderRadius: 4`, locales        |
 | `components/admin-components.ts`      | All MUI component overrides, merged from the files below                  |
 | `components/baseline-and-feedback.ts` | Reduced motion, alerts, avatars, badges, chips, tooltips, `Stack`         |
 | `components/buttons-and-inputs.ts`    | Buttons, icon buttons, links, outlined inputs, menus                      |
@@ -68,7 +68,7 @@ Numbers in tables and metrics use tabular figures (`fontVariantNumeric: 'tabular
 ## Shape, spacing, and elevation
 
 - Spacing follows the MUI 8 px grid. Page padding: 16 px on phones, 24 px on tablets, 40 px on desktop. Gap between cards: 16–24 px.
-- Radii: 12 px for controls (buttons, inputs, icon buttons, menu items: 10 px), 18 px for cards and paper, 20 px for dialogs, 999 px for chips and status pills.
+- **Radii: small rounding only, no ovals anywhere in Admin (owner rule, 2026-12-17).** Theme `shape.borderRadius: 4`; cards and paper 8 px; dialogs 12 px; buttons, inputs, and toggle button groups 6 px; single toggle buttons and menu items 4 px; chips and status pills 6 px. A full pill (`999`) is allowed only for tiny count badges and thin progress bars. Radii are set centrally in `apps/admin/src/app/theme` (`components/surfaces.ts`, `components/buttons-and-inputs.ts`, `components/baseline-and-feedback.ts`, `foundation/admin-theme.ts`); feature code never sets a large `borderRadius` in `sx`.
 - Cards have a 1 px `divider` border plus `theme.shadows[1]`. Higher shadows are for floating layers only (menus `shadows[4]`, dialogs). Do not stack heavy shadows on flat content.
 - Minimum touch target is 44 px (icon buttons in the top bar are 42 px plus their border).
 
@@ -93,7 +93,7 @@ Rules:
 ## Shell
 
 - **Navigation drawer** (desktop `lg` and up): permanent and dark in both light and dark themes (fixed colors in `sidebar-colors.ts`, only the on-dark logo; the brand green stays the accent), with a right border; 264 px expanded, 84 px collapsed to icons. The «Згорнути меню» control at the bottom toggles it; the choice is remembered in the browser (`kedr-admin:navigation-collapsed`). Collapsed items keep their accessible name and show a right-side tooltip.
-- **Navigation item:** «Огляд» and the items of the collapsed drawer are 44 px high with an icon, 12 px radius, muted text at rest and a light overlay on hover; the active one has a green-tinted background with light-green text and `aria-current="page"`. Items inside an open block have **no icon**: 36 px high, indented, a small dot on the left; the active one has light-green text and a green dot with a soft halo, no filled background.
+- **Navigation item:** «Огляд» and the items of the collapsed drawer are 44 px high with an icon, a small radius (6 px), muted text at rest and a light overlay on hover; the active one has a green-tinted background with light-green text and `aria-current="page"`. Items inside an open block have **no icon**: 36 px high, indented, a small dot on the left; the active one has light-green text and a green dot with a soft halo, no filled background.
 - **Navigation blocks:** «Огляд» stands alone at the top, then collapsible blocks. The block heading is a 44 px button in sentence case with the block icon (Продаж: shopping bag, Каталог: box, Сайт: globe, Робота: clipboard, Звіти: bar chart, Система: gear), an optional counter, and a chevron; an open block has a soft overlay. The block with the current page opens automatically; the user may open several. If a block with the current page is closed, a small green dot next to the heading keeps the user oriented. A counter pill (`groupCounts` prop) appears only above zero and only for something that needs action, such as new orders; no "all good" counters. Collapsed to icons, headings disappear, items show their own icons and blocks are separated by a thin line. A block with no items for the user's role is hidden. Blocks, icons and items are configured in `navigation/blocks/` and joined in `navigation-groups.tsx`.
 
   | Block   | Put here                                                                                                       | Visible to          |
@@ -117,17 +117,18 @@ Rules:
 Use MUI components with the theme overrides above; do not restyle them locally.
 
 - **Buttons:** one contained primary action per area. In the light theme every contained primary button is filled with `primary.main` green with white text and white icons (`primary.contrastText`); never override this locally with ink text or a custom fill. A primary action has a text label (an icon may accompany it) and no tooltip; icon-only buttons are for secondary actions and need an `aria-label`. Secondary actions are `outlined` (paper with a divider border) or `text`.
-- **Status pill:** `StatusPill` from `@admin/shared/ui`: a small pill with a dot, status `.light` background and `.main` text (`neutral` uses `action.hover` and secondary text), always with a label.
+- **Status pill:** `StatusPill` from `@admin/shared/ui`: a small chip (6 px radius, not an oval) with a dot, status `.light` background and `.main` text (`neutral` uses `action.hover` and secondary text), always with a label.
 - **Tables:** MUI X Data Grid styled by the `MuiDataGrid` theme override: 12 px uppercase column titles on `background.paper`, `divider` row lines, hover `action.hover`, brand focus outline, wrapping footer, compact pagination on phones. Do not add grid `sx` for these. Numbers are right aligned with tabular figures. Every table scrolls inside itself: the `MuiDataGrid` and `MuiTableContainer` theme overrides cap the height to the window (`calc(100dvh - 140px)`) and the width to the card, and the header stays pinned during vertical scroll. Never set a table height, `maxHeight` or `autoHeight` per table; a plain MUI `Table` goes inside a `TableContainer`. The rule against `max-height` and inner scroll applies only to blocks that are not tables.
 - **Table states:** `DataGridMessageOverlay` for empty and error rows; an error passes `onRetry`, is announced, and shows «Повторити».
 - **Boolean and status columns:** a `StatusPill` with text for a meaningful value; an empty value is a muted «—» with an accessible name.
 - **Detail pages:** `AdminDetailHeader`, then `SectionCard`s. The main entity card has an overline eyebrow and an `h5` name; a key amount such as a price or order total is set large with tabular figures. Statuses in details use `StatusPill`.
-- **Trees:** MUI X `SimpleTreeView` (`@mui/x-tree-view`) for a hierarchy such as categories; the `MuiTreeItem` override gives the selected item the active navigation look (`primary.light` surface, `primary.dark` text, 10 px radius).
+- **Trees:** MUI X `SimpleTreeView` (`@mui/x-tree-view`) for a hierarchy such as categories; the `MuiTreeItem` override gives the selected item the active navigation look (`primary.light` surface, `primary.dark` text, 4 px radius).
 - **Edit panel:** `AdminEditPanel` from `@admin/shared/ui`, a right `Drawer` on `background.default` with a sticky paper header (`h6` title, entity name, close icon) and `SectionCard` blocks. It is the only place to edit an entity; detail pages are read-only with a contained «Редагувати» button, and tables add a pencil next to the eye. The rule is in [list and detail pages](list-detail-pages.md#editing-in-the-right-panel).
 - **Dialogs and alerts:** dialogs are for confirmations, pickers, and previews, not edit forms. The theme sets dialog title, content, and action padding and an 800-weight title; standard alerts use the tone `.light` surface, primary text, and a tone icon. Destructive confirmations use a contained `error` button.
 - **Motion:** each route fades up on entry (shell); dashboard cards rise in with a 60 ms stagger. The global reduced-motion rule turns both off.
 - **List pages:** `AdminPageHeader` (one `h1` and the primary actions) above a `Card variant="outlined"` holding tabs and the grid. Tabs use the theme indicator (3 px, brand green).
-- **Menus and tooltips:** 14 px radius menus with a border; tooltips use the inverse surface.
+- **Menus and tooltips:** menus with a border and the small paper radius (8 px), items 4 px; tooltips use the inverse surface.
+- **Search:** every search box in Admin has a magnifier icon at the start: use `SearchField` from `@admin/shared/ui` (`libs/admin/shared/ui/src/lib/inputs/search/search-field.tsx`), never a plain `TextField` for search (owner rule, 2026-12-17).
 
 ## Do and don't
 

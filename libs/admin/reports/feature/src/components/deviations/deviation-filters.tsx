@@ -1,5 +1,4 @@
-import { defaultDeviationThreshold } from '@admin/reports/model';
-import { MoreFilters, ReportToolbar } from '@admin/reports/ui';
+import { ReportToolbar } from '@admin/reports/ui';
 import { InputAdornment, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
 
 import { BaseSelect } from '../period/base-select';
@@ -21,12 +20,10 @@ interface DeviationFiltersProps {
 }
 
 /**
- * One panel (owner 2026-12-17): the month and «Оборот, $ | Кількість, шт.» in sight; «Порівнювати з»
- * and «Поріг» under «Ще», a green dot when they differ from the usual.
+ * One panel (owner 2026-12-17: no «Ще»): the month, «Показувати», «Порівнювати з» and «Поріг»,
+ * each its own field.
  */
 export function DeviationFilters(props: DeviationFiltersProps) {
-  const usualThreshold = String(defaultDeviationThreshold);
-
   return (
     <ReportToolbar>
       <MonthPicker month={props.month} months={props.months} onChange={props.onMonthChange} />
@@ -40,28 +37,20 @@ export function DeviationFilters(props: DeviationFiltersProps) {
         <ToggleButton value="turnover">Оборот, $</ToggleButton>
         <ToggleButton value="quantity">Кількість, шт.</ToggleButton>
       </ToggleButtonGroup>
-      <MoreFilters
-        changed={props.base !== 'usual' || props.threshold !== usualThreshold}
-        onReset={() => {
-          props.onBaseChange('usual');
-          props.onThresholdChange(usualThreshold);
+      <BaseSelect onChange={props.onBaseChange} value={props.base} />
+      <TextField
+        error={props.thresholdIssue !== null}
+        helperText={props.thresholdIssue ?? undefined}
+        label="Поріг"
+        onChange={(event) => props.onThresholdChange(event.target.value)}
+        size="small"
+        slotProps={{
+          htmlInput: { inputMode: 'numeric' },
+          input: { endAdornment: <InputAdornment position="end">%</InputAdornment> },
         }}
-      >
-        <BaseSelect onChange={props.onBaseChange} value={props.base} />
-        <TextField
-          error={props.thresholdIssue !== null}
-          helperText={props.thresholdIssue ?? undefined}
-          label="Поріг"
-          onChange={(event) => props.onThresholdChange(event.target.value)}
-          size="small"
-          slotProps={{
-            htmlInput: { inputMode: 'numeric' },
-            input: { endAdornment: <InputAdornment position="end">%</InputAdornment> },
-          }}
-          sx={{ width: 140 }}
-          value={props.threshold}
-        />
-      </MoreFilters>
+        sx={{ width: 140 }}
+        value={props.threshold}
+      />
     </ReportToolbar>
   );
 }

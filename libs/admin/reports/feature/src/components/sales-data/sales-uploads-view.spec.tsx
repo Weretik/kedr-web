@@ -88,7 +88,7 @@ describe('SalesUploadsView', () => {
     expect(api.uploads).toHaveBeenCalledWith(undefined, { pollingInterval: 15_000, skip: true });
   });
 
-  it('lays out the plate, the cards, turnover, the checks and the months, with ways to the matching', () => {
+  it('lays out the cards, turnover, the checks and the months, with ways to the matching', () => {
     api.months.mockReturnValue({
       data: [month('2025-12-01', 4), month('2026-12-01', 0, false)],
       isError: false,
@@ -97,7 +97,7 @@ describe('SalesUploadsView', () => {
     renderPage();
 
     const panel = screen.getByRole('region', { name: 'Налаштування звіту' });
-    expect(within(panel).getByText('2 місяці · гру 2025 – гру 2026')).toBeTruthy();
+    expect(within(panel).queryByText('2 місяці · гру 2025 – гру 2026')).toBeNull();
     const cards = screen.getByRole('group', { name: 'Що завантажено' });
     expect(within(cards).getByText('2 міс')).toBeTruthy();
     expect(within(cards).getByText('по 16 грудня, в аналізі блідий')).toBeTruthy();

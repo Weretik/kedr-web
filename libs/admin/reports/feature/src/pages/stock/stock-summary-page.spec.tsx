@@ -35,11 +35,10 @@ describe('StockSummaryPage', () => {
   });
   afterEach(() => vi.useRealTimers());
 
-  it('opens the newest whole month and says the running one is not whole (SC-17)', () => {
+  it('opens the newest whole month with no note about the running one (SC-17)', () => {
     show();
     expect(api.summary).toHaveBeenLastCalledWith({ month: '2026-11-01' }, { skip: false });
-    expect(screen.getByText('На кінець листопада 2026')).toBeTruthy();
-    expect(screen.getByText('грудень ще не повний')).toBeTruthy();
+    expect(screen.queryByText(/ще не закінчився/)).toBeNull();
     expect(screen.getByText('Що вирішити · на кінець листопада 2026')).toBeTruthy();
   });
 
