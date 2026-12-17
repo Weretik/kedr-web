@@ -16,3 +16,24 @@ export { useGetSalesBuyerFlowQuery } from './api/insights/use-buyer-flow-query';
 export { useGetSalesAbcQuery } from './api/insights/use-sales-abc-query';
 export { useGetSeasonalityQuery } from './api/insights/use-seasonality-query';
 export { useGetBuyerSuggestionsQuery } from './api/insights/use-buyer-suggestions-query';
+export {
+  useGetStockGroupsQuery,
+  useGetStockMonthsQuery,
+  useGetStockProductQuery,
+  useGetStockUploadsQuery,
+  useUploadStockFileMutation,
+} from './api/stock/stock-data.api';
+export {
+  useGetStockAbcQuery,
+  useGetStockForecastQuery,
+  useGetStockPurchasesQuery,
+  useGetStockSlowQuery,
+  useGetStockSummaryQuery,
+  useGetStockTurnoverQuery,
+} from './api/stock/stock-analysis.api';
+export {
+  useGetCodesWithoutProductQuery,
+  useGetStockCodeLinksQuery,
+  useGetStockDiscrepanciesQuery,
+  useLinkStockCodeMutation,
+} from './api/stock/stock-matching.api';
