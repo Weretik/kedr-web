@@ -1,4 +1,20 @@
+import type { BuyerFlowGroup } from '../../entities/insights/buyer-flow';
+import type { YearOverYearGroup } from '../../entities/insights/year-over-year';
 import type { DeviationSubject } from '../../entities/sales/sales-deviations';
+
+export const yearOverYearGroupLabels: Record<YearOverYearGroup, string> = {
+  growth: 'Виросли',
+  decline: 'Впали',
+  new: 'Нові',
+  all: 'Усі',
+};
+
+export const buyerFlowGroupLabels: Record<BuyerFlowGroup, string> = {
+  new: 'Нові',
+  returned: 'Повернулися',
+  lost: 'Втрачені',
+  regular: 'Постійні',
+};
 
 const plural = new Intl.PluralRules('uk-UA');
 type Words = Partial<Record<Intl.LDMLPluralRule, string>>;

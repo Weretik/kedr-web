@@ -88,6 +88,16 @@ describe('SalesOverviewPage', () => {
     expect(screen.getByText('Магазин Х')).toBeTruthy();
   });
 
+  it('links «Перестали брати» and «Нові» to «Нові й втрачені» for the same month', () => {
+    show();
+
+    const links = screen.getAllByRole('link', { name: 'Усі →' });
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/reports/buyer-flow?period=month&month=2026-11-01&group=lost',
+      '/reports/buyer-flow?period=month&month=2026-11-01&group=new',
+    ]);
+  });
+
   it('switches the drivers to buyers', () => {
     show();
 

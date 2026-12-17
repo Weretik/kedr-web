@@ -142,6 +142,8 @@ export {
   periodShort,
 } from './mappers/period/period-text';
 export {
+  buyerFlowGroupLabels,
+  yearOverYearGroupLabels,
   formatBuyers,
   formatProducts,
   formatSubjectCount,
