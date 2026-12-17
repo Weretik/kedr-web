@@ -1,8 +1,10 @@
 import { Card, CardActionArea, CardContent, Chip, Stack, Typography } from '@mui/material';
 
+import { softGlow } from '../motion/report-motion';
+
 import type { ReactNode } from 'react';
 
-export type ChoiceTone = 'good' | 'bad' | 'neutral';
+export type ChoiceTone = 'good' | 'bad' | 'warn' | 'info' | 'neutral';
 
 interface ChoiceCardProps {
   /** The card name; a class square may stand before it. */
@@ -17,12 +19,21 @@ interface ChoiceCardProps {
   /** The card that filters the table: outlined in green. */
   selected?: boolean;
   onSelect?: () => void;
+  /** A problem the owner should see: the frame glows softly (spec admin/reports/003 R-27). */
+  attention?: boolean;
 }
 
-const toneColor = { good: 'success.main', bad: 'error.main', neutral: 'text.primary' } as const;
+const toneColor = {
+  good: 'success.main',
+  bad: 'error.main',
+  warn: 'warning.main',
+  info: 'info.main',
+  neutral: 'text.primary',
+} as const;
 
 /** A figure card of the insight pages; clicking it chooses the rows of the table below. */
 export function ChoiceCard({
+  attention = false,
   chip,
   label,
   note,
@@ -68,6 +79,11 @@ export function ChoiceCard({
           ? `color-mix(in srgb, ${(theme.vars ?? theme).palette.primary.main} 8%, transparent)`
           : undefined,
         transition: theme.transitions.create(['border-color', 'background-color']),
+        ...(attention && {
+          '--glow-color': `color-mix(in srgb, ${(theme.vars ?? theme).palette.error.main} 30%, transparent)`,
+          animation: `${softGlow} 2.4s ease-in-out infinite`,
+          borderColor: 'error.main',
+        }),
       })}
       variant="outlined"
     >

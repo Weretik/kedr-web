@@ -4,14 +4,16 @@ import { Box, Typography } from '@mui/material';
 import type { SalesPeriod } from '@admin/reports/model';
 
 interface PeriodPlateProps {
-  period: SalesPeriod;
+  period?: SalesPeriod;
+  /** A ready text instead of a period: «На кінець листопада 2026» · «грудень ще не повний». */
+  text?: { title: string; compare: string };
   /** False when the same months of last year are not stored. */
   hasLastYear?: boolean;
 }
 
 /** The green plate beside the period bar: what is compared with what, in words (R-18). */
-export function PeriodPlate({ hasLastYear = true, period }: PeriodPlateProps) {
-  const plate = periodPlate(period, hasLastYear);
+export function PeriodPlate({ hasLastYear = true, period, text }: PeriodPlateProps) {
+  const plate = text ?? (period ? periodPlate(period, hasLastYear) : { title: '', compare: '' });
 
   return (
     <Box

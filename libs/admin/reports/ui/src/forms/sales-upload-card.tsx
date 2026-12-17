@@ -11,22 +11,35 @@ interface SalesUploadCardProps {
   onChooseFile: (file: File | null) => void;
   onUpload: () => void;
   uploading: boolean;
+  /** Another report of «Завантаження даних»: its title, hint and file label (spec 003 R-36). */
+  title?: string;
+  hint?: string;
+  fileLabel?: string;
 }
 
+const salesHint =
+  'Звіт 1С «Покупатель - Товар» або вся Google-таблиця «Sale Kedr» (Файл → Завантажити → .xlsx): кожна вкладка — окремий місяць з рядка «За период с … по …». Місяць, який уже є, заміниться. Файл обробляється у фоні кілька хвилин, сторінку можна закрити.';
+
 /** The 1C report «Покупатель - Товар» as .xlsx, a tab per month (spec reports/001 R-1). */
-export function SalesUploadCard({ file, onChooseFile, onUpload, uploading }: SalesUploadCardProps) {
+export function SalesUploadCard({
+  file,
+  fileLabel = 'Файл звіту продажів',
+  hint = salesHint,
+  onChooseFile,
+  onUpload,
+  title = 'Завантажити продажі',
+  uploading,
+}: SalesUploadCardProps) {
   const choose = (event: ChangeEvent<HTMLInputElement>) => {
     onChooseFile(event.target.files?.[0] ?? null);
     event.target.value = '';
   };
 
   return (
-    <SectionCard title="Завантажити продажі">
+    <SectionCard title={title}>
       <Stack spacing={2}>
         <Typography color="text.secondary" variant="body2">
-          Звіт 1С «Покупатель - Товар» або вся Google-таблиця «Sale Kedr» (Файл → Завантажити →
-          .xlsx): кожна вкладка — окремий місяць з рядка «За период с … по …». Місяць, який уже є,
-          заміниться. Файл обробляється у фоні кілька хвилин, сторінку можна закрити.
+          {hint}
         </Typography>
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
@@ -42,7 +55,7 @@ export function SalesUploadCard({ file, onChooseFile, onUpload, uploading }: Sal
             Вибрати файл .xlsx
             <input
               accept={excelTypes}
-              aria-label="Файл звіту продажів"
+              aria-label={fileLabel}
               hidden
               onChange={choose}
               type="file"

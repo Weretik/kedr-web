@@ -35,3 +35,27 @@ export const blink = keyframes`
   0%, 100% { opacity: 0.25; }
   50% { opacity: 0.9; }
 `;
+
+/** A problem frame glows softly (spec admin/reports/003 R-27); the color comes from `--glow-color`. */
+export const softGlow = keyframes`
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50% { box-shadow: 0 0 0 4px var(--glow-color); }
+`;
+
+/** A problem chip, cell or point blinks softly. */
+export const softBlink = keyframes`
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+`;
+
+/** A bar fills from the left, once. */
+export const growWidth = keyframes`
+  from { transform: scaleX(0); }
+  to { transform: none; }
+`;
+
+/** A small bar grows from its foot, once. */
+export const growUp = keyframes`
+  from { transform: scaleY(0); }
+  to { transform: none; }
+`;
