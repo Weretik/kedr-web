@@ -5,7 +5,6 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableContainer,
   TableHead,
   TableRow,
   Typography,
@@ -13,6 +12,7 @@ import {
 
 import { HeatCell } from './heat-cell';
 import { ProductNameCell } from '../../../tables/product-name-cell';
+import { ReportTableContainer } from '../../../tables/report-table-container';
 
 import type { SeasonalProduct } from '@admin/reports/model';
 
@@ -33,7 +33,7 @@ export function SeasonTable({ emptyText, rows, soonKeys }: SeasonTableProps) {
     );
 
   return (
-    <TableContainer sx={{ maxHeight: 'none' }}>
+    <ReportTableContainer>
       <Table size="small">
         <TableHead>
           <TableRow>
@@ -75,6 +75,6 @@ export function SeasonTable({ emptyText, rows, soonKeys }: SeasonTableProps) {
           ))}
         </TableBody>
       </Table>
-    </TableContainer>
+    </ReportTableContainer>
   );
 }

@@ -1,13 +1,7 @@
 import { formatReportPeriod, formatSalesMonth, formatUploadedAt } from '@admin/reports/model';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-} from '@mui/material';
+import { Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
+
+import { ReportTableContainer } from '../../tables/report-table-container';
 
 import type { SalesMonth } from '@admin/reports/model';
 
@@ -25,7 +19,7 @@ export function SalesMonthsList({ months }: SalesMonthsListProps) {
     );
 
   return (
-    <TableContainer>
+    <ReportTableContainer>
       <Table size="small" sx={{ minWidth: 640 }}>
         <TableHead>
           <TableRow>
@@ -59,6 +53,6 @@ export function SalesMonthsList({ months }: SalesMonthsListProps) {
           ))}
         </TableBody>
       </Table>
-    </TableContainer>
+    </ReportTableContainer>
   );
 }
