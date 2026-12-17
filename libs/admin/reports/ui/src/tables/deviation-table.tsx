@@ -10,7 +10,6 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableContainer,
   TableHead,
   TableRow,
   Typography,
@@ -18,6 +17,7 @@ import {
 import { useState } from 'react';
 
 import { ProductNameCell } from './product-name-cell';
+import { ReportTableContainer } from './report-table-container';
 
 import type { DeviationMeasure, DeviationRow, DeviationSubject } from '@admin/reports/model';
 
@@ -59,7 +59,7 @@ export function DeviationTable({
   return (
     <Stack spacing={1}>
       {/* No inner scroll (owner): the theme caps tables at the viewport height. */}
-      <TableContainer sx={{ maxHeight: 'none' }}>
+      <ReportTableContainer>
         <Table size="small">
           <TableHead>
             <TableRow>
@@ -125,7 +125,7 @@ export function DeviationTable({
             ))}
           </TableBody>
         </Table>
-      </TableContainer>
+      </ReportTableContainer>
       {rows.length > initialRows ? (
         <Button onClick={() => setShowAll((value) => !value)} sx={{ alignSelf: 'flex-start' }}>
           {showAll ? 'Згорнути' : `Показати всі ${rows.length}`}

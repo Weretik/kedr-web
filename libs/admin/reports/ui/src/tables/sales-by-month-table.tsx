@@ -1,7 +1,8 @@
 import { formatMonthName, salesValue, valuesByMonth } from '@admin/reports/model';
-import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
+import { Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material';
 
 import { ProductNameCell } from './product-name-cell';
+import { ReportTableContainer } from './report-table-container';
 import { SalesCell } from './sales-cell';
 import { SalesSparkline } from '../components/charts/sales-sparkline';
 
@@ -23,7 +24,7 @@ const unit = (measure: DeviationMeasure) => (measure === 'turnover' ? '$' : 'ÑˆÑ
 export function SalesByMonthTable({ measure, months, products }: SalesByMonthTableProps) {
   return (
     // The admin theme caps table height for long lists; this one pages instead.
-    <TableContainer sx={{ maxHeight: 'none' }}>
+    <ReportTableContainer>
       <Table size="small" sx={{ '& td, & th': { px: 1 } }}>
         <TableHead>
           <TableRow>
@@ -77,6 +78,6 @@ export function SalesByMonthTable({ measure, months, products }: SalesByMonthTab
           })}
         </TableBody>
       </Table>
-    </TableContainer>
+    </ReportTableContainer>
   );
 }

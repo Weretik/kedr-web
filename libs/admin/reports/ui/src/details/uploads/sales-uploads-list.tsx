@@ -5,11 +5,12 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableContainer,
   TableHead,
   TableRow,
   Typography,
 } from '@mui/material';
+
+import { ReportTableContainer } from '../../tables/report-table-container';
 
 import type { SalesUpload } from '@admin/reports/model';
 
@@ -30,7 +31,7 @@ export function SalesUploadsList({ uploads }: SalesUploadsListProps) {
     );
 
   return (
-    <TableContainer>
+    <ReportTableContainer>
       <Table size="small" sx={{ minWidth: 560 }}>
         <TableHead>
           <TableRow>
@@ -61,6 +62,6 @@ export function SalesUploadsList({ uploads }: SalesUploadsListProps) {
           ))}
         </TableBody>
       </Table>
-    </TableContainer>
+    </ReportTableContainer>
   );
 }

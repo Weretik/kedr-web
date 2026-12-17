@@ -1,14 +1,8 @@
 import { notInAdminLabel } from '@admin/reports/model';
 import { RowEditAction } from '@admin/shared/ui';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-} from '@mui/material';
+import { Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
+
+import { ReportTableContainer } from './report-table-container';
 
 import type { NameLinkKind, NameLinkRow } from '@admin/reports/model';
 
@@ -23,7 +17,7 @@ export function NameLinksTable({ kind, onLink, rows }: NameLinksTableProps) {
   const target = kind === 'product' ? 'Товар в адмінці' : 'Клієнт в адмінці';
 
   return (
-    <TableContainer>
+    <ReportTableContainer>
       <Table size="small" sx={{ minWidth: 640 }}>
         <TableHead>
           <TableRow>
@@ -66,6 +60,6 @@ export function NameLinksTable({ kind, onLink, rows }: NameLinksTableProps) {
           ))}
         </TableBody>
       </Table>
-    </TableContainer>
+    </ReportTableContainer>
   );
 }

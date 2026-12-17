@@ -7,7 +7,6 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableContainer,
   TableHead,
   TableRow,
   Typography,
@@ -15,6 +14,7 @@ import {
 
 import { AbcClassBadge } from './abc-class-badge';
 import { ProductNameCell } from '../../../tables/product-name-cell';
+import { ReportTableContainer } from '../../../tables/report-table-container';
 import { ShareBar } from '../abc-charts/share-bar';
 
 import type { AbcRow, AbcSubject } from '@admin/reports/model';
@@ -40,7 +40,7 @@ export function AbcTable({ emptyText, onShowChart, rows, subject }: AbcTableProp
   const largest = Math.max(...rows.map((row) => row.share)) || 1;
 
   return (
-    <TableContainer sx={{ maxHeight: 'none' }}>
+    <ReportTableContainer>
       <Table size="small">
         <TableHead>
           <TableRow>
@@ -111,6 +111,6 @@ export function AbcTable({ emptyText, onShowChart, rows, subject }: AbcTableProp
           })}
         </TableBody>
       </Table>
-    </TableContainer>
+    </ReportTableContainer>
   );
 }

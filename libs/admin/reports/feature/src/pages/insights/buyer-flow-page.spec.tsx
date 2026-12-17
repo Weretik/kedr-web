@@ -71,11 +71,11 @@ describe('BuyerFlowPage (SC-12)', () => {
     api.item.mockReset().mockReturnValue({ isError: false });
   });
 
-  it('asks buyer flow for the newest whole month, lost after 3 months, the lost group', () => {
+  it('asks buyer flow for the current year by default, lost after 3 months, the lost group', () => {
     show();
 
     expect(lastFilter()).toEqual({
-      from: '2026-11-01',
+      from: '2026-01-01',
       to: '2026-11-01',
       lostAfter: 3,
       group: 'lost',
@@ -83,8 +83,8 @@ describe('BuyerFlowPage (SC-12)', () => {
       page: 1,
       pageSize: 50,
     });
-    expect(screen.getByText('Втрачені за листопад: 6 покупців')).toBeTruthy();
-    expect(screen.getByText('Листопад 2026')).toBeTruthy();
+    expect(screen.getByText('Втрачені за 2026: 6 покупців')).toBeTruthy();
+    expect(screen.getByText('Січень – листопад 2026')).toBeTruthy();
     expect(screen.getByTestId('bar-chart')).toBeTruthy();
   });
 
