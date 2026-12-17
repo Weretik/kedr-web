@@ -36,6 +36,7 @@ const row = (key: string, name: string) => ({
   differencePercent: -60,
   monthsSold: 2,
   stockOut: false,
+  mean: 90,
 });
 
 const report = (subject: string) => ({
@@ -68,6 +69,8 @@ const item = {
   difference: -60,
   differencePercent: -60,
   usualWholeMonth: 100,
+  mean: 100,
+  meanWholeMonth: 100,
   months: [{ month: '2026-11-01', amount: 40, wholeMonthAmount: 40, isWholeMonth: true }],
   parts: [{ key: 'маг', name: 'Магазин Б', usual: 60, current: 0, difference: -60 }],
   othersCount: 0,

@@ -18,6 +18,7 @@ const row: DeviationRow = {
   differencePercent: -60,
   monthsSold: 5,
   stockOut: false,
+  mean: 90,
 };
 
 const rows = (count: number): DeviationRow[] =>
@@ -41,7 +42,13 @@ describe('DeviationTable', () => {
     );
 
     const cells = screen.getAllByRole('cell').map((cell) => plain(cell.textContent));
-    expect(cells).toEqual(['Ручка А (шт.)Код 101', '100 $', '40 $', '−60 $−60 %', 'Графік']);
+    expect(cells).toEqual([
+      'Ручка А (шт.)Код 101',
+      '100 $сер. 90 $',
+      '40 $',
+      '−60 $−60 %',
+      'Графік',
+    ]);
   });
 
   it('says the stock was zero when a product sagged for lack of goods', () => {

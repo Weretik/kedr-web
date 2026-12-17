@@ -12,6 +12,7 @@ const product = (patch: Partial<StockProduct> = {}): StockProduct => ({
   stock: 167,
   dollars: 806,
   average: 13.2,
+  median: 13.2,
   coverMonths: 12.8,
   status: 'overYear',
   lastSale: '2026-11-01',

@@ -8,7 +8,13 @@ describe('matrixAdvice', () => {
 });
 
 describe('matrixRowAdvice', () => {
-  const row = { class: 'A', stability: 'even', average: 41.6, toOrder: false } as const;
+  const row = {
+    class: 'A',
+    stability: 'even',
+    average: 41.6,
+    median: 41.6,
+    toOrder: false,
+  } as const;
 
   it('names the minimum for a product to keep always', () => {
     expect(matrixRowAdvice(row).label).toBe('тримати завжди: мінімум 42 шт');

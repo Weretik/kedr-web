@@ -119,6 +119,7 @@ describe('DeviationChart', () => {
             highest: 'жов',
             running: '',
             usual: 12,
+            mean: 11,
             values: [20, 10, 3],
             manyYears: false,
           }}
@@ -132,8 +133,11 @@ describe('DeviationChart', () => {
     expect(axis.colorMap.colors.slice(1, 3)).toEqual(['#B42318', '#3FA435']);
     expect(axis.tickLabelInterval()).toBe(true);
 
-    expect(screen.getByText('зазвичай 12 шт')).toBeTruthy();
+    // The median («зазвичай») and the average, each its own line (owner 2026-12-17).
+    expect(screen.getByText('медіана 12 шт')).toBeTruthy();
+    expect(screen.getByText('середнє 11 шт')).toBeTruthy();
     expect(charts.line).toHaveBeenCalledWith(expect.objectContaining({ y: 12 }));
+    expect(charts.line).toHaveBeenCalledWith(expect.objectContaining({ y: 11 }));
   });
 });
 
@@ -149,6 +153,7 @@ describe('OverviewTurnoverChart', () => {
           projection: [10, 12],
           selected: 1,
           usual: 11,
+          mean: 10,
           year: 2026,
         }}
       />,
@@ -166,7 +171,8 @@ describe('OverviewTurnoverChart', () => {
     // The legend names every line, «зазвичай» with its number; the tooltip names the month in full.
     expect(screen.getByText('2026')).toBeTruthy();
     expect(screen.getByText('лютий на повний місяць')).toBeTruthy();
-    expect(screen.getByText(/зазвичай 11/)).toBeTruthy();
+    expect(screen.getByText(/медіана 11/)).toBeTruthy();
+    expect(screen.getByText(/середнє 10/)).toBeTruthy();
     const props = charts.lineChart.mock.calls[charts.lineChart.mock.calls.length - 1]?.[0] as {
       xAxis: { valueFormatter: (label: string, context: { location: string }) => string }[];
     };

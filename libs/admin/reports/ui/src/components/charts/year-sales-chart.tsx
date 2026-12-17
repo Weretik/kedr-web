@@ -1,5 +1,11 @@
-import { formatAxisNumber, formatDollars, formatQuantity } from '@admin/reports/model';
+import {
+  formatAxisNumber,
+  formatDollars,
+  formatQuantity,
+  meanAndMedian,
+} from '@admin/reports/model';
 import { BarChart } from '@mui/x-charts/BarChart';
+import { ChartsReferenceLine } from '@mui/x-charts/ChartsReferenceLine';
 
 import { useChartColors } from './chart-colors';
 import { breathe } from '../motion/report-motion';
@@ -19,6 +25,8 @@ const split = (values: readonly number[], running: number, keepRunning: boolean)
 /**
  * «Продажі по місяцях» (concept approved 2026-12-16): this year's months in green next to the same
  * months last year in grey; the running month is pale and breathes, it is not whole yet. Dollars or pieces only.
+ * The year's whole months get the dashed yellow average and the dotted blue median (owner
+ * 2026-12-17); the axis stays at zero, a cut bar would lie.
  */
 export function YearSalesChart({ data, measure, year }: YearSalesChartProps) {
   const colors = useChartColors();
@@ -28,6 +36,7 @@ export function YearSalesChart({ data, measure, year }: YearSalesChartProps) {
       : measure === 'turnover'
         ? formatDollars(value)
         : `${formatQuantity(value)} шт.`;
+  const stats = meanAndMedian(data.current.filter((_, index) => index !== data.running));
   const series = [
     ...(data.hasLastYear
       ? [
@@ -70,6 +79,25 @@ export function YearSalesChart({ data, measure, year }: YearSalesChartProps) {
       }}
       xAxis={[{ data: data.labels, height: 32, scaleType: 'band' }]}
       yAxis={[{ min: 0, valueFormatter: formatAxisNumber, width: 64 }]}
-    />
+    >
+      {stats ? (
+        <>
+          <ChartsReferenceLine
+            label={`середнє ${format(stats.mean)}`}
+            labelAlign="end"
+            labelStyle={{ fill: colors.usual, fontWeight: 700 }}
+            lineStyle={{ stroke: colors.usual, strokeDasharray: '6 4', strokeWidth: 2 }}
+            y={stats.mean}
+          />
+          <ChartsReferenceLine
+            label={`медіана ${format(stats.median)}`}
+            labelAlign="start"
+            labelStyle={{ fill: colors.median, fontWeight: 700 }}
+            lineStyle={{ stroke: colors.median, strokeDasharray: '2 4', strokeWidth: 2.5 }}
+            y={stats.median}
+          />
+        </>
+      ) : null}
+    </BarChart>
   );
 }

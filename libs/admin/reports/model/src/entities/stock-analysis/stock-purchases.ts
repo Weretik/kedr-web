@@ -26,6 +26,8 @@ export interface UnderboughtRow extends StockProductRef {
   /** End stock of every window month; null without a row. */
   endStocks: (number | null)[];
   average: number;
+  /** The median month of the same 12 months (owner 2026-12-17: next to the average). */
+  median: number;
   lostQuantity: number;
   lostDollars: number;
   keepMinimum: number;

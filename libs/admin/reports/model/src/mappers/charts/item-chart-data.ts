@@ -16,7 +16,9 @@ export interface ItemChartData {
   highest: string;
   /** The month that still runs: pale, never the lowest or the highest (owner 2026-12-17). */
   running: string;
+  /** «Зазвичай»: the median whole month; `mean` the average one (owner 2026-12-17: both). */
   usual: number;
+  mean: number;
   /** More than one year: the axis labels are turned to fit. */
   manyYears: boolean;
 }
@@ -46,6 +48,7 @@ export function itemChartData(item: DeviationItem): ItemChartData {
     highest: pick((a, b) => a > b),
     running: labels[runningIndex] ?? '',
     usual: item.usualWholeMonth,
+    mean: item.meanWholeMonth,
     manyYears,
   };
 }

@@ -127,6 +127,7 @@ describe('stock api', () => {
           lost: 21,
           lostDollars: 382,
           keepMinimum: 15,
+          median: 15,
         },
       ],
       toOrder: null,

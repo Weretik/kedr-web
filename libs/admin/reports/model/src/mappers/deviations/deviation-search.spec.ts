@@ -15,6 +15,7 @@ const row = (key: string, name: string, code: string | null): DeviationRow => ({
   differencePercent: -100,
   monthsSold: 2,
   stockOut: false,
+  mean: 90,
 });
 
 const rows = [row('a', 'KEDR ручка Black mat', '8867'), row('b', 'Замок CLASS 410', null)];

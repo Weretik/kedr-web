@@ -23,6 +23,7 @@ export const stockSlowSchema = z.object({
       lastSaleMonth: z.string().nullable(),
       monthsWithoutSales: z.number(),
       averagePerMonth: z.number(),
+      medianPerMonth: z.number(),
       monthsOfCover: z.number().nullable(),
       lastIncomingMonth: z.string().nullable(),
       lastIncomingQuantity: z.number().nullable(),
@@ -67,6 +68,7 @@ export const stockPurchasesSchema = z.object({
         lost: z.number(),
         lostDollars: z.number(),
         keepMinimum: z.number(),
+        median: z.number(),
       }),
     )
     .nullable()
@@ -108,6 +110,7 @@ export const stockForecastSchema = z.object({
       ...productRef,
       stockNow: z.number(),
       averagePerMonth: z.number(),
+      medianPerMonth: z.number(),
       soldSameMonthLastYear: z.number().nullable(),
       forecast: z.array(z.number()),
       daysOfStock: z.number().nullable(),
@@ -133,6 +136,7 @@ export const stockAbcSchema = z.object({
       stability,
       dollars: z.number(),
       averagePerMonth: z.number(),
+      medianPerMonth: z.number(),
       stock: z.number(),
       toOrder: z.boolean(),
       sold: z.array(z.number()),

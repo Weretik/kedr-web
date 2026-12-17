@@ -25,6 +25,8 @@ const item: DeviationItem = {
   difference: -1910,
   differencePercent: -78,
   usualWholeMonth: 2450,
+  mean: 2450,
+  meanWholeMonth: 2450,
   months: [],
   parts: [
     { key: 'a', name: 'Арка Дім', usual: 820, current: 0, difference: -820 },

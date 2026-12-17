@@ -26,7 +26,9 @@ export interface OverviewChartData {
   /** The previous year, null where not stored. */
   lastYear: (number | null)[];
   hasLastYear: boolean;
+  /** «Зазвичай»: the median whole month; `mean` the average one (owner 2026-12-17: both). */
   usual: number;
+  mean: number;
   /** Index of the chosen month. */
   selected: number;
 }
@@ -57,6 +59,7 @@ export function overviewChartData(overview: SalesOverview): OverviewChartData {
     lastYear,
     hasLastYear: lastYear.some((value) => value !== null),
     usual: overview.usualMonthTurnover,
+    mean: overview.meanMonthTurnover,
     selected: Number(overview.month.slice(5, 7)) - 1,
   };
 }

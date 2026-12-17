@@ -15,7 +15,8 @@ const count = (value: number) => String(Math.round(value));
 
 /**
  * The four figures of the month in dollars (concept A), each against «зазвичай» and the same month
- * last year at once (owner 2026-12-17: no «Порівнювати з» switch on «Огляд»).
+ * last year at once (owner 2026-12-17: no «Порівнювати з» switch on «Огляд»); «зазвичай» is the
+ * median of the compared months, its average under it.
  */
 export function OverviewFigures({ overview }: { overview: SalesOverview }) {
   const cards: FigureEntry[] = [
@@ -59,6 +60,10 @@ export function OverviewFigures({ overview }: { overview: SalesOverview }) {
               </Stack>
             ) : null;
           })}
+          {/* «Зазвичай» is the median, the average next to it (owner 2026-12-17). */}
+          <Typography color="text.secondary" variant="caption">
+            зазвичай {card.format(card.figure.usual)} · сер. {card.format(card.figure.mean)}
+          </Typography>
         </FigureCard>
       ))}
     </Box>

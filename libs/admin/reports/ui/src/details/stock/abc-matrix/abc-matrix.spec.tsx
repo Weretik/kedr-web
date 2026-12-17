@@ -14,6 +14,7 @@ const row: MatrixRow = {
   stability: 'even',
   turnover: 12_400,
   average: 41.6,
+  median: 41.6,
   sales: Array.from({ length: 24 }, () => 40),
   stock: 90,
   toOrder: false,

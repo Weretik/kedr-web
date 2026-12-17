@@ -4,6 +4,8 @@ export interface ForecastRow extends StockProductRef {
   stock: number;
   /** Sold per month over the last 12 whole months. */
   average: number;
+  /** The median month of the same 12 months (owner 2026-12-17: next to the average). */
+  median: number;
   /** Sold in the same month last year; null without it. */
   sameMonthLastYear: number | null;
   /** Forecast for the buy month and the two after it. */

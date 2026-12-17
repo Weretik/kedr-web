@@ -9,6 +9,8 @@ describe('itemChartData', () => {
     const data = itemChartData({
       month: '2026-12-01',
       usualWholeMonth: 12,
+      mean: 12,
+      meanWholeMonth: 12,
       months: [
         { month: '2026-11-01', amount: 10, wholeMonthAmount: 10, isWholeMonth: true },
         { month: '2026-12-01', amount: 5, wholeMonthAmount: 9.7, isWholeMonth: false },
@@ -25,6 +27,8 @@ describe('itemChartData', () => {
     const data = itemChartData({
       month: '2026-01-01',
       usualWholeMonth: 12,
+      mean: 12,
+      meanWholeMonth: 12,
       months: [
         { month: '2025-12-01', amount: 7, wholeMonthAmount: 7, isWholeMonth: true },
         { month: '2026-01-01', amount: 3, wholeMonthAmount: 3, isWholeMonth: true },
@@ -41,6 +45,8 @@ describe('itemChartData', () => {
     const data = itemChartData({
       month: '2026-12-01',
       usualWholeMonth: 12,
+      mean: 12,
+      meanWholeMonth: 12,
       months: [
         { month: '2026-10-01', amount: 10, wholeMonthAmount: 10, isWholeMonth: true },
         { month: '2026-11-01', amount: 20, wholeMonthAmount: 20, isWholeMonth: true },

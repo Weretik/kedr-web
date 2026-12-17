@@ -15,6 +15,7 @@ const row = {
   differencePercent: -50,
   monthsSold: 3,
   stockOut: false,
+  mean: 90,
 };
 const report = {
   month: '2026-12-01',

@@ -10,7 +10,12 @@ import { OverviewSummaryList } from './overview-summary-list';
 import type { SalesOverview } from '@admin/reports/model';
 
 const plain = (text: string | null | undefined) => (text ?? '').replace(/[  ]/g, ' ');
-const figure = (current: number, usual: number) => ({ current, usual, lastYear: null });
+const figure = (current: number, usual: number) => ({
+  current,
+  usual,
+  lastYear: null,
+  mean: usual,
+});
 
 const overview: SalesOverview = {
   month: '2026-11',
@@ -25,6 +30,7 @@ const overview: SalesOverview = {
   products: figure(120, 110),
   averageCheck: figure(1373, 1250),
   usualMonthTurnover: 40000,
+  meanMonthTurnover: 40000,
   months: [],
   productDrivers: { base: 0, current: 0, growth: [], decline: [] },
   buyerDrivers: { base: 0, current: 0, growth: [], decline: [] },
@@ -50,7 +56,7 @@ describe('overview details', () => {
         overview={{
           ...overview,
           lastYearMonth: '2025-11',
-          turnover: { current: 41200, usual: 40000, lastYear: 44000 },
+          turnover: { current: 41200, usual: 40000, lastYear: 44000, mean: 40000 },
         }}
       />,
     );

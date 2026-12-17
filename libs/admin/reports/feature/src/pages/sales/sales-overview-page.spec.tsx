@@ -45,6 +45,7 @@ const overview = {
   products: figure(120, 110),
   averageCheck: figure(1373, 1250),
   usualMonthTurnover: 40000,
+  meanMonthTurnover: 40000,
   months: [
     { month: '2026-10-01', turnover: 40000, wholeMonthTurnover: 40000, isWholeMonth: true },
     { month: '2026-11-01', turnover: 41200, wholeMonthTurnover: 41200, isWholeMonth: true },

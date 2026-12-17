@@ -13,6 +13,7 @@ export function wholeMonthItem(item: DeviationItem): DeviationItem {
     ...item,
     current,
     usual: item.usualWholeMonth,
+    mean: item.meanWholeMonth,
     difference: current - item.usualWholeMonth,
   };
 }

@@ -118,6 +118,7 @@ export const mapStockForecast = (value: unknown): StockForecast => {
       group: row.group,
       stock: row.stockNow,
       average: row.averagePerMonth,
+      median: row.medianPerMonth,
       sameMonthLastYear: row.soldSameMonthLastYear,
       forecast: row.forecast,
       daysOfStock: row.daysOfStock,

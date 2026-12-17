@@ -12,6 +12,8 @@ const item = {
   difference: -5658,
   differencePercent: -98.8,
   usualWholeMonth: 11093,
+  mean: 11093,
+  meanWholeMonth: 11093,
   months: [{ month: '2026-12-01', amount: 68, wholeMonthAmount: 132, isWholeMonth: false }],
 } as DeviationItem;
 

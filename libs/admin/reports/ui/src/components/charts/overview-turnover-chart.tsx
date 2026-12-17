@@ -1,4 +1,9 @@
-import { formatAxisNumber, formatDollars, formatMonthTitle } from '@admin/reports/model';
+import {
+  formatAxisNumber,
+  formatDollars,
+  formatMonthTitle,
+  lineAxisRange,
+} from '@admin/reports/model';
 import { Stack } from '@mui/material';
 import { ChartsReferenceLine } from '@mui/x-charts/ChartsReferenceLine';
 import { LineChart } from '@mui/x-charts/LineChart';
@@ -13,7 +18,8 @@ import type { OverviewChartData } from '@admin/reports/model';
 /**
  * «Оборот по місяцях, $» (concept B, owner 2026-12-16): this year in green, last year grey, the
  * running month as a flowing dotted tail scaled to a whole month with a pulsing point (owner
- * 2026-12-17), and the dashed «зазвичай» line. The legend is drawn apart so each line looks as on the
+ * 2026-12-17), the dotted blue median («зазвичай») and the dashed yellow average; the y axis fits
+ * the values so the swings show (owner 2026-12-17). The legend is drawn apart so each line looks as on the
  * chart and «зазвичай» carries its number (owner 2026-12-17: the labels were incomplete).
  */
 export function OverviewTurnoverChart({ data }: { data: OverviewChartData }) {
@@ -67,14 +73,22 @@ export function OverviewTurnoverChart({ data }: { data: OverviewChartData }) {
     { color: colors.main, label: String(data.year) },
     ...(running >= 0 ? [{ color: colors.main, dashed: true, label: projectionLabel }] : []),
     ...(data.hasLastYear ? [{ color: colors.muted, label: String(data.year - 1) }] : []),
-    { color: colors.usual, dashed: true, label: `зазвичай ${formatDollars(data.usual)}` },
+    { color: colors.median, dotted: true, label: `медіана ${formatDollars(data.usual)}` },
+    { color: colors.usual, dashed: true, label: `середнє ${formatDollars(data.mean)}` },
   ];
+  const range = lineAxisRange([
+    ...data.current,
+    ...data.projection,
+    ...(data.hasLastYear ? data.lastYear : []),
+    data.usual,
+    data.mean,
+  ]);
 
   return (
     <Stack spacing={1}>
       <ChartLegend items={legend} />
       <LineChart
-        aria-label={`Оборот по місяцях ${data.year}; зазвичай ${formatDollars(data.usual)}`}
+        aria-label={`Оборот по місяцях ${data.year}; медіана ${formatDollars(data.usual)}; середнє ${formatDollars(data.mean)}`}
         height={280}
         hideLegend
         series={series}
@@ -97,10 +111,14 @@ export function OverviewTurnoverChart({ data }: { data: OverviewChartData }) {
                 : label,
           },
         ]}
-        yAxis={[{ min: 0, valueFormatter: formatAxisNumber, width: 64 }]}
+        yAxis={[{ ...(range ?? { min: 0 }), valueFormatter: formatAxisNumber, width: 64 }]}
       >
         <ChartsReferenceLine
           lineStyle={{ stroke: colors.usual, strokeDasharray: '6 4', strokeWidth: 2 }}
+          y={data.mean}
+        />
+        <ChartsReferenceLine
+          lineStyle={{ stroke: colors.median, strokeDasharray: '2 4', strokeWidth: 2.5 }}
           y={data.usual}
         />
         {runningValue !== null && runningValue !== undefined ? (

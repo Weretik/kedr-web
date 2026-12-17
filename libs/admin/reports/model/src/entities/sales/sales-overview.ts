@@ -3,8 +3,10 @@ import type { ComparisonBase } from './sales-deviations';
 /** A figure of the month against «зазвичай» and the same month last year (null when not stored). */
 export interface OverviewFigure {
   current: number;
+  /** The median of the compared months (owner 2026-12-17); `mean` is their average. */
   usual: number;
   lastYear: number | null;
+  mean: number;
 }
 
 export interface OverviewMonth {
@@ -34,7 +36,7 @@ export interface LostBuyer {
   key: string;
   name: string;
   code: string | null;
-  /** Dollars a whole month on average. */
+  /** Dollars a whole month: the median of the compared months. */
   usual: number;
   monthsBought: string[];
 }
@@ -59,7 +61,9 @@ export interface SalesOverview {
   buyers: OverviewFigure;
   products: OverviewFigure;
   averageCheck: OverviewFigure;
+  /** The median whole month; `meanMonthTurnover` the average one. */
   usualMonthTurnover: number;
+  meanMonthTurnover: number;
   months: OverviewMonth[];
   productDrivers: OverviewDrivers;
   buyerDrivers: OverviewDrivers;
