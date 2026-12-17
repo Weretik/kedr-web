@@ -3476,7 +3476,7 @@ export interface paths {
         put?: never;
         /**
          * Queue the 1C sales report «Покупатель - Товар» for processing
-         * @description Multipart `file` (.xlsx up to 20 MB): the 1C report or the whole «Sale Kedr» spreadsheet downloaded as .xlsx. Answers 202 at once with the upload «в черзі»; the background task «Обробка завантажень продажів» stores every non-empty tab as one month (a stored month is replaced) and links the names. Follow it with `getAdminSalesUpload`.
+         * @description Multipart `file` (.xlsx up to 20 MB): the 1C report or the whole «Sale Kedr» spreadsheet downloaded as .xlsx. Answers 202 at once with the upload «в черзі»; the background task «Обробка завантажень звітів» stores every non-empty tab as one month (a stored month is replaced) and links the names. Follow it with `getAdminSalesUpload`.
          */
         post: operations["uploadAdminSalesFile"];
         delete?: never;
@@ -3780,10 +3780,322 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/reports/stock/uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The 20 newest movement file uploads with their status and result */
+        get: operations["getAdminStockUploads"];
+        put?: never;
+        /**
+         * Queue the 1C movement report «Рух товарів» for processing
+         * @description Multipart `file` (.xlsx up to 20 MB): one month per non-empty tab, the period `dd.mm.yy - dd.mm.yy` in the tab name or the first rows (a running month such as `01.12.26 - 17.12.26` is allowed). Answers 202 at once with the upload «в черзі»; the background task «Обробка завантажень звітів» stores every month (a stored month is replaced). Follow it with `getAdminStockUpload`.
+         */
+        post: operations["uploadAdminStockFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/stock/uploads/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One movement file upload with its status, result or reason */
+        get: operations["getAdminStockUpload"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/stock/months": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The stored movement months with their checks
+         * @description Newest first: period, `isPartial` (a running month), rows, codes, `newCodes` (absent from every earlier month), negative rows with up to 20 examples, skipped rows, totals of in, out and end, `discrepancies` (codes whose «Расход» differs from the sold quantity by at least 1), `startMismatches` (codes whose start differs from the end of the month before; null when that month is not stored), the source file and when it was stored.
+         */
+        get: operations["getAdminStockMonths"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/stock/code-links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Sales product names without a 1C code, with suggestions
+         * @description Names that neither a manual code link, the product link nor the same movement name resolve, not marked «Не товар»; by dollars, biggest first. Up to 3 suggestions from the movement names with `score` 0–100 and `verdict`: `same`, `otherSize`, `otherColour` or `extraWord`. `search`: every word in the name. `page` from 1, `pageSize` 25, 50 (default) or 100.
+         */
+        get: operations["getAdminStockCodeLinks"];
+        /**
+         * Link a sales product name with a 1C code, mark it «Не товар» or remove the link
+         * @description A `code` links the name and wins over the product link and the same movement name; `notProduct: true` marks «Не товар»; neither removes the manual link. A repeat sets the same state. 404 when the name is not in the stored sales or the code is not in the stored movement.
+         */
+        put: operations["setAdminStockCodeLink"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/stock/codes-without-product": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Movement codes the Admin catalog does not have
+         * @description Newest first by the first stored month, without the codes marked «Не потрібен»: code, newest name and group, first month, stock at the end of the newest stored month. `search`: every word in the name or the code. `page` from 1, `pageSize` 25, 50 (default) or 100.
+         */
+        get: operations["getAdminStockCodesWithoutProduct"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/stock/codes-without-product/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Mark or unmark a movement code «Не потрібен»
+         * @description A marked code leaves the list of codes without an Admin product. A repeat sets the same state. 404 when the code is not in the stored movement.
+         */
+        put: operations["setAdminStockCodeHidden"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/stock/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Stock summary: tiles, the window series, groups by cover, what to decide and top lists
+         * @description `month`: `YYYY-MM` (or a date of it), a whole stored movement month; default the newest. Window: the stored whole movement months among the 12 up to it. 404 «Рух товарів ще не завантажено.» or «Цей місяць руху товарів не завантажено повністю.».
+         */
+        get: operations["getAdminStockSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/stock/slow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Slow stock («Залежі»): cards, trend and the page of codes
+         * @description `month`: `YYYY-MM`, default the newest whole movement month. `mode`: `noSales` (default; stock and no sale for at least `minMonths` = 3, 6 or 12) or `overYear` (more stock than 12 months of sales). `group`: a movement group. `search`: every word in the name or the code. `page` from 1, `pageSize` 25, 50 (default) or 100. «Під замовлення» codes are never slow.
+         */
+        get: operations["getAdminSlowStock"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/stock/purchases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Purchases («Закупки»): overbought, underbought and to-order codes
+         * @description `month`: `YYYY-MM`, default the newest whole movement month. `kind`: `over` (default), `under` or `toOrder`; the cards count all three, only the chosen list is filled. `group`, `search`, `page` from 1, `pageSize` 25, 50 (default) or 100.
+         */
+        get: operations["getAdminStockPurchases"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/stock/forecast": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What to buy («Що закупити») for a month, with the seasonality
+         * @description `month`: `YYYY-MM`, the month to buy for (default: the month after the newest whole movement month); the base is the newest whole movement month before it. `cover`: 1 (default), 2 or 3 months of need. Stock now is the end of the newest stored month, a running month included. `group`, `search`, `page` from 1, `pageSize` 25, 50 (default) or 100.
+         */
+        get: operations["getAdminStockForecast"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/stock/turnover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Turnover («Оборотність»): the store's and each group's months of stock
+         * @description `month`: `YYYY-MM`, default the newest whole movement month. Groups with the longest cover first (stock without sales before all). `search`: words in the group name. `page` from 1, `pageSize` 25, 50 (default) or 100.
+         */
+        get: operations["getAdminStockTurnover"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/stock/discrepancies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Discrepancies («Розбіжності») between the movement «Расход» and the sold quantity
+         * @description `month`: `YYYY-MM`, default the newest whole movement month. `direction`: `all` (default), `moreOut` or `moreSold`. `group`, `search`, `page` from 1, `pageSize` 25, 50 (default) or 100.
+         */
+        get: operations["getAdminStockDiscrepancies"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/stock/abc": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Products: importance × stability (ABC over 12 months, stability over 24)
+         * @description `month`: `YYYY-MM`, default the newest whole movement month. `class`: `A`, `B` or `C`; `stability`: `even`, `jumps` or `rare` (default: all). The 3×3 matrix counts every code. `group`, `search`, `page` from 1, `pageSize` 25, 50 (default) or 100.
+         */
+        get: operations["getAdminStockAbc"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/stock/products/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * One 1C code's stock block: figures, status, recommendation, 24 months and buyers
+         * @description `code`: the 1C code (the Admin product id). `month`: `YYYY-MM`, default the newest whole movement month. Status `toOrder`, `slow`, `overYear`, `overbought`, `underbought` or `normal`; recommendation `doNotBuy`, `keepMinimum`, `sellOff`, `offer` or `none`. 404 when the code has no movement and no sale, or no whole movement month is stored.
+         */
+        get: operations["getAdminStockProduct"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/stock/groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The groups of the movement report with their number of codes
+         * @description Each code counts in the group of its newest movement row; by name.
+         */
+        get: operations["getAdminStockGroups"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AbcCellDto: {
+            class: string;
+            stability: string;
+            /** Format: int32 */
+            count: number;
+            /** Format: double */
+            dollars: number;
+            /** Format: double */
+            share: number;
+        };
         AbcClassDto: {
             class: string;
             /** Format: int32 */
@@ -4720,11 +5032,68 @@ export interface components {
             status: string;
             result: null | string;
         };
+        CodeHiddenDto: {
+            code: string;
+            hidden: boolean;
+        };
+        CodeLinksPageDto: {
+            summary: components["schemas"]["CodeLinksSummaryDto"];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            total: number;
+            rows: components["schemas"]["UnlinkedNameDto"][];
+        };
+        CodeLinksSummaryDto: {
+            /** Format: int32 */
+            withoutPair: number;
+            /** Format: int32 */
+            strongSuggestions: number;
+            /** Format: int32 */
+            resolved: number;
+        };
+        CodeLinkStateDto: {
+            name: string;
+            nameKey: string;
+            code: null | string;
+            notProduct: boolean;
+        };
         CodeMeaningRequest: {
             /** Format: int32 */
             attributeId: number;
             /** Format: int32 */
             valueId: number;
+        };
+        CodeSuggestionDto: {
+            code: string;
+            name: string;
+            group: null | string;
+            /** Format: int32 */
+            score: number;
+            verdict: string;
+            words: string[];
+        };
+        CodesWithoutProductPageDto: {
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            total: number;
+            /** Format: int32 */
+            hidden: number;
+            rows: components["schemas"]["CodeWithoutProductDto"][];
+        };
+        CodeWithoutProductDto: {
+            code: string;
+            name: string;
+            group: null | string;
+            /** Format: date */
+            firstMonth: string;
+            /** Format: double */
+            stockNow: number;
         };
         CompanyContactsResponse: {
             salesPhone: string;
@@ -4939,6 +5308,49 @@ export interface components {
             /** Format: int32 */
             monthsSold: number;
         };
+        DiscrepancyCardsDto: {
+            moreOut: components["schemas"]["DiscrepancyCountDto"];
+            moreSold: components["schemas"]["DiscrepancyCountDto"];
+            worstMonth: null | components["schemas"]["DiscrepancyWorstMonthDto"];
+        };
+        DiscrepancyCountDto: {
+            /** Format: int32 */
+            count: number;
+            /** Format: double */
+            pieces: number;
+            /** Format: double */
+            dollars: number;
+        };
+        DiscrepancyMonthDto: {
+            /** Format: date */
+            month: string;
+            /** Format: int32 */
+            count: number;
+        };
+        DiscrepancyRowDto: {
+            code: string;
+            name: string;
+            group: null | string;
+            differences: (null | number)[];
+            /** Format: double */
+            out: number;
+            /** Format: double */
+            sold: number;
+            /** Format: double */
+            difference: number;
+            /** Format: double */
+            dollars: number;
+            direction: string;
+            reason: string;
+        };
+        DiscrepancyWorstMonthDto: {
+            /** Format: date */
+            month: string;
+            /** Format: int32 */
+            count: number;
+            /** Format: double */
+            share: number;
+        };
         DriverDto: {
             key: string;
             name: string;
@@ -4963,6 +5375,38 @@ export interface components {
             lastModified: null | string;
             entityTag: null | components["schemas"]["EntityTagHeaderValue"];
             enableRangeProcessing: boolean;
+        };
+        ForecastCardsDto: {
+            /** Format: int32 */
+            count: number;
+            /** Format: double */
+            pieces: number;
+            /** Format: double */
+            dollars: number;
+            /** Format: double */
+            targetChange: number;
+            /** Format: int32 */
+            toOrderLeftOut: number;
+            /** Format: int32 */
+            slowLeftOut: number;
+        };
+        ForecastRowDto: {
+            code: string;
+            name: string;
+            group: null | string;
+            /** Format: double */
+            stockNow: number;
+            /** Format: double */
+            averagePerMonth: number;
+            /** Format: double */
+            soldSameMonthLastYear: null | number;
+            forecast: number[];
+            /** Format: double */
+            daysOfStock: null | number;
+            /** Format: double */
+            buy: number;
+            /** Format: double */
+            buyDollars: number;
         };
         GetAdminCustomerCategoryPriceTypeResponse: {
             /** Format: int32 */
@@ -5316,12 +5760,45 @@ export interface components {
             /** Format: int32 */
             total: number;
         };
+        NegativeStockRowDto: {
+            code: string;
+            name: string;
+            /** Format: double */
+            start: number;
+            /** Format: double */
+            in: number;
+            /** Format: double */
+            out: number;
+            /** Format: double */
+            end: number;
+        };
         NewBuyerDto: {
             key: string;
             name: string;
             code: null | string;
             /** Format: double */
             turnover: number;
+        };
+        OverboughtRowDto: {
+            code: string;
+            name: string;
+            group: null | string;
+            /** Format: date */
+            incomingMonth: string;
+            /** Format: double */
+            incoming: number;
+            /** Format: double */
+            averageBefore: number;
+            /** Format: double */
+            end: number;
+            /** Format: double */
+            monthsOfCover: number;
+            /** Format: double */
+            extra: number;
+            /** Format: double */
+            extraDollars: number;
+            /** Format: double */
+            nextBatchMax: number;
         };
         OverviewDriversDto: {
             /** Format: double */
@@ -5721,6 +6198,19 @@ export interface components {
             /** Format: date */
             effectiveFrom: string;
         };
+        PurchaseCardsDto: {
+            over: components["schemas"]["PurchaseCountDto"];
+            under: components["schemas"]["PurchaseCountDto"];
+            toOrder: components["schemas"]["PurchaseCountDto"];
+        };
+        PurchaseCountDto: {
+            /** Format: int32 */
+            count: number;
+            /** Format: double */
+            pieces: number;
+            /** Format: double */
+            dollars: number;
+        };
         QuickOrderResponse: {
             /** Format: uuid */
             orderId: string;
@@ -6104,6 +6594,11 @@ export interface components {
             /** Format: int32 */
             buyBefore: number;
         };
+        SeasonYearDto: {
+            /** Format: int32 */
+            year: number;
+            dollars: (null | number)[];
+        };
         SeoReviewItemResponse: {
             kind: string;
             /** Format: int64 */
@@ -6127,6 +6622,14 @@ export interface components {
         };
         SetAdminPriceTypeCurrencyRequest: {
             currency: string;
+        };
+        SetAdminStockCodeHiddenRequest: {
+            hidden: null | boolean;
+        };
+        SetAdminStockCodeLinkRequest: {
+            name: null | string;
+            code: null | string;
+            notProduct: null | boolean;
         };
         SetCategoryAttributeFilterRequest: {
             /** Format: int32 */
@@ -6397,6 +6900,71 @@ export interface components {
             attributeName: string;
             value: string;
         };
+        SlowCardsDto: {
+            noSales3: components["schemas"]["SlowCountDto"];
+            noSales6: components["schemas"]["SlowCountDto"];
+            noSales12: components["schemas"]["SlowCountDto"];
+            overYear: components["schemas"]["SlowCountDto"];
+        };
+        SlowCountDto: {
+            /** Format: int32 */
+            count: number;
+            /** Format: double */
+            pieces: number;
+            /** Format: double */
+            dollars: number;
+        };
+        SlowRowDto: {
+            code: string;
+            name: string;
+            group: null | string;
+            /** Format: double */
+            stock: number;
+            /** Format: double */
+            dollars: number;
+            /** Format: double */
+            price: null | number;
+            /** Format: date */
+            lastSaleMonth: null | string;
+            /** Format: int32 */
+            monthsWithoutSales: number;
+            /** Format: double */
+            averagePerMonth: number;
+            /** Format: double */
+            monthsOfCover: null | number;
+            /** Format: date */
+            lastIncomingMonth: null | string;
+            /** Format: double */
+            lastIncomingQuantity: null | number;
+            incomingWithoutSales: boolean;
+            action: string;
+            sold: number[];
+        };
+        SlowStockDto: {
+            /** Format: date */
+            month: string;
+            windowMonths: string[];
+            seriesMonths: string[];
+            cards: components["schemas"]["SlowCardsDto"];
+            trend: components["schemas"]["SlowTrendDto"][];
+            /** Format: double */
+            usualDollars: number;
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            total: number;
+            rows: components["schemas"]["SlowRowDto"][];
+        };
+        SlowTrendDto: {
+            /** Format: date */
+            month: string;
+            /** Format: double */
+            dollars: number;
+            /** Format: int32 */
+            count: number;
+        };
         SpecialPermissionResponse: {
             code: string;
             title: string;
@@ -6431,6 +6999,328 @@ export interface components {
             /** Format: uint32 */
             version: number;
         };
+        StockAbcDto: {
+            /** Format: date */
+            month: string;
+            seriesMonths: string[];
+            /** Format: double */
+            totalDollars: number;
+            matrix: components["schemas"]["AbcCellDto"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            total: number;
+            rows: components["schemas"]["StockAbcRowDto"][];
+        };
+        StockAbcRowDto: {
+            code: string;
+            name: string;
+            group: null | string;
+            class: string;
+            stability: string;
+            /** Format: double */
+            dollars: number;
+            /** Format: double */
+            averagePerMonth: number;
+            /** Format: double */
+            stock: number;
+            toOrder: boolean;
+            sold: number[];
+        };
+        StockDiscrepanciesDto: {
+            /** Format: date */
+            month: string;
+            windowMonths: string[];
+            cards: components["schemas"]["DiscrepancyCardsDto"];
+            byMonth: components["schemas"]["DiscrepancyMonthDto"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            total: number;
+            rows: components["schemas"]["DiscrepancyRowDto"][];
+        };
+        StockForecastDto: {
+            /** Format: date */
+            targetMonth: string;
+            /** Format: date */
+            baseMonth: string;
+            /** Format: date */
+            stockDate: string;
+            /** Format: int32 */
+            cover: number;
+            cards: components["schemas"]["ForecastCardsDto"];
+            seasonality: components["schemas"]["StockSeasonalityDto"];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            total: number;
+            rows: components["schemas"]["ForecastRowDto"][];
+        };
+        StockGroupDto: {
+            group: string;
+            /** Format: int32 */
+            products: number;
+        };
+        StockMonthDto: {
+            /** Format: date */
+            month: string;
+            /** Format: date */
+            periodFrom: string;
+            /** Format: date */
+            periodTo: string;
+            isPartial: boolean;
+            /** Format: int32 */
+            rows: number;
+            /** Format: int32 */
+            codes: number;
+            /** Format: int32 */
+            newCodes: number;
+            /** Format: int32 */
+            negativeRows: number;
+            negativeExamples: components["schemas"]["NegativeStockRowDto"][];
+            /** Format: int32 */
+            skippedRows: number;
+            /** Format: double */
+            in: number;
+            /** Format: double */
+            out: number;
+            /** Format: double */
+            end: number;
+            /** Format: int32 */
+            discrepancies: number;
+            /** Format: int32 */
+            startMismatches: null | number;
+            sourceName: string;
+            /** Format: date-time */
+            uploadedAt: string;
+        };
+        StockProductBuyerDto: {
+            name: string;
+            /** Format: double */
+            quantity: number;
+            /** Format: date */
+            lastMonth: string;
+        };
+        StockProductDto: {
+            code: string;
+            name: string;
+            group: null | string;
+            /** Format: date */
+            month: string;
+            /** Format: double */
+            stock: number;
+            /** Format: double */
+            stockNow: number;
+            /** Format: date */
+            stockDate: string;
+            /** Format: double */
+            averagePerMonth: number;
+            /** Format: double */
+            monthsOfCover: null | number;
+            /** Format: double */
+            price: null | number;
+            /** Format: double */
+            dollars: number;
+            /** Format: date */
+            lastSaleMonth: null | string;
+            /** Format: int32 */
+            monthsWithoutSales: number;
+            /** Format: date */
+            lastIncomingMonth: null | string;
+            /** Format: double */
+            lastIncomingQuantity: null | number;
+            status: string;
+            recommendation: components["schemas"]["StockRecommendationDto"];
+            months: components["schemas"]["StockProductMonthDto"][];
+            buyers: components["schemas"]["StockProductBuyerDto"][];
+        };
+        StockProductMonthDto: {
+            /** Format: date */
+            month: string;
+            /** Format: double */
+            sold: number;
+            /** Format: double */
+            in: null | number;
+            /** Format: double */
+            out: null | number;
+            /** Format: double */
+            end: null | number;
+        };
+        StockPurchasesDto: {
+            /** Format: date */
+            month: string;
+            windowMonths: string[];
+            cards: components["schemas"]["PurchaseCardsDto"];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            total: number;
+            over: null | components["schemas"]["OverboughtRowDto"][];
+            under: null | components["schemas"]["UnderboughtRowDto"][];
+            toOrder: null | components["schemas"]["ToOrderRowDto"][];
+        };
+        StockRecommendationDto: {
+            kind: string;
+            /** Format: date */
+            until: null | string;
+            /** Format: double */
+            quantity: null | number;
+        };
+        StockSeasonalityDto: {
+            index: number[];
+            years: components["schemas"]["SeasonYearDto"][];
+        };
+        StockSummaryActionDto: {
+            kind: string;
+            /** Format: int32 */
+            count: number;
+            /** Format: double */
+            pieces: null | number;
+            /** Format: double */
+            dollars: null | number;
+            example: null | string;
+            /** Format: date */
+            month: null | string;
+            /** Format: double */
+            monthsOfCover: null | number;
+        };
+        StockSummaryCountDto: {
+            /** Format: int32 */
+            count: number;
+            /** Format: double */
+            pieces: number;
+            /** Format: double */
+            dollars: number;
+        };
+        StockSummaryDto: {
+            /** Format: date */
+            month: string;
+            windowMonths: string[];
+            tiles: components["schemas"]["StockSummaryTilesDto"];
+            series: components["schemas"]["StockSummaryPointDto"][];
+            groups: components["schemas"]["StockSummaryGroupDto"][];
+            /** Format: double */
+            storeMonthsOfCover: null | number;
+            actions: components["schemas"]["StockSummaryActionDto"][];
+            top: components["schemas"]["StockSummaryTopsDto"];
+        };
+        StockSummaryGroupDto: {
+            group: string;
+            /** Format: int32 */
+            products: number;
+            /** Format: double */
+            stockDollars: number;
+            /** Format: double */
+            monthsOfCover: null | number;
+        };
+        StockSummaryPointDto: {
+            /** Format: date */
+            month: string;
+            /** Format: double */
+            stockDollars: number;
+            /** Format: double */
+            salesDollars: number;
+            /** Format: double */
+            stockPercent: null | number;
+            /** Format: double */
+            salesPercent: null | number;
+        };
+        StockSummarySlowDto: {
+            /** Format: int32 */
+            count: number;
+            /** Format: double */
+            dollars: number;
+            /** Format: double */
+            change: null | number;
+            isWindowHighest: boolean;
+        };
+        StockSummaryStockDto: {
+            /** Format: double */
+            dollars: number;
+            /** Format: double */
+            pieces: number;
+            /** Format: double */
+            changeFromPrevious: null | number;
+            /** Format: double */
+            changeFromFirst: null | number;
+        };
+        StockSummaryTilesDto: {
+            stock: components["schemas"]["StockSummaryStockDto"];
+            slow: components["schemas"]["StockSummarySlowDto"];
+            underbought: components["schemas"]["StockSummaryCountDto"];
+            overbought: components["schemas"]["StockSummaryCountDto"];
+        };
+        StockSummaryTopRowDto: {
+            code: string;
+            name: string;
+            group: null | string;
+            /** Format: double */
+            value: number;
+            /** Format: double */
+            dollars: number;
+        };
+        StockSummaryTopsDto: {
+            slow: components["schemas"]["StockSummaryTopRowDto"][];
+            overbought: components["schemas"]["StockSummaryTopRowDto"][];
+            underbought: components["schemas"]["StockSummaryTopRowDto"][];
+            discrepancies: components["schemas"]["StockSummaryTopRowDto"][];
+        };
+        StockTurnoverDto: {
+            /** Format: date */
+            month: string;
+            windowMonths: string[];
+            store: components["schemas"]["TurnoverStoreDto"];
+            slowGroups: components["schemas"]["TurnoverSlowGroupsDto"];
+            slowest: null | components["schemas"]["TurnoverGroupDto"];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            total: number;
+            groups: components["schemas"]["TurnoverGroupDto"][];
+        };
+        StockUploadDto: {
+            /** Format: uuid */
+            id: string;
+            fileName: string;
+            /** Format: int64 */
+            size: number;
+            status: string;
+            /** Format: int32 */
+            attempts: number;
+            /** Format: date-time */
+            receivedAt: string;
+            /** Format: date-time */
+            startedAt: null | string;
+            /** Format: date-time */
+            finishedAt: null | string;
+            error: null | string;
+            result: null | components["schemas"]["StockUploadResultDto"];
+        };
+        StockUploadResultDto: {
+            months: components["schemas"]["UploadedStockMonthDto"][];
+            /** Format: int32 */
+            rows: number;
+            /** Format: int32 */
+            codes: number;
+            /** Format: int32 */
+            newCodes: number;
+            /** Format: int32 */
+            skippedRows: number;
+            skippedExamples: string[];
+            /** Format: int32 */
+            negativeRows: number;
+            negativeExamples: string[];
+        };
         StoppedProductDto: {
             key: string;
             name: string;
@@ -6450,6 +7340,78 @@ export interface components {
             length: number;
             value: null | string;
             hasValue: boolean;
+        };
+        ToOrderRowDto: {
+            code: string;
+            name: string;
+            group: null | string;
+            out: (null | number)[];
+            /** Format: double */
+            outTotal: number;
+            /** Format: int32 */
+            activeMonths: number;
+            /** Format: int32 */
+            storedMonths: number;
+            /** Format: double */
+            dollars: number;
+        };
+        TurnoverGroupDto: {
+            group: string;
+            /** Format: int32 */
+            products: number;
+            /** Format: double */
+            stockDollars: number;
+            /** Format: double */
+            salesPerMonth: number;
+            /** Format: double */
+            monthsOfCover: null | number;
+            /** Format: double */
+            slowDollars: number;
+            trend: (null | number)[];
+        };
+        TurnoverSlowGroupsDto: {
+            /** Format: int32 */
+            count: number;
+            /** Format: double */
+            stockDollars: number;
+        };
+        TurnoverStoreDto: {
+            /** Format: double */
+            stockDollars: number;
+            /** Format: double */
+            salesPerMonth: number;
+            /** Format: double */
+            months: null | number;
+            /** Format: double */
+            days: null | number;
+        };
+        UnderboughtRowDto: {
+            code: string;
+            name: string;
+            group: null | string;
+            zeroMonths: string[];
+            ends: (null | number)[];
+            /** Format: double */
+            average: number;
+            /** Format: double */
+            lost: number;
+            /** Format: double */
+            lostDollars: number;
+            /** Format: double */
+            keepMinimum: number;
+        };
+        UnlinkedNameDto: {
+            name: string;
+            key: string;
+            /** Format: int32 */
+            months: number;
+            /** Format: date */
+            lastMonth: string;
+            /** Format: double */
+            quantity: number;
+            /** Format: double */
+            dollars: number;
+            suggestions: components["schemas"]["CodeSuggestionDto"][];
         };
         UpdateAttributeValueRequest: {
             nameUk: string;
@@ -6490,6 +7452,20 @@ export interface components {
             replaced: boolean;
             /** Format: int32 */
             lines: number;
+        };
+        UploadedStockMonthDto: {
+            /** Format: date */
+            month: string;
+            /** Format: date */
+            periodFrom: string;
+            /** Format: date */
+            periodTo: string;
+            isPartial: boolean;
+            replaced: boolean;
+            /** Format: int32 */
+            rows: number;
+            /** Format: int32 */
+            negativeRows: number;
         };
         ValidationError: {
             identifier: null | string;
@@ -16604,6 +17580,681 @@ export interface operations {
                 };
                 content: {
                     "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminStockUploads: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockUploadDto"][];
+                };
+            };
+        };
+    };
+    uploadAdminStockFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    file?: components["schemas"]["IFormFile"];
+                };
+            };
+        };
+        responses: {
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockUploadDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Payload Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminStockUpload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockUploadDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminStockMonths: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockMonthDto"][];
+                };
+            };
+        };
+    };
+    getAdminStockCodeLinks: {
+        parameters: {
+            query?: {
+                search?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CodeLinksPageDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    setAdminStockCodeLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetAdminStockCodeLinkRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CodeLinkStateDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminStockCodesWithoutProduct: {
+        parameters: {
+            query?: {
+                search?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CodesWithoutProductPageDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    setAdminStockCodeHidden: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetAdminStockCodeHiddenRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CodeHiddenDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminStockSummary: {
+        parameters: {
+            query?: {
+                month?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockSummaryDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminSlowStock: {
+        parameters: {
+            query?: {
+                month?: string;
+                mode?: string;
+                minMonths?: number;
+                group?: string;
+                search?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SlowStockDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminStockPurchases: {
+        parameters: {
+            query?: {
+                month?: string;
+                kind?: string;
+                group?: string;
+                search?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockPurchasesDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminStockForecast: {
+        parameters: {
+            query?: {
+                month?: string;
+                cover?: number;
+                group?: string;
+                search?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockForecastDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminStockTurnover: {
+        parameters: {
+            query?: {
+                month?: string;
+                search?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockTurnoverDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminStockDiscrepancies: {
+        parameters: {
+            query?: {
+                month?: string;
+                direction?: string;
+                group?: string;
+                search?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockDiscrepanciesDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminStockAbc: {
+        parameters: {
+            query?: {
+                month?: string;
+                class?: string;
+                stability?: string;
+                group?: string;
+                search?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockAbcDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminStockProduct: {
+        parameters: {
+            query?: {
+                month?: string;
+            };
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockProductDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminStockGroups: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockGroupDto"][];
                 };
             };
         };
