@@ -10,6 +10,7 @@ import {
 import { Box, Stack, Typography } from '@mui/material';
 
 import { DeviationPartsList } from './deviation-parts-list';
+import { useChartColors } from '../../components/charts/chart-colors';
 import { DeviationChart } from '../../components/charts/deviation-chart';
 
 import type { DeviationItem } from '@admin/reports/model';
@@ -27,9 +28,11 @@ const statBox = { border: 1, borderColor: 'divider', borderRadius: 2, flex: 1, p
 export function DeviationItemView({ actions, item: stored }: DeviationItemViewProps) {
   // Whole months: the cards say the same «зазвичай» as the dashed line (owner 2026-12-17).
   const item = wholeMonthItem(stored);
+  const colors = useChartColors();
   const format = (value: number) => formatDeviationValue(value, item.measure);
   const fell = item.difference < 0;
-  const usualLabel = item.base === 'lastYear' ? 'Рік тому' : 'Зазвичай';
+  const lastYear = item.base === 'lastYear';
+  const usualLabel = lastYear ? 'Рік тому' : 'Зазвичай (медіана)';
 
   return (
     <Stack spacing={2.5}>
@@ -53,10 +56,24 @@ export function DeviationItemView({ actions, item: stored }: DeviationItemViewPr
           <Typography color="text.secondary" variant="caption">
             {usualLabel}
           </Typography>
-          <Typography sx={{ fontWeight: 800 }} variant="h6">
+          <Typography
+            color={lastYear ? 'text.primary' : colors.median}
+            sx={{ fontWeight: 800 }}
+            variant="h6"
+          >
             {format(item.usual)}
           </Typography>
         </Box>
+        {lastYear ? null : (
+          <Box sx={statBox}>
+            <Typography color="text.secondary" variant="caption">
+              Середнє
+            </Typography>
+            <Typography color={colors.usual} sx={{ fontWeight: 800 }} variant="h6">
+              {format(item.mean)}
+            </Typography>
+          </Box>
+        )}
         <Box sx={statBox}>
           <Typography color="text.secondary" variant="caption">
             Різниця
@@ -76,8 +93,8 @@ export function DeviationItemView({ actions, item: stored }: DeviationItemViewPr
         </Box>
       </Stack>
       <Typography color="text.secondary" variant="body2">
-        Стовпчики — продажі по місяцях, жовтий пунктир — «{usualLabel.toLowerCase()}». Червоний —
-        найменший, зелений — найбільший, темно-сірий — обраний
+        Стовпчики — продажі по місяцях, синій пунктир — медіана («зазвичай»), жовтий — середнє.
+        Червоний — найменший, зелений — найбільший, темно-сірий — обраний
         {item.months.some((month) => !month.isWholeMonth) ? ', блідий — місяць ще йде.' : '.'}
       </Typography>
       <DeviationChart data={itemChartData(item)} format={format} />

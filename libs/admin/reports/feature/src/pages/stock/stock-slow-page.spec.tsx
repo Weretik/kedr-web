@@ -43,6 +43,7 @@ const report = (filter: StockSlowFilter): StockSlow => ({
       lastBatch: null,
       incomingWithoutSales: false,
       average: 0.5,
+      median: 0.5,
       coverMonths: null,
     },
   ],

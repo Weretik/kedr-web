@@ -32,6 +32,8 @@ export interface DeviationRow {
   monthsSold: number;
   /** Products only: the stock started or ended the month at zero, so it sold less for lack of goods. */
   stockOut: boolean;
+  /** «Зазвичай» (`usual`) is the median of the compared months; this is their average (owner 2026-12-17). */
+  mean: number;
 }
 
 export interface SalesDeviations {
@@ -92,6 +94,9 @@ export interface DeviationItem {
   difference: number;
   differencePercent: number | null;
   usualWholeMonth: number;
+  /** The average next to the median «зазвичай», for this period and for a whole month. */
+  mean: number;
+  meanWholeMonth: number;
   months: DeviationItemMonth[];
   parts: DeviationItemPart[];
   othersCount: number;

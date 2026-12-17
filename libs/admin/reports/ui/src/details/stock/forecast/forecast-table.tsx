@@ -13,6 +13,7 @@ import {
 import { ToneChip } from '../../../components/cards/tone-chip';
 import { paleColor, useChartColors } from '../../../components/charts/chart-colors';
 import { StockProductCell } from '../../../tables/cells/stock-product-cell';
+import { UsualCell } from '../../../tables/cells/usual-cell';
 import { ReportTableContainer } from '../../../tables/reports/report-table-container';
 
 import type { ForecastRow, StockTone } from '@admin/reports/model';
@@ -58,7 +59,10 @@ export function ForecastTable({ forecastLabel, lastYearLabel, rows }: ForecastTa
                   {formatQuantity(row.stock)}
                 </TableCell>
                 <TableCell align="right" sx={numberCell}>
-                  {Math.round(row.average)}
+                  <UsualCell
+                    mean={String(Math.round(row.average))}
+                    median={String(Math.round(row.median))}
+                  />
                 </TableCell>
                 <TableCell align="right" sx={{ ...numberCell, color: 'text.secondary' }}>
                   {row.sameMonthLastYear === null ? '—' : formatQuantity(row.sameMonthLastYear)}

@@ -16,11 +16,12 @@ const overview: SalesOverview = {
   comparedMonths: ['2026-10-01'],
   lastYearMonth: '2025-11-01',
   base: 'usual',
-  turnover: { current: 41200, usual: 38900, lastYear: 36100 },
-  buyers: { current: 86, usual: 90, lastYear: 84 },
-  products: { current: 612, usual: 594, lastYear: 572 },
-  averageCheck: { current: 479, usual: 432, lastYear: 430 },
+  turnover: { current: 41200, usual: 38900, lastYear: 36100, mean: 38900 },
+  buyers: { current: 86, usual: 90, lastYear: 84, mean: 90 },
+  products: { current: 612, usual: 594, lastYear: 572, mean: 594 },
+  averageCheck: { current: 479, usual: 432, lastYear: 430, mean: 432 },
   usualMonthTurnover: 38900,
+  meanMonthTurnover: 38900,
   months: [],
   productDrivers: {
     ...drivers,
@@ -59,7 +60,7 @@ describe('overviewSummary', () => {
   it('leaves out what it cannot say', () => {
     const lines = overviewSummary({
       ...overview,
-      turnover: { current: 10, usual: 0, lastYear: null },
+      turnover: { current: 10, usual: 0, lastYear: null, mean: 0 },
       lastYearMonth: null,
       productDrivers: drivers,
       lostBuyers: [],
@@ -69,16 +70,20 @@ describe('overviewSummary', () => {
   });
 
   it('writes a figure against usual or last year', () => {
-    expect(figureDelta({ current: 110, usual: 100, lastYear: 120 }, 'usual', 'money')).toEqual({
+    expect(
+      figureDelta({ current: 110, usual: 100, lastYear: 120, mean: 100 }, 'usual', 'money'),
+    ).toEqual({
       text: '+10 %',
       good: true,
     });
-    expect(figureDelta({ current: 86, usual: 90, lastYear: 84 }, 'usual', 'count')?.text).toBe(
-      '−4',
-    );
-    expect(figureDelta({ current: 86, usual: 90, lastYear: 84 }, 'lastYear', 'count')?.text).toBe(
-      '+2',
-    );
-    expect(figureDelta({ current: 1, usual: 0, lastYear: null }, 'lastYear', 'money')).toBeNull();
+    expect(
+      figureDelta({ current: 86, usual: 90, lastYear: 84, mean: 90 }, 'usual', 'count')?.text,
+    ).toBe('−4');
+    expect(
+      figureDelta({ current: 86, usual: 90, lastYear: 84, mean: 90 }, 'lastYear', 'count')?.text,
+    ).toBe('+2');
+    expect(
+      figureDelta({ current: 1, usual: 0, lastYear: null, mean: 0 }, 'lastYear', 'money'),
+    ).toBeNull();
   });
 });

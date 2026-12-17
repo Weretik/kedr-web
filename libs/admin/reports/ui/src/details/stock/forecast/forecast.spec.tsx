@@ -18,6 +18,7 @@ const row = {
   group: null,
   stock: 12,
   average: 20.4,
+  median: 20.4,
   sameMonthLastYear: 25,
   forecast: [22, 24],
   daysOfStock: 18,

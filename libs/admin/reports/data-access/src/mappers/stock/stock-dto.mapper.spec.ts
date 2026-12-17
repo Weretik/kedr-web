@@ -142,6 +142,7 @@ describe('stock answer mappers', () => {
       stockNow: 160,
       stockDate: '2026-12-17',
       averagePerMonth: 13,
+      medianPerMonth: 12,
       monthsOfCover: 12.8,
       price: 4.8,
       dollars: 806,

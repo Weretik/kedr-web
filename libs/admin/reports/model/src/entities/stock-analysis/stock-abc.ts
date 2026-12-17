@@ -21,6 +21,8 @@ export interface MatrixRow extends StockProductRef {
   stability: Stability;
   turnover: number;
   average: number;
+  /** The median month of the same 12 months (owner 2026-12-17: next to the average). */
+  median: number;
   /** 24 months, oldest first. */
   sales: number[];
   stock: number;

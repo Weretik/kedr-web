@@ -5,6 +5,7 @@ const figure = z.object({
   current: z.number(),
   usual: z.number(),
   lastYear: z.number().nullable(),
+  mean: z.number(),
 });
 const driver = z.object({
   key: z.string(),
@@ -35,6 +36,7 @@ export const salesOverviewSchema = z.object({
   products: figure,
   averageCheck: figure,
   usualMonthTurnover: z.number(),
+  meanMonthTurnover: z.number(),
   months: z.array(
     z.object({
       month: z.string(),

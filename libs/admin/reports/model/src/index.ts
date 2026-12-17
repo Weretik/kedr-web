@@ -374,3 +374,6 @@ export type { DiscrepancyTone } from './mappers/stock-charts/cover-bars';
 export { seasonChartData } from './mappers/stock-charts/season-chart';
 export { matchVerdictLabels, nameDifference } from './mappers/stock-matching/name-difference';
 export type { MatchVerdict } from './mappers/stock-matching/name-difference';
+export { mean, meanAndMedian, median } from './mappers/statistics/month-statistics';
+export type { MeanAndMedian } from './mappers/statistics/month-statistics';
+export { lineAxisRange } from './mappers/statistics/axis-range';

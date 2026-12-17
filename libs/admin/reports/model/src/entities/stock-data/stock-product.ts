@@ -38,6 +38,8 @@ export interface StockProduct extends StockProductRef {
   dollars: number;
   /** Sold per month over the last 12 whole months. */
   average: number;
+  /** The median month of the same 12 months (owner 2026-12-17: next to the average). */
+  median: number;
   /** Stock ÷ average; null without sales. */
   coverMonths: number | null;
   status: StockStatus;

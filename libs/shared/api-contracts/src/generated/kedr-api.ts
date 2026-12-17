@@ -5308,6 +5308,8 @@ export interface components {
             /** Format: int32 */
             monthsSold: number;
             stockOut: boolean;
+            /** Format: double */
+            mean: number;
         };
         DiscrepancyCardsDto: {
             moreOut: components["schemas"]["DiscrepancyCountDto"];
@@ -5408,6 +5410,8 @@ export interface components {
             buy: number;
             /** Format: double */
             buyDollars: number;
+            /** Format: double */
+            medianPerMonth: number;
         };
         GetAdminCustomerCategoryPriceTypeResponse: {
             /** Format: int32 */
@@ -5816,6 +5820,8 @@ export interface components {
             usual: number;
             /** Format: double */
             lastYear: null | number;
+            /** Format: double */
+            mean: number;
         };
         OverviewMonthDto: {
             /** Format: date */
@@ -6315,6 +6321,10 @@ export interface components {
             othersCount: number;
             /** Format: double */
             othersDifference: number;
+            /** Format: double */
+            mean: number;
+            /** Format: double */
+            meanWholeMonth: number;
         };
         SalesDeviationsDto: {
             /** Format: date */
@@ -6385,6 +6395,8 @@ export interface components {
             newBuyers: components["schemas"]["NewBuyerDto"][];
             /** Format: int32 */
             newBuyersTotal: number;
+            /** Format: double */
+            meanMonthTurnover: number;
         };
         SalesPeriodDto: {
             /** Format: date */
@@ -6948,6 +6960,8 @@ export interface components {
             incomingWithoutSales: boolean;
             action: string;
             sold: number[];
+            /** Format: double */
+            medianPerMonth: number;
         };
         SlowStockDto: {
             /** Format: date */
@@ -7037,6 +7051,8 @@ export interface components {
             stock: number;
             toOrder: boolean;
             sold: number[];
+            /** Format: double */
+            medianPerMonth: number;
         };
         StockDiscrepanciesDto: {
             /** Format: date */
@@ -7148,6 +7164,8 @@ export interface components {
             recommendation: components["schemas"]["StockRecommendationDto"];
             months: components["schemas"]["StockProductMonthDto"][];
             buyers: components["schemas"]["StockProductBuyerDto"][];
+            /** Format: double */
+            medianPerMonth: number;
         };
         StockProductMonthDto: {
             /** Format: date */
@@ -7408,6 +7426,8 @@ export interface components {
             lostDollars: number;
             /** Format: double */
             keepMinimum: number;
+            /** Format: double */
+            median: number;
         };
         UnlinkedNameDto: {
             name: string;

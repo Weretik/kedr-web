@@ -13,6 +13,7 @@ const row = (patch: Partial<SlowRow> = {}): SlowRow => ({
   lastSale: '2025-12-01',
   monthsWithoutSales: 11,
   average: 0,
+  median: 0,
   sales: [],
   lastBatch: { month: '2026-11-01', quantity: 20 },
   incomingWithoutSales: true,
@@ -40,7 +41,10 @@ describe('slowReason', () => {
   it('says how long a batch lasts for a stock over a year', () => {
     const batch = { month: '2026-10-01', quantity: 170 };
     expect(
-      slowReason(row({ lastBatch: batch, average: 13.2, coverMonths: 12.9 }), 'overYear'),
+      slowReason(
+        row({ lastBatch: batch, average: 13.2, median: 13.2, coverMonths: 12.9 }),
+        'overYear',
+      ),
     ).toBe('Партія 170 шт у жовтні при продажах 13,2/міс — вистачить на 12,9 міс.');
     expect(slowReason(row({ lastBatch: null }), 'overYear')).toBe(
       'Приходів не було — давній запас.',

@@ -8,6 +8,7 @@ import { Button, TableCell, TableRow, Typography } from '@mui/material';
 
 import { ToneChip } from '../../components/cards/tone-chip';
 import { ProductNameCell } from '../cells/product-name-cell';
+import { UsualCell } from '../cells/usual-cell';
 
 import type { DeviationMeasure, DeviationRow, DeviationSubject } from '@admin/reports/model';
 
@@ -37,7 +38,10 @@ export function DeviationTableRow({ measure, onShowChart, row, subject }: Deviat
         ) : null}
       </TableCell>
       <TableCell align="right" sx={numberCell}>
-        {formatDeviationValue(row.usual, measure)}
+        <UsualCell
+          mean={formatDeviationValue(row.mean, measure)}
+          median={formatDeviationValue(row.usual, measure)}
+        />
       </TableCell>
       <TableCell align="right" sx={numberCell}>
         {formatDeviationValue(row.current, measure)}

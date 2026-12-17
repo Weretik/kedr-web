@@ -21,6 +21,8 @@ export interface SlowRow extends StockProductRef {
   monthsWithoutSales: number;
   /** Sold per month over the 12 months up to the chosen one. */
   average: number;
+  /** The median month of the same 12 months (owner 2026-12-17: next to the average). */
+  median: number;
   /** Sold pieces per month, 24 months up to the chosen one, oldest first. */
   sales: number[];
   lastBatch: StockBatch | null;

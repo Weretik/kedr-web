@@ -54,6 +54,7 @@ const toProduct = (dto: ProductDto): StockProduct => {
     stock: dto.stock,
     dollars: dto.dollars,
     average: dto.averagePerMonth,
+    median: dto.medianPerMonth,
     coverMonths: dto.monthsOfCover,
     status: statuses[dto.status],
     lastSale: dto.lastSaleMonth,

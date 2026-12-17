@@ -44,6 +44,7 @@ const report = (filter: StockPurchasesFilter): StockPurchases => {
           zeroMonths: ['2026-04-01'],
           endStocks: [5, 0],
           average: 12,
+          median: 12,
           lostQuantity: 30,
           lostDollars: 300,
           keepMinimum: 24,

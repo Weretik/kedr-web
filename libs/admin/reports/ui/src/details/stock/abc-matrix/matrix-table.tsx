@@ -5,6 +5,7 @@ import { ToneChip } from '../../../components/cards/tone-chip';
 import { useChartColors } from '../../../components/charts/chart-colors';
 import { MiniBars } from '../../../components/stock-charts/mini-bars';
 import { StockProductCell } from '../../../tables/cells/stock-product-cell';
+import { UsualCell } from '../../../tables/cells/usual-cell';
 import { ReportTableContainer } from '../../../tables/reports/report-table-container';
 
 import type { MatrixRow } from '@admin/reports/model';
@@ -56,7 +57,10 @@ export function MatrixTable({ onOpen, rows, salesLabel }: MatrixTableProps) {
                   {formatDollars(row.turnover)}
                 </TableCell>
                 <TableCell align="right" sx={numberCell}>
-                  {Math.round(row.average)}
+                  <UsualCell
+                    mean={String(Math.round(row.average))}
+                    median={String(Math.round(row.median))}
+                  />
                 </TableCell>
                 <TableCell>
                   <MiniBars

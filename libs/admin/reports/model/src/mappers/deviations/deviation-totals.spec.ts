@@ -15,6 +15,7 @@ const row = (difference: number, current = 10): DeviationRow => ({
   differencePercent: null,
   monthsSold: 3,
   stockOut: false,
+  mean: 90,
 });
 
 describe('deviationTabTotals', () => {

@@ -33,6 +33,7 @@ export const mapStockSlow = (value: unknown): StockSlow => {
       lastSale: row.lastSaleMonth,
       monthsWithoutSales: row.monthsWithoutSales,
       average: row.averagePerMonth,
+      median: row.medianPerMonth,
       sales: row.sold,
       lastBatch:
         row.lastIncomingMonth === null
@@ -100,10 +101,11 @@ export const mapStockAbc = (value: unknown): StockAbc => {
     from: months[Math.max(0, months.length - 12)] ?? dto.month,
     to: dto.month,
     cells: dto.matrix,
-    items: dto.rows.map(({ dollars, averagePerMonth, sold, ...row }) => ({
+    items: dto.rows.map(({ dollars, averagePerMonth, medianPerMonth, sold, ...row }) => ({
       ...row,
       turnover: dollars,
       average: averagePerMonth,
+      median: medianPerMonth,
       sales: sold,
     })),
     ...pageOf(dto),

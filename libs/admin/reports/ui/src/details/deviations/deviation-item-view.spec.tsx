@@ -24,6 +24,8 @@ const item: DeviationItem = {
   difference: -600,
   differencePercent: -60,
   usualWholeMonth: 1000,
+  mean: 1000,
+  meanWholeMonth: 1000,
   months: [
     { month: '2026-10', amount: 1000, wholeMonthAmount: 1000, isWholeMonth: true },
     { month: '2026-11', amount: 400, wholeMonthAmount: 400, isWholeMonth: true },

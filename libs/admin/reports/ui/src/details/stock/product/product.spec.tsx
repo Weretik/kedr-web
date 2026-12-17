@@ -31,6 +31,7 @@ const product: StockProduct = {
   stock: 400,
   dollars: 4800,
   average: 20,
+  median: 20,
   coverMonths: 20,
   status: 'overbought',
   lastSale: '2026-11-01',

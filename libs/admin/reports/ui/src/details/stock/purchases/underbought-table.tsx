@@ -4,6 +4,7 @@ import { Box, Table, TableBody, TableCell, TableHead, TableRow, Typography } fro
 import { ToneChip } from '../../../components/cards/tone-chip';
 import { StockLine } from '../../../components/stock-charts/stock-line';
 import { StockProductCell } from '../../../tables/cells/stock-product-cell';
+import { UsualCell } from '../../../tables/cells/usual-cell';
 import { ReportTableContainer } from '../../../tables/reports/report-table-container';
 
 import type { UnderboughtRow } from '@admin/reports/model';
@@ -84,7 +85,10 @@ export function UnderboughtTable({ months, rangeLabel, rows }: UnderboughtTableP
                 />
               </TableCell>
               <TableCell align="right" sx={numberCell}>
-                {Math.round(row.average)}
+                <UsualCell
+                  mean={String(Math.round(row.average))}
+                  median={String(Math.round(row.median))}
+                />
               </TableCell>
               <TableCell align="right" sx={numberCell}>
                 {formatPieces(row.lostQuantity)}

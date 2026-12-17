@@ -9,6 +9,7 @@ export const stockProductSchema = z.object({
   stock: z.number(),
   dollars: z.number(),
   averagePerMonth: z.number(),
+  medianPerMonth: z.number(),
   monthsOfCover: z.number().nullable(),
   lastSaleMonth: z.string().nullable(),
   monthsWithoutSales: z.number(),
