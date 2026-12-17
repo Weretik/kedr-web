@@ -1,4 +1,4 @@
-import { salesOverviewSchema } from '../validators/overview.schemas';
+import { salesOverviewSchema } from '../../validators/sales/overview.schemas';
 import {
   deviationItemSchema,
   linkCandidateListSchema,
@@ -7,9 +7,9 @@ import {
   salesByMonthSchema,
   salesDeviationsSchema,
   salesMonthListSchema,
-} from '../validators/reports.schemas';
+} from '../../validators/sales/reports.schemas';
 
-import type { NameLinksQuery, SalesByMonthQuery } from '../contracts/reports.contract';
+import type { NameLinksQuery, SalesByMonthQuery } from '../../contracts/reports.contract';
 import type {
   DeviationItem,
   LinkCandidate,

@@ -1,4 +1,4 @@
-import { maxDeviationThreshold, minDeviationThreshold } from '../entities/sales-deviations';
+import { maxDeviationThreshold, minDeviationThreshold } from '../entities/sales/sales-deviations';
 
 /** The same range the backend validator accepts (GetSalesDeviationsQueryValidator). */
 export function deviationThresholdIssue(value: number): string | null {

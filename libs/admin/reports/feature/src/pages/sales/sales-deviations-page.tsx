@@ -4,13 +4,13 @@ import { AdminPageHeader } from '@admin/shared/ui';
 import { Alert, Box, Button, Stack } from '@mui/material';
 import { useState } from 'react';
 
-import { DeviationChartPanel } from '../components/deviations/deviation-chart-panel';
-import { DeviationColumn } from '../components/deviations/deviation-column';
-import { DeviationFilters } from '../components/deviations/deviation-filters';
-import { DeviationRules } from '../components/deviations/deviation-rules';
-import { useSalesDeviations } from '../hooks/sales/use-sales-deviations';
+import { DeviationChartPanel } from '../../components/deviations/deviation-chart-panel';
+import { DeviationColumn } from '../../components/deviations/deviation-column';
+import { DeviationFilters } from '../../components/deviations/deviation-filters';
+import { DeviationRules } from '../../components/deviations/deviation-rules';
+import { useSalesDeviations } from '../../hooks/sales/use-sales-deviations';
 
-import type { ChartTarget } from '../components/deviations/deviation-chart-panel';
+import type { ChartTarget } from '../../components/deviations/deviation-chart-panel';
 
 /** «Провисання»: tabs with money on top, products and buyers side by side, «Графік» on the right. */
 export function SalesDeviationsPage() {

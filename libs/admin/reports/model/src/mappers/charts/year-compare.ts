@@ -1,8 +1,8 @@
 import { salesValue } from './sales-chart-data';
 import { formatMonthName } from '../texts/report-format';
 
-import type { MonthSales } from '../../entities/sales-by-month';
-import type { DeviationMeasure } from '../../entities/sales-deviations';
+import type { MonthSales } from '../../entities/sales/sales-by-month';
+import type { DeviationMeasure } from '../../entities/sales/sales-deviations';
 
 /** The chosen year's months next to the same months a year earlier (owner 2026-12-17). */
 export interface YearCompareData {

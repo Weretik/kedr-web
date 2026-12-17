@@ -1,4 +1,8 @@
-export type { SalesMonth, SalesUploadResult, UploadedSalesMonth } from './entities/sales-month';
+export type {
+  SalesMonth,
+  SalesUploadResult,
+  UploadedSalesMonth,
+} from './entities/sales/sales-month';
 export type {
   CurrencyAmount,
   MonthSales,
@@ -6,15 +10,15 @@ export type {
   SalesBuyer,
   SalesByMonth,
   SalesByMonthFilter,
-} from './entities/sales-by-month';
-export { salesBuyersLimit } from './entities/sales-by-month';
+} from './entities/sales/sales-by-month';
+export { salesBuyersLimit } from './entities/sales/sales-by-month';
 export {
   defaultDeviationThreshold,
   deviationKinds,
   deviationMeasures,
   maxDeviationThreshold,
   minDeviationThreshold,
-} from './entities/sales-deviations';
+} from './entities/sales/sales-deviations';
 export type {
   ComparisonBase,
   DeviationItem,
@@ -27,7 +31,7 @@ export type {
   DeviationsFilter,
   DeviationSubject,
   SalesDeviations,
-} from './entities/sales-deviations';
+} from './entities/sales/sales-deviations';
 export type {
   LostBuyer,
   NewBuyer,
@@ -37,8 +41,8 @@ export type {
   OverviewFilter,
   OverviewMonth,
   SalesOverview,
-} from './entities/sales-overview';
-export { nameLinkKindLabels, notInAdminLabel } from './entities/name-links';
+} from './entities/sales/sales-overview';
+export { nameLinkKindLabels, notInAdminLabel } from './entities/sales/name-links';
 export type {
   LinkCandidate,
   LinkNameInput,
@@ -47,7 +51,7 @@ export type {
   NameLinkRow,
   NameLinksFilter,
   NameLinksPage,
-} from './entities/name-links';
+} from './entities/sales/name-links';
 export {
   formatAmount,
   formatAmounts,
@@ -87,8 +91,8 @@ export type { ItemChartData } from './mappers/charts/item-chart-data';
 export { describeUploadedMonth } from './mappers/uploads/upload-text';
 export { deviationThresholdIssue } from './validators/threshold-rules';
 export { formatAxisNumber, salesValue, valuesByMonth } from './mappers/charts/sales-chart-data';
-export { salesUploadRefreshMs, salesUploadStatuses } from './entities/sales-upload';
-export type { SalesUpload, SalesUploadStatus } from './entities/sales-upload';
+export { salesUploadRefreshMs, salesUploadStatuses } from './entities/sales/sales-upload';
+export type { SalesUpload, SalesUploadStatus } from './entities/sales/sales-upload';
 export {
   describeUploadStatus,
   isUploadPending,

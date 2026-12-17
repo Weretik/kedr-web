@@ -2,7 +2,10 @@ import { uploadsFinishedSince } from '@admin/reports/model';
 import { apiCall, apiClient, formDataBody } from '@admin/shared/api-client';
 
 import { linksTag, reportsApi, salesTag } from './reports.api';
-import { salesUploadListSchema, salesUploadSchema } from '../validators/sales-upload.schemas';
+import {
+  salesUploadListSchema,
+  salesUploadSchema,
+} from '../../validators/sales/sales-upload.schemas';
 
 import type { SalesUpload } from '@admin/reports/model';
 

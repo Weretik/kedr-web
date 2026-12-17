@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { analysisMonths, chosenAnalysisMonth } from './analysis-months';
 
-import type { SalesMonth } from '../../entities/sales-month';
+import type { SalesMonth } from '../../entities/sales/sales-month';
 
 const months = [
   { month: '2026-10-01', isWholeMonth: true },

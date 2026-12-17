@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { overviewChartData } from './overview-chart-data';
 
-import type { SalesOverview } from '../../entities/sales-overview';
+import type { SalesOverview } from '../../entities/sales/sales-overview';
 
 const overview = { usualMonthTurnover: 38900 } as SalesOverview;
 

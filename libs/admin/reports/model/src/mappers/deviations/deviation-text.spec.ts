@@ -7,7 +7,7 @@ import {
   formatDeviationValue,
 } from './deviation-text';
 
-import type { DeviationItem } from '../../entities/sales-deviations';
+import type { DeviationItem } from '../../entities/sales/sales-deviations';
 
 const spaces = (text: string) => text.replace(/[\u00a0\u202f]/g, ' ');
 

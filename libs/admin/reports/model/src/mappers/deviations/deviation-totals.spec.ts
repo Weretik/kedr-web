@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { deviationTabTotals, formatPositions } from './deviation-totals';
 
-import type { DeviationRow, SalesDeviations } from '../../entities/sales-deviations';
+import type { DeviationRow, SalesDeviations } from '../../entities/sales/sales-deviations';
 
 const row = (difference: number, current = 10): DeviationRow => ({
   key: String(difference),

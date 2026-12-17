@@ -1,4 +1,4 @@
-import type { CurrencyAmount } from '../../entities/sales-by-month';
+import type { CurrencyAmount } from '../../entities/sales/sales-by-month';
 
 const monthNames = [
   'Січень',
