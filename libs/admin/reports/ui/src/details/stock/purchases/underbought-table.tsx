@@ -55,7 +55,7 @@ export function UnderboughtTable({ months, rangeLabel, rows }: UnderboughtTableP
                 місяць закінчився з нулем
               </Typography>
             </TableCell>
-            <TableCell align="right">Зазвичай, шт/міс</TableCell>
+            <TableCell align="right">Медіана, шт/міс</TableCell>
             <TableCell align="right">Недопродали</TableCell>
             <TableCell align="right">≈ $</TableCell>
             <TableCell>Що робити</TableCell>

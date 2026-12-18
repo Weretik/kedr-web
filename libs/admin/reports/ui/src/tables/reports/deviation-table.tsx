@@ -56,7 +56,7 @@ export function DeviationTable({
           <TableHead>
             <TableRow>
               <TableCell>{subject === 'products' ? 'Товар' : 'Покупець'}</TableCell>
-              <TableCell align="right">Зазвичай</TableCell>
+              <TableCell align="right">Медіана</TableCell>
               <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
                 {monthTitle}
               </TableCell>

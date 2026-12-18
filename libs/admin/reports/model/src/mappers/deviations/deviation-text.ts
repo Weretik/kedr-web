@@ -33,12 +33,12 @@ export function describeUsual(
   const range = first && last ? ` (${formatSalesMonth(first)} – ${formatSalesMonth(last)})` : '';
   const usual =
     base === 'lastYear' && first
-      ? `«Зазвичай» — скільки продали в ${formatSalesMonth(first)}: той самий місяць минулого року; неповний місяць порівнюємо з тією самою кількістю днів.`
-      : `«Зазвичай» — скільки в середньому продають за місяць. Беремо ${comparedMonths.length} інших завантажених місяців${range}; місяць без продажів рахуємо як 0, неповний місяць перераховуємо на повний.`;
+      ? `«Рік тому» — скільки продали в ${formatSalesMonth(first)}: той самий місяць минулого року; неповний місяць порівнюємо з тією самою кількістю днів.`
+      : `Медіана — середній за порядком місяць із ${comparedMonths.length} інших завантажених місяців${range}: один сплеск її не зсуває. Місяць без продажів рахуємо як 0, неповний перераховуємо на повний.`;
   return [
     usual,
-    `Провисання — цього місяця продали на ${threshold} % і більше менше, ніж зазвичай.`,
-    `Понаднорма — цього місяця продали на ${threshold} % і більше більше, ніж зазвичай.`,
+    `Провисання — цього місяця продали на ${threshold} % і більше менше, ніж ${base === 'lastYear' ? 'рік тому' : 'медіана'}.`,
+    `Понаднорма — цього місяця продали на ${threshold} % і більше більше, ніж ${base === 'lastYear' ? 'рік тому' : 'медіана'}.`,
     base === 'lastYear'
       ? 'Рідкісні — минулого року в цьому місяці не продавались: порівнювати нема з чим.'
       : 'Рідкісні — продавались менше ніж у половині цих місяців: їх не порівнюємо з порогом.',
@@ -58,7 +58,7 @@ export function describeItem(item: DeviationItem): string {
   const value = formatDeviationValue(Math.abs(item.difference), item.measure);
   const percent =
     item.differencePercent === null ? '' : ` (${Math.abs(Math.round(item.differencePercent))} %)`;
-  const versus = item.base === 'lastYear' ? 'ніж минулого року' : 'звичайного';
+  const versus = item.base === 'lastYear' ? 'ніж минулого року' : 'медіани';
   if (item.difference === 0) return `Продали стільки ж, скільки ${versus}.`;
   const sign = Math.sign(item.difference);
   const head =

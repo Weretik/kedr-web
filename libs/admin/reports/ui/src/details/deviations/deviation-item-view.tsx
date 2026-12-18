@@ -32,14 +32,14 @@ export function DeviationItemView({ actions, item: stored }: DeviationItemViewPr
   const format = (value: number) => formatDeviationValue(value, item.measure);
   const fell = item.difference < 0;
   const lastYear = item.base === 'lastYear';
-  const usualLabel = lastYear ? 'Рік тому' : 'Зазвичай (медіана)';
+  const usualLabel = lastYear ? 'Рік тому' : 'Медіана';
 
   return (
     <Stack spacing={2.5}>
       <Typography variant="body1">{describeItem(item)}</Typography>
       <Stack direction="row" spacing={1.5}>
         <Box sx={statBox}>
-          <Typography color="text.secondary" variant="caption">
+          <Typography color="text.secondary" component="div" noWrap variant="caption">
             За {formatMonthTitle(item.month).toLowerCase()}
             {item.isWholeMonth ? '' : ' (неповний)'}
           </Typography>
@@ -53,7 +53,7 @@ export function DeviationItemView({ actions, item: stored }: DeviationItemViewPr
           )}
         </Box>
         <Box sx={statBox}>
-          <Typography color="text.secondary" variant="caption">
+          <Typography color="text.secondary" component="div" noWrap variant="caption">
             {usualLabel}
           </Typography>
           <Typography
@@ -66,7 +66,7 @@ export function DeviationItemView({ actions, item: stored }: DeviationItemViewPr
         </Box>
         {lastYear ? null : (
           <Box sx={statBox}>
-            <Typography color="text.secondary" variant="caption">
+            <Typography color="text.secondary" component="div" noWrap variant="caption">
               Середнє
             </Typography>
             <Typography color={colors.usual} sx={{ fontWeight: 800 }} variant="h6">
@@ -75,7 +75,7 @@ export function DeviationItemView({ actions, item: stored }: DeviationItemViewPr
           </Box>
         )}
         <Box sx={statBox}>
-          <Typography color="text.secondary" variant="caption">
+          <Typography color="text.secondary" component="div" noWrap variant="caption">
             Різниця
           </Typography>
           <Typography
@@ -86,15 +86,15 @@ export function DeviationItemView({ actions, item: stored }: DeviationItemViewPr
             {formatDeviationDifference(item.difference, item.measure)}
           </Typography>
           {item.differencePercent === null ? null : (
-            <Typography color="text.secondary" variant="caption">
+            <Typography color="text.secondary" component="div" noWrap variant="caption">
               {formatPercent(item.differencePercent)}
             </Typography>
           )}
         </Box>
       </Stack>
       <Typography color="text.secondary" variant="body2">
-        Стовпчики — продажі по місяцях, синій пунктир — медіана («зазвичай»), жовтий — середнє.
-        Червоний — найменший, зелений — найбільший, темно-сірий — обраний
+        Стовпчики — продажі по місяцях, синій пунктир — медіана, жовтий — середнє. Червоний —
+        найменший, зелений — найбільший, темно-сірий — обраний
         {item.months.some((month) => !month.isWholeMonth) ? ', блідий — місяць ще йде.' : '.'}
       </Typography>
       <DeviationChart data={itemChartData(item)} format={format} />

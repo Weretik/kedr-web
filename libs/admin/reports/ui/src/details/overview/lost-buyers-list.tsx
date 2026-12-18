@@ -46,7 +46,7 @@ export function LostBuyersList({ buyers, months, total }: LostBuyersListProps) {
           Купував: {range}
         </Typography>
         <Typography align="right" color="text.secondary" variant="caption">
-          Зазвичай за місяць
+          Медіана за місяць
         </Typography>
       </Box>
       {buyers.map((buyer) => (

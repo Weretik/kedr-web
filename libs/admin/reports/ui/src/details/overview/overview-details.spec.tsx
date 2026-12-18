@@ -45,7 +45,7 @@ describe('overview details', () => {
     render(<OverviewFigures overview={overview} />);
 
     expect(screen.getByText('Оборот, $')).toBeTruthy();
-    expect(plain(document.body.textContent)).toContain('Оборот, $41 200до звичайного+3 %');
+    expect(plain(document.body.textContent)).toContain('Оборот, $41 200до медіани+3 %');
     // Without last year's month only «до звичайного» is shown.
     expect(document.body.textContent).not.toContain('2025');
   });
@@ -62,7 +62,7 @@ describe('overview details', () => {
     );
 
     expect(plain(document.body.textContent)).toContain(
-      'Оборот, $41 200до звичайного+3 %до листопада 2025−6 %',
+      'Оборот, $41 200до медіани+3 %до листопада 2025−6 %',
     );
     expect(screen.getByText('Середній чек, $')).toBeTruthy();
   });
@@ -117,7 +117,7 @@ describe('overview details', () => {
     expect(screen.getByText('Магазин Х')).toBeTruthy();
     // The dots say which months they are and what the money means (owner 2026-12-17).
     expect(screen.getByText('Купував: грудень 2025 – жовтень 2026')).toBeTruthy();
-    expect(screen.getByText('Зазвичай за місяць')).toBeTruthy();
+    expect(screen.getByText('Медіана за місяць')).toBeTruthy();
     expect(screen.getByText('Новий')).toBeTruthy();
   });
 });

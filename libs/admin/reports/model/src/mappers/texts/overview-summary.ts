@@ -24,7 +24,7 @@ export function overviewSummary(overview: SalesOverview): SummaryLine[] {
     const diff = turnover.current - turnover.usual;
     lines.push({
       tag: `${signed(change)} %`,
-      text: `Оборот ${formatDollars(turnover.current)} — ${diff >= 0 ? 'вище' : 'нижче'} звичайного на ${formatDollars(Math.abs(diff))}${part}.`,
+      text: `Оборот ${formatDollars(turnover.current)} — ${diff >= 0 ? 'вище' : 'нижче'} медіани на ${formatDollars(Math.abs(diff))}${part}.`,
       tone: diff >= 0 ? 'good' : 'bad',
     });
   }
@@ -46,7 +46,7 @@ export function overviewSummary(overview: SalesOverview): SummaryLine[] {
     const usual = overview.lostBuyers.reduce((total, buyer) => total + buyer.usual, 0);
     lines.push({
       tag: String(overview.lostBuyersTotal),
-      text: `постійних покупців нічого не взяли — зазвичай це ${formatDollars(usual)} на місяць.`,
+      text: `постійних покупців нічого не взяли — медіана ${formatDollars(usual)} на місяць.`,
       tone: 'bad',
     });
   }
