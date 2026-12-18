@@ -16,7 +16,7 @@ export function DeviationRules({ report }: { report: SalesDeviations }) {
     <Stack spacing={1.5}>
       {report.isWholeMonth ? null : (
         <Alert severity="info">
-          Місяць ще не повний ({formatReportPeriod(report.periodFrom, report.periodTo)}): «зазвичай»
+          Місяць ще не повний ({formatReportPeriod(report.periodFrom, report.periodTo)}): медіану
           перераховано на ту саму кількість днів.
         </Alert>
       )}

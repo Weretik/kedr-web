@@ -42,7 +42,7 @@ describe('DeviationItemView', () => {
   it('shows the sentence, three numbers, the chart and who took less', () => {
     render(<DeviationItemView item={item} />);
 
-    expect(plain(document.body.textContent)).toContain('Продали на 600 $ менше звичайного (60 %).');
+    expect(plain(document.body.textContent)).toContain('Продали на 600 $ менше медіани (60 %).');
     expect(plain(screen.getByText('Різниця').parentElement?.textContent)).toContain('−600 $');
     expect(screen.getByTestId('bar-chart')).toBeTruthy();
     expect(screen.getByText('Хто взяв менше')).toBeTruthy();

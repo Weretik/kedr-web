@@ -26,7 +26,7 @@ export function OverviewFigures({ overview }: { overview: SalesOverview }) {
     { label: 'Середній чек, $', figure: overview.averageCheck, format: formatDollars },
   ];
   const bases: { base: ComparisonBase; label: string }[] = [
-    { base: 'usual', label: 'до звичайного' },
+    { base: 'usual', label: 'до медіани' },
     ...(overview.lastYearMonth
       ? [{ base: 'lastYear' as const, label: formatToMonth(overview.lastYearMonth) }]
       : []),
@@ -62,7 +62,7 @@ export function OverviewFigures({ overview }: { overview: SalesOverview }) {
           })}
           {/* «Зазвичай» is the median, the average next to it (owner 2026-12-17). */}
           <Typography color="text.secondary" variant="caption">
-            зазвичай {card.format(card.figure.usual)} · сер. {card.format(card.figure.mean)}
+            медіана {card.format(card.figure.usual)} · сер. {card.format(card.figure.mean)}
           </Typography>
         </FigureCard>
       ))}

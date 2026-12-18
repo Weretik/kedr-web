@@ -51,19 +51,15 @@ describe('deviation text', () => {
 
   it('names the compared months or last year', () => {
     const lines = describeUsual(['2026-09-01', '2026-10-01'], 30);
-    expect(lines[0]).toContain(
-      'Беремо 2 інших завантажених місяців (Вересень 2026 – Жовтень 2026)',
-    );
-    expect(lines[1]).toBe(
-      'Провисання — цього місяця продали на 30 % і більше менше, ніж зазвичай.',
-    );
+    expect(lines[0]).toContain('із 2 інших завантажених місяців (Вересень 2026 – Жовтень 2026)');
+    expect(lines[1]).toBe('Провисання — цього місяця продали на 30 % і більше менше, ніж медіана.');
     expect(lines[lines.length - 1]).toBe('Гривневі продажі не рахуємо: оборот лише в доларах.');
     expect(describeUsual(['2025-11-01'], 30, 'lastYear')[0]).toContain('Листопад 2025');
   });
 
   it('says how far from usual and who made it', () => {
     expect(spaces(describeItem(item))).toBe(
-      'Продали на 1 910 $ менше звичайного (78 %). Найбільше просіли покупці: Арка Дім, ФОП Мельник.',
+      'Продали на 1 910 $ менше медіани (78 %). Найбільше просіли покупці: Арка Дім, ФОП Мельник.',
     );
     expect(spaces(describeItem({ ...item, subject: 'buyers', base: 'lastYear', parts: [] }))).toBe(
       'Продали на 1 910 $ менше ніж минулого року (78 %).',

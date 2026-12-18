@@ -35,7 +35,7 @@ export function ProductStockFigures({ product }: { product: StockProduct }) {
     <Stack direction="row" sx={{ columnGap: 3, flexWrap: 'wrap', rowGap: 1.5 }}>
       <Figure label="Залишок" value={formatPieces(product.stock)} />
       <Figure label="За ціною продажу" value={formatDollars(product.dollars)} />
-      <Figure label="Продаємо зазвичай (медіана)" value={formatPerMonth(product.median)} />
+      <Figure label="Медіана" value={formatPerMonth(product.median)} />
       <Figure label="Середнє" value={formatPerMonth(product.average)} />
       <Figure
         color={tone === 'good' ? undefined : stockToneColor[tone]}
