@@ -210,7 +210,10 @@
     },
     "miniflare": {
       "ws": "8.23.1"
-    }
+    },
+    "jsdom": "$jsdom",
+    "plist": "^5.2.2",
+    "@types/jsdom": "^30.0.0"
   },
   "nx": {}
 }
