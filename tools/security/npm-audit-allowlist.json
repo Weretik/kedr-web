@@ -1,8 +1,1 @@
-[
-  {
-    "advisory": "GHSA-rwwr-mcmf-whxp",
-    "package": "plist",
-    "reason": "Uncontrolled recursion in the binary property-list parser; reached only through Expo build tooling (@expo/cli, xcode, simple-plist) on trusted project files, never shipped in the site or the apps.",
-    "review": "Remove once a patched plist (5.0.1 or later) reaches the Expo tooling and the lockfile is updated."
-  }
-]
+[]
