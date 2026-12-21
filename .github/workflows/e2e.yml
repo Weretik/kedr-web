@@ -3,17 +3,9 @@ name: E2E
 # Full-stack browser checks: the Admin and the site against a real KedrStore API and an empty test database
 # with a small seeded catalog (apps/stack-e2e). Nothing here reaches production, 1C, Telegram, or the CDN.
 on:
+  # No path filter: the check "admin and site against the API" is required by the repository ruleset, and a
+  # required check that never starts leaves a pull request blocked.
   pull_request:
-    paths:
-      - 'apps/admin/**'
-      - 'apps/site/**'
-      - 'apps/stack-e2e/**'
-      - 'libs/admin/**'
-      - 'libs/site/**'
-      - 'libs/shared/**'
-      - 'docs/contracts/openapi/**'
-      - 'package-lock.json'
-      - '.github/workflows/e2e.yml'
   schedule:
     # Every night at 01:30 UTC against the latest KedrStore master, so a backend change that breaks the frontends
     # shows up the next morning even when no frontend pull request is open.
