@@ -66,6 +66,7 @@
 
 - [Returns and exchanges](site/content/001-returns-exchanges/README.md) — implemented 2026-11-03; responsibility audit/refactoring completed, findings verified
 
+- [Click analytics and hidden phone number](site/shell/002-click-analytics/README.md) — implemented 2026-12-22.
 - [Centered top navigation and theme switch](site/shell/001-top-bar-controls/README.md) — implemented and audited 2026-11-03
 
 - [Storefront migration to Next.js: plan](site/migration/README.md) and [feature inventory with SEO analysis](site/migration/feature-inventory.md)

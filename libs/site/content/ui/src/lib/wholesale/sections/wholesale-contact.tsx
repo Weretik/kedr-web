@@ -1,3 +1,4 @@
+import { PhoneNumber } from '@site/shared/contact';
 import { Button } from '@site/shared/ui';
 import { ArrowUpRightIcon, PhoneIcon } from 'lucide-react';
 import Link from 'next/link';
@@ -35,7 +36,7 @@ export function WholesaleContact({
           className="mt-2 inline-flex min-h-11 max-w-full items-center gap-2 rounded-sm text-xl leading-tight font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
           <PhoneIcon aria-hidden className="size-5 shrink-0 text-brand-text" strokeWidth={1.75} />
-          <span>{details.phone.display}</span>
+          <PhoneNumber display={details.phone.display} />
         </a>
         <div className="mt-1 flex flex-wrap gap-x-5 gap-y-2">
           <Link href={deliveryHref} className={textLinkClass}>

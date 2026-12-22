@@ -1,5 +1,6 @@
 import { formatPrice, localizedPath } from '@site/core/i18n';
 import { getProductPurchaseMode } from '@site/product/model';
+import { PhoneNumber } from '@site/shared/contact';
 import { Button } from '@site/shared/ui';
 import { MinusIcon, PackageIcon, PhoneIcon, PlusIcon, ShoppingCartIcon } from 'lucide-react';
 import Link from 'next/link';
@@ -111,7 +112,7 @@ export function ProductPurchasePanel({
               className="inline-flex items-center gap-2 text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
               <PhoneIcon aria-hidden className="size-4" strokeWidth={1.75} />
-              {phone.display}
+              <PhoneNumber display={phone.display} />
             </a>
           </div>
         )}

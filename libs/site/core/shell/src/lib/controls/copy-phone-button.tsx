@@ -1,5 +1,6 @@
 'use client';
 
+import { PhoneNumber } from '@site/shared/contact';
 import { cn } from '@site/shared/ui';
 import { CheckIcon, PhoneIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -39,6 +40,7 @@ export function CopyPhoneButton({
     <button
       type="button"
       onClick={copy}
+      data-analytics-event="copy_phone"
       title={copyLabel}
       aria-label={`${copyLabel}: ${phone.display}`}
       className={cn(
@@ -51,7 +53,7 @@ export function CopyPhoneButton({
       ) : (
         <PhoneIcon className="size-4" strokeWidth={1.75} />
       )}
-      <span>{phone.display}</span>
+      <PhoneNumber display={phone.display} compact />
       <span className="sr-only" aria-live="polite">
         {copied ? copiedLabel : ''}
       </span>

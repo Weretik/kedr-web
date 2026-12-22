@@ -1,4 +1,5 @@
 import { localizedPath } from '@site/core/i18n';
+import { PhoneNumber } from '@site/shared/contact';
 import { MailIcon, MapPinIcon, PhoneIcon } from 'lucide-react';
 import Link from 'next/link';
 
@@ -78,7 +79,7 @@ export function SiteFooter({
           <h2 className="mb-1 text-sm font-semibold">{dictionary.footerContacts}</h2>
           <a href={`tel:${contacts.phone.e164}`} className="flex items-center gap-2 font-semibold">
             <PhoneIcon className="size-4" strokeWidth={1.75} />
-            {contacts.phone.display}
+            <PhoneNumber display={contacts.phone.display} />
           </a>
           <a
             href={`mailto:${contacts.email}`}
@@ -104,7 +105,7 @@ export function SiteFooter({
             <a
               href="https://tsiupin.dev"
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               className="underline-offset-2 hover:text-foreground hover:underline"
             >
               tsiupin.dev

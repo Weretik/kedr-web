@@ -1,4 +1,5 @@
 import { localizedPath } from '@site/core/i18n';
+import { PhoneNumber } from '@site/shared/contact';
 import { Button } from '@site/shared/ui';
 import { AlertCircleIcon, ArrowRightIcon, LoaderCircleIcon } from 'lucide-react';
 import Link from 'next/link';
@@ -84,7 +85,7 @@ export function CheckoutSummary({
                 href={`tel:${phone.e164}`}
                 className="mt-2 inline-flex min-h-11 items-center font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
               >
-                {phone.display}
+                <PhoneNumber display={phone.display} />
               </a>
             )}
           </div>

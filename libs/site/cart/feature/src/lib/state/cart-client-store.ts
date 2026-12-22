@@ -17,8 +17,10 @@ import {
   type CartSnapshot,
   type SubmitOrderAction,
 } from './cart-snapshot';
+import { trackAddedToCart, trackSentOrder } from './cart-tracking';
 import { createOrderAttempt } from './order-attempt';
 import { createCartDrawerFocus } from '../platform/cart-drawer-focus';
+import { persistCartLines } from '../storage/persist-cart-lines';
 
 import type { createCartStorage } from '../storage/cart-storage';
 import type { CartLine, CartPurchaseInput, CheckoutField, CheckoutResult } from '@site/cart/model';
@@ -41,12 +43,9 @@ export function createCartClientStore(
     snapshot = { ...snapshot, ...patch };
     listeners.forEach((listener) => listener());
   };
-  const persist = (lines: CartLine[]): string | null => {
-    // A failed read must not be followed by an overwrite of an unknown saved basket.
-    if (!readableStorage) return 'read-failed';
-    const outcome = lines.length ? storage.write(lines) : storage.clear();
-    return outcome.ok ? null : outcome.reason;
-  };
+  // A failed read must not be followed by an overwrite of an unknown saved basket.
+  const persist = (lines: CartLine[]): string | null =>
+    readableStorage ? persistCartLines(storage, lines) : 'read-failed';
   const commitLines = (lines: CartLine[]) => {
     update({
       lines,
@@ -58,6 +57,7 @@ export function createCartClientStore(
   };
   const complete = (result: CheckoutResult, accepted: Omit<CartReceipt, 'orderId'>) => {
     attempt.finish(result);
+    trackSentOrder(result, snapshot.lines, accepted.goodsSubtotal);
     const cleanup =
       result.kind === 'created' && readableStorage
         ? storage.clear()
@@ -100,6 +100,7 @@ export function createCartClientStore(
         return false;
       }
       commitLines(outcome.lines);
+      trackAddedToCart(input, quantity);
       return true;
     },
     setQuantity: (id: string, quantity: number): boolean => {

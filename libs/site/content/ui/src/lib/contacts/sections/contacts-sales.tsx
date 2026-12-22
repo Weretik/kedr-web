@@ -1,3 +1,4 @@
+import { PhoneNumber } from '@site/shared/contact';
 import { Button } from '@site/shared/ui';
 import { PhoneIcon } from 'lucide-react';
 
@@ -29,7 +30,7 @@ export function ContactsSales({
           href={'tel:' + phone.e164}
           className="inline-flex min-h-11 items-center text-[1.75rem] leading-tight font-bold tracking-tight whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:text-[2rem] lg:text-[2.125rem]"
         >
-          {phone.display}
+          <PhoneNumber display={phone.display} />
         </a>
         <ContactsCopyPhoneButton
           e164={phone.e164}
