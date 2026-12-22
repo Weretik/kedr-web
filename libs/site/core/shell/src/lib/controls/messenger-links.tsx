@@ -1,4 +1,5 @@
-import { MapPinIcon, MessageCircleIcon, SendIcon } from 'lucide-react';
+import { ViberIcon } from '@site/shared/ui';
+import { MapPinIcon, SendIcon } from 'lucide-react';
 
 import type { ShellDictionary } from '../i18n/shell-dictionary';
 import type { CompanyContacts } from '@site/core/config';
@@ -16,7 +17,7 @@ export function MessengerLinks({
 }) {
   const items = [
     { href: links.telegram, label: dictionary.telegram, Icon: SendIcon },
-    { href: links.viber, label: dictionary.viber, Icon: MessageCircleIcon },
+    { href: links.viber, label: dictionary.viber, Icon: ViberIcon },
     { href: links.map, label: dictionary.map, Icon: MapPinIcon },
   ];
 
