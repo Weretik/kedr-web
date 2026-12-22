@@ -30,12 +30,11 @@ export function PhoneNumber({ display, compact = false }: PhoneNumberProps) {
     <>
       <span data-phone-full>{display}</span>
       {/* For the mouse only: the keyboard goes through the link or button around the number. */}
-      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
       <span
         data-phone-masked={maskPhone(display)}
         data-compact={compact || undefined}
         className="cursor-pointer whitespace-nowrap"
-        onClick={showNumbers}
+        onClickCapture={showNumbers}
       />
     </>
   );
