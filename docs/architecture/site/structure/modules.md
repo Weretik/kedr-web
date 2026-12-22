@@ -17,6 +17,8 @@ All projects were created with Nx generators (`@nx/next:application`, `@nx/react
 | `site-core-seo`            | `libs/site/core/seo`            | `scope:site`, `scope:site-shared`, `type:core`        | Metadata, robots, sitemap, and JSON-LD builders                                                                                                                                |
 | `site-core-shell`          | `libs/site/core/shell`          | `scope:site`, `scope:site-shared`, `type:shell`       | Header, footer, theme, language switch, shell dictionary                                                                                                                       |
 | `site-shared-ui`           | `libs/site/shared/ui`           | `scope:site`, `scope:site-shared`, `type:ui`          | shadcn/ui primitives (`Button`, `Sheet`, `cn`)                                                                                                                                 |
+| `site-shared-analytics`    | `libs/site/shared/analytics`    | `scope:site`, `scope:site-shared`, `type:util`        | GA4 events: contact clicks, basket and order; the only call of `gtag`                                                                                                          |
+| `site-shared-contact`      | `libs/site/shared/contact`      | `scope:site`, `scope:site-shared`, `type:ui`          | Call link with a contact window, opening hours text, the phone number that opens on a click                                                                                    |
 | `site-shared-api-client`   | `libs/site/shared/api-client`   | `scope:site`, `scope:site-shared`, `type:data-access` | Server-only typed catalog GET and separate fixed anonymous no-store order POST                                                                                                 |
 | `site-shared-company`      | `libs/site/shared/company`      | `scope:site`, `scope:site-shared`, `type:data-access` | Cached admin-edited company contacts and requisites (`getCompanyContacts`, `getCompanyRequisites`) with code fallbacks                                                         |
 | `site-catalog-model`       | `libs/site/catalog/model`       | `scope:site`, `domain:catalog`, `type:model`          | Catalog section and product summary types, locale-free catalog URLs                                                                                                            |
@@ -46,7 +48,9 @@ Import aliases are `@site/<path>` from `tsconfig.base.json`, for example `@site/
 ## Dependency rules
 
 ```text
-site (app) -> core/shell, core/seo, core/i18n, shared/ui, <domain>/feature, <domain>/seo
+site (app) -> core/shell, core/seo, core/i18n, shared/{ui,analytics}, <domain>/feature, <domain>/seo
+shared/contact -> shared/{ui,analytics}
+cart/feature -> shared/analytics
 core/shell -> core/config, core/i18n, shared/ui
 core/seo   -> core/config, core/i18n                 (type:core may use only type:util and scope:shared)
 shared/api-client -> core/config, @shared/api-contracts

@@ -96,3 +96,42 @@
     }
   }
 }
+
+/* Phone numbers (PhoneNumber of @site/shared/contact): on a computer the number opens on a click, which is counted. */
+[data-phone-masked] {
+  display: none;
+}
+
+[data-phone-masked]::before {
+  content: attr(data-phone-masked) ' ';
+}
+
+[data-phone-masked]::after {
+  content: 'Показати номер';
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+[data-phone-masked][data-compact]::after {
+  content: 'Показати';
+}
+
+[data-phone-masked]:lang(ru)::after {
+  content: 'Показать номер';
+}
+
+[data-phone-masked][data-compact]:lang(ru)::after {
+  content: 'Показать';
+}
+
+@media (pointer: fine) and (scripting: enabled) {
+  html:not([data-phone-shown]) [data-phone-full] {
+    display: none;
+  }
+
+  html:not([data-phone-shown]) [data-phone-masked] {
+    display: inline;
+  }
+}

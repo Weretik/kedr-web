@@ -45,6 +45,7 @@ export function ContactsCopyPhoneButton({
         type="button"
         variant="ghost"
         size="icon"
+        data-analytics-event="copy_phone"
         onClick={copy}
         disabled={state === 'pending'}
         aria-busy={state === 'pending'}

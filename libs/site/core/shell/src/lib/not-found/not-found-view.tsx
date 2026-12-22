@@ -1,5 +1,6 @@
 import { FALLBACK_COMPANY_CONTACTS } from '@site/core/config';
 import { localizedPath } from '@site/core/i18n';
+import { PhoneNumber } from '@site/shared/contact';
 import { Button } from '@site/shared/ui';
 import { DoorClosedIcon, PhoneIcon, SearchIcon } from 'lucide-react';
 import Link from 'next/link';
@@ -99,7 +100,7 @@ export function NotFoundView({ locale }: { locale: Locale }) {
           className="inline-flex items-center gap-1.5 font-semibold text-foreground hover:underline"
         >
           <PhoneIcon aria-hidden className="size-4" strokeWidth={1.75} />
-          {phone.display}
+          <PhoneNumber display={phone.display} />
         </a>
       </p>
     </section>

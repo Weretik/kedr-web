@@ -9,6 +9,7 @@ import {
   buildVerificationMetadata,
 } from '@site/core/seo';
 import { SiteShell, ThemeProvider } from '@site/core/shell';
+import { ContactClickTracker } from '@site/shared/analytics';
 import { getCompanyContacts } from '@site/shared/company';
 import { applySharePicture, getSiteSeoSettings } from '@site/shared/seo-settings';
 import { notFound } from 'next/navigation';
@@ -71,6 +72,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
           </CartRuntime>
         </ThemeProvider>
         <JsonLd data={buildOrganizationJsonLd(locale, contacts)} />
+        <ContactClickTracker />
         <SiteAnalytics
           googleAnalyticsId={seoSettings.googleAnalyticsId}
           googleTagManagerId={seoSettings.googleTagManagerId}

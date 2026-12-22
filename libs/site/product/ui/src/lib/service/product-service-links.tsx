@@ -1,4 +1,5 @@
 import { localizedPath } from '@site/core/i18n';
+import { PhoneNumber } from '@site/shared/contact';
 import {
   ArrowUpRightIcon,
   ChevronRightIcon,
@@ -94,7 +95,7 @@ export function ProductHelp({
         className="inline-flex min-h-11 items-center gap-2 text-base font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
       >
         <PhoneIcon aria-hidden className="size-5 shrink-0 text-brand-text" strokeWidth={1.75} />
-        {phone.display}
+        <PhoneNumber display={phone.display} />
       </a>
     </aside>
   );

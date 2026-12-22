@@ -38,7 +38,12 @@ export function ContactDialogBody({ copy, phone, links, hours }: ContactDialogBo
       <DialogDescription>{copy.hint}</DialogDescription>
       <p className="text-3xl font-bold tracking-tight select-text">{phone.display}</p>
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" variant="brand" onClick={copyNumber}>
+        <Button
+          type="button"
+          variant="brand"
+          onClick={copyNumber}
+          data-analytics-event="copy_phone"
+        >
           {state === 'copied' ? (
             <CheckIcon aria-hidden strokeWidth={1.75} />
           ) : (

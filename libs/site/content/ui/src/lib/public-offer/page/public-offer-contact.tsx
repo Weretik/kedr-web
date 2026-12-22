@@ -1,4 +1,5 @@
 import { localizedPath } from '@site/core/i18n';
+import { PhoneNumber } from '@site/shared/contact';
 import { Button, cn } from '@site/shared/ui';
 import { ArrowUpRightIcon, MailIcon, PhoneIcon } from 'lucide-react';
 import Link from 'next/link';
@@ -44,7 +45,7 @@ export function PublicOfferContact({
             className="flex items-center gap-2 rounded-sm font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
             <PhoneIcon aria-hidden className="size-4 shrink-0 text-brand-text" strokeWidth={1.75} />
-            {contacts.phone.display}
+            <PhoneNumber display={contacts.phone.display} />
           </a>
           <a
             href={'mailto:' + contacts.email}

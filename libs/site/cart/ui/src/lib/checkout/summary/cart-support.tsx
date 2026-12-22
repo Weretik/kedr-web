@@ -1,4 +1,5 @@
 import { localizedPath } from '@site/core/i18n';
+import { PhoneNumber } from '@site/shared/contact';
 import { PhoneIcon, TruckIcon } from 'lucide-react';
 import Link from 'next/link';
 
@@ -52,7 +53,7 @@ export function CartHelp({ locale, phone }: { locale: Locale; phone: CompanyCont
           href={`tel:${phone.e164}`}
           className="mt-1 inline-flex min-h-11 items-center font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
-          {phone.display}
+          <PhoneNumber display={phone.display} />
         </a>
       </div>
     </div>

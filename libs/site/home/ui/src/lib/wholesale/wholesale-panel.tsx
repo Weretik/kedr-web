@@ -1,5 +1,5 @@
 import { localizedPath } from '@site/core/i18n';
-import { ContactDialogLink, formatStoreHours } from '@site/shared/contact';
+import { ContactDialogLink, formatStoreHours, PhoneNumber } from '@site/shared/contact';
 import { Button } from '@site/shared/ui';
 import { CheckIcon, PhoneIcon } from 'lucide-react';
 import Link from 'next/link';
@@ -49,7 +49,7 @@ export function WholesalePanel({
             hours={formatStoreHours(contacts.store, locale)}
           >
             <PhoneIcon aria-hidden strokeWidth={1.75} />
-            {dictionary.wholesaleCall} {contacts.phone.display}
+            {dictionary.wholesaleCall} <PhoneNumber display={contacts.phone.display} compact />
           </ContactDialogLink>
         </Button>
       </div>

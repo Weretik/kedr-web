@@ -1,3 +1,4 @@
+import { PhoneNumber } from '@site/shared/contact';
 import { Button } from '@site/shared/ui';
 import { PhoneIcon } from 'lucide-react';
 
@@ -24,7 +25,7 @@ export function ReturnsContact({
         className="mt-3 flex items-center gap-3 font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
       >
         <PhoneIcon aria-hidden className="size-5 text-brand" strokeWidth={1.75} />
-        {phone.display}
+        <PhoneNumber display={phone.display} />
       </a>
       <Button asChild className="mt-4 w-full">
         <a href={'tel:' + phone.e164}>{dictionary.call}</a>

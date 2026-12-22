@@ -1,3 +1,4 @@
+import { PhoneNumber } from '@site/shared/contact';
 import { Button } from '@site/shared/ui';
 import { PhoneIcon } from 'lucide-react';
 
@@ -25,7 +26,9 @@ export function RequisitesContactCard({
         className="mt-3 flex min-w-0 items-center gap-3 font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
       >
         <PhoneIcon aria-hidden className="size-5 shrink-0 text-brand" strokeWidth={1.75} />
-        <span className="min-w-0 [overflow-wrap:anywhere]">{phone.display}</span>
+        <span className="min-w-0 [overflow-wrap:anywhere]">
+          <PhoneNumber display={phone.display} />
+        </span>
       </a>
       <Button asChild className="mt-4 min-h-11 w-full">
         <a href={'tel:' + phone.e164}>{callLabel}</a>
