@@ -35,7 +35,7 @@ export function MainBar({
   cartAction,
 }: MainBarProps) {
   return (
-    <div className="mx-auto flex max-w-[90rem] flex-wrap items-center gap-3 px-4 py-3 lg:flex-nowrap lg:gap-5 lg:px-6">
+    <div className="mx-auto flex max-w-[90rem] flex-wrap items-center gap-2 px-4 py-3 max-[359px]:gap-1 max-[359px]:px-3 sm:gap-3 lg:flex-nowrap lg:gap-5 lg:px-6">
       <MobileMenu
         locale={locale}
         dictionary={dictionary}
@@ -49,6 +49,7 @@ export function MainBar({
           width={84}
           height={46}
           priority
+          className="max-[359px]:h-auto max-[359px]:w-[68px]"
         />
       </Link>
       <div className="hidden md:block">
@@ -74,6 +75,7 @@ export function MainBar({
           locale={locale}
           dictionary={dictionary}
           phone={contacts.phone}
+          links={contacts.links}
           cartAction={cartAction}
         />
       </div>

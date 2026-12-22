@@ -45,9 +45,12 @@ describe('SiteShell', () => {
 
     const header = screen.getByRole('banner');
     expect(within(header).getAllByText('(068) 713-50-49').length).toBeGreaterThan(0);
+    // The narrow and the wide header each have their own link; CSS shows one of them.
     expect(
-      within(header).getByRole('link', { name: 'Написать в Telegram' }).getAttribute('href'),
-    ).toBe('https://t.me/+380687135049');
+      within(header)
+        .getAllByRole('link', { name: 'Написать в Telegram' })
+        .map((link) => link.getAttribute('href')),
+    ).toEqual(['https://t.me/+380687135049', 'https://t.me/+380687135049']);
     expect(within(header).getAllByRole('link', { name: 'Замки' })[0]?.getAttribute('href')).toBe(
       '/ru/catalog/zamki-900002',
     );
@@ -92,6 +95,41 @@ describe('SiteShell', () => {
         .getAllByRole('link', { name: /Telegram/ })[0]
         ?.getAttribute('href'),
     ).toBe('https://t.me/kedr_sales');
+  });
+
+  it('offers Telegram and Viber beside the call button in the narrow header', () => {
+    render(
+      <SiteShell contacts={FALLBACK_COMPANY_CONTACTS} locale="uk">
+        content
+      </SiteShell>,
+    );
+
+    const header = screen.getByRole('banner');
+    for (const name of ['Написати в Telegram', 'Написати у Viber']) {
+      const narrow = within(header)
+        .getAllByRole('link', { name })
+        .filter((link) => link.className.includes('xl:hidden'));
+      expect(narrow).toHaveLength(1);
+    }
+  });
+
+  it('leaves out a messenger without a link in the narrow header', () => {
+    render(
+      <SiteShell
+        contacts={{
+          ...FALLBACK_COMPANY_CONTACTS,
+          links: { ...FALLBACK_COMPANY_CONTACTS.links, viber: '' },
+        }}
+        locale="uk"
+      >
+        content
+      </SiteShell>,
+    );
+
+    const narrow = within(screen.getByRole('banner'))
+      .queryAllByRole('link', { name: 'Написати у Viber' })
+      .filter((link) => link.className.includes('xl:hidden'));
+    expect(narrow).toHaveLength(0);
   });
 
   it('shows a quiet developer credit link in the footer', () => {

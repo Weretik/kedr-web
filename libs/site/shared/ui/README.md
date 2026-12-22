@@ -5,6 +5,7 @@ shadcn/ui-style primitives for `apps/site`, built on Radix UI and Tailwind CSS v
 - `cn` — class name merge.
 - `Button`, `buttonVariants` — `default` (ink), `brand` (green), `outline`, `ghost`, `link`; `asChild` styles a link.
 - `Sheet*` — side panel (client component).
+- `ViberIcon` — the Viber brand mark, which `lucide-react` does not have.
 
 Add new primitives with the shadcn CLI from this folder (`npx shadcn@latest add <component>`, configured by `components.json`), then export them from `src/index.ts`. `Button` and `Sheet` follow the shadcn `new-york` source.
 

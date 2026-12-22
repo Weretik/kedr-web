@@ -19,3 +19,4 @@ export {
 } from './lib/dialog';
 export { FaqList } from './lib/faq-list';
 export type { FaqListItem } from './lib/faq-list';
+export { ViberIcon } from './lib/viber-icon';

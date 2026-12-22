@@ -3,6 +3,7 @@ import { Button } from '@site/shared/ui';
 import { PhoneIcon, ShoppingCartIcon } from 'lucide-react';
 import Link from 'next/link';
 
+import { HeaderMessengers } from './header-messengers';
 import { SHELL_PATHS } from '../../navigation/site-navigation';
 
 import type { ShellDictionary } from '../../i18n/shell-dictionary';
@@ -11,23 +12,26 @@ import type { Locale } from '@site/core/i18n';
 import type { ReactNode } from 'react';
 
 /**
- * Call and cart entry points. The call button replaces the copy-phone control below the wide layout; the cart
- * feature adds the item count and the total as a small client island.
+ * Messenger, call, and cart entry points. The messenger and call buttons stand in for the phone row below the
+ * wide layout; the cart feature adds the item count and the total as a small client island.
  */
 export function HeaderActions({
   locale,
   dictionary,
   phone,
+  links,
   cartAction,
 }: {
   locale: Locale;
   dictionary: ShellDictionary;
   phone: CompanyContacts['phone'];
+  links: CompanyContacts['links'];
   cartAction?: ReactNode;
 }) {
   return (
-    <div className="flex items-center gap-1">
-      <Button asChild variant="ghost" size="icon" className="size-10 xl:hidden">
+    <div className="flex items-center sm:gap-1">
+      <HeaderMessengers dictionary={dictionary} links={links} />
+      <Button asChild variant="ghost" size="icon" className="size-9 sm:size-10 xl:hidden">
         <a href={`tel:${phone.e164}`} aria-label={`${dictionary.call} ${phone.display}`}>
           <PhoneIcon strokeWidth={1.75} />
         </a>

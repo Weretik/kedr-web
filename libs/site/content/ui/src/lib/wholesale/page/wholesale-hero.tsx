@@ -1,5 +1,5 @@
-import { Button } from '@site/shared/ui';
-import { ArrowUpRightIcon, HomeIcon, MessageCircleIcon, PhoneIcon, SendIcon } from 'lucide-react';
+import { Button, ViberIcon } from '@site/shared/ui';
+import { ArrowUpRightIcon, HomeIcon, PhoneIcon, SendIcon } from 'lucide-react';
 import Link from 'next/link';
 
 import type { WholesaleCompanyDetails, WholesaleDictionary } from '@site/content/model';
@@ -94,11 +94,7 @@ export function WholesaleHero({
               href={details.viber}
               className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
-              <MessageCircleIcon
-                aria-hidden
-                className="size-5 shrink-0 text-brand-text"
-                strokeWidth={1.75}
-              />
+              <ViberIcon className="size-5 shrink-0 text-brand-text" />
               Viber
             </a>
           </div>

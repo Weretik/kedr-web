@@ -1,4 +1,5 @@
-import { ArrowUpRightIcon, MailIcon, MessageCircleIcon, SendIcon } from 'lucide-react';
+import { ViberIcon } from '@site/shared/ui';
+import { ArrowUpRightIcon, MailIcon, SendIcon } from 'lucide-react';
 
 import type { ContactsDetails, ContactsDictionary } from '@site/content/model';
 
@@ -37,11 +38,7 @@ export function ContactsMessengers({
           />
         </a>
         <a href={viber} className={channelClass}>
-          <MessageCircleIcon
-            aria-hidden
-            className="size-5 shrink-0 text-brand-text"
-            strokeWidth={1.75}
-          />
+          <ViberIcon className="size-5 shrink-0 text-brand-text" />
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-semibold group-hover:underline group-hover:underline-offset-4">
               Viber

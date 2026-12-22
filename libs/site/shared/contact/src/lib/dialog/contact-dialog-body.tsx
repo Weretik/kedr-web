@@ -1,7 +1,7 @@
 'use client';
 
-import { Button, DialogDescription, DialogTitle } from '@site/shared/ui';
-import { CheckIcon, CopyIcon, MessageCircleIcon, SendIcon } from 'lucide-react';
+import { Button, DialogDescription, DialogTitle, ViberIcon } from '@site/shared/ui';
+import { CheckIcon, CopyIcon, SendIcon } from 'lucide-react';
 import { useState } from 'react';
 
 import type { ContactDialogCopy } from './contact-dialog-copy';
@@ -29,7 +29,7 @@ export function ContactDialogBody({ copy, phone, links, hours }: ContactDialogBo
 
   const messengers = [
     { href: links.telegram, label: copy.telegram, Icon: SendIcon },
-    { href: links.viber, label: copy.viber, Icon: MessageCircleIcon },
+    { href: links.viber, label: copy.viber, Icon: ViberIcon },
   ].filter((item) => item.href);
 
   return (
