@@ -5,4 +5,6 @@ export interface ProductCategoryOption {
   pathUk: string;
   depth: number;
   hasChildren: boolean;
+  /** Products of the category and all its subcategories. */
+  productCount: number;
 }

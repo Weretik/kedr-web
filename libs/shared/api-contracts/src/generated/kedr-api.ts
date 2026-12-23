@@ -782,6 +782,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/products/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download products as an Excel file
+         * @description An .xlsx workbook with the ID, the Ukrainian name and the marks «На сайті» (the result, a manual choice wins over 1C), «Новинка» and «Акція». Repeat `categoryIds` for several categories, each with its subcategories; without it every product is exported. 400 when a category does not exist.
+         */
+        get: operations["exportAdminProducts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/products/by-slug/{productSlug}": {
         parameters: {
             query?: never;
@@ -10029,6 +10049,46 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdminProductListRowDto"][];
+                };
+            };
+        };
+    };
+    exportAdminProducts: {
+        parameters: {
+            query?: {
+                categoryIds?: number[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": components["schemas"]["FileContentResult"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
         };

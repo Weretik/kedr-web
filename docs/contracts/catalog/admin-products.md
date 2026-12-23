@@ -3,7 +3,7 @@
 ## Machine contract
 
 - OpenAPI: [OpenAPI snapshot](../openapi/openapi.json)
-- Operations: `getAdminProducts`, `getAdminProductBySlug`, `changeAdminProductSlug`
+- Operations: `getAdminProducts`, `getAdminProductBySlug`, `changeAdminProductSlug`, `exportAdminProducts`
 - Generated response: `operations['getAdminProducts']['responses'][200]['content']['application/json']`
 - Generated query: `NonNullable<operations['getAdminProducts']['parameters']['query']>`
 - Consumers: Admin products list, Mobile product catalog
@@ -35,6 +35,8 @@ Admin opens a product detail through `GET /api/admin/products/by-slug/{productSl
 Admin changes a product slug with `PUT /api/admin/products/{id}/slug` (`{ slug }` or `{ regenerate: true }`); the response names the new slug and the details page moves to it. The former slug keeps resolving on the public site.
 
 Admin and SEO specialists choose «Показувати на сайті» with `PUT /api/admin/products/{id}/site-visibility` (`{ siteVisibility: 'asOneC' | 'shown' | 'hidden' }`, backend spec `catalog/014`); the answer names `exportToSite` (the result the site uses), `exportToSiteOneC` (what 1C sent) and `siteVisibility`. The detail read carries the same three fields, and a site model product row carries `siteVisibility`. A repeat changes nothing.
+
+Admin downloads the products as an Excel file with `GET /api/admin/products/export` (backend spec `catalog/015`); `categoryIds` is repeated, each category brings its subcategories, and without it every product is exported. The contract describes the file as `FileContentResult`, so the client reads the body as a `Blob`. An unknown category answers 400 on `categoryIds`.
 
 ## Behavior and limitations
 

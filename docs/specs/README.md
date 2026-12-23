@@ -9,6 +9,7 @@
 
 - [Admin template migration](admin/migration/template-migration.md)
 - [Admin product list](admin/products/product-list-data-grid.md)
+- [Export products to Excel](admin/products/003-excel-export/README.md)
 - [Product browsing and “Without photo” mode](admin/products/001-read-only-product-browsing/README.md)
 - [Admin customer browsing](admin/clients/001-read-only-customers/README.md)
 - [Staff profile, avatars and header menu](admin/users/001-staff-profile-and-avatars/README.md)

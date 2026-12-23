@@ -10,7 +10,7 @@ import {
 } from '@admin/products/model';
 import { useState } from 'react';
 
-import { productMediaErrorMessage } from '../model/product-media-errors';
+import { productMediaErrorMessage } from '../../model/product-media-errors';
 
 import type { MediaFolder } from '@admin/media/model';
 import type { ProductMediaChange } from '@admin/products/model';

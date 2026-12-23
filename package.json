@@ -215,6 +215,7 @@
     },
     "jsdom": "$jsdom",
     "plist": "^5.2.2",
+    "domutils": "^4.1.2",
     "@types/jsdom": "^30.0.0"
   },
   "nx": {}
