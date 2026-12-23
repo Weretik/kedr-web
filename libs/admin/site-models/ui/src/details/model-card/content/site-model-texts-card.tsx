@@ -1,8 +1,9 @@
-import { CountedTextField, SectionCard } from '@admin/shared/ui';
+import { CountedTextField, RichTextEditor, SectionCard } from '@admin/shared/ui';
 import { siteModelText, siteModelTextLimits } from '@admin/site-models/model';
 import { Alert, Box, Button, Stack, Tab, Tabs, Typography } from '@mui/material';
 import { useState } from 'react';
 
+import type { RichTextPicture } from '@admin/shared/ui';
 import type { SiteModel, SiteModelLanguage, SiteModelTextInput } from '@admin/site-models/model';
 
 interface SiteModelTextsCardProps {
@@ -11,9 +12,14 @@ interface SiteModelTextsCardProps {
   error: string | null;
   /** Resolves true when saved; the draft of that language is then dropped. */
   onSave: (language: SiteModelLanguage, text: SiteModelTextInput) => Promise<boolean>;
+  /** Opens the media library; the picked picture goes into the description at the cursor. */
+  onPickPicture: (insert: (picture: RichTextPicture) => void) => void;
 }
 
 const languageNames: Record<SiteModelLanguage, string> = { uk: 'Українська', ru: 'Російська' };
+
+/** What the editor gives for a cleared text; saved texts keep it empty. */
+const emptyEditorHtml = '<p></p>';
 
 /** How the model page looks in Google search results. */
 function SearchPreview({ slug, text }: { slug: string; text: SiteModelTextInput }) {
@@ -37,7 +43,13 @@ function SearchPreview({ slug, text }: { slug: string; text: SiteModelTextInput 
 }
 
 /** SEO and descriptions of the model page in two languages; each language is saved on its own. */
-export function SiteModelTextsCard({ error, model, onSave, saving }: SiteModelTextsCardProps) {
+export function SiteModelTextsCard({
+  error,
+  model,
+  onPickPicture,
+  onSave,
+  saving,
+}: SiteModelTextsCardProps) {
   const [language, setLanguage] = useState<SiteModelLanguage>('uk');
   const [drafts, setDrafts] = useState<Partial<Record<SiteModelLanguage, SiteModelTextInput>>>({});
   const saved = siteModelText(model, language);
@@ -87,12 +99,17 @@ export function SiteModelTextsCard({ error, model, onSave, saving }: SiteModelTe
           onChange={(value) => update('shortDescription', value)}
           value={draft.shortDescription}
         />
-        <CountedTextField
+        <RichTextEditor
+          error={
+            draft.descriptionHtml.trim().length > siteModelTextLimits.descriptionHtml
+              ? `Не більше ${siteModelTextLimits.descriptionHtml} символів разом із форматуванням.`
+              : undefined
+          }
+          key={language}
           label="Повний опис"
-          maxLength={siteModelTextLimits.description}
-          multiline
-          onChange={(value) => update('description', value)}
-          value={draft.description}
+          onChange={(html) => update('descriptionHtml', html === emptyEditorHtml ? '' : html)}
+          onPickPicture={onPickPicture}
+          value={draft.descriptionHtml}
         />
         {error ? <Alert severity="error">{error}</Alert> : null}
         <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end' }}>

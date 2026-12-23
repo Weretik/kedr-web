@@ -42,7 +42,7 @@ libs/site/content/ui/src/lib/gallery/
 libs/site/content/seo/src/lib/{metadata,json-ld}/gallery/gallery-{metadata,json-ld}.ts
 libs/site/content/feature/src/lib/gallery/gallery-page.tsx     server composition/noscript/JSON-LD
 libs/site/content/feature/src/lib/sitemap/content-sitemap.ts   existing descriptors + gallery
-libs/site/shared/ui/src/lib/dialog.tsx                 Radix primitive
+libs/site/shared/ui/src/lib/primitives/dialog.tsx      Radix primitive
 ```
 
 UI never imports data-access, SEO remains core-only. Cross-library imports use public indexes. Client receives only selected-locale models; state is local, source/locale changes reset it. Unknown locale uses existing isLocale/notFound. Filter/reveal/viewer do not change URL/history.

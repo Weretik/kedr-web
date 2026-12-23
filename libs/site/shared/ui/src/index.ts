@@ -1,6 +1,6 @@
-export { Button, buttonVariants } from './lib/button';
-export type { ButtonProps } from './lib/button';
-export { cn } from './lib/cn';
+export { Button, buttonVariants } from './lib/primitives/button';
+export type { ButtonProps } from './lib/primitives/button';
+export { cn } from './lib/primitives/cn';
 export {
   Sheet,
   SheetClose,
@@ -8,7 +8,7 @@ export {
   SheetDescription,
   SheetTitle,
   SheetTrigger,
-} from './lib/sheet';
+} from './lib/primitives/sheet';
 export {
   Dialog,
   DialogTrigger,
@@ -16,7 +16,8 @@ export {
   DialogContent,
   DialogTitle,
   DialogDescription,
-} from './lib/dialog';
-export { FaqList } from './lib/faq-list';
-export type { FaqListItem } from './lib/faq-list';
-export { ViberIcon } from './lib/viber-icon';
+} from './lib/primitives/dialog';
+export { FaqList } from './lib/content/faq-list';
+export type { FaqListItem } from './lib/content/faq-list';
+export { RichText } from './lib/content/rich-text';
+export { ViberIcon } from './lib/primitives/viber-icon';

@@ -1,6 +1,5 @@
 import { useGetSiteShowcaseQuery } from '@admin/site-models/data-access';
 import { similarSiteModels } from '@admin/site-models/model';
-import { SiteModelTextsCard } from '@admin/site-models/ui';
 import { Alert, Button, Card, Skeleton, Stack } from '@mui/material';
 import { skipToken } from '@reduxjs/toolkit/query';
 import { useState } from 'react';
@@ -8,6 +7,7 @@ import { useState } from 'react';
 import { SiteModelHeader } from './site-model-header';
 import { SiteModelProductsTab } from './site-model-products-tab';
 import { SiteModelReviewBar } from './site-model-review-bar';
+import { SiteModelTextsSection } from './site-model-texts-section';
 import { useSiteModelEditor } from '../../hooks/model-editor/use-site-model-editor';
 import { useSiteModelPanels } from '../panels/site-model-panels-context';
 import { ProductAttributesPanel } from '../product-pane/product-attributes-panel';
@@ -70,7 +70,7 @@ export function SiteModelPane({ hasNext, modelId, onNext, onNotice }: SiteModelP
             similar={similarSiteModels(rows, model)}
           />
         ) : (
-          <SiteModelTextsCard
+          <SiteModelTextsSection
             error={editor.errors.texts ?? null}
             key={model.id}
             model={model}

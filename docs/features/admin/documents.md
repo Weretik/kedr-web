@@ -37,7 +37,7 @@ libs/admin/documents/
 └── feature/src/                                   # documentsRoutes, pages, editor hook, error messages
 ```
 
-The quote button is the `allowQuotes` option of the shared [RichTextEditor](../../../libs/admin/shared/ui/src/lib/inputs/rich-text-editor/rich-text-editor.tsx); articles and category texts keep it off.
+The quote button is the `allowQuotes` option of the shared [RichTextEditor](../../../libs/admin/shared/ui/src/lib/inputs/rich-text-editor/editor/rich-text-editor.tsx); articles and category texts keep it off.
 
 ## Tests
 

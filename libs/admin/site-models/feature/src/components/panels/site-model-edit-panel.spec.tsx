@@ -11,6 +11,10 @@ const api = vi.hoisted(() => ({
   idle: () => [vi.fn(), { isLoading: false }],
 }));
 
+vi.mock('@admin/media/data-access', () => ({
+  useMediaPicker: () => ({ open: false, files: [], onOpen: vi.fn() }),
+}));
+
 vi.mock('@admin/site-models/data-access', () => ({
   useGetSiteModelQuery: api.model,
   useGetSiteCategoryOptionsQuery: () => ({

@@ -1,13 +1,9 @@
 import { AdminEditPanel, SectionCard } from '@admin/shared/ui';
-import {
-  SiteModelAxesCard,
-  SiteModelCategoryForm,
-  SiteModelNameForm,
-  SiteModelTextsCard,
-} from '@admin/site-models/ui';
+import { SiteModelAxesCard, SiteModelCategoryForm, SiteModelNameForm } from '@admin/site-models/ui';
 import { Alert, Button, Skeleton } from '@mui/material';
 
 import { useSiteModelEditPanel } from '../../hooks/panels/use-site-model-edit-panel';
+import { SiteModelTextsSection } from '../model-pane/site-model-texts-section';
 
 interface SiteModelEditPanelProps {
   modelId: number;
@@ -73,7 +69,7 @@ export function SiteModelEditPanel({ modelId, onClose, onNotice, open }: SiteMod
             options={panel.attributeOptions}
             title="Перемикачі"
           />
-          <SiteModelTextsCard
+          <SiteModelTextsSection
             error={editor.errors.texts ?? null}
             model={model}
             onSave={(language, text) => editor.saveText(model.id, language, text)}

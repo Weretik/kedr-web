@@ -123,7 +123,15 @@ describe('model card', () => {
 
   it('saves the texts of one language and shows the Google preview', async () => {
     const onSave = vi.fn().mockResolvedValue(true);
-    render(<SiteModelTextsCard error={null} model={model} onSave={onSave} saving={false} />);
+    render(
+      <SiteModelTextsCard
+        error={null}
+        model={model}
+        onPickPicture={vi.fn()}
+        onSave={onSave}
+        saving={false}
+      />,
+    );
 
     expect(screen.getByText('Без SEO-заголовка')).toBeTruthy();
     fireEvent.change(screen.getByLabelText('SEO-заголовок'), {
@@ -135,10 +143,52 @@ describe('model card', () => {
     await waitFor(() =>
       expect(onSave).toHaveBeenCalledWith('uk', {
         shortDescription: '',
-        description: '',
+        descriptionHtml: '',
         seoTitle: 'Ручка Rio купити',
         seoDescription: '',
       }),
     );
+  });
+
+  it('saves the description with its formatting and a library picture', async () => {
+    const onSave = vi.fn().mockResolvedValue(true);
+    render(
+      <SiteModelTextsCard
+        error={null}
+        model={{
+          ...model,
+          texts: [
+            {
+              language: 'uk',
+              shortDescription: '',
+              descriptionHtml: '<h2>Переваги</h2><p>Сталь</p>',
+              seoTitle: '',
+              seoDescription: '',
+              version: 1,
+            },
+          ],
+        }}
+        onPickPicture={(insert) =>
+          insert({
+            alt: 'Ручка',
+            fileId: 20,
+            height: null,
+            url: 'https://cdn.test/a.webp',
+            width: null,
+          })
+        }
+        onSave={onSave}
+        saving={false}
+      />,
+    );
+
+    expect(screen.getByRole('heading', { name: 'Переваги' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Додати фото з медіатеки' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Зберегти' }));
+
+    await waitFor(() => expect(onSave).toHaveBeenCalled());
+    const { descriptionHtml } = onSave.mock.calls[0][1];
+    expect(descriptionHtml).toContain('<h2>Переваги</h2>');
+    expect(descriptionHtml).toContain('data-media-file-id="20"');
   });
 });

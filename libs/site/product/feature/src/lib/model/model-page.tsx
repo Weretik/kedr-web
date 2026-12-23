@@ -108,7 +108,7 @@ export async function ModelPage({
             {variants && <ProductSection title={dictionary.allVariants}>{variants}</ProductSection>}
             <ModelTexts
               locale={locale}
-              description={model.texts.description}
+              descriptionHtml={model.texts.descriptionHtml}
               characteristics={model.characteristics}
             />
             {others.length > 0 && (

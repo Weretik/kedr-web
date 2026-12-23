@@ -35,7 +35,7 @@ const model: SiteModel = {
     {
       language: 'uk',
       shortDescription: 'Коротко',
-      description: '',
+      descriptionHtml: '',
       seoTitle: 'Ручка',
       seoDescription: '',
       version: 0,
@@ -51,7 +51,7 @@ describe('site model', () => {
     expect(siteModelText(model, 'uk').seoTitle).toBe('Ручка');
     expect(siteModelText(model, 'ru')).toEqual({
       shortDescription: '',
-      description: '',
+      descriptionHtml: '',
       seoTitle: '',
       seoDescription: '',
     });

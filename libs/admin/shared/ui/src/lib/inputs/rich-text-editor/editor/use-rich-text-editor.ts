@@ -1,31 +1,38 @@
 import { useEditor } from '@tiptap/react';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 
-import { createRichTextExtensions, richTextExtensions } from './rich-text-extensions';
+import { createRichTextExtensions } from '../schema/rich-text-extensions';
 
-interface RichTextEditorOptions {
+import type { RichTextFeatures } from '../schema/rich-text-extensions';
+
+interface RichTextEditorOptions extends RichTextFeatures {
   value: string;
   readOnly: boolean;
-  allowQuotes: boolean;
   labelId: string;
   onChange?: (html: string) => void;
 }
 
 /** A Tiptap editor that follows outside value and read-only changes without reporting them back. */
 export function useRichTextEditor({
+  allowPictures,
   allowQuotes,
   labelId,
   onChange,
   readOnly,
   value,
 }: RichTextEditorOptions) {
+  // The kinds of text do not change while an editor is open; a stable list keeps Tiptap from resetting itself.
+  const extensions = useMemo(
+    () => createRichTextExtensions({ allowPictures, allowQuotes }),
+    [allowPictures, allowQuotes],
+  );
   const editor = useEditor({
     content: value,
     editable: !readOnly,
     editorProps: {
       attributes: { 'aria-labelledby': labelId, 'aria-multiline': 'true', role: 'textbox' },
     },
-    extensions: allowQuotes ? createRichTextExtensions({ allowQuotes }) : richTextExtensions,
+    extensions,
     immediatelyRender: true,
     onUpdate: ({ editor: current }) => onChange?.(current.getHTML()),
   });

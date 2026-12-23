@@ -35,7 +35,7 @@ export function SiteModelSeoSummaryCard({ model }: { model: SiteModel }) {
                 <DetailField label="Короткий опис" value={orEmpty(text.shortDescription)} />
                 <DetailField
                   label="Опис"
-                  value={text.description.trim() ? 'Заповнено' : 'Не заповнено'}
+                  value={text.descriptionHtml.trim() ? 'Заповнено' : 'Не заповнено'}
                 />
               </DetailFieldList>
             </Stack>

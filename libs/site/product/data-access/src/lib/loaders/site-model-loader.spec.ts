@@ -18,7 +18,13 @@ const modelDto = {
   isAccepted: true,
   category: { id: 7, slug: 'zavisy', name: 'Завіси' },
   breadcrumbs: [],
-  texts: { shortDescription: ' Коротко ', description: '', seoTitle: 'SEO', seoDescription: '' },
+  texts: {
+    shortDescription: ' Коротко ',
+    description: 'Опис',
+    descriptionHtml: ' <p>Опис</p> ',
+    seoTitle: 'SEO',
+    seoDescription: '',
+  },
   mainProductSlug: 'zavisa-1',
   axes: [
     {
@@ -77,7 +83,8 @@ describe('getSiteModel', () => {
         categorySlug: 'zavisy',
         texts: {
           shortDescription: 'Коротко',
-          description: '',
+          description: 'Опис',
+          descriptionHtml: '<p>Опис</p>',
           seoTitle: 'SEO',
           seoDescription: '',
         },

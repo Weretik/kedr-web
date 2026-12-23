@@ -1219,7 +1219,7 @@ export interface paths {
         get?: never;
         /**
          * Save the model's texts in one language
-         * @description All four texts are replaced; a missing or blank text is stored empty.
+         * @description All four texts are replaced; a missing or blank text is stored empty. DescriptionHtml keeps paragraphs, headings, lists, links and pictures of the media library.
          */
         put: operations["setAdminSiteModelText"];
         post?: never;
@@ -6178,6 +6178,7 @@ export interface components {
         PublicSiteModelTextDto: {
             shortDescription: string;
             description: string;
+            descriptionHtml: string;
             seoTitle: string;
             seoDescription: string;
         };
@@ -6706,6 +6707,7 @@ export interface components {
         SetSiteModelTextRequest: {
             shortDescription?: null | string;
             description?: null | string;
+            descriptionHtml?: null | string;
             seoTitle?: null | string;
             seoDescription?: null | string;
             /** Format: uint32 */
@@ -6848,6 +6850,7 @@ export interface components {
             language: string;
             shortDescription: string;
             description: string;
+            descriptionHtml: string;
             seoTitle: string;
             seoDescription: string;
             /** Format: uint32 */

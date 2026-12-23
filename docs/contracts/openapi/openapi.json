@@ -4533,7 +4533,7 @@
       "put": {
         "tags": ["AdminSiteModels"],
         "summary": "Save the model's texts in one language",
-        "description": "All four texts are replaced; a missing or blank text is stored empty.",
+        "description": "All four texts are replaced; a missing or blank text is stored empty. DescriptionHtml keeps paragraphs, headings, lists, links and pictures of the media library.",
         "operationId": "setAdminSiteModelText",
         "parameters": [
           {
@@ -20677,13 +20677,22 @@
         }
       },
       "PublicSiteModelTextDto": {
-        "required": ["shortDescription", "description", "seoTitle", "seoDescription"],
+        "required": [
+          "shortDescription",
+          "description",
+          "descriptionHtml",
+          "seoTitle",
+          "seoDescription"
+        ],
         "type": "object",
         "properties": {
           "shortDescription": {
             "type": "string"
           },
           "description": {
+            "type": "string"
+          },
+          "descriptionHtml": {
             "type": "string"
           },
           "seoTitle": {
@@ -22338,6 +22347,9 @@
           "description": {
             "type": ["null", "string"]
           },
+          "descriptionHtml": {
+            "type": ["null", "string"]
+          },
           "seoTitle": {
             "type": ["null", "string"]
           },
@@ -22786,6 +22798,7 @@
           "language",
           "shortDescription",
           "description",
+          "descriptionHtml",
           "seoTitle",
           "seoDescription",
           "version"
@@ -22799,6 +22812,9 @@
             "type": "string"
           },
           "description": {
+            "type": "string"
+          },
+          "descriptionHtml": {
             "type": "string"
           },
           "seoTitle": {

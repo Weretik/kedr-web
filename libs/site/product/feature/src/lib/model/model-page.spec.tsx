@@ -51,6 +51,7 @@ const model: SiteModel = {
   texts: {
     shortDescription: 'Прихована завіса',
     description: 'Повний опис моделі',
+    descriptionHtml: '<h2>Повний опис</h2><p>моделі</p>',
     seoTitle: 'Завіси FLUSH купити',
     seoDescription: '',
   },
@@ -120,7 +121,7 @@ describe('ModelPage', () => {
     expect(html).toContain('Прихована завіса');
     expect(html).toContain('href="/uk/product/zavisa-flush?kolir=zoloto"');
     expect(html).toContain('Variants table');
-    expect(html).toContain('Повний опис моделі');
+    expect(html).toContain('<h2>Повний опис</h2><p>моделі</p>');
     expect(html).toContain('Матеріал');
     expect(html).toContain('Інші моделі в категорії');
     expect(html).toContain('Інша завіса');

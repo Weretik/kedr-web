@@ -57,7 +57,7 @@ export const siteModelSchema = z.object({
     z.object({
       language: z.enum(['uk', 'ru']),
       shortDescription: z.string(),
-      description: z.string(),
+      descriptionHtml: z.string(),
       seoTitle: z.string(),
       seoDescription: z.string(),
       version: z.number().int().nonnegative().default(0),

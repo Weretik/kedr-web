@@ -33,7 +33,13 @@ const model: SiteModel = {
   name: 'Завіса FLUSH',
   isAccepted: true,
   categorySlug: 'zavisy',
-  texts: { shortDescription: '', description: '', seoTitle: '', seoDescription: '' },
+  texts: {
+    shortDescription: '',
+    description: '',
+    descriptionHtml: '',
+    seoTitle: '',
+    seoDescription: '',
+  },
   mainProductSlug: 'zavisa-2',
   isClosedFromSearch: false,
   axes: [
