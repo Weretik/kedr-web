@@ -44,7 +44,8 @@ export interface SiteModelProduct {
 export interface SiteModelText {
   language: SiteModelLanguage;
   shortDescription: string;
-  description: string;
+  /** Formatted full description, sanitized by the backend. */
+  descriptionHtml: string;
   seoTitle: string;
   seoDescription: string;
   /** Row version the next save sends back (0 until first saved); a newer save answers 409. */
@@ -56,7 +57,7 @@ export type SiteModelTextInput = Omit<SiteModelText, 'language' | 'version'>;
 /** Text limits of the backend contract. */
 export const siteModelTextLimits: Record<keyof SiteModelTextInput, number> = {
   shortDescription: 500,
-  description: 8000,
+  descriptionHtml: 20000,
   seoTitle: 120,
   seoDescription: 320,
 };
@@ -93,7 +94,7 @@ export function siteModelText(model: SiteModel, language: SiteModelLanguage): Si
   const text = model.texts.find((item) => item.language === language);
   return {
     shortDescription: text?.shortDescription ?? '',
-    description: text?.description ?? '',
+    descriptionHtml: text?.descriptionHtml ?? '',
     seoTitle: text?.seoTitle ?? '',
     seoDescription: text?.seoDescription ?? '',
   };

@@ -1,7 +1,7 @@
 import { MinusIcon, PlusIcon } from 'lucide-react';
 
-import { cn } from './cn';
 import styles from './faq-list.module.css';
+import { cn } from '../primitives/cn';
 
 export type FaqListItem = { question: string; answer: string };
 

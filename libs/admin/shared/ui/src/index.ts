@@ -18,6 +18,7 @@ export { slugChangeErrorMessage, slugMaxLength, validateSlug } from './lib/slug/
 export { PublicAddressCard } from './lib/slug/public-address-card';
 export { SearchField } from './lib/inputs/search/search-field';
 export { CountedTextField } from './lib/inputs/plain-text/counted-text-field';
-export { RichTextEditor } from './lib/inputs/rich-text-editor/rich-text-editor';
+export { RichTextEditor } from './lib/inputs/rich-text-editor/editor/rich-text-editor';
+export type { RichTextPicture } from './lib/inputs/rich-text-editor/schema/rich-text-picture';
 export { RowEditAction } from './lib/table/row-edit-action';
 export { CurrencyPill } from './lib/money/currency-pill';

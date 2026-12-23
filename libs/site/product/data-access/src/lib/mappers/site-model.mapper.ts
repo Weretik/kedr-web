@@ -58,6 +58,7 @@ export function mapSiteModel(dto: ApiSiteModel): SiteModel | null {
     texts: {
       shortDescription: dto.texts.shortDescription.trim(),
       description: dto.texts.description.trim(),
+      descriptionHtml: dto.texts.descriptionHtml.trim(),
       seoTitle: dto.texts.seoTitle.trim(),
       seoDescription: dto.texts.seoDescription.trim(),
     },

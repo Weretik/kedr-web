@@ -1,3 +1,5 @@
+import { RichText } from '@site/shared/ui';
+
 import { getProductDictionary } from '../i18n/product-dictionary';
 
 import type { Locale } from '@site/core/i18n';
@@ -30,23 +32,23 @@ export function ModelLead({ text }: { text: string }) {
   );
 }
 
-/** Full model text and characteristics (R-03); an empty text does not repeat the product description. */
+/** Formatted full model text and characteristics (R-03); an empty text does not repeat the product description. */
 export function ModelTexts({
   locale,
-  description,
+  descriptionHtml,
   characteristics,
 }: {
   locale: Locale;
-  description: string;
+  descriptionHtml: string;
   characteristics: readonly SiteModelCharacteristic[];
 }) {
-  if (!description && !characteristics.length) return null;
+  if (!descriptionHtml && !characteristics.length) return null;
   const dictionary = getProductDictionary(locale);
   return (
     <div className="grid gap-8 lg:grid-cols-2">
-      {description && (
+      {descriptionHtml && (
         <ProductSection title={dictionary.description}>
-          <p className="text-sm leading-relaxed whitespace-pre-line">{description}</p>
+          <RichText className="break-words" html={descriptionHtml} />
         </ProductSection>
       )}
       {characteristics.length > 0 && (

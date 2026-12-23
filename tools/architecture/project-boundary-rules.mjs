@@ -26,6 +26,9 @@ const documentedCrossDomainFlows = new Set([
   'admin-catalog-attributes-feature->admin-media-ui',
   // Category share picture for link previews: picked from the media library (SEO stage 2, catalog/010).
   'admin-categories-feature->admin-site-refresh-data-access',
+  // The picture of a model description is picked in the media library.
+  'admin-site-models-feature->admin-media-data-access',
+  'admin-site-models-feature->admin-media-ui',
   'admin-categories-feature->admin-media-data-access',
   'admin-categories-feature->admin-media-model',
   'admin-categories-feature->admin-media-ui',

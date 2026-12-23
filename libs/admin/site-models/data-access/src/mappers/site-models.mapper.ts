@@ -104,7 +104,7 @@ export function toSiteShowcaseParams(query: SiteShowcaseQuery) {
 export function toSetSiteModelTextBody(text: SiteModelTextInput): SetSiteModelTextBody {
   return {
     shortDescription: text.shortDescription.trim(),
-    description: text.description.trim(),
+    descriptionHtml: text.descriptionHtml.trim(),
     seoTitle: text.seoTitle.trim(),
     seoDescription: text.seoDescription.trim(),
   };

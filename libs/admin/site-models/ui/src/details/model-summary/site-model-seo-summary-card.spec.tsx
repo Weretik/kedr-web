@@ -35,7 +35,7 @@ describe('SiteModelSeoSummaryCard', () => {
               seoTitle: 'Ручка Рим купити',
               seoDescription: '',
               shortDescription: '',
-              description: '<p>Опис</p>',
+              descriptionHtml: '<p>Опис</p>',
               version: 1,
             },
           ],

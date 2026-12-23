@@ -1,12 +1,22 @@
 import StarterKit from '@tiptap/starter-kit';
 
+import { RichTextPictureNode } from './rich-text-picture';
+
+/** What a text keeps besides the common formatting; each only where its backend sanitizer keeps it. */
+export interface RichTextFeatures {
+  allowQuotes?: boolean;
+  allowPictures?: boolean;
+}
+
 /**
  * Only what the backend sanitizers keep for category texts and articles: paragraphs, line breaks, bold, italic,
- * H2, H3, bulleted and numbered lists, and links. Site documents also keep quotes (`allowQuotes`).
+ * H2, H3, bulleted and numbered lists, and links. Site documents also keep quotes (`allowQuotes`), and model
+ * descriptions keep pictures of the media library (`allowPictures`).
  */
 export const createRichTextExtensions = ({
+  allowPictures = false,
   allowQuotes = false,
-}: { allowQuotes?: boolean } = {}) => [
+}: RichTextFeatures = {}) => [
   StarterKit.configure({
     blockquote: allowQuotes ? {} : false,
     code: false,
@@ -21,9 +31,8 @@ export const createRichTextExtensions = ({
     strike: false,
     underline: false,
   }),
+  ...(allowPictures ? [RichTextPictureNode] : []),
 ];
-
-export const richTextExtensions = createRichTextExtensions();
 
 /** http, https, or a site path starting with `/`, as the backend allows. */
 export function validateLinkHref(value: string): string | undefined {

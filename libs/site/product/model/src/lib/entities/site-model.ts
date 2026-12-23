@@ -33,7 +33,9 @@ export type SiteModelProduct = {
 
 export type SiteModelTexts = {
   shortDescription: string;
+  /** Plain text of `descriptionHtml`, for the meta description. */
   description: string;
+  descriptionHtml: string;
   seoTitle: string;
   seoDescription: string;
 };

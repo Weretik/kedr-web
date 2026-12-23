@@ -8,7 +8,7 @@ import {
 } from '@mui/material';
 import { useState } from 'react';
 
-import { validateLinkHref } from './rich-text-extensions';
+import { validateLinkHref } from '../schema/rich-text-extensions';
 
 import type { FormEvent } from 'react';
 

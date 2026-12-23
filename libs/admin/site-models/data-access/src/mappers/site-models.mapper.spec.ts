@@ -119,11 +119,11 @@ describe('site models mapper', () => {
     expect(
       toSetSiteModelTextBody({
         shortDescription: ' a ',
-        description: '',
+        descriptionHtml: '',
         seoTitle: 'T',
         seoDescription: '',
       }),
-    ).toEqual({ shortDescription: 'a', description: '', seoTitle: 'T', seoDescription: '' });
+    ).toEqual({ shortDescription: 'a', descriptionHtml: '', seoTitle: 'T', seoDescription: '' });
   });
 
   it('names a category as the site does: short name, else the 1C name; empty ones are kept', () => {

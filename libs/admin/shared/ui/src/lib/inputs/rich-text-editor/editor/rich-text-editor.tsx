@@ -2,9 +2,12 @@ import { Box, FormHelperText, Typography } from '@mui/material';
 import { EditorContent } from '@tiptap/react';
 import { useId, useState } from 'react';
 
-import { RichTextLinkDialog } from './rich-text-link-dialog';
-import { RichTextToolbar } from './rich-text-toolbar';
 import { useRichTextEditor } from './use-rich-text-editor';
+import { toRichTextPictureContent } from '../schema/rich-text-picture';
+import { RichTextLinkDialog } from '../toolbar/rich-text-link-dialog';
+import { RichTextToolbar } from '../toolbar/rich-text-toolbar';
+
+import type { RichTextPicture } from '../schema/rich-text-picture';
 
 interface RichTextEditorProps {
   label: string;
@@ -14,6 +17,11 @@ interface RichTextEditorProps {
   error?: string;
   /** Adds the quote button; only for texts whose backend sanitizer keeps `<blockquote>` (site documents). */
   allowQuotes?: boolean;
+  /**
+   * Adds the picture button and keeps pictures; only for texts whose backend sanitizer keeps `<img>` (model
+   * descriptions). Opens the caller's picker and hands it the function that puts the picked file at the cursor.
+   */
+  onPickPicture?: (insert: (picture: RichTextPicture) => void) => void;
 }
 
 /**
@@ -25,12 +33,20 @@ export function RichTextEditor({
   error,
   label,
   onChange,
+  onPickPicture,
   readOnly = false,
   value,
 }: RichTextEditorProps) {
   const labelId = useId();
   const [linkOpen, setLinkOpen] = useState(false);
-  const editor = useRichTextEditor({ allowQuotes, labelId, onChange, readOnly, value });
+  const editor = useRichTextEditor({
+    allowPictures: Boolean(onPickPicture),
+    allowQuotes,
+    labelId,
+    onChange,
+    readOnly,
+    value,
+  });
 
   if (!editor) return null;
 
@@ -60,6 +76,10 @@ export function RichTextEditor({
           '& .ProseMirror h3': { ...theme.typography.subtitle1, fontWeight: 700, mb: 1, mt: 2 },
           '& .ProseMirror p': { my: 1 },
           '& .ProseMirror a': { color: 'primary.main' },
+          '& .ProseMirror img': { display: 'block', height: 'auto', maxWidth: '100%', my: 1.5 },
+          '& .ProseMirror img.ProseMirror-selectednode': {
+            outline: `2px solid ${theme.palette.primary.main}`,
+          },
           '& .ProseMirror blockquote': {
             borderLeft: 4,
             borderColor: 'divider',
@@ -74,6 +94,13 @@ export function RichTextEditor({
             allowQuotes={allowQuotes}
             editor={editor}
             onLink={() => setLinkOpen(true)}
+            onPicture={
+              onPickPicture &&
+              (() =>
+                onPickPicture((picture) =>
+                  editor.chain().focus().insertContent(toRichTextPictureContent(picture)).run(),
+                ))
+            }
           />
         )}
         <EditorContent editor={editor} />

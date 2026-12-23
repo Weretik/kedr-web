@@ -3,6 +3,7 @@ import FormatItalicIcon from '@mui/icons-material/FormatItalic';
 import FormatListBulletedIcon from '@mui/icons-material/FormatListBulleted';
 import FormatListNumberedIcon from '@mui/icons-material/FormatListNumbered';
 import FormatQuoteIcon from '@mui/icons-material/FormatQuote';
+import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
 import LinkIcon from '@mui/icons-material/Link';
 import LinkOffIcon from '@mui/icons-material/LinkOff';
 import RedoIcon from '@mui/icons-material/Redo';
@@ -18,10 +19,12 @@ export function RichTextToolbar({
   allowQuotes = false,
   editor,
   onLink,
+  onPicture,
 }: {
   allowQuotes?: boolean;
   editor: Editor;
   onLink: () => void;
+  onPicture?: () => void;
 }) {
   const state = useEditorState({
     editor,
@@ -103,6 +106,11 @@ export function RichTextToolbar({
       >
         <LinkOffIcon fontSize="small" />
       </ToolButton>
+      {onPicture ? (
+        <ToolButton label="Додати фото з медіатеки" onClick={onPicture}>
+          <ImageOutlinedIcon fontSize="small" />
+        </ToolButton>
+      ) : null}
       <Divider flexItem orientation="vertical" />
       <ToolButton
         disabled={!state.canUndo}
