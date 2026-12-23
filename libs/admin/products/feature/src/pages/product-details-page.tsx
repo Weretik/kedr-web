@@ -8,7 +8,7 @@ import { Alert, Button, Stack } from '@mui/material';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
-import { ProductEditPanel } from '../components/product-edit-panel';
+import { ProductEditPanel } from '../components/editing/product-edit-panel';
 import { addProductFeedback } from '../model/add-product-feedback';
 
 import type { AddProductFeedback } from '../model/add-product-feedback';
