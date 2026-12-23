@@ -9,4 +9,5 @@ export {
   useSetProductMediaMutation,
   useSetProductSiteVisibilityMutation,
 } from './api/admin-products.api';
+export { downloadProductExport } from './api/product-export.api';
 export type { ProductSlugChange } from './api/admin-products.api';

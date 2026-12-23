@@ -5,8 +5,8 @@ import { ProductMediaCard } from '@admin/products/ui';
 import { SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Skeleton } from '@mui/material';
 
-import { useMediaPicker } from '../hooks/use-media-picker';
-import { useProductMediaEditor } from '../hooks/use-product-media-editor';
+import { useMediaPicker } from '../../hooks/editing/use-media-picker';
+import { useProductMediaEditor } from '../../hooks/editing/use-product-media-editor';
 
 const accept = mediaAcceptedTypes.join(',');
 

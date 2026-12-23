@@ -4,12 +4,13 @@ import { Alert, Card, Stack, Tab, Tabs } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { DeletedProductsPanel } from '../components/deleted-products-panel';
-import { ProductEditPanel } from '../components/product-edit-panel';
-import { ProductsPageToolbar } from '../components/products-page-toolbar';
-import { useProductEditPanel } from '../hooks/use-product-edit-panel';
-import { useProductsListData } from '../hooks/use-products-list-data';
-import { useProductsListState } from '../hooks/use-products-list-state';
+import { ProductEditPanel } from '../components/editing/product-edit-panel';
+import { ProductExportButton } from '../components/export/product-export-button';
+import { DeletedProductsPanel } from '../components/list/deleted-products-panel';
+import { ProductsPageToolbar } from '../components/list/products-page-toolbar';
+import { useProductEditPanel } from '../hooks/editing/use-product-edit-panel';
+import { useProductsListData } from '../hooks/list/use-products-list-data';
+import { useProductsListState } from '../hooks/list/use-products-list-state';
 import { addProductFeedback } from '../model/add-product-feedback';
 import { toProductsGridFilterModel } from '../model/products-grid-filters';
 
@@ -60,7 +61,17 @@ export function ProductsPage({
 
   return (
     <Stack component="section" spacing={3}>
-      <ProductsPageToolbar actions={listActions} />
+      <ProductsPageToolbar
+        actions={
+          <>
+            {listActions}
+            <ProductExportButton
+              categoriesQuery={categoriesQuery}
+              categoryId={currentQuery.categoryId}
+            />
+          </>
+        }
+      />
       {feedback && (
         <Alert onClose={() => setFeedback(null)} severity={feedback.severity}>
           {feedback.message}

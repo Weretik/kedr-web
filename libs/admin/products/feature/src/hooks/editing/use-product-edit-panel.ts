@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 
-import type { EditedProduct } from '../components/product-edit-panel';
+import type { EditedProduct } from '../../components/editing/product-edit-panel';
 import type { AdminProductListItem } from '@admin/products/model';
 
 /** The product edit side panel of the list: which product, open or closed, and the slug notice. */

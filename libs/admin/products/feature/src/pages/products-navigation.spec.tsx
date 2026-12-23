@@ -29,11 +29,11 @@ vi.mock('@admin/products/data-access', () => ({
   useChangeProductSlugMutation: () => [api.changeSlug, { isLoading: false }],
 }));
 
-vi.mock('../components/product-media-section', () => ({
+vi.mock('../components/editing/product-media-section', () => ({
   ProductMediaSection: () => <p>Фото та схема</p>,
 }));
 
-vi.mock('../components/product-site-visibility-section', () => ({
+vi.mock('../components/editing/product-site-visibility-section', () => ({
   ProductSiteVisibilitySection: () => <p>Показувати на сайті</p>,
 }));
 

@@ -19,6 +19,7 @@ describe('ProductsGridToolbar category tree', () => {
             pathUk: 'Фурнітура',
             depth: 0,
             hasChildren: true,
+            productCount: 0,
           },
           {
             id: 900001,
@@ -27,6 +28,7 @@ describe('ProductsGridToolbar category tree', () => {
             pathUk: 'Фурнітура Завіси',
             depth: 1,
             hasChildren: true,
+            productCount: 0,
           },
           {
             id: 1707,
@@ -35,6 +37,7 @@ describe('ProductsGridToolbar category tree', () => {
             pathUk: 'Фурнітура Завіси Накладні (метелик)',
             depth: 2,
             hasChildren: false,
+            productCount: 0,
           },
         ]}
         filterModel={{ items: [] }}
@@ -88,6 +91,7 @@ describe('ProductsGridToolbar category tree', () => {
             pathUk: 'Фурнітура',
             depth: 0,
             hasChildren: true,
+            productCount: 0,
           },
           {
             id: 900001,
@@ -96,6 +100,7 @@ describe('ProductsGridToolbar category tree', () => {
             pathUk: 'Фурнітура Завіси',
             depth: 1,
             hasChildren: true,
+            productCount: 0,
           },
           {
             id: 1707,
@@ -104,6 +109,7 @@ describe('ProductsGridToolbar category tree', () => {
             pathUk: 'Фурнітура Завіси Накладні (метелик)',
             depth: 2,
             hasChildren: false,
+            productCount: 0,
           },
         ]}
         filterModel={{ items: [] }}
