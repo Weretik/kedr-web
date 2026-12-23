@@ -40,22 +40,22 @@ Since 30.11 some 1C price types are in dollars. A customer can buy one category 
 
 ## Design and file map
 
-| Path                                                                                                    | State   | Responsibility                                                     |
-| ------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------ |
-| `libs/admin/shared/money/src/lib/{currency,format-money}.ts`                                            | New     | Currency codes, names, signs; the one money formatter              |
-| `libs/admin/shared/ui/src/lib/money/currency-pill.tsx`                                                  | New     | Neutral currency label used by orders, customers, and price types  |
-| `libs/admin/orders/model/src/mappers/{currency-groups,line-pricing,stock-shortage}.ts`                  | New     | Group and total per currency; price, currency, and stock of a line |
-| `libs/admin/orders/model/src/mappers/price-adjustment.ts`                                               | Change  | Adjustment parsing, minimum, and format in the line's currency     |
-| `libs/admin/orders/data-access/src/{validators,mappers,api}/orders.*`                                   | Change  | Currency, totals, checkout result, linked orders                   |
-| `libs/admin/orders/ui/src/forms/order-lines/*`                                                          | Change  | Grouped table, stock, quantity, currency suffix                    |
-| `libs/admin/orders/ui/src/forms/checkout/*`                                                             | New     | «Підсумок» card and the locked-reason note                         |
-| `libs/admin/orders/ui/src/components/{currency-totals,currency-group-row}.tsx`                          | New     | Totals per currency; group header row                              |
-| `libs/admin/orders/ui/src/details/{document-lines-table,linked-order-links}.tsx`                        | New     | Grouped read-only lines; link to the pair order                    |
-| `libs/admin/orders/feature/src/hooks/editor/use-checkout.ts`                                            | New     | Checkout page controller                                           |
-| `libs/admin/orders/feature/src/hooks/pricing/use-line-pricing.ts`                                       | New     | Lines priced from quote, customer prices, catalog                  |
-| `libs/admin/orders/feature/src/model/{checkout-blocker,checkout-totals,checkout-notice}.ts`             | New     | Locked reason, summary totals, success notice                      |
-| `libs/admin/price-types/{model,data-access,ui,feature}`                                                 | New     | «Типи цін» domain                                                  |
-| `libs/admin/orders/ui/src/{forms/checkout-form,forms/save-draft-form,dialogs/confirm-order-dialog}.tsx` | Removed | Unused components with old texts                                   |
+| Path                                                                                                       | State   | Responsibility                                                     |
+| ---------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------ |
+| `libs/admin/shared/money/src/lib/{currency,format-money}.ts`                                               | New     | Currency codes, names, signs; the one money formatter              |
+| `libs/admin/shared/ui/src/lib/money/currency-pill.tsx`                                                     | New     | Neutral currency label used by orders, customers, and price types  |
+| `libs/admin/orders/model/src/mappers/{lines/currency-groups,pricing/line-pricing,lines/stock-shortage}.ts` | New     | Group and total per currency; price, currency, and stock of a line |
+| `libs/admin/orders/model/src/mappers/pricing/price-adjustment.ts`                                          | Change  | Adjustment parsing, minimum, and format in the line's currency     |
+| `libs/admin/orders/data-access/src/{validators,mappers,api}/orders.*`                                      | Change  | Currency, totals, checkout result, linked orders                   |
+| `libs/admin/orders/ui/src/forms/order-lines/*`                                                             | Change  | Grouped table, stock, quantity, currency suffix                    |
+| `libs/admin/orders/ui/src/forms/checkout/*`                                                                | New     | «Підсумок» card and the locked-reason note                         |
+| `libs/admin/orders/ui/src/components/{currency-totals,currency-group-row}.tsx`                             | New     | Totals per currency; group header row                              |
+| `libs/admin/orders/ui/src/details/{document-lines-table,linked-order-links}.tsx`                           | New     | Grouped read-only lines; link to the pair order                    |
+| `libs/admin/orders/feature/src/hooks/editor/use-checkout.ts`                                               | New     | Checkout page controller                                           |
+| `libs/admin/orders/feature/src/hooks/pricing/use-line-pricing.ts`                                          | New     | Lines priced from quote, customer prices, catalog                  |
+| `libs/admin/orders/feature/src/model/{checkout-blocker,checkout-totals,checkout-notice}.ts`                | New     | Locked reason, summary totals, success notice                      |
+| `libs/admin/price-types/{model,data-access,ui,feature}`                                                    | New     | «Типи цін» domain                                                  |
+| `libs/admin/orders/ui/src/{forms/checkout-form,forms/save-draft-form,dialogs/confirm-order-dialog}.tsx`    | Removed | Unused components with old texts                                   |
 
 ## Traceability
 

@@ -11,8 +11,12 @@ interface Props {
   /** The line's currency: the amount is typed in it. Null while the line has no price. */
   currency: Currency | null;
   disabled?: boolean;
-  /** A problem with the resulting price, shown under the field like a typing error. */
-  issue?: string | null;
+  /** The resulting price cannot be ordered; the message itself is shown under the line. */
+  invalid?: boolean;
+  /** Id of the line's messages, for a screen reader. */
+  errorsId?: string;
+  /** Reports what is wrong with the typed text, or '' when it is a valid amount. */
+  onTypingError: (message: string) => void;
   /** Field width; a card gives it the whole cell. */
   width?: number | string;
   onChange: (value: number) => void;
@@ -31,7 +35,9 @@ export function PriceAdjustmentField({
   value,
   currency,
   disabled,
-  issue,
+  invalid,
+  errorsId,
+  onTypingError,
   width = 104,
   onChange,
 }: Props) {
@@ -45,14 +51,13 @@ export function PriceAdjustmentField({
     if (!('value' in parsed && parsed.value === value)) setText(toText(value));
   }
   const tone = priceAdjustmentTone(value);
-  const message = error || issue || '';
+  const failed = Boolean(error) || Boolean(invalid);
   const toneColor =
     tone === 'discount' ? 'error.main' : tone === 'markup' ? 'success.main' : undefined;
   return (
     <TextField
       disabled={disabled}
-      error={Boolean(message)}
-      helperText={message || undefined}
+      error={failed}
       onBlur={() => {
         if (!error) setText(toText(value));
       }}
@@ -62,9 +67,11 @@ export function PriceAdjustmentField({
         const parsed = parsePriceAdjustment(next, currency);
         if ('error' in parsed) {
           setError(parsed.error);
+          onTypingError(parsed.error);
           return;
         }
         setError('');
+        onTypingError('');
         if (parsed.value !== value) onChange(parsed.value);
       }}
       placeholder="0"
@@ -79,6 +86,7 @@ export function PriceAdjustmentField({
         },
         htmlInput: {
           'aria-label': `Знижка або націнка за штуку, товар ${productId}`,
+          'aria-describedby': failed ? errorsId : undefined,
           inputMode: 'decimal',
           maxLength: String(maxPriceAdjustment).length + 4,
           style: { textAlign: 'right' },
@@ -89,7 +97,7 @@ export function PriceAdjustmentField({
         '& .MuiOutlinedInput-root': { pr: 1 },
         // The border follows the sign too, so a discount never looks "fine" in green on focus.
         '& .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline, & .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline':
-          toneColor ? { borderColor: message ? 'error.main' : toneColor } : {},
+          toneColor ? { borderColor: failed ? 'error.main' : toneColor } : {},
         '& .MuiInputBase-input': {
           color: toneColor,
           fontVariantNumeric: 'tabular-nums',
