@@ -36,13 +36,29 @@ updates:
       # Follows the Node.js version in .nvmrc.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
-      # React, Next.js and MUI.
+      # React has to match React Native exactly (Expo SDK).
       - dependency-name: react
-        update-types: ['version-update:semver-major']
+        update-types:
+          [
+            'version-update:semver-major',
+            'version-update:semver-minor',
+            'version-update:semver-patch',
+          ]
       - dependency-name: react-dom
-        update-types: ['version-update:semver-major']
+        update-types:
+          [
+            'version-update:semver-major',
+            'version-update:semver-minor',
+            'version-update:semver-patch',
+          ]
       - dependency-name: react-test-renderer
-        update-types: ['version-update:semver-major']
+        update-types:
+          [
+            'version-update:semver-major',
+            'version-update:semver-minor',
+            'version-update:semver-patch',
+          ]
+      # React types, Next.js and MUI.
       - dependency-name: '@types/react'
         update-types: ['version-update:semver-major']
       - dependency-name: '@types/react-dom'
@@ -64,26 +80,71 @@ updates:
         update-types: ['version-update:semver-major']
       - dependency-name: '@vitest/*'
         update-types: ['version-update:semver-major']
-      # Mobile: packages tied to the Expo SDK (Expo upgrade procedure).
+      # Mobile: the Expo SDK pins the version of each of these packages, so Dependabot never moves them;
+      # `npx expo install --fix` does. Security updates still come.
       - dependency-name: 'expo*'
-        update-types: ['version-update:semver-major']
+        update-types:
+          [
+            'version-update:semver-major',
+            'version-update:semver-minor',
+            'version-update:semver-patch',
+          ]
       - dependency-name: '@expo/*'
-        update-types: ['version-update:semver-major']
+        update-types:
+          [
+            'version-update:semver-major',
+            'version-update:semver-minor',
+            'version-update:semver-patch',
+          ]
       - dependency-name: babel-preset-expo
-        update-types: ['version-update:semver-major']
+        update-types:
+          [
+            'version-update:semver-major',
+            'version-update:semver-minor',
+            'version-update:semver-patch',
+          ]
       - dependency-name: jest-expo
-        update-types: ['version-update:semver-major']
+        update-types:
+          [
+            'version-update:semver-major',
+            'version-update:semver-minor',
+            'version-update:semver-patch',
+          ]
       - dependency-name: 'react-native-*'
-        update-types: ['version-update:semver-major']
+        update-types:
+          [
+            'version-update:semver-major',
+            'version-update:semver-minor',
+            'version-update:semver-patch',
+          ]
       - dependency-name: '@react-native-async-storage/*'
-        update-types: ['version-update:semver-major']
+        update-types:
+          [
+            'version-update:semver-major',
+            'version-update:semver-minor',
+            'version-update:semver-patch',
+          ]
       - dependency-name: '@react-native-community/*'
-        update-types: ['version-update:semver-major']
-      # React Native is 0.x, so its minor versions are breaking too.
+        update-types:
+          [
+            'version-update:semver-major',
+            'version-update:semver-minor',
+            'version-update:semver-patch',
+          ]
       - dependency-name: react-native
-        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+        update-types:
+          [
+            'version-update:semver-major',
+            'version-update:semver-minor',
+            'version-update:semver-patch',
+          ]
       - dependency-name: '@react-native/*'
-        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+        update-types:
+          [
+            'version-update:semver-major',
+            'version-update:semver-minor',
+            'version-update:semver-patch',
+          ]
   - package-ecosystem: github-actions
     # `/` covers the workflows; composite actions have to be listed separately.
     directories: [/, '/.github/actions/*']
