@@ -26,7 +26,7 @@ export function OrderListActionsCell({
   const id = orders ? (row as OrderSummary).orderId : (row as DraftSummary).draftId;
   const label = orders ? (row as OrderSummary).orderNumber : (row as DraftSummary).title;
   return (
-    <Stack direction="row">
+    <Stack direction="row" sx={{ alignItems: 'center', height: '100%', justifyContent: 'center' }}>
       <Tooltip title="Переглянути">
         <IconButton aria-label={`Переглянути ${label}`} onClick={() => onView(id)} size="small">
           <VisibilityOutlinedIcon fontSize="small" />
