@@ -30,9 +30,9 @@ export const adminTableComponents = {
         maxWidth: '100%',
         minHeight: 320,
         // Rows that grow with their content put plain values at the top of the cell while rendered
-        // cells centre themselves: centre every cell's content vertically and keep its horizontal
-        // alignment (a column flex box still stretches text to the full width for text-align).
-        [dynamicRowCell]: { display: 'flex', flexDirection: 'column', justifyContent: 'center' },
+        // cells centre themselves: centre every cell's content vertically. The cell stays a block, so
+        // text keeps its alignment and the buttons of «Дії» stay in one line at their own size.
+        [dynamicRowCell]: { alignContent: 'center', display: 'block' },
         '& .MuiTablePagination-toolbar': { paddingInline: theme.spacing(2) },
         [theme.breakpoints.down('sm')]: {
           '& .MuiTablePagination-selectLabel': { display: 'none' },
