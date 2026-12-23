@@ -39,5 +39,6 @@ export function mapAdminProductCategories(response: unknown): ProductCategoryOpt
     pathUk: pathFor(item),
     depth: ancestorsFor(item).length,
     hasChildren: parentIds.has(item.id),
+    productCount: item.productCount ?? 0,
   }));
 }

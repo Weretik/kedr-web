@@ -2,7 +2,7 @@ import { AdminEditPanel, SlugEditCard } from '@admin/shared/ui';
 
 import { ProductMediaSection } from './product-media-section';
 import { ProductSiteVisibilitySection } from './product-site-visibility-section';
-import { useProductSlugChange } from '../hooks/use-product-slug-change';
+import { useProductSlugChange } from '../../hooks/editing/use-product-slug-change';
 
 const publicPathPrefix = '/uk/product/';
 

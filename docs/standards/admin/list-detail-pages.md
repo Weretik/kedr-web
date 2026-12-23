@@ -32,7 +32,7 @@
 - **Inline exceptions.** A value set once per row in a long list may stay inline in that row when a panel per value would be slower. Current exception: axis values (color, size, side) of products on the site model page and in «Нові моделі» (owner, 2026-11-26).
 - **Dialogs stay only for short questions**: confirmations of a destructive step, picking files from the library, or a preview. A centered dialog with an edit form is not used for new work. A long document with its own versions (articles, legal documents) may keep its full editor page.
 
-Shared parts: `AdminEditPanel` (panel frame; `actions` pins «Скасувати»/«Зберегти» to the bottom and `onSubmit` makes the whole panel one form), `SlugEditCard` (address block of a catalog item), `RowEditAction` (pencil in a table). Current panels: [products](../../features/admin/products.md), [gallery](../../features/admin/gallery.md) (video, titles), [home page](../../features/admin/home-content.md) (FAQ, brands), [users](../../features/admin/users.md) (new user, name, email, password) and [profile](../../features/admin/profile.md).
+Shared parts: `AdminEditPanel` (panel frame; `actions` pins «Скасувати»/«Зберегти» to the bottom and `onSubmit` makes the whole panel one form; `viewerActions` keeps the buttons for a view-only role when they only read data, such as a download), `SlugEditCard` (address block of a catalog item), `RowEditAction` (pencil in a table). Current panels: [products](../../features/admin/products.md), [gallery](../../features/admin/gallery.md) (video, titles), [home page](../../features/admin/home-content.md) (FAQ, brands), [users](../../features/admin/users.md) (new user, name, email, password) and [profile](../../features/admin/profile.md).
 
 ## Before a new feature
 

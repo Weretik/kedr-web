@@ -60,4 +60,5 @@ export const productCategorySchema = z.object({
   id: positiveInt,
   shortNameUk: z.string(),
   parentId: z.number().int().nullable(),
+  productCount: nonNegativeInt.nullish(),
 });

@@ -45,6 +45,7 @@ describe('ProductsDataGrid responsive actions', () => {
             pathUk: 'Фурнітура',
             depth: 0,
             hasChildren: true,
+            productCount: 0,
           },
           {
             id: 2,
@@ -53,6 +54,7 @@ describe('ProductsDataGrid responsive actions', () => {
             pathUk: 'Фурнітура Завіси',
             depth: 1,
             hasChildren: true,
+            productCount: 0,
           },
           {
             id: 3,
@@ -61,6 +63,7 @@ describe('ProductsDataGrid responsive actions', () => {
             pathUk: 'Фурнітура Завіси Кабелі',
             depth: 2,
             hasChildren: false,
+            productCount: 0,
           },
         ]}
         booleanFilters={{}}

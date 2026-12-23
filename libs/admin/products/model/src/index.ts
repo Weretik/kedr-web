@@ -1,5 +1,17 @@
 export type { AdminProductListItem } from './entities/admin-product-list-item';
 export type { ProductCategoryOption } from './entities/product-category-option';
+export type { ProductExportNode, ProductExportScope } from './entities/product-export';
+export {
+  buildExportTree,
+  exportAncestorIds,
+  filterExportTree,
+} from './mappers/product-export-tree';
+export {
+  chosenExportNodes,
+  countProducts,
+  hasChosenInside,
+  toggleExportNode,
+} from './mappers/product-export-selection';
 export type { ProductDetails } from './entities/product-details';
 export type { ProductMedia, ProductMediaChange, ProductMediaItem } from './entities/product-media';
 export {

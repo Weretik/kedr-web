@@ -16,6 +16,8 @@ interface AdminEditPanelProps {
   onClose: () => void;
   /** Buttons of a panel that holds one form («Скасувати», «Зберегти»); pinned to the bottom. */
   actions?: ReactNode;
+  /** The buttons only read data (a download), so a view-only role keeps them. */
+  viewerActions?: boolean;
   /** Makes the panel one form, so Enter and a submit button in `actions` send it. */
   onSubmit?: (event: FormEvent<HTMLFormElement>) => void;
   children: ReactNode;
@@ -35,6 +37,7 @@ export function AdminEditPanel({
   open,
   subtitle,
   title,
+  viewerActions = false,
 }: AdminEditPanelProps) {
   const titleId = useId();
   // A role that may only view the section gets no save buttons and no form to send.
@@ -97,14 +100,14 @@ export function AdminEditPanel({
         <Box sx={{ alignContent: 'start', display: 'grid', flex: 1, gap: 2, p: { xs: 2, sm: 3 } }}>
           {children}
         </Box>
-        {actions && canEdit ? (
+        {actions && (canEdit || viewerActions) ? (
           <Stack
             direction="row"
             spacing={1}
             sx={{
               bgcolor: 'background.paper',
-              borderColor: 'divider',
               borderTop: 1,
+              borderColor: 'divider',
               bottom: 0,
               justifyContent: 'flex-end',
               position: 'sticky',
