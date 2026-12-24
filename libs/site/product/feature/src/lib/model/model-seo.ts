@@ -1,5 +1,5 @@
 import { LOCALES, localizedPath } from '@site/core/i18n';
-import { productPath } from '@site/product/model';
+import { modelGroupCode, productPath } from '@site/product/model';
 import { descriptionFromText } from '@site/product/seo';
 
 import { variantHref } from './model-view';
@@ -52,7 +52,7 @@ export function modelGroupSeoInput(
   const axes = model.axes.filter((axis) => isGroupProperty(axis.code));
   return {
     page,
-    groupId: model.slug,
+    groupId: modelGroupCode(model.slug),
     variesBy: axes.map((axis) => axis.code as GroupProperty),
     variants: model.products.map((product) => {
       const properties: Partial<Record<GroupProperty, string>> = {};
