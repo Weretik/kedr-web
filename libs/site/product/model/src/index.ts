@@ -31,6 +31,7 @@ export {
   selectModelProduct,
   selectionLabel,
 } from './lib/model/model-selection';
+export { modelGroupCode } from './lib/model/model-group-code';
 export type {
   ModelAxisOption,
   ModelAxisOptions,
