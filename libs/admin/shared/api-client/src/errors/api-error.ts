@@ -23,6 +23,9 @@ const apiErrorCodes: readonly ApiErrorCode[] = [
   'Server',
 ];
 
+/** KedrStore: the page's CSRF token is gone or old, nothing is wrong with the submitted data. */
+const staleSessionCode = 'invalid_csrf_token';
+
 type ProblemDetails = {
   detail?: string;
   errors?: Record<string, string[]>;
@@ -130,7 +133,7 @@ export const toApiError = (error: unknown): ApiError => {
     };
   }
 
-  if (businessCode && status === 400) {
+  if (businessCode && businessCode !== staleSessionCode && status === 400) {
     return { code: 'Validation', reason: businessCode, status, message };
   }
 
