@@ -7,7 +7,6 @@ import {
   SummaryTops,
   SummaryTrendCard,
 } from '@admin/reports/ui';
-import { AdminPageHeader } from '@admin/shared/ui';
 import { Box, Stack } from '@mui/material';
 
 import { InsightRequestState } from '../../components/insights/insight-request-state';
@@ -33,7 +32,6 @@ export function StockSummaryPage() {
 
   return (
     <Stack component="section" spacing={3}>
-      <AdminPageHeader title="Склад: підсумок" />
       <NoMonthsAlert
         emptyText={noStockMonthsText}
         monthsError={view.monthsError}

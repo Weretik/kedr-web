@@ -1,5 +1,5 @@
 import { Appear, SalesByMonthTable, YearSalesChart } from '@admin/reports/ui';
-import { AdminPageHeader, SectionCard } from '@admin/shared/ui';
+import { SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Skeleton, Stack, Typography } from '@mui/material';
 
 import { InsightPagination } from '../../components/insights/insight-pagination';
@@ -14,7 +14,6 @@ export function SalesByMonthPage() {
 
   return (
     <Stack component="section" spacing={3}>
-      <AdminPageHeader title="Продажі по місяцях" />
       <SalesFilters
         buyer={view.buyer}
         buyerOptions={view.buyerOptions}
@@ -38,7 +37,7 @@ export function SalesByMonthPage() {
         <Skeleton height={320} variant="rounded" />
       ) : data.months.length === 0 ? (
         <Alert severity="info">
-          Ще немає жодного місяця. Завантажте звіт 1С у «Завантаження даних».
+          Ще немає жодного місяця. Завантажте звіт 1С у «Дані → Завантаження».
         </Alert>
       ) : (
         <>

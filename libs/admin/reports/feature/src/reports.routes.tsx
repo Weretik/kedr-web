@@ -1,6 +1,10 @@
 import { lazy } from 'react';
 import { Navigate } from 'react-router-dom';
 
+import { ReportSectionLayout } from './components/section/report-section-layout';
+import { reportSections } from './model/report-sections';
+import { reportsPaths } from './reports.paths';
+
 import type { ComponentType } from 'react';
 import type { RouteObject } from 'react-router-dom';
 
@@ -50,23 +54,43 @@ const StockDiscrepanciesPage = page(
 const DataUploadsPage = page(() => import('./pages/data/data-uploads-page'), 'DataUploadsPage');
 const MatchingPage = page(() => import('./pages/data/matching-page'), 'MatchingPage');
 
-/** «Звіти»: AppRouter guards them with the section reports.sales. */
+const { data, sales, stock } = reportSections;
+
+/**
+ * «Звіти»: AppRouter guards them with the section reports.sales. The menu has three pages; every
+ * report is a tab of one of them with its own address (spec admin/reports/003 R-38).
+ */
 export const reportsRoutes: RouteObject[] = [
-  { path: 'reports/overview', element: <SalesOverviewPage /> },
-  { path: 'reports/sales-by-month', element: <SalesByMonthPage /> },
-  { path: 'reports/sales-deviations', element: <SalesDeviationsPage /> },
-  { path: 'reports/buyer-flow', element: <BuyerFlowPage /> },
-  { path: 'reports/abc', element: <SalesAbcPage /> },
-  { path: 'reports/seasonality', element: <SeasonalityPage /> },
-  { path: 'reports/buyer-suggestions', element: <BuyerSuggestionsPage /> },
-  { path: 'reports/stock/summary', element: <StockSummaryPage /> },
-  { path: 'reports/stock/slow', element: <StockSlowPage /> },
-  { path: 'reports/stock/purchases', element: <StockPurchasesPage /> },
-  { path: 'reports/stock/forecast', element: <StockForecastPage /> },
-  { path: 'reports/stock/turnover', element: <StockTurnoverPage /> },
-  { path: 'reports/stock/discrepancies', element: <StockDiscrepanciesPage /> },
-  { path: 'reports/uploads', element: <DataUploadsPage /> },
-  { path: 'reports/sales-uploads', element: <Navigate replace to="/reports/uploads" /> },
-  { path: 'reports/matching', element: <MatchingPage /> },
-  { path: 'reports/name-links', element: <NameLinksPage /> },
+  {
+    element: <ReportSectionLayout section={sales} />,
+    children: [
+      { path: reportsPaths.overview, element: <SalesOverviewPage /> },
+      { path: reportsPaths.salesByMonth, element: <SalesByMonthPage /> },
+      { path: reportsPaths.deviations, element: <SalesDeviationsPage /> },
+      { path: reportsPaths.buyerFlow, element: <BuyerFlowPage /> },
+      { path: reportsPaths.abc, element: <SalesAbcPage /> },
+      { path: reportsPaths.seasonality, element: <SeasonalityPage /> },
+      { path: reportsPaths.buyerSuggestions, element: <BuyerSuggestionsPage /> },
+    ],
+  },
+  {
+    element: <ReportSectionLayout section={stock} />,
+    children: [
+      { path: reportsPaths.stockSummary, element: <StockSummaryPage /> },
+      { path: reportsPaths.stockSlow, element: <StockSlowPage /> },
+      { path: reportsPaths.stockPurchases, element: <StockPurchasesPage /> },
+      { path: reportsPaths.stockForecast, element: <StockForecastPage /> },
+      { path: reportsPaths.stockTurnover, element: <StockTurnoverPage /> },
+      { path: reportsPaths.stockDiscrepancies, element: <StockDiscrepanciesPage /> },
+    ],
+  },
+  {
+    element: <ReportSectionLayout section={data} />,
+    children: [
+      { path: reportsPaths.uploads, element: <DataUploadsPage /> },
+      { path: reportsPaths.matching, element: <MatchingPage /> },
+      { path: reportsPaths.nameLinks, element: <NameLinksPage /> },
+    ],
+  },
+  { path: 'reports/sales-uploads', element: <Navigate replace to={reportsPaths.uploads} /> },
 ];

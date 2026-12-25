@@ -64,6 +64,7 @@ export { MatchingCards } from './details/stock/matching/matching-cards';
 export { StockMonthsTable } from './details/uploads/stock/stock-months-table';
 export { StockMovesChart } from './details/uploads/stock/stock-moves-chart';
 export { CodeLinkPanel } from './panels/code-link-panel';
+export { ReportSectionCard } from './components/section/report-section-card';
 export { ReportToolbar } from './components/toolbar/report-toolbar';
 export { SubjectToggle } from './components/toolbar/subject-toggle';
 export { SearchField } from './components/toolbar/search-field';

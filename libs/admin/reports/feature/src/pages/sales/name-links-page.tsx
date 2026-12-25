@@ -1,5 +1,5 @@
 import { Appear, LinkNamePanel, NameLinksTable } from '@admin/reports/ui';
-import { AdminPageHeader, NoticeSnackbar, SectionCard } from '@admin/shared/ui';
+import { NoticeSnackbar, SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Skeleton, Stack, Typography } from '@mui/material';
 
 import { InsightPagination } from '../../components/insights/insight-pagination';
@@ -15,7 +15,6 @@ export function NameLinksPage() {
 
   return (
     <Stack component="section" spacing={3}>
-      <AdminPageHeader title="Звʼязки назв" />
       <NameLinksFilters
         kind={view.kind}
         onKindChange={view.changeKind}

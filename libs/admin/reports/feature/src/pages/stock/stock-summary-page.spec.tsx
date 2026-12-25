@@ -60,7 +60,9 @@ describe('StockSummaryPage', () => {
   it('asks for the movement file when nothing is stored', () => {
     api.months.mockReturnValue(answer([]));
     show();
-    expect(screen.getByText(/Завантажте файл у «Завантаження даних» → «Рух товарів»/)).toBeTruthy();
+    expect(
+      screen.getByText(/Завантажте файл у «Дані → Завантаження» → «Рух товарів»/),
+    ).toBeTruthy();
   });
 
   it('shows the error with «Повторити»', () => {

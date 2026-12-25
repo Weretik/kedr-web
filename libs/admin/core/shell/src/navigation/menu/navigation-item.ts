@@ -7,8 +7,8 @@ export interface NavigationItem {
   activeExcept?: string[];
   icon: ReactNode;
   label: string;
-  /** A small caption shown above the first item of each section inside an open block («Аналіз»). */
-  section?: string;
+  /** Addresses shown as tabs of this one page: the item is active on each of them («Звіти»). */
+  tabs?: readonly string[];
   to: string;
 }
 
@@ -23,6 +23,9 @@ export interface NavigationGroup {
 const matchesPath = (pathname: string, to: string) =>
   pathname === to || pathname.startsWith(`${to}/`);
 
-export const isItemActive = (pathname: string, item: Pick<NavigationItem, 'activeExcept' | 'to'>) =>
-  matchesPath(pathname, item.to) &&
+export const isItemActive = (
+  pathname: string,
+  item: Pick<NavigationItem, 'activeExcept' | 'tabs' | 'to'>,
+) =>
+  [item.to, ...(item.tabs ?? [])].some((address) => matchesPath(pathname, address)) &&
   !(item.activeExcept ?? []).some((except) => matchesPath(pathname, except));

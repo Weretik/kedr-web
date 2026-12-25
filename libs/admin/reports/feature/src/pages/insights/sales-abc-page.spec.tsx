@@ -186,9 +186,6 @@ describe('SalesAbcPage', () => {
     const views = within(panel).getByRole('group', { name: 'Вид' });
     expect(panel.firstElementChild).toBe(views);
     expect(within(panel).getByRole('button', { name: 'За місяць' })).toBeTruthy();
-    expect(
-      screen.getByRole('heading', { name: 'ABC і великі покупці' }).parentElement?.contains(views),
-    ).toBe(false);
   });
 
   it('shows the error with «Повторити»', () => {
