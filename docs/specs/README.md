@@ -29,6 +29,7 @@
 - [Sales insights «Звіти»: year over year, new and lost buyers, ABC, seasonality, offers](admin/reports/002-sales-insights/README.md) — implemented 2026-12-17.
 - [Stock and purchase analysis «Звіти → Склад», «Дані»](admin/reports/003-stock-analysis/README.md) — implemented 2026-12-17; contract synced from KedrStore `feat/stock-purchase-analysis` (`558e546`).
 - [Site models: «Моделі», «Перевірка», «Ознаки та фільтри»](admin/site-models/001-showcase-pages/README.md) — implemented 2026-11-26 (backend KedrStore #273).
+- [Documents of a site model](admin/site-models/002-model-documents/README.md) — implemented 2026-12-25 (backend KedrStore #323).
 
 ## Mobile React Native
 
@@ -48,6 +49,8 @@
 - [Cart and quick checkout / Корзина и заказ](site/cart/001-cart-checkout/README.md) — implemented 2026-11-04 по принятому двухколоночному концепту; 16 R, 30 SC, общий owner/cart_v1/drawer/anonymous createQuickOrder; architecture audit AF-003–006 verified, fresh focused/type/lint/boundary evidence; build/HTTP/browser unrun.
 
 - [Product details / Карточка товара](site/product/001-product-details/README.md) — stage4A implemented 2026-11-03; product158 tests, core5, boundaries27 fixtures and scoped type/lint checks pass; stage4B cart connection completed 2026-11-04 via cart TS-009; build/HTTP/browser unrun.
+
+- [Documents of a model](site/product/004-model-documents/README.md) — implemented 2026-12-25 (backend KedrStore #323).
 
 - [Privacy policy / Политика конфиденциальности](site/content/001-privacy-policy/README.md) — implemented and architecture-audited 2026-11-03; AF-001/AF-002 verified, test typing/import groups fixed; focused checks passed; HTTP/browser/build unrun.
 

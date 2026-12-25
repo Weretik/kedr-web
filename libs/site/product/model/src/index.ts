@@ -9,7 +9,7 @@ export type {
   ProductIndexFailureReason,
 } from './lib/entities/product-index';
 export type { ProductResult } from './lib/results/product-result';
-export { productPath, isValidProductSlug } from './lib/paths/product-paths';
+export { modelDocumentPath, productPath, isValidProductSlug } from './lib/paths/product-paths';
 export { getProductPurchaseMode, isValidProductQuantity } from './lib/purchase/purchase-policy';
 export type { ProductPurchaseMode } from './lib/purchase/purchase-policy';
 export type {
@@ -17,6 +17,9 @@ export type {
   SiteModelAxis,
   SiteModelAxisValue,
   SiteModelCharacteristic,
+  SiteModelDocument,
+  SiteModelDocumentFile,
+  SiteModelDocumentResult,
   SiteModelProduct,
   SiteModelResult,
   SiteModelSelection,
