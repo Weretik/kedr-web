@@ -1,5 +1,4 @@
 import { dataYearsLabel } from '@admin/reports/model';
-import { AdminPageHeader } from '@admin/shared/ui';
 import { Alert, Stack } from '@mui/material';
 
 import { InsightRequestState } from '../../components/insights/insight-request-state';
@@ -15,7 +14,6 @@ export function SeasonalityPage() {
 
   return (
     <Stack component="section" spacing={3}>
-      <AdminPageHeader title="Сезонність" />
       <SeasonFilters
         dataYears={dataYears}
         onSearchChange={view.setSearch}
@@ -27,7 +25,7 @@ export function SeasonalityPage() {
         <InsightRequestState
           error={error}
           isError={isError}
-          notFound="Ще немає жодного місяця. Завантажте звіт 1С у «Завантаження даних»."
+          notFound="Ще немає жодного місяця. Завантажте звіт 1С у «Дані → Завантаження»."
           onRetry={() => void refetch()}
         />
       ) : !data.enoughData ? (

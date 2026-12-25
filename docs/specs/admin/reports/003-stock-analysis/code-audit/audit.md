@@ -53,3 +53,15 @@ The admin has no client targets of its own; it relies on the backend [quality ta
 | Scenarios proved                        | ✅ SC-16 shell spec; SC-17…SC-22 «Склад» page specs; SC-23 data uploads; SC-24 matching; SC-25 ABC; SC-26 product block and product page |
 
 No open finding blocks delivery; AF-006 waits for the owner's E2E permission.
+
+## Addendum 2026-12-25: three pages with tabs (R-38)
+
+- **Scope:** the changed files of `libs/admin/reports/{ui,feature}` and `libs/admin/core/shell`; local review after the change by skill `frontend-code-audit`, no browser run (not permitted without the owner's separate consent).
+- **Quality targets:** unchanged, step 0 above; the tab row adds no request, each report still loads its own chunk and data.
+- **Checks:** ui stays router-free (tabs come from feature, the settings slot is a React context); the shell knows the tab addresses only as literals, as before; every report has exactly one tab (`report-sections.spec.ts`); structure check without deviations; no mutation changed; access unchanged (`guardSection('reports.sales')`).
+
+| ID     | Severity | Finding                                                                                                                                    | Status                                                                                    |
+| ------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| AF-101 | Medium   | The shell mounted the whole page again for every address (`key={pathname}`), so a tab click would drop the tab row and the keyboard focus. | Fixed and verified: `pageKey` with a spec; SC-28 checks that the same tab stays in place. |
+| AF-102 | Medium   | With one key for all tabs a crashed report would keep the 500 page after opening another tab.                                              | Fixed and verified: `RouteErrorBoundary` clears the error by `resetKey`, with a spec.     |
+| AF-103 | Low      | `NavigationItem.section` and `NavigationCaption` had no users left.                                                                        | Fixed: removed.                                                                           |

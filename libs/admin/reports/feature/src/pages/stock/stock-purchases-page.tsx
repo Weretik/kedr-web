@@ -45,7 +45,7 @@ export function StockPurchasesPage() {
     : '';
 
   return (
-    <StockPageFrame title="Закупки" view={view}>
+    <StockPageFrame view={view}>
       {report ? (
         <>
           <Appear>

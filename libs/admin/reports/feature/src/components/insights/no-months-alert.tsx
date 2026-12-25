@@ -10,7 +10,7 @@ interface NoMonthsAlertProps {
 
 /** Nothing stored yet, or the list of months failed. */
 export function NoMonthsAlert({
-  emptyText = 'Ще немає жодного місяця. Завантажте звіт 1С у «Завантаження даних».',
+  emptyText = 'Ще немає жодного місяця. Завантажте звіт 1С у «Дані → Завантаження».',
   monthsError,
   noMonths,
   onRetry,

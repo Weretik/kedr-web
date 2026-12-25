@@ -129,81 +129,31 @@ describe('AdminNavigation by role', () => {
     );
   });
 
-  it('gives an admin the «Звіти» block with «Аналіз», «Склад» and «Дані» captions (SC-9, 003 SC-16)', () => {
+  it('gives an admin three pages in «Звіти» (SC-9, 003 SC-16)', () => {
     renderNavigation(true);
     const reports = screen.getByRole('button', { name: 'Звіти' });
     fireEvent.click(reports);
 
     const panel = document.getElementById(reports.getAttribute('aria-controls') ?? '');
-    const entries = [...(panel?.querySelectorAll('li') ?? [])].map((item) =>
-      item.querySelector('a') ? item.textContent : `[${item.textContent}]`,
-    );
-    expect(entries).toEqual([
-      '[Аналіз]',
-      'Огляд продажів',
-      'Продажі по місяцях',
-      'Провисання та понаднорма',
-      'Нові й втрачені',
-      'ABC і великі покупці',
-      'Сезонність',
-      'Що запропонувати',
-      '[Склад]',
-      'Склад: підсумок',
-      'Залежі',
-      'Закупки',
-      'Що закупити',
-      'Оборотність',
-      'Розбіжності',
-      '[Дані]',
-      'Завантаження даних',
-      'Зіставлення',
-      'Звʼязки назв',
-    ]);
     expect(
-      ['Нові й втрачені', 'ABC і великі покупці', 'Сезонність', 'Що запропонувати'].map((name) =>
-        screen.getByRole('link', { name }).getAttribute('href'),
-      ),
+      [...(panel?.querySelectorAll('a') ?? [])].map((link) => [
+        link.textContent,
+        link.getAttribute('href'),
+      ]),
     ).toEqual([
-      '/reports/buyer-flow',
-      '/reports/abc',
-      '/reports/seasonality',
-      '/reports/buyer-suggestions',
-    ]);
-    expect(
-      ['Склад: підсумок', 'Розбіжності', 'Завантаження даних', 'Зіставлення'].map((name) =>
-        screen.getByRole('link', { name }).getAttribute('href'),
-      ),
-    ).toEqual([
-      '/reports/stock/summary',
-      '/reports/stock/discrepancies',
-      '/reports/uploads',
-      '/reports/matching',
+      ['Аналіз продажів', '/reports/overview'],
+      ['Аналіз складу', '/reports/stock/summary'],
+      ['Дані', '/reports/uploads'],
     ]);
   });
 
-  it('shows no captions when the drawer is collapsed', () => {
-    render(
-      <MemoryRouter>
-        <AdminShellSessionProvider
-          onLogout={async () => undefined}
-          profileHref="/profile"
-          user={{
-            avatarUrl: null,
-            isAdmin: true,
-            permissions: adminPermissions,
-            email: 'staff@kedr.ua',
-            fullName: 'Staff',
-            roleLabel: 'Роль',
-            roleBadge: 'Role',
-            cabinetTitle: 'Кабінет',
-          }}
-        >
-          <AdminNavigation isCollapsed />
-        </AdminShellSessionProvider>
-      </MemoryRouter>,
-    );
-
-    expect(screen.queryByText('Аналіз')).toBeNull();
+  it.each([
+    ['/reports/abc', 'Аналіз продажів'],
+    ['/reports/stock/slow', 'Аналіз складу'],
+    ['/reports/name-links', 'Дані'],
+  ])('keeps the page of the tab %s active in «Звіти» (003 SC-16)', (path, name) => {
+    renderNavigation(true, path);
+    expect(screen.getByRole('link', { current: 'page' }).textContent).toBe(name);
   });
 
   it('hides the «Звіти» block from a manager', () => {

@@ -20,7 +20,7 @@ export function StockSlowPage() {
   const report = data && !isError && data.month === month ? data : null;
 
   return (
-    <StockPageFrame title="Залежі" view={view}>
+    <StockPageFrame view={view}>
       {report ? (
         <>
           <Appear>

@@ -1,5 +1,4 @@
 import { uploadDataKinds } from '@admin/reports/model';
-import { AdminPageHeader } from '@admin/shared/ui';
 import { Stack, ToggleButton, ToggleButtonGroup } from '@mui/material';
 
 import { SalesUploadsView } from '../../components/sales-data/sales-uploads-view';
@@ -29,7 +28,6 @@ export function DataUploadsPage() {
   );
   return (
     <Stack component="section" spacing={3}>
-      <AdminPageHeader title="Завантаження даних" />
       {data === 'sales' ? (
         <SalesUploadsView switcher={switcher} />
       ) : (

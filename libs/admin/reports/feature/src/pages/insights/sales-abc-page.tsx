@@ -1,5 +1,4 @@
 import { abcViews } from '@admin/reports/model';
-import { AdminPageHeader } from '@admin/shared/ui';
 import { Stack, ToggleButton, ToggleButtonGroup } from '@mui/material';
 
 import { AbcSalesView } from '../../components/abc/abc-sales-view';
@@ -29,7 +28,6 @@ export function SalesAbcPage() {
   );
   return (
     <Stack component="section" spacing={3}>
-      <AdminPageHeader title="ABC і великі покупці" />
       {view === 'matrix' ? <StockMatrixView lead={views} /> : <AbcSalesView lead={views} />}
     </Stack>
   );
