@@ -4,7 +4,7 @@ import {
   type PickedPhoto,
   type ProfileApi,
 } from '@mobile/profile/data-access';
-import { isAdministrator, roleLabel } from '@mobile/profile/model';
+import { roleLabel } from '@mobile/profile/model';
 import { EmailForm, NameForm, PasswordForm, ProfileHeader } from '@mobile/profile/ui';
 import { AppText, createStyles, useStyles } from '@mobile/shared/ui';
 import { View } from 'react-native';
@@ -89,7 +89,7 @@ export function CabinetProfile({
       ) : null}
       {editing === null ? (
         <CabinetProfileActions
-          isAdmin={isAdministrator(user.roles)}
+          isAdmin={user.roles.includes('Admin')}
           onOpen={profile.open}
           online={online}
         />
