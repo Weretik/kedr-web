@@ -12,7 +12,10 @@ interface SectionAccessProviderProps {
 
 /** Sets what the role may do for every page and panel inside it. */
 export function SectionAccessProvider({ value, children }: SectionAccessProviderProps) {
-  const { canEdit, canDelete } = value;
-  const access = useMemo(() => ({ canEdit, canDelete }), [canEdit, canDelete]);
+  const { canEdit, canDelete, canEditSeo } = value;
+  const access = useMemo(
+    () => ({ canEdit, canDelete, canEditSeo }),
+    [canEdit, canDelete, canEditSeo],
+  );
   return <SectionAccessContext.Provider value={access}>{children}</SectionAccessContext.Provider>;
 }

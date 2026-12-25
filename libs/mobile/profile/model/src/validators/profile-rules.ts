@@ -27,6 +27,12 @@ export function validateNewPassword(password: string, repeat: string): string | 
   return null;
 }
 
-/** «Адміністратор» or «Менеджер», as the Admin shows the role. */
-export const roleLabel = (roles: readonly string[]): string =>
-  roles.includes('Admin') ? 'Адміністратор' : 'Менеджер';
+/** «Адміністратор» and «SEO-адмін» change their own e-mail and password. */
+export const isAdministrator = (roles: readonly string[]): boolean =>
+  roles.includes('Admin') || roles.includes('SeoAdmin');
+
+/** «SEO-адмін», «Адміністратор» or «Менеджер», as the Admin shows the role. */
+export const roleLabel = (roles: readonly string[]): string => {
+  if (roles.includes('SeoAdmin')) return 'SEO-адмін';
+  return roles.includes('Admin') ? 'Адміністратор' : 'Менеджер';
+};

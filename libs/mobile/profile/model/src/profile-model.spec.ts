@@ -1,4 +1,5 @@
 import {
+  isAdministrator,
   profileErrorMessage,
   roleLabel,
   validateEmail,
@@ -20,6 +21,13 @@ describe('profile rules', () => {
   it('names the role (SC-021)', () => {
     expect(roleLabel(['Manager'])).toBe('Менеджер');
     expect(roleLabel(['Manager', 'Admin'])).toBe('Адміністратор');
+    expect(roleLabel(['SeoAdmin'])).toBe('SEO-адмін');
+  });
+
+  it('lets both administrator roles change their own e-mail and password', () => {
+    expect(isAdministrator(['Admin'])).toBe(true);
+    expect(isAdministrator(['SeoAdmin'])).toBe(true);
+    expect(isAdministrator(['Manager'])).toBe(false);
   });
 
   it('explains server refusals (SC-022)', () => {

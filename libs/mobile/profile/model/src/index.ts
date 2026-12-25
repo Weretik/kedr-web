@@ -1,5 +1,6 @@
 export { profileErrorMessage, type ProfileFailure } from './mappers/profile-error-message';
 export {
+  isAdministrator,
   maxEmailLength,
   maxNameLength,
   maxPasswordLength,
