@@ -1,6 +1,6 @@
 # Kedr Web Technologies
 
-**Package manager:** npm, Node from `.nvmrc`. Exact versions live in the manifests: root `package.json` and `package-lock.json`, and `apps/mobile/package.json` with its own `package-lock.json` for standalone EAS installs. Read them directly instead of copying versions here.
+**Package manager:** npm, Node from `.nvmrc`. Exact versions live in the manifests: root `package.json` and `apps/mobile/package.json`, with one `package-lock.json` at the root. The mobile app is an npm workspace, so EAS Build runs `npm ci` at the root and uses the same lock file. Read them directly instead of copying versions here.
 
 ## Stack composition
 

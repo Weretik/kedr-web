@@ -215,7 +215,12 @@
     "jsdom": "$jsdom",
     "plist": "^5.2.2",
     "domutils": "^4.1.2",
-    "@types/jsdom": "^30.0.0"
+    "@types/jsdom": "^30.0.0",
+    "css-what": "^8.1.0",
+    "terser": "^5.51.4",
+    "glob@>=9": "^14.0.6",
+    "minimatch@>=7": "^11.0.10",
+    "semver@>=7": "^7.8.6"
   },
   "nx": {}
 }
