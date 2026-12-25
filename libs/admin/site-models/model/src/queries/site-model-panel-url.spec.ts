@@ -5,6 +5,7 @@ import { readSiteModelPanel, siteModelPanelKey, writeSiteModelPanel } from './si
 describe('site model panel URL', () => {
   it.each([
     ['edit-5', { kind: 'edit', modelId: 5 }],
+    ['documents-5', { kind: 'documents', modelId: 5 }],
     ['new', { kind: 'new' }],
     ['add-m7', { kind: 'add', target: { modelId: 7 } }],
     ['add-p11', { kind: 'add', target: { productId: 11 } }],
@@ -36,5 +37,6 @@ describe('site model panel URL', () => {
   it('gives each panel its key', () => {
     expect(siteModelPanelKey({ kind: 'add', target: { modelId: 2 } })).toBe('add-m2');
     expect(siteModelPanelKey({ kind: 'edit', modelId: 2 })).toBe('edit-2');
+    expect(siteModelPanelKey({ kind: 'documents', modelId: 2 })).toBe('documents-2');
   });
 });

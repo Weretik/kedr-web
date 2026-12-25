@@ -45,5 +45,10 @@ export const ru: ProductDictionary = {
   allVariants: 'Все варианты',
   description: 'Описание',
   characteristics: 'Характеристики',
+  documentsLink: 'Инструкции и документы',
+  documents: 'Документы',
+  download: 'Скачать',
+  kilobytes: 'КБ',
+  megabytes: 'МБ',
   otherModels: 'Другие модели в категории',
 };

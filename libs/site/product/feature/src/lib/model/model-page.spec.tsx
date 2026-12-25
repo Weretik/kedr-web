@@ -70,6 +70,7 @@ const model: SiteModel = {
   ],
   products: [variant('1', 'khrom', true, true), variant('2', 'zoloto', false)],
   characteristics: [{ name: 'Матеріал', values: ['Сталь'] }],
+  documents: [],
   isClosedFromSearch: false,
 };
 
@@ -139,6 +140,23 @@ describe('ModelPage', () => {
         available: false,
       }),
     ]);
+  });
+
+  it('links to the documents above the description, and shows no block without them (spec 004)', async () => {
+    const render = async () =>
+      renderToStaticMarkup(
+        await ModelPage({ locale: 'uk', slug: 'zavisa-flush', searchParams: {} }),
+      );
+    expect(await render()).not.toContain('Інструкції та документи');
+
+    vi.mocked(getSiteModel).mockResolvedValue({
+      kind: 'ok',
+      model: { ...model, documents: [{ id: 7, title: 'Паспорт завіси', sizeBytes: 2048 }] },
+    });
+    const html = await render();
+    expect(html).toContain('Інструкції та документи (1)');
+    expect(html).toContain('href="/uk/product/zavisa-flush/documents/7"');
+    expect(html.indexOf('Паспорт завіси')).toBeLessThan(html.indexOf('<h2>Повний опис</h2>'));
   });
 
   it('opens the variant of the query and offers in-stock variants when it is out of stock', async () => {

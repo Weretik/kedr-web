@@ -28,3 +28,6 @@ export { SiteModelMainCard } from './details/model-summary/site-model-main-card'
 export { SiteModelSeoSummaryCard } from './details/model-summary/site-model-seo-summary-card';
 export { SiteModelProductsPreview } from './tables/models-expand/site-model-products-preview';
 export type { SiteModelPreviewEditing } from './tables/models-expand/site-model-preview-item';
+export { SiteModelDocumentsCard } from './details/model-documents/site-model-documents-card';
+export { PdfFileButton } from './panels/model-documents/pdf-file-button';
+export { SiteModelDocumentFields } from './panels/model-documents/site-model-document-fields';

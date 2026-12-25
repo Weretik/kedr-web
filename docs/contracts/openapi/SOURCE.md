@@ -2,8 +2,8 @@
 
 - Repository: `Weretik/KedrStore`
 - Source: `docs/sdd/contracts/openapi.json` (generated from the backend code on every build)
-- Ref: `master`
-- Commit: `95b9f764f4c1ce2957255d1e40d828796b818b75`
+- Ref: `feat/site-model-documents`
+- Commit: `10b91006df294cf480c0078944457780db192a99`
 
 This directory is machine-managed; do not edit it by hand. Refresh it from the backend default branch with:
 

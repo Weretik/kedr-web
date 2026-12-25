@@ -2,6 +2,7 @@ import { localizedPath } from '@site/core/i18n';
 import {
   getProductPurchaseMode,
   inStockAlternatives,
+  modelDocumentPath,
   modelAxisOptions,
   modelSelectionQuery,
   productPath,
@@ -10,7 +11,7 @@ import {
 
 import type { Locale } from '@site/core/i18n';
 import type { SiteModel, SiteModelProduct } from '@site/product/model';
-import type { ModelVariantGroupView } from '@site/product/ui';
+import type { ModelDocumentView, ModelVariantGroupView } from '@site/product/ui';
 
 /** A variants-table row; the app hands it to the cart owner without a product import there. */
 export type ModelVariantRow = {
@@ -71,5 +72,12 @@ export function modelVariantRows(
     details: selectionLabel(model, product),
     href: variantHref(locale, model, product),
     current: product.slug === current.slug,
+  }));
+}
+
+export function modelDocumentViews(locale: Locale, model: SiteModel): ModelDocumentView[] {
+  return model.documents.map((document) => ({
+    ...document,
+    href: localizedPath(locale, modelDocumentPath(model.slug, document.id)),
   }));
 }

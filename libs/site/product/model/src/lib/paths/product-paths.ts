@@ -13,3 +13,8 @@ export function productPath(slug: string): string {
   if (!isValidProductSlug(slug)) throw new TypeError('A product slug must be a safe path segment');
   return `/product/${encodeURIComponent(slug)}`;
 }
+
+/** A document of a model on our own domain, without the locale (spec site/product/004 R-04). */
+export function modelDocumentPath(modelSlug: string, documentId: number): string {
+  return `${productPath(modelSlug)}/documents/${documentId}`;
+}

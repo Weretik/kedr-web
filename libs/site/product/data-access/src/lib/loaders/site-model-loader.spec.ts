@@ -63,6 +63,9 @@ const modelDto = {
     { code: 'material', name: 'Матеріал', values: ['Сталь'] },
     { code: 'empty', name: 'Порожня', values: [' '] },
   ],
+  documents: [
+    { id: 7, title: 'Паспорт', sizeBytes: 2048, url: 'https://images-kedr.cdn.express/a.pdf' },
+  ],
 };
 
 describe('getSiteModel', () => {
@@ -111,6 +114,7 @@ describe('getSiteModel', () => {
           },
         ],
         characteristics: [{ name: 'Матеріал', values: ['Сталь'] }],
+        documents: [{ id: 7, title: 'Паспорт', sizeBytes: 2048 }],
       },
     });
     expect(cacheTag.mock.calls.flat()).toEqual(

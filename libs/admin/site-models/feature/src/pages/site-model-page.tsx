@@ -63,6 +63,7 @@ export function SiteModelPage() {
         model={model}
         onAdd={() => panels.openAddToModel({ modelId: model.id })}
         onEditAttributes={setEdited}
+        onEditDocuments={() => panels.openDocuments(model.id)}
       />
       <ProductAttributesPanel onClose={() => setEdited(undefined)} product={edited} />
       <NoticeSnackbar message={notice} onClose={() => setNotice(null)} />

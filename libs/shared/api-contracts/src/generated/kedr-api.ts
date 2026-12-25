@@ -1369,6 +1369,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/site-models/{id}/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the model's documents in site order */
+        get: operations["getAdminSiteModelDocuments"];
+        /**
+         * Save the model's documents
+         * @description Replaces the whole list in the sent order: titles, added, replaced and removed files. The file of a removed or replaced document is deleted. Only an accepted model has documents (409 for a proposed one); up to 10.
+         */
+        put: operations["setAdminSiteModelDocuments"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/site-models/document-files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload a PDF for a model document
+         * @description A PDF (checked by content) up to 20 MB. Nothing on the site changes: send `fileId` with the save of the model's documents.
+         */
+        post: operations["uploadAdminSiteModelDocumentFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/articles": {
         parameters: {
             query?: never;
@@ -6129,6 +6170,14 @@ export interface components {
             name: string;
             values: string[];
         };
+        PublicSiteModelDocumentDto: {
+            /** Format: int32 */
+            id: number;
+            title: string;
+            /** Format: int64 */
+            sizeBytes: number;
+            url: string;
+        };
         PublicSiteModelDto: {
             slug: string;
             name: string;
@@ -6141,6 +6190,7 @@ export interface components {
             products: components["schemas"]["PublicSiteModelProductDto"][];
             characteristics: components["schemas"]["PublicSiteModelCharacteristicDto"][];
             isClosedFromSearch: boolean;
+            documents: components["schemas"]["PublicSiteModelDocumentDto"][];
         };
         PublicSiteModelFilterDto: {
             code: string;
@@ -6724,6 +6774,19 @@ export interface components {
         SetSiteModelAxesRequest: {
             attributeIds?: number[];
         };
+        SetSiteModelDocumentItem: {
+            /** Format: int32 */
+            id?: null | number;
+            /** Format: int64 */
+            fileId?: number;
+            titleUk?: string;
+            titleRu?: null | string;
+        };
+        SetSiteModelDocumentsRequest: {
+            /** Format: uint32 */
+            version?: null | number;
+            items?: components["schemas"]["SetSiteModelDocumentItem"][];
+        };
         SetSiteModelTextRequest: {
             shortDescription?: null | string;
             description?: null | string;
@@ -6774,6 +6837,31 @@ export interface components {
             attributeId: number;
             name: string;
             values: string[];
+        };
+        SiteModelDocumentDto: {
+            /** Format: int32 */
+            id: number;
+            /** Format: int64 */
+            fileId: number;
+            titleUk: string;
+            titleRu: string;
+            fileName: string;
+            /** Format: int64 */
+            sizeBytes: number;
+            url: string;
+        };
+        SiteModelDocumentFileDto: {
+            /** Format: int64 */
+            fileId: number;
+            fileName: string;
+            /** Format: int64 */
+            sizeBytes: number;
+            url: string;
+        };
+        SiteModelDocumentsDto: {
+            /** Format: uint32 */
+            version: number;
+            items: components["schemas"]["SiteModelDocumentDto"][];
         };
         SiteModelDto: {
             /** Format: int32 */
@@ -11565,6 +11653,168 @@ export interface operations {
                 content: {
                     "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
+            };
+        };
+    };
+    getAdminSiteModelDocuments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SiteModelDocumentsDto"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    setAdminSiteModelDocuments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetSiteModelDocumentsRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SiteModelDocumentsDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    uploadAdminSiteModelDocumentFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    file?: components["schemas"]["IFormFile"];
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SiteModelDocumentFileDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Payload Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
