@@ -1,4 +1,4 @@
-import { administratorRole } from './staff-account';
+import { isAdministratorRole } from './staff-account';
 
 import type { StaffRole } from './staff-account';
 
@@ -14,4 +14,4 @@ export interface StaffProfile {
 
 /** Only an administrator changes their own email and password; a manager changes name and photo. */
 export const canChangeOwnCredentials = (profile: StaffProfile): boolean =>
-  profile.role === administratorRole;
+  isAdministratorRole(profile.role);

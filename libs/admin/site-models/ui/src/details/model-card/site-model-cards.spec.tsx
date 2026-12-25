@@ -1,3 +1,4 @@
+import { SectionAccessProvider } from '@admin/shared/access';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -148,6 +149,23 @@ describe('model card', () => {
         seoDescription: '',
       }),
     );
+  });
+
+  it('shows the SEO title and description read-only without the SEO right', () => {
+    render(
+      <SectionAccessProvider value={{ canEdit: true, canDelete: true, canEditSeo: false }}>
+        <SiteModelTextsCard
+          error={null}
+          model={model}
+          onPickPicture={vi.fn()}
+          onSave={vi.fn()}
+          saving={false}
+        />
+      </SectionAccessProvider>,
+    );
+
+    expect((screen.getByLabelText('SEO-заголовок') as HTMLInputElement).readOnly).toBe(true);
+    expect((screen.getByLabelText('SEO-опис') as HTMLTextAreaElement).readOnly).toBe(true);
   });
 
   it('saves the description with its formatting and a library picture', async () => {

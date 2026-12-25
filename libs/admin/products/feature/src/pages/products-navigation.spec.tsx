@@ -1,3 +1,4 @@
+import { SectionAccessProvider } from '@admin/shared/access';
 import { routerLinkComponents } from '@admin/shared/routing';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { fireEvent, render as renderUi, screen, waitFor, within } from '@testing-library/react';
@@ -227,17 +228,21 @@ describe('products navigation context', () => {
     expect(screen.getByTestId('location').textContent).not.toContain('missingPage=3');
   });
 
-  it('edits photos for everyone, the address and «Показувати на сайті» for administrators (spec 002 SC-004)', () => {
-    const renderDetails = (canEditSlug: boolean) =>
+  it('edits photos for everyone, the address and «Показувати на сайті» with their rights (spec 002 SC-004)', () => {
+    const renderDetails = (canEditSite: boolean) =>
       render(
-        <MemoryRouter initialEntries={['/catalog/cable']}>
-          <Routes>
-            <Route
-              element={<ProductDetailsPage canEditSlug={canEditSlug} />}
-              path="/catalog/:productSlug"
-            />
-          </Routes>
-        </MemoryRouter>,
+        <SectionAccessProvider
+          value={{ canEdit: true, canDelete: canEditSite, canEditSeo: canEditSite }}
+        >
+          <MemoryRouter initialEntries={['/catalog/cable']}>
+            <Routes>
+              <Route
+                element={<ProductDetailsPage canEditSite={canEditSite} />}
+                path="/catalog/:productSlug"
+              />
+            </Routes>
+          </MemoryRouter>
+        </SectionAccessProvider>,
       );
 
     const { unmount } = renderDetails(false);
@@ -256,6 +261,23 @@ describe('products navigation context', () => {
       (within(panel).getByRole('textbox', { name: /^Адреса/ }) as HTMLInputElement).value,
     ).toBe('cable');
     expect(within(panel).getByText('Показувати на сайті')).toBeTruthy();
+  });
+
+  it('keeps the address out of the panel without the SEO right', () => {
+    render(
+      <SectionAccessProvider value={{ canEdit: true, canDelete: true, canEditSeo: false }}>
+        <MemoryRouter initialEntries={['/catalog/cable']}>
+          <Routes>
+            <Route element={<ProductDetailsPage canEditSite />} path="/catalog/:productSlug" />
+          </Routes>
+        </MemoryRouter>
+      </SectionAccessProvider>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Редагувати' }));
+    const panel = screen.getByRole('dialog', { name: 'Редагування товару' });
+    expect(within(panel).getByText('Показувати на сайті')).toBeTruthy();
+    expect(within(panel).queryByRole('textbox', { name: /^Адреса/ })).toBeNull();
   });
 
   it('shows the site model block the app gives for the product (site models spec 001 SC-011)', () => {
@@ -408,7 +430,7 @@ describe('products navigation context', () => {
       <MemoryRouter initialEntries={['/catalog/cable']}>
         <Location />
         <Routes>
-          <Route element={<ProductDetailsPage canEditSlug />} path="/catalog/:productSlug" />
+          <Route element={<ProductDetailsPage canEditSite />} path="/catalog/:productSlug" />
         </Routes>
       </MemoryRouter>,
     );

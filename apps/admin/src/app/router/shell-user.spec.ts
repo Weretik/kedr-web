@@ -33,6 +33,14 @@ describe('toShellUser', () => {
     expect(toShellUser(userWith(['Admin'])).isAdmin).toBe(true);
   });
 
+  it('treats «SEO-адмін» as an administrator with its own name', () => {
+    expect(toShellUser(userWith(['SeoAdmin']))).toMatchObject({
+      cabinetTitle: 'Кабінет SEO-адміна',
+      isAdmin: true,
+      roleLabel: 'SEO-адмін',
+    });
+  });
+
   it('names a role made in «Ролі та доступ» by its title', () => {
     const shellUser = toShellUser({ ...userWith(['role-1']), roleTitle: 'Склад' });
 

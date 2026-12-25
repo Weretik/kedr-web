@@ -13,13 +13,17 @@ const allCodes = (catalog: PermissionCatalog): string[] => [
   ...catalog.specials.map((special) => special.code),
 ];
 
-/** «Доступ» column of the list: «Усе», the menu blocks the role may view, or «—». */
+/** Only the locked «SEO-адмін» holds it (spec identity/004); the catalog of rights does not offer it. */
+const changesSeo = (permissions: ReadonlySet<string>): boolean => permissions.has('extra.seo');
+
+/** «Доступ» column of the list: «Усе» (with or without the SEO changes), the menu blocks the role may view, or «—». */
 export function roleAccessSummary(
   permissions: ReadonlySet<string>,
   isLocked: boolean,
   catalog: PermissionCatalog,
 ): string {
-  if (isLocked || allCodes(catalog).every((code) => permissions.has(code))) return 'Усе';
+  if (isLocked || allCodes(catalog).every((code) => permissions.has(code)))
+    return changesSeo(permissions) ? 'Усе' : 'Усе, крім змін SEO';
   const groups = catalog.groups
     .filter((group) =>
       group.sections.some((section) => permissions.has(permissionCode(section.code, 'view'))),
@@ -27,6 +31,12 @@ export function roleAccessSummary(
     .map((group) => group.title);
   return groups.length > 0 ? groups.join(', ') : '—';
 }
+
+/** What the view panel says of a locked role instead of its rights. */
+export const lockedRoleNote = (permissions: ReadonlySet<string>): string =>
+  changesSeo(permissions)
+    ? 'Роль має всі права, зокрема на нові розділи, і лише вона змінює SEO. Змінити або видалити цю роль не можна.'
+    : 'Роль має всі права, зокрема на нові розділи, а SEO лише переглядає. Змінити або видалити цю роль не можна.';
 
 /** One line under a group in the read-only panel, for example «перегляд 7 · редагування 2». */
 export function groupSummary(permissions: ReadonlySet<string>, group: PermissionGroup): string {

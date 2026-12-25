@@ -3,6 +3,7 @@
 - **Application:** Admin React (`apps/admin`)
 - **Status:** Implemented 2026-12-16: stage 2 (branch `feat/role-permissions-admin`) and stage 3, buttons inside pages (branch `feat/role-permissions-in-pages`)
 - **Backend:** KedrStore spec `identity/003-role-permissions` (`/api/admin/roles`, `permissions` and `roleTitle` in `session/me`, ADR-0020)
+- **Changed by:** [003 SEO administrator](../003-seo-administrator/README.md): a second locked role, and SEO edits leave every other role
 - **Source:** owner request in the project thread of 2026-12-16; concept boards approved («давай внедряй годиться»)
 
 ## Goal and scope

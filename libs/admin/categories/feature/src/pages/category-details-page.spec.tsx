@@ -1,4 +1,5 @@
 import { emptyCategoryContent } from '@admin/categories/model';
+import { SectionAccessProvider } from '@admin/shared/access';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -144,6 +145,27 @@ describe('CategoryDetailsPage', () => {
     expect(screen.getByRole('textbox', { name: /^Адреса/ })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Готово' }));
     expect(screen.queryByLabelText('Українською')).toBeNull();
+  });
+
+  it('keeps the address and the SEO texts read-only without the SEO right', () => {
+    render(
+      <SectionAccessProvider value={{ canEdit: true, canDelete: true, canEditSeo: false }}>
+        <MemoryRouter initialEntries={['/categories/5']}>
+          <Routes>
+            <Route element={<CategoryDetailsPage canEdit />} path="/categories/:categoryId" />
+          </Routes>
+        </MemoryRouter>
+      </SectionAccessProvider>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Редагувати' }));
+    expect(screen.getByLabelText('Українською')).toBeTruthy();
+    expect(screen.queryByRole('textbox', { name: /^Адреса/ })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Готово' }));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Немає тексту RU' }));
+    expect(screen.getAllByText('Як у Google')).toHaveLength(2);
+    expect(screen.getAllByRole('button', { name: 'Редагувати' })).toHaveLength(1);
   });
 
   it('opens the SEO tab from «Що бракує» and saves the Ukrainian text (SC-005)', async () => {

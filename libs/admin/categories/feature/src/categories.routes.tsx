@@ -7,7 +7,7 @@ const CategoriesPage = lazy(() => import('./pages/categories-page'));
 const CategoryDetailsPage = lazy(() => import('./pages/category-details-page'));
 
 export interface CategoriesRouteOptions {
-  /** Hook from the app: whether the signed-in user may edit addresses and texts and see deleted rows. */
+  /** Hook from the app: whether the signed-in user may change site names and placement and see deleted rows. */
   useCanEditCatalog: () => boolean;
 }
 

@@ -538,7 +538,7 @@ export interface paths {
         get?: never;
         /**
          * Change a group slug
-         * @description Admin or Seo only. The old slug goes to the slug history and is never given to another group.
+         * @description The SEO administrator only. The old slug goes to the slug history and is never given to another group.
          */
         put: operations["changeAdminProductGroupSlug"];
         post?: never;
@@ -1239,7 +1239,7 @@ export interface paths {
         get?: never;
         /**
          * Save the model's texts in one language
-         * @description All four texts are replaced; a missing or blank text is stored empty. DescriptionHtml keeps paragraphs, headings, lists, links and pictures of the media library.
+         * @description All four texts are replaced; a missing or blank text is stored empty. DescriptionHtml keeps paragraphs, headings, lists, links and pictures of the media library. Changing the SEO title or description takes the SEO administrator; anyone else sends them as they are stored.
          */
         put: operations["setAdminSiteModelText"];
         post?: never;
@@ -1422,7 +1422,7 @@ export interface paths {
         put?: never;
         /**
          * Create an article
-         * @description An empty `slug` is generated from the Ukrainian title (KMU-2010 transliteration, `-2`, `-3`… on a clash). `bodyHtml` is sanitized to p, br, strong, em, ul, ol, li, h2, h3, blockquote, and a[href] (http, https, or a path starting with `/`). Not idempotent: repeating the request creates another article.
+         * @description An empty `slug` is generated from the Ukrainian title (KMU-2010 transliteration, `-2`, `-3`… on a clash). `bodyHtml` is sanitized to p, br, strong, em, ul, ol, li, h2, h3, blockquote, and a[href] (http, https, or a path starting with `/`). Only the SEO administrator sends `slug`, `seoTitle` and `metaDescription`; anyone else leaves them empty. Not idempotent: repeating the request creates another article.
          */
         post: operations["createAdminArticle"];
         delete?: never;
@@ -1442,7 +1442,7 @@ export interface paths {
         get: operations["getAdminArticle"];
         /**
          * Replace an article's slug, date, publication flag, and both texts
-         * @description Full replacement; `slug` is required and must not belong to another article. Repeating it is safe.
+         * @description Full replacement; `slug` is required and must not belong to another article. Changing `slug`, `seoTitle` or `metaDescription` takes the SEO administrator; anyone else sends them as they are stored. Repeating it is safe.
          */
         put: operations["updateAdminArticle"];
         post?: never;
@@ -11869,6 +11869,15 @@ export interface operations {
                     "application/problem+json": components["schemas"]["ProblemDetails"];
                 };
             };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
         };
     };
     getAdminArticle: {
@@ -11928,6 +11937,15 @@ export interface operations {
             };
             /** @description Bad Request */
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

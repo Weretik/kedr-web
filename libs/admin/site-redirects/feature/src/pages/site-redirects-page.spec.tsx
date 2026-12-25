@@ -112,7 +112,7 @@ describe('SiteRedirectsPage', () => {
 
   it('shows a role that may only view no add, edit or delete', () => {
     render(
-      <SectionAccessProvider value={{ canEdit: false, canDelete: false }}>
+      <SectionAccessProvider value={{ canEdit: false, canDelete: false, canEditSeo: false }}>
         <MemoryRouter initialEntries={['/site-redirects']}>
           <SiteRedirectsPage />
         </MemoryRouter>
@@ -127,7 +127,7 @@ describe('SiteRedirectsPage', () => {
 
   it('keeps edit but hides delete for a role without delete', () => {
     render(
-      <SectionAccessProvider value={{ canEdit: true, canDelete: false }}>
+      <SectionAccessProvider value={{ canEdit: true, canDelete: false, canEditSeo: false }}>
         <MemoryRouter initialEntries={['/site-redirects']}>
           <SiteRedirectsPage />
         </MemoryRouter>
