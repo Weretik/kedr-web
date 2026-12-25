@@ -10,7 +10,7 @@ A visitor finds the instructions and other PDF files of a model at once and down
 
 ## Rules
 
-- R-01 **Nothing without files.** A model with no documents shows neither the link nor the block. A product shown without a model has no documents.
+- R-01 **Nothing without files.** A model with no documents shows neither the link nor the block. A product shown without a model has no documents. A backend without this field means no files, so the page never depends on the release order.
 - R-02 **Link.** «Інструкції та документи (N)» stands under the quantity and «У кошик», before the wholesale note, and leads to `#documents` on the same page.
 - R-03 **Block.** «Документи» follows the variants table and stands above «Опис». A row: file icon, title (opens the PDF in a new tab), «PDF · 2,4 МБ», «Завантажити» (icon only on phones, 44px). The order is the admin's; the title is in the page language, Ukrainian when there is no Russian one (backend).
 - R-04 **Address and file name.** Files are served from `/{locale}/product/{slug}/documents/{id}` and streamed from the CDN, because browsers ignore the `download` name for another domain. The file is named by its title.

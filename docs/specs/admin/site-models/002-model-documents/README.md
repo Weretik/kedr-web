@@ -49,12 +49,13 @@ Staff add PDF files (instructions and similar) to a site model, name them in Ukr
 
 Skill `frontend-code-audit`, scope: this feature in Admin and Site. Targets come from the backend quality targets (API read P95 ≤ 1 s, write P95 ≤ 2 s) and Core Web Vitals «good» for public pages (not measured yet), so there is no speed verdict. The model page makes no new request for documents; the file route makes one API read and one CDN read per download.
 
-| ID    | Severity | Finding                                                                                     | Status                                                                                          |
-| ----- | -------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| AF-01 | Medium   | `site/product/data-access/mappers` reached seven production files.                          | Fixed: the document mapping lives in `site-model.mapper.ts`; the structure check passes.        |
-| AF-02 | Medium   | The editor hook held the draft state and the saving (four `useState` and three requests).   | Fixed: split into `use-site-model-document-drafts.ts` and `use-site-model-documents-editor.ts`. |
-| AF-03 | Low      | Uploading and downloading a file has no end-to-end test: the E2E stack has no file storage. | Accepted: component, hook and route specs cover the flow; backend tests cover the storage port. |
-| AF-04 | Low      | A file uploaded by a save that was then abandoned stays in storage without a document.      | Accepted: described in the backend spec; the file is not listed anywhere.                       |
+| ID    | Severity | Finding                                                                                             | Status                                                                                          |
+| ----- | -------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| AF-01 | Medium   | `site/product/data-access/mappers` reached seven production files.                                  | Fixed: the document mapping lives in `site-model.mapper.ts`; the structure check passes.        |
+| AF-02 | Medium   | The editor hook held the draft state and the saving (four `useState` and three requests).           | Fixed: split into `use-site-model-document-drafts.ts` and `use-site-model-documents-editor.ts`. |
+| AF-03 | Low      | Uploading and downloading a file has no end-to-end test: the E2E stack has no file storage.         | Accepted: component, hook and route specs cover the flow; backend tests cover the storage port. |
+| AF-04 | Low      | A file uploaded by a save that was then abandoned stays in storage without a document.              | Accepted: described in the backend spec; the file is not listed anywhere.                       |
+| AF-05 | High     | The site failed on every model page when the backend is older than the site (found by the E2E job). | Fixed: a missing `documents` field means no files; covered by `site-model-loader.spec.ts`.      |
 
 Checked without findings: layer boundaries, folder shape and file sizes, thin route, server-only file lookup, no client code added to the site, repeated submits (pending lock, versioned `PUT`, no retry of mutations), access (`CanEdit` and the backend policy), catalog and cards updated. No new ADR: no new app, framework, hosting, state or transport.
 

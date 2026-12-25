@@ -123,6 +123,12 @@ describe('getSiteModel', () => {
     expect(cacheLife).toHaveBeenCalledWith('hours');
   });
 
+  it('keeps the model page when an older backend sends no documents', async () => {
+    siteApiGet.mockResolvedValue({ kind: 'ok', data: { ...modelDto, documents: undefined } });
+    const result = await getSiteModel('uk', 'zavisa-flush');
+    expect(result).toMatchObject({ kind: 'ok', model: { documents: [] } });
+  });
+
   it('returns the model address of a product inside an accepted model', async () => {
     siteApiGet.mockResolvedValue({
       kind: 'not-found',
