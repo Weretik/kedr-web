@@ -1,4 +1,5 @@
 import { articleLimits } from '@admin/articles/model';
+import { seoReadOnlyHint, useSectionAccess } from '@admin/shared/access';
 import { CountedTextField } from '@admin/shared/ui';
 import { FormControlLabel, Stack, Switch, TextField } from '@mui/material';
 
@@ -21,15 +22,22 @@ export function ArticleSettingsFields({
   isNew,
   onChange,
 }: ArticleSettingsFieldsProps) {
+  const { canEditSeo } = useSectionAccess();
+
   return (
     <Stack spacing={2}>
       {isNew ? null : (
         <CountedTextField
           error={errors?.slug}
-          hint="Адреса на сайті: /uk/articles/… Після зміни старі посилання перестануть працювати."
+          hint={
+            canEditSeo
+              ? 'Адреса на сайті: /uk/articles/… Після зміни старі посилання перестануть працювати.'
+              : seoReadOnlyHint
+          }
           label="Адреса (slug)"
           maxLength={articleLimits.slug}
           onChange={(slug) => onChange({ slug })}
+          readOnly={!canEditSeo}
           value={draft.slug}
         />
       )}

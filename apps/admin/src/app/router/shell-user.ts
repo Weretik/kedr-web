@@ -10,6 +10,11 @@ const adminTexts: ShellRoleTexts = {
   roleBadge: 'Admin',
   roleLabel: 'Адміністратор',
 };
+const seoAdminTexts: ShellRoleTexts = {
+  cabinetTitle: 'Кабінет SEO-адміна',
+  roleBadge: 'SEO',
+  roleLabel: 'SEO-адмін',
+};
 const seoTexts: ShellRoleTexts = {
   cabinetTitle: 'Кабінет SEO-спеціаліста',
   roleBadge: 'SEO',
@@ -28,6 +33,7 @@ const staffTexts: ShellRoleTexts = {
 };
 
 const textsFor = (roles: readonly string[]): ShellRoleTexts => {
+  if (roles.includes('SeoAdmin')) return seoAdminTexts;
   if (roles.includes('Admin')) return adminTexts;
   if (roles.includes('Seo')) return seoTexts;
   return roles.includes('Manager') ? managerTexts : staffTexts;
