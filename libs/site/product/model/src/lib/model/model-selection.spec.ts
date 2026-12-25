@@ -41,6 +41,7 @@ const model: SiteModel = {
     seoDescription: '',
   },
   mainProductSlug: 'zavisa-2',
+  documents: [],
   isClosedFromSearch: false,
   axes: [
     {

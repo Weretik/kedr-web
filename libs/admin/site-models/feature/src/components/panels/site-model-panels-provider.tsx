@@ -12,6 +12,7 @@ import { SiteModelEditPanel } from './site-model-edit-panel';
 import { SiteModelNewPanel } from './site-model-new-panel';
 import { SiteModelPanelsContext } from './site-model-panels-context';
 import { SiteProductAddToModelPanel } from './site-product-add-to-model-panel';
+import { SiteModelDocumentsPanel } from '../model-documents/site-model-documents-panel';
 
 import type { NewSiteModelOptions, SiteModelPanels } from './site-model-panels-context';
 import type { SiteModelPanel } from '@admin/site-models/model';
@@ -38,6 +39,7 @@ export function SiteModelPanelsProvider({ children }: { children: ReactNode }) {
       setParams((current) => writeSiteModelPanel(current, next));
     return {
       openEditModel: (modelId) => open({ kind: 'edit', modelId }),
+      openDocuments: (modelId) => open({ kind: 'documents', modelId }),
       openNewModel: (options = {}) => {
         setNewModel((current) => ({ options, version: current.version + 1 }));
         open({ kind: 'new' });
@@ -55,6 +57,9 @@ export function SiteModelPanelsProvider({ children }: { children: ReactNode }) {
       {children}
       {shown?.kind === 'edit' ? (
         <SiteModelEditPanel key={shown.modelId} modelId={shown.modelId} {...common} />
+      ) : null}
+      {shown?.kind === 'documents' ? (
+        <SiteModelDocumentsPanel key={shown.modelId} modelId={shown.modelId} {...common} />
       ) : null}
       {shown?.kind === 'new' ? (
         <SiteModelNewPanel
