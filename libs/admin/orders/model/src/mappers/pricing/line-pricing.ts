@@ -1,13 +1,13 @@
 import { adjustedLine, adjustedPriceIssue } from './price-adjustment';
 
-import type { CurrencyLine } from './currency-groups';
 import type {
   CatalogLineInfo,
   CustomerPrice,
   LinePriceTypeSource,
   OrderInputLine,
   OrderQuote,
-} from '../entities/orders-model';
+} from '../../entities/orders-model';
+import type { CurrencyLine } from '../lines/currency-groups';
 import type { Currency } from '@admin/shared/money';
 
 export interface LinePriceSources {

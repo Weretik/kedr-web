@@ -1,7 +1,7 @@
 import { priceLine } from './line-pricing';
 
 import type { LinePriceSources } from './line-pricing';
-import type { CustomerPrice, OrderQuote } from '../entities/orders-model';
+import type { CustomerPrice, OrderQuote } from '../../entities/orders-model';
 
 const catalog = new Map([
   ['P1', { productId: 'P1', productName: 'Ручка', unitPrice: 485, stock: 40 }],
