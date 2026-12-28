@@ -13,6 +13,12 @@ Live: [classkedr.com.ua](https://classkedr.com.ua). Managers work **about 25% fa
 - About 100 orders a week
 - Site: Google PageSpeed 100 on phone and desktop, loads in under 2 seconds
 
+**What the apps do.** The system works every day and is actively growing.
+
+- Admin: the manager sees stock by warehouse and the client's own prices (15 price types in UAH and USD), adds a discount or markup per piece and a delivery date; the order goes to 1C automatically
+- Mobile app: managers place orders at the client's prices without internet; the order is sent later
+- Site: 2,373 products are grouped into about 1,158 cards (sizes and colours joined into one model)
+
 ## Applications
 
 | Application | Stack                                                       | Purpose                                                                                       |
