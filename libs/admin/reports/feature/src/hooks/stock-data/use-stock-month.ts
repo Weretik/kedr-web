@@ -7,7 +7,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 
 /** What to do when no movement month is stored yet. */
 export const noStockMonthsText =
-  'Ще немає руху товарів. Завантажте файл у «Завантаження даних» → «Рух товарів».';
+  'Ще немає руху товарів. Завантажте файл у «Дані → Завантаження» → «Рух товарів».';
 
 /**
  * The month of a «Склад» page in the address (spec admin/reports/003 R-26): `month`, else the

@@ -96,7 +96,7 @@ describe('OrderLineEditor', () => {
     expect(rows[5]).toMatch(/^Циліндр/);
   });
 
-  it('marks only a quantity above the stock', () => {
+  it('writes a quantity above the stock in its own row under the line', () => {
     render(
       <Editor
         customerPrices={{ P2: price(96.5, 'UAH') }}
@@ -104,7 +104,10 @@ describe('OrderLineEditor', () => {
       />,
     );
 
-    expect(screen.getByText('Є 18 шт., у замовленні 24')).toBeTruthy();
+    const rows = screen.getAllByRole('row');
+    expect(rows).toHaveLength(3);
+    expect(plain(rows[2].textContent)).toBe('Кількість. Є 18 шт., у замовленні 24');
+    expect(screen.getByText('є 18')).toBeTruthy();
   });
 
   it('takes the adjustment in the line currency and keeps a dollar price at 1 $ or more', () => {
@@ -120,7 +123,9 @@ describe('OrderLineEditor', () => {
     fireEvent.change(field, { target: { value: '-18,4' } });
 
     expect(field.getAttribute('aria-invalid')).toBe('true');
-    expect(screen.getByText(/Найбільша знижка — 17,90\s\$/)).toBeTruthy();
+    const message = screen.getByText(/Найбільша знижка — 17,90\s\$/);
+    expect(message.closest('td')?.getAttribute('colspan')).toBe('6');
+    expect(field.getAttribute('aria-describedby')).toBe('order-line-errors-P3');
   });
 
   it('rejects an amount with more than two decimals in the words of the currency', () => {
@@ -131,11 +136,13 @@ describe('OrderLineEditor', () => {
       />,
     );
 
-    fireEvent.change(screen.getByLabelText('Знижка або націнка за штуку, товар P1'), {
-      target: { value: '-1,555' },
-    });
+    const field = screen.getByLabelText('Знижка або націнка за штуку, товар P1');
+    fireEvent.change(field, { target: { value: '-1,555' } });
 
-    expect(screen.getByText('Вкажіть суму в гривнях, до двох знаків після коми.')).toBeTruthy();
+    const message = screen.getByText('Вкажіть суму в гривнях, до двох знаків після коми.');
+    expect(message.closest('td')?.getAttribute('colspan')).toBe('6');
+    fireEvent.change(field, { target: { value: '-1,55' } });
+    expect(screen.queryByText(/Вкажіть суму/)).toBeNull();
   });
 
   it('puts a product without a customer price in its own group first', () => {

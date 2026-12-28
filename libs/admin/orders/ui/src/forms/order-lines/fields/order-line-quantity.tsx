@@ -3,6 +3,8 @@ import AddIcon from '@mui/icons-material/Add';
 import RemoveIcon from '@mui/icons-material/Remove';
 import { IconButton, Stack, TextField, Typography } from '@mui/material';
 
+import { lineErrorsId } from './order-line-errors';
+
 interface Props {
   productId: string;
   quantity: number;
@@ -12,8 +14,8 @@ interface Props {
 }
 
 /**
- * Compact −/+ and the quantity field with the stock under it («є 14»); a quantity above the stock
- * turns red with «Є 18 шт., у замовленні 24».
+ * Compact −/+ and the quantity field with the stock under it («є 14»), red when the quantity is
+ * above it; the full message is one of the line's errors.
  */
 export function OrderLineQuantity({ productId, quantity, stock, disabled, onQuantity }: Props) {
   const shortage = stockShortage(stock, quantity);
@@ -33,7 +35,14 @@ export function OrderLineQuantity({ productId, quantity, stock, disabled, onQuan
           aria-label={`Кількість товару ${productId}`}
           disabled={disabled}
           error={Boolean(shortage)}
-          slotProps={{ htmlInput: { min: 1, max: 1000000, style: { textAlign: 'center' } } }}
+          slotProps={{
+            htmlInput: {
+              min: 1,
+              max: 1000000,
+              'aria-describedby': shortage ? lineErrorsId(productId) : undefined,
+              style: { textAlign: 'center' },
+            },
+          }}
           onChange={(event) => onQuantity(Number(event.target.value))}
           size="small"
           sx={{
@@ -58,16 +67,14 @@ export function OrderLineQuantity({ productId, quantity, stock, disabled, onQuan
           <AddIcon fontSize="small" />
         </IconButton>
       </Stack>
-      {shortage ? (
-        <Typography color="error.main" variant="caption">
-          {shortage}
+      {stock !== null && (
+        <Typography
+          color={shortage ? 'error.main' : 'text.secondary'}
+          sx={{ pl: 3, fontWeight: shortage ? 700 : undefined }}
+          variant="caption"
+        >
+          є {stock}
         </Typography>
-      ) : (
-        stock !== null && (
-          <Typography color="text.secondary" sx={{ pl: 3 }} variant="caption">
-            є {stock}
-          </Typography>
-        )
       )}
     </Stack>
   );

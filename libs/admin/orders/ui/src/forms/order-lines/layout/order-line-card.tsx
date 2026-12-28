@@ -1,7 +1,10 @@
+import { lineErrors } from '@admin/orders/model';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import { Box, IconButton, Paper, Stack, Typography } from '@mui/material';
+import { useState } from 'react';
 
-import { isProblemLine, problemBackground } from './order-line-row';
+import { problemBackground } from './order-line-row';
+import { lineErrorsId, OrderLineErrors } from '../fields/order-line-errors';
 import { OrderLineProduct } from '../fields/order-line-product';
 import { OrderLineQuantity } from '../fields/order-line-quantity';
 import { lineMoney, OrderLineUnitPrice } from '../fields/order-line-unit-price';
@@ -32,7 +35,9 @@ export function OrderLineCard({
   onAdjustment,
   onRemove,
 }: OrderLineActions) {
-  const problem = isProblemLine(line);
+  const [typingError, setTypingError] = useState('');
+  const errors = lineErrors(line, typingError);
+  const problem = errors.length > 0 || line.noPrice;
   return (
     <Paper
       component="li"
@@ -78,7 +83,9 @@ export function OrderLineCard({
           <PriceAdjustmentField
             currency={line.currency}
             disabled={disabled}
-            issue={line.issue}
+            errorsId={lineErrorsId(line.productId)}
+            invalid={Boolean(line.issue)}
+            onTypingError={setTypingError}
             onChange={onAdjustment}
             productId={line.productId}
             value={line.priceAdjustment}
@@ -94,6 +101,11 @@ export function OrderLineCard({
           </Box>
         </Cell>
       </Box>
+      {errors.length > 0 && (
+        <Box sx={{ mt: 1.5 }}>
+          <OrderLineErrors errors={errors} productId={line.productId} />
+        </Box>
+      )}
     </Paper>
   );
 }
