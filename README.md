@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Weretik/kedr-web/actions/workflows/ci.yml/badge.svg)](https://github.com/Weretik/kedr-web/actions/workflows/ci.yml)
 
-Frontend monorepo of the **Kedr** platform: a door hardware wholesaler's public site, staff admin app and offline mobile app for sales managers. The backend, the system overview and the architecture diagrams are in [KedrStore](https://github.com/Weretik/KedrStore#readme). The workspace is managed with [Nx](https://nx.dev).
+Frontend monorepo of the **Kedr** platform for a company that sells door hardware and locks to shops and retail customers across Ukraine: public site, staff admin app and offline mobile app for sales managers. The backend, the system overview and the architecture diagrams are in [KedrStore](https://github.com/Weretik/KedrStore#readme). The workspace is managed with [Nx](https://nx.dev).
 
 | Home (desktop)                               | Product page                                       | Home (phone)                                                                            |
 | -------------------------------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------- |
