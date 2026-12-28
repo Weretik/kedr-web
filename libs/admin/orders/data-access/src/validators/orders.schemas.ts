@@ -81,6 +81,7 @@ export const orderRecordSchema = orderSummarySchema
       .extend({ productName: z.string(), amount: nonNegative, priceAdjustment: adjustment })
       .array(),
     oneCDocumentNumber: z.string().nullish(),
+    deliveryDate: z.string().date().nullable().default(null),
     linkedOrders: z.object({ orderId: positive, orderNumber: z.string(), currency }).array(),
   });
 export const draftRecordSchema = z.object({

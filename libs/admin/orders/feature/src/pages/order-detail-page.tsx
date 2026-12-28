@@ -62,6 +62,7 @@ export function OrderDetailPage() {
             counterpartyId={query.data.counterpartyId}
             reference={query.data.orderNumber}
             date={query.data.createdAtUtc}
+            deliveryDate={query.data.deliveryDate}
             note={query.data.comment}
             lines={orderDocumentLines(query.data)}
             linkedOrders={query.data.linkedOrders}

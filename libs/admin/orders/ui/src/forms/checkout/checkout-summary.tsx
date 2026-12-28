@@ -3,6 +3,7 @@ import { SectionCard } from '@admin/shared/ui';
 import { Alert, Button, Stack, TextField } from '@mui/material';
 
 import { CheckoutBlockerNote } from './checkout-blocker-note';
+import { DeliveryDateField } from './delivery-date-field';
 import { CurrencyTotals } from '../../components/currency-totals';
 
 import type { CurrencyTotalItem } from '../../components/currency-totals';
@@ -23,13 +24,15 @@ interface Props {
   submitting: boolean;
   savingDraft: boolean;
   onCommentChange: (value: string) => void;
+  /** `YYYY-MM-DD` or ''; `invalid` while the typed date cannot be sent. */
+  onDeliveryDateChange: (date: string, invalid: boolean) => void;
   onSubmit: () => void;
   onSaveDraft: () => void;
 }
 
 /**
  * «Підсумок» of the checkout: a total per currency (never added together), the note about two
- * orders, the comment, why the order cannot be sent, and the actions, all next to each other.
+ * orders, the delivery date, the comment, why the order cannot be sent, and the actions, all next to each other.
  */
 export function CheckoutSummary({
   totals,
@@ -42,6 +45,7 @@ export function CheckoutSummary({
   submitting,
   savingDraft,
   onCommentChange,
+  onDeliveryDateChange,
   onSubmit,
   onSaveDraft,
 }: Props) {
@@ -54,6 +58,7 @@ export function CheckoutSummary({
           2 замовлення в 1С — окремо у гривнях і в доларах. Суми не додаються.
         </Alert>
       )}
+      <DeliveryDateField disabled={submitting} onChange={onDeliveryDateChange} />
       <TextField
         fullWidth
         label={split ? 'Коментар до замовлень' : 'Коментар до замовлення'}

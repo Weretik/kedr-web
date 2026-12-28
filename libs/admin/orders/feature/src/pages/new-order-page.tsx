@@ -84,6 +84,7 @@ export function NewOrderPage({ CustomerPicker, CustomerPriceTypes }: OrderCustom
             comment={order.comment}
             commentMaxLength={summary.commentMaxLength}
             onCommentChange={order.setComment}
+            onDeliveryDateChange={order.setDeliveryDate}
             onSaveDraft={() => checkout.setDraftOpen(true)}
             onSubmit={() => order.setConfirm(true)}
             preliminary={summary.preliminary}

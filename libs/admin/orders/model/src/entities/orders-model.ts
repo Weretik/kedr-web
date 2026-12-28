@@ -118,6 +118,8 @@ export interface OrderRecord extends OrderSummary {
   comment: string | null;
   lines: Array<OrderInputLine & { productName: string; amount: number; priceAdjustment: number }>;
   oneCDocumentNumber: string | null;
+  /** Delivery day chosen at checkout, `YYYY-MM-DD`; null when none was. */
+  deliveryDate: string | null;
   /** The other orders of the same checkout (the pair in the other currency). */
   linkedOrders: LinkedOrder[];
 }

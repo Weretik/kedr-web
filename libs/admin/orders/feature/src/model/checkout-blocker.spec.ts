@@ -24,6 +24,7 @@ const state = (change: Partial<Parameters<typeof checkoutBlocker>[0]> = {}) => (
   calculating: false,
   quoteReady: true,
   quoteError: undefined,
+  deliveryDateInvalid: false,
   ...change,
 });
 
@@ -44,6 +45,12 @@ describe('checkoutBlocker', () => {
     expect(
       checkoutBlocker(state({ pricing: [line({ issue: 'Найбільша знижка — 95,50 ₴.' })] }))?.reason,
     ).toBe('«Петля»: Найбільша знижка — 95,50 ₴.');
+  });
+
+  it('asks to fix a wrong delivery date', () => {
+    expect(checkoutBlocker(state({ deliveryDateInvalid: true }))?.reason).toBe(
+      'Перевірте дату доставки.',
+    );
   });
 
   it('shows a running calculation as progress, and the server reason after it failed', () => {

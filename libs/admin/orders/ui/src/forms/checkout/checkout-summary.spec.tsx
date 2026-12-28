@@ -18,6 +18,7 @@ const props = (
   submitting: false,
   savingDraft: false,
   onCommentChange: vi.fn(),
+  onDeliveryDateChange: vi.fn(),
   onSubmit: vi.fn(),
   onSaveDraft: vi.fn(),
   ...change,
