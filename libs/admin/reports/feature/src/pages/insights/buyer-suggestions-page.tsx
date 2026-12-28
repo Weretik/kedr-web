@@ -5,7 +5,7 @@ import {
   SuggestionFigures,
   SuggestionsTable,
 } from '@admin/reports/ui';
-import { AdminPageHeader, SectionCard } from '@admin/shared/ui';
+import { SectionCard } from '@admin/shared/ui';
 import { Box, Stack, Typography } from '@mui/material';
 
 import { InsightRequestState } from '../../components/insights/insight-request-state';
@@ -20,7 +20,6 @@ export function BuyerSuggestionsPage() {
 
   return (
     <Stack component="section" spacing={3}>
-      <AdminPageHeader title="Що запропонувати" />
       <ReportToolbar note="За останні 12 місяців.">
         <BuyerPicker
           flex={1}
