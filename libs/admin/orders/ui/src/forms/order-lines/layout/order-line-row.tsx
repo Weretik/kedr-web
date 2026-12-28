@@ -1,6 +1,10 @@
+import { lineErrors } from '@admin/orders/model';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import { alpha, IconButton, TableCell, TableRow, Tooltip } from '@mui/material';
+import { useState } from 'react';
 
+import { orderLineColumnCount } from './order-lines-table-head';
+import { lineErrorsId, OrderLineErrors } from '../fields/order-line-errors';
 import { OrderLineProduct } from '../fields/order-line-product';
 import { OrderLineQuantity } from '../fields/order-line-quantity';
 import { lineMoney, OrderLineUnitPrice } from '../fields/order-line-unit-price';
@@ -26,8 +30,6 @@ export const problemBackground = (theme: Theme) =>
     ? `rgba(${theme.vars.palette.error.mainChannel} / 0.06)`
     : alpha(theme.palette.error.main, 0.06);
 
-export const isProblemLine = (line: LinePricing) => Boolean(line.issue) || line.noPrice;
-
 /** Variant A: the product takes the free width; numbers sit in narrow columns. */
 export function OrderLineRow({
   line,
@@ -37,9 +39,15 @@ export function OrderLineRow({
   onAdjustment,
   onRemove,
 }: OrderLineActions) {
-  return (
+  const [typingError, setTypingError] = useState('');
+  const errors = lineErrors(line, typingError);
+  const failed = errors.length > 0;
+  const tint =
+    failed || line.noPrice ? (theme: Theme) => ({ bgcolor: problemBackground(theme) }) : undefined;
+  const row = (
     <TableRow
-      sx={isProblemLine(line) ? (theme) => ({ bgcolor: problemBackground(theme) }) : undefined}
+      // The messages below belong to this line, so no divider between them.
+      sx={[tint ?? {}, failed && { '& > td': { borderBottom: 0 } }]}
     >
       <TableCell sx={{ verticalAlign: 'top' }}>
         <OrderLineProduct line={line} />
@@ -61,7 +69,9 @@ export function OrderLineRow({
         <PriceAdjustmentField
           currency={line.currency}
           disabled={disabled}
-          issue={line.issue}
+          errorsId={lineErrorsId(line.productId)}
+          invalid={Boolean(line.issue)}
+          onTypingError={setTypingError}
           onChange={onAdjustment}
           productId={line.productId}
           value={line.priceAdjustment}
@@ -95,5 +105,21 @@ export function OrderLineRow({
         </Tooltip>
       </TableCell>
     </TableRow>
+  );
+  return (
+    <>
+      {row}
+      {failed && (
+        <TableRow sx={tint}>
+          <TableCell
+            colSpan={orderLineColumnCount}
+            // Lines up with the product name: the table gives its last cell a narrow padding.
+            sx={{ pt: 0, '&&&': { px: 2 } }}
+          >
+            <OrderLineErrors errors={errors} productId={line.productId} />
+          </TableCell>
+        </TableRow>
+      )}
+    </>
   );
 }

@@ -53,9 +53,6 @@ describe('DataUploadsPage', () => {
     const toggle = within(panel).getByRole('group', { name: 'Які дані' });
     expect(within(toggle).getByRole('button', { name: 'Продажі' })).toBeTruthy();
     expect(panel.firstElementChild).toBe(toggle);
-    expect(
-      screen.getByRole('heading', { name: 'Завантаження даних' }).parentElement?.contains(toggle),
-    ).toBe(false);
   });
 
   it('shows the movement months and sends a movement file (SC-23)', async () => {

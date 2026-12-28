@@ -1,5 +1,4 @@
 import { periodParamNames } from '@admin/reports/model';
-import { AdminPageHeader } from '@admin/shared/ui';
 import { Stack } from '@mui/material';
 import { useSearchParams } from 'react-router-dom';
 
@@ -30,7 +29,6 @@ export function SalesOverviewPage() {
 
   return (
     <Stack component="section" spacing={3}>
-      <AdminPageHeader title="Огляд продажів" />
       {view === 'year' ? (
         <OverviewYearView onKindChange={changeView} />
       ) : (

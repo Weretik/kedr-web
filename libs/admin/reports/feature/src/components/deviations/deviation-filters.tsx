@@ -1,10 +1,18 @@
 import { ReportToolbar } from '@admin/reports/ui';
-import { InputAdornment, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
+import {
+  InputAdornment,
+  TextField,
+  ToggleButton,
+  ToggleButtonGroup,
+  Typography,
+} from '@mui/material';
 
 import { BaseSelect } from '../period/base-select';
 import { MonthPicker } from '../period/month-picker';
 
 import type { ComparisonBase, DeviationMeasure, SalesMonth } from '@admin/reports/model';
+
+const thresholdErrorId = 'deviation-threshold-error';
 
 interface DeviationFiltersProps {
   months: readonly SalesMonth[];
@@ -40,17 +48,31 @@ export function DeviationFilters(props: DeviationFiltersProps) {
       <BaseSelect onChange={props.onBaseChange} value={props.base} />
       <TextField
         error={props.thresholdIssue !== null}
-        helperText={props.thresholdIssue ?? undefined}
         label="Поріг"
         onChange={(event) => props.onThresholdChange(event.target.value)}
         size="small"
         slotProps={{
-          htmlInput: { inputMode: 'numeric' },
+          htmlInput: {
+            inputMode: 'numeric',
+            'aria-describedby': props.thresholdIssue === null ? undefined : thresholdErrorId,
+          },
           input: { endAdornment: <InputAdornment position="end">%</InputAdornment> },
         }}
         sx={{ width: 140 }}
         value={props.threshold}
       />
+      {props.thresholdIssue !== null && (
+        // Its own line across the panel: the narrow field would break the message word by word.
+        <Typography
+          color="error.main"
+          id={thresholdErrorId}
+          role="alert"
+          sx={{ flexBasis: '100%' }}
+          variant="body2"
+        >
+          {props.thresholdIssue}
+        </Typography>
+      )}
     </ReportToolbar>
   );
 }

@@ -1,6 +1,6 @@
 import { shortMonth, stockEndTitle } from '@admin/reports/model';
 import { Appear, CoverBarsList, TurnoverCards, TurnoverTable } from '@admin/reports/ui';
-import { AdminPageHeader, SectionCard } from '@admin/shared/ui';
+import { SectionCard } from '@admin/shared/ui';
 import { Stack } from '@mui/material';
 
 import { InsightRequestState } from '../../components/insights/insight-request-state';
@@ -18,7 +18,6 @@ export function StockTurnoverPage() {
 
   return (
     <Stack component="section" spacing={3}>
-      <AdminPageHeader title="Оборотність" />
       <NoMonthsAlert
         emptyText={noStockMonthsText}
         monthsError={view.monthsError}

@@ -1,6 +1,5 @@
 import { matchingLists } from '@admin/reports/model';
 import { ReportToolbar, SearchField } from '@admin/reports/ui';
-import { AdminPageHeader } from '@admin/shared/ui';
 import { Box, Stack, ToggleButton, ToggleButtonGroup } from '@mui/material';
 
 import { CodeLinksView } from '../../components/matching/code-links-view';
@@ -42,7 +41,6 @@ export function MatchingPage() {
   const open = list === 'names' ? names : codes;
   return (
     <Stack component="section" spacing={3}>
-      <AdminPageHeader title="Зіставлення" />
       <ReportToolbar
         search={
           <SearchField

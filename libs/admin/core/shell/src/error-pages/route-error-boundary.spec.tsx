@@ -31,6 +31,22 @@ describe('error pages', () => {
     expect(screen.getByText('Працює')).toBeTruthy();
   });
 
+  it('clears the error when another page opens', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    shouldThrow = true;
+    const page = (path: string) => (
+      <RouteErrorBoundary resetKey={path}>
+        <Broken />
+      </RouteErrorBoundary>
+    );
+    const { rerender } = render(page('/reports/abc'));
+    expect(screen.getByText('500')).toBeTruthy();
+
+    shouldThrow = false;
+    rerender(page('/reports/overview'));
+    expect(screen.getByText('Працює')).toBeTruthy();
+  });
+
   it('shows the 404 page with a link to the dashboard', () => {
     render(
       <MemoryRouter>
