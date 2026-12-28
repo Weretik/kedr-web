@@ -1,4 +1,4 @@
-export { administratorRole } from './entities/staff-account';
+export { isAdministratorRole } from './entities/staff-account';
 export type {
   CreateStaffAccountInput,
   StaffAccount,

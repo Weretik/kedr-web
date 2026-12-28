@@ -1,3 +1,4 @@
+import { useSectionAccess } from '@admin/shared/access';
 import { AdminEditPanel, SlugEditCard } from '@admin/shared/ui';
 
 import { ProductMediaSection } from './product-media-section';
@@ -15,8 +16,8 @@ export interface EditedProduct {
 interface ProductEditPanelProps {
   product: EditedProduct | undefined;
   open: boolean;
-  /** Administrators also change the site address and «Показувати на сайті»; managers edit photos only. */
-  canEditSlug: boolean;
+  /** Whether «Показувати на сайті» can be changed; the site address is up to «SEO-адмін» only. */
+  canEditSite: boolean;
   onClose: () => void;
   onSlugChanged: (slug: string) => void;
 }
@@ -26,12 +27,13 @@ interface ProductEditPanelProps {
  * Names, prices, and stock come from 1С and stay read-only.
  */
 export function ProductEditPanel({
-  canEditSlug,
+  canEditSite,
   onClose,
   onSlugChanged,
   open,
   product,
 }: ProductEditPanelProps) {
+  const { canEditSeo } = useSectionAccess();
   const slugChange = useProductSlugChange(product?.id, onSlugChanged);
 
   return (
@@ -45,13 +47,13 @@ export function ProductEditPanel({
       {product ? (
         <>
           <ProductMediaSection productId={product.id} />
-          {canEditSlug ? (
+          {canEditSite ? (
             <ProductSiteVisibilitySection
               productId={product.id}
               productSlug={product.productSlug}
             />
           ) : null}
-          {canEditSlug ? (
+          {canEditSeo ? (
             <SlugEditCard
               currentSlug={product.productSlug}
               error={slugChange.error}

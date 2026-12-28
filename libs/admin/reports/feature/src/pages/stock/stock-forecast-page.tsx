@@ -31,7 +31,7 @@ export function StockForecastPage() {
   const forecastLabel = `Прогноз ${[buyMonth, next, monthOfAfter(next)].map(shortMonth).join(' · ')}`;
 
   return (
-    <StockPageFrame title="Що закупити" view={view}>
+    <StockPageFrame view={view}>
       {report ? (
         <>
           <Appear>

@@ -20,12 +20,12 @@ const publicPathPrefix = '/uk/product/';
 
 /** Read-only product page; «Редагувати» opens the edit panel with photos and the address. */
 export function ProductDetailsPage({
-  canEditSlug = false,
+  canEditSite = false,
   onAddProduct,
   renderSiteModel,
   renderStock,
 }: {
-  canEditSlug?: boolean;
+  canEditSite?: boolean;
   onAddProduct?: (productId: number) => AddProductResult;
   renderSiteModel?: (productId: number) => ReactNode;
   renderStock?: (productId: number) => ReactNode;
@@ -105,7 +105,7 @@ export function ProductDetailsPage({
           {renderStock?.(query.data.id)}
           <PublicAddressCard pathPrefix={publicPathPrefix} slug={query.data.productSlug} />
           <ProductEditPanel
-            canEditSlug={canEditSlug}
+            canEditSite={canEditSite}
             onClose={() => setEditing(false)}
             onSlugChanged={onSlugChanged}
             open={editing}

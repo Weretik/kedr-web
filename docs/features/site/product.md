@@ -20,6 +20,8 @@ Stock and price are independent. No stock leads to the manager availability cont
 
 - **Google Merchant feed** ([SDD 003](../../specs/site/product/003-merchant-feed/README.md)): `/feeds/google-merchant.xml` ([route](../../../apps/site/src/app/feeds/google-merchant.xml/route.ts)) builds an RSS 2.0 feed from `GET /api/catalog/{lang}/merchant-feed` (Ukrainian, cached for hours under `catalog`): id = 1C code, the variant address on the model page, photo, UAH price, stock, 1C manufacturer as brand, model group, category path, and the model text or the temporary description. The API down answers 503 with `Retry-After`.
 
+- **Documents of a model** ([SDD 004](../../specs/site/product/004-model-documents/README.md)): the link «Інструкції та документи (N)» under «У кошик» and the block «Документи» above «Опис» ([ui](../../../libs/site/product/ui/src/lib/documents/model-documents.tsx)), nothing when the model has no files. `/{locale}/product/{slug}/documents/{id}` ([route](../../../apps/site/src/app/[locale]/product/[slug]/documents/[id]/route.ts)) streams the PDF from the CDN under its title and looks the file up without the cache.
+
 - Page body: breadcrumbs, gallery, identity (SKU with copy, stock, category), price in the site-wide format (`1 245 грн`), cart action, wholesale note, short delivery/payment/returns links, and help with the phone. The former «Про товар» tab row, facts table, and repeated delivery/returns sections were removed 2026-11-04 because they repeated the same data. On phones a buy bar with the price and one-tap «У кошик» ([product-sticky-bar.tsx](../../../libs/site/product/ui/src/lib/purchase/product-sticky-bar.tsx)) appears once the purchase panel has scrolled off screen; the app supplies it through `renderStickyPurchaseAction`.
 
 ## Architecture
@@ -46,6 +48,7 @@ flowchart LR
 ```text
 apps/site/src/app/
 ├── [locale]/product/[slug]/page.tsx   # thin product entry
+├── [locale]/product/[slug]/documents/[id]/route.ts # PDF of a model
 ├── product/sitemap.ts               # thin sharded metadata entry
 ├── feeds/google-merchant.xml/route.ts # Google Merchant feed entry
 └── robots.ts                        # passes product discovery URLs to core
@@ -56,12 +59,14 @@ libs/site/product/
 │   ├── contracts/                  # private generated aliases and unknown-body parser
 │   ├── loaders/, mappers/           # typed detail and model GET, domain normalization, model index page
 │   ├── crawling/                    # index page transport, walker and cache
+│   ├── requests/                    # uncached lookup of a model document
 │   ├── merchant/                    # Google Merchant feed read and mapping
 │   └── cache-tags.ts
 ├── ui/src/lib/
 │   ├── detail/, identity/, details/ # server composition, SKU leaf, facts
 │   ├── gallery/                     # selection/failure/zoom + real image
 │   ├── purchase/, service/          # price/action slot, conditions/contact
+│   ├── documents/                   # documents link and block of a model
 │   ├── model/                       # switchers, in-stock alternatives, texts/characteristics, section
 │   └── i18n/                        # typed UK/RU copy
 ├── seo/src/lib/                     # input, metadata, JSON-LD and URL helpers
@@ -69,6 +74,7 @@ libs/site/product/
     ├── detail/product-purchase-descriptor.ts # server renderer handoff
     ├── detail/, mapping/, routing/  # page/crumbs, category/SEO mapping, identity/status/seeds
     ├── model/                       # ModelPage, 308/fallback, switch links and variant rows, model SEO input
+    ├── documents/                   # PDF response and file name
     ├── crawling/                    # entries, XML budget/shards, server orchestration
     └── merchant-feed/               # Google Merchant feed XML and response
 ```

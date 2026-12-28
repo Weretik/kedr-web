@@ -10,6 +10,7 @@ describe('useSiteModelPanels', () => {
   it('gives the panels of the provider', () => {
     const panels: SiteModelPanels = {
       openEditModel: vi.fn(),
+      openDocuments: vi.fn(),
       openNewModel: vi.fn(),
       openAddToModel: vi.fn(),
     };

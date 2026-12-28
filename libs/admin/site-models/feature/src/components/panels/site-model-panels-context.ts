@@ -12,6 +12,7 @@ export interface NewSiteModelOptions {
 /** The shared site model panels: one place for every page (spec admin/site-models/001 R-004…R-006, R-011). */
 export interface SiteModelPanels {
   openEditModel: (modelId: number) => void;
+  openDocuments: (modelId: number) => void;
   openNewModel: (options?: NewSiteModelOptions) => void;
   openAddToModel: (target: SiteModelAddTarget) => void;
 }

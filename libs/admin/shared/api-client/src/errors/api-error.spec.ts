@@ -27,6 +27,26 @@ describe('toApiError', () => {
     expect(toApiError(error)).toMatchObject({ status: 409, conflict });
   });
 
+  it('does not call a stale browser session a validation error', () => {
+    const error = httpError('Bad request', {
+      data: {
+        code: 'invalid_csrf_token',
+        detail: 'Сесія застаріла, оновіть сторінку.',
+        status: 400,
+        title: 'Некоректні дані.',
+        traceId: '00-abc',
+      },
+      status: 400,
+    });
+
+    expect(toApiError(error)).toEqual({
+      code: 'Unknown',
+      status: 400,
+      message: 'Сесія застаріла, оновіть сторінку.',
+      traceId: '00-abc',
+    });
+  });
+
   it('normalizes ASP.NET Core validation problem details', () => {
     const error = httpError('Bad request', {
       data: {

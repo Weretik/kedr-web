@@ -8,7 +8,7 @@ Frontend monorepo of the **Kedr** platform: a door hardware wholesaler's public 
 | -------------------------------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | ![Home page](docs/screenshots/site-home.png) | ![Product page](docs/screenshots/site-product.png) | <img src="docs/screenshots/site-home-phone.png" alt="Home page on a phone" width="220"> |
 
-Live: [classkedr.com.ua](https://classkedr.com.ua). The platform has ~1,070 tests across backend and frontends, and managers work **about 25% faster** than with the old desktop app.
+Live: [classkedr.com.ua](https://classkedr.com.ua). Managers work **about 25% faster** than with the old desktop app.
 
 ## Applications
 

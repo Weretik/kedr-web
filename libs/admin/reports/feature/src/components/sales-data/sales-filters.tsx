@@ -1,4 +1,5 @@
-import { MenuItem, Stack, TextField } from '@mui/material';
+import { ReportToolbar } from '@admin/reports/ui';
+import { MenuItem, TextField } from '@mui/material';
 
 import { BuyerPicker } from './buyer-picker';
 
@@ -23,7 +24,7 @@ interface SalesFiltersProps {
 /** One row of small fields (concept 2026-12-16): «Рік», «Показувати», «Товар», «Покупець». */
 export function SalesFilters(props: SalesFiltersProps) {
   return (
-    <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
+    <ReportToolbar>
       <TextField
         label="Рік"
         onChange={(event) => props.onYearChange(Number(event.target.value))}
@@ -54,7 +55,7 @@ export function SalesFilters(props: SalesFiltersProps) {
         onChange={(event) => props.onProductChange(event.target.value)}
         placeholder="Частина назви"
         size="small"
-        sx={{ flex: 1 }}
+        sx={{ flex: '1 1 220px' }}
         value={props.product}
       />
       <BuyerPicker
@@ -66,6 +67,6 @@ export function SalesFilters(props: SalesFiltersProps) {
         search={props.buyerSearch}
         value={props.buyer}
       />
-    </Stack>
+    </ReportToolbar>
   );
 }

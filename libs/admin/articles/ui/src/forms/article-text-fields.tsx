@@ -1,4 +1,5 @@
 import { articleLimits } from '@admin/articles/model';
+import { seoReadOnlyHint, useSectionAccess } from '@admin/shared/access';
 import { CountedTextField, RichTextEditor } from '@admin/shared/ui';
 import { Stack } from '@mui/material';
 
@@ -10,8 +11,12 @@ interface ArticleTextFieldsProps {
   onChange: (text: ArticleText) => void;
 }
 
-/** Title, short description, body, and the optional search title and description of one language. */
+/**
+ * Title, short description, body, and the optional search title and description of one language; the search texts
+ * stay read-only without the SEO right.
+ */
 export function ArticleTextFields({ errors, onChange, text }: ArticleTextFieldsProps) {
+  const { canEditSeo } = useSectionAccess();
   const set = (patch: Partial<ArticleText>) => onChange({ ...text, ...patch });
 
   return (
@@ -41,19 +46,23 @@ export function ArticleTextFields({ errors, onChange, text }: ArticleTextFieldsP
       />
       <CountedTextField
         error={errors?.seoTitle}
-        hint="Заголовок вкладки й пошуку. Порожньо — заголовок статті."
+        hint={
+          canEditSeo ? 'Заголовок вкладки й пошуку. Порожньо — заголовок статті.' : seoReadOnlyHint
+        }
         label="SEO-заголовок (title)"
         maxLength={articleLimits.seoTitle}
         onChange={(seoTitle) => set({ seoTitle })}
+        readOnly={!canEditSeo}
         value={text.seoTitle}
       />
       <CountedTextField
         error={errors?.metaDescription}
-        hint="Опис у результатах пошуку. Порожньо — короткий опис."
+        hint={canEditSeo ? 'Опис у результатах пошуку. Порожньо — короткий опис.' : seoReadOnlyHint}
         label="Мета-опис (description)"
         maxLength={articleLimits.metaDescription}
         multiline
         onChange={(metaDescription) => set({ metaDescription })}
+        readOnly={!canEditSeo}
         value={text.metaDescription}
       />
     </Stack>

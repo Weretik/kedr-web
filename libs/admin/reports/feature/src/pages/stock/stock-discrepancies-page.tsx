@@ -25,7 +25,7 @@ export function StockDiscrepanciesPage() {
     : '';
 
   return (
-    <StockPageFrame title="Розбіжності" view={view} withGroup={false}>
+    <StockPageFrame view={view} withGroup={false}>
       {report ? (
         <>
           <Appear>

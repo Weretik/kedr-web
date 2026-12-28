@@ -1,4 +1,4 @@
-/** Role key: `Admin`, `Seo`, `Manager`, or a role made in «Ролі та доступ». */
+/** Role key: `Admin`, `SeoAdmin`, `Seo`, `Manager`, or a role made in «Ролі та доступ». */
 export type StaffRole = string;
 
 /** A role the admin can give on «Користувачі»; the list comes from «Ролі та доступ». */
@@ -7,8 +7,10 @@ export interface StaffRoleOption {
   title: string;
 }
 
-/** The locked role with every right; its accounts change their own email and password. */
-export const administratorRole: StaffRole = 'Admin';
+const administratorRoles: readonly StaffRole[] = ['Admin', 'SeoAdmin'];
+
+/** The locked roles «Адміністратор» and «SEO-адмін»; their accounts change their own email and password. */
+export const isAdministratorRole = (role: StaffRole): boolean => administratorRoles.includes(role);
 
 export interface StaffAccount {
   id: string;

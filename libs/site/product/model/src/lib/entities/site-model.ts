@@ -42,6 +42,19 @@ export type SiteModelTexts = {
 
 export type SiteModelCharacteristic = { name: string; values: string[] };
 
+/** A PDF the visitor downloads; `id` stays when the admin replaces the file (spec site/product/004). */
+export type SiteModelDocument = { id: number; title: string; sizeBytes: number };
+
+/** One document with the CDN address its file is read from; only the server sees it. */
+export type SiteModelDocumentFile = SiteModelDocument & { url: string };
+
+export type SiteModelDocumentResult =
+  | { kind: 'ok'; document: SiteModelDocumentFile; isClosedFromSearch: boolean }
+  /** The model has a new address: permanent redirect to the same document there. */
+  | { kind: 'moved'; modelSlug: string }
+  | { kind: 'not-found' }
+  | { kind: 'unavailable' };
+
 /**
  * A site page that joins 1C products (spec site/product/002). `isAccepted` false is a product shown as a model of
  * its own: the page stays the product page.
@@ -57,6 +70,8 @@ export type SiteModel = {
   /** In stock first, then by name. */
   products: SiteModelProduct[];
   characteristics: SiteModelCharacteristic[];
+  /** In the admin's order; empty when the model has no files. */
+  documents: SiteModelDocument[];
   /** The category is closed from search in the admin: the page is `noindex` and out of the sitemap. */
   isClosedFromSearch: boolean;
 };

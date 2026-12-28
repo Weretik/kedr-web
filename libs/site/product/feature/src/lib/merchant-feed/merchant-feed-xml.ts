@@ -1,6 +1,6 @@
 import { COMPANY } from '@site/core/config';
 import { localizedPath } from '@site/core/i18n';
-import { modelSelectionQuery, productPath } from '@site/product/model';
+import { modelGroupCode, modelSelectionQuery, productPath } from '@site/product/model';
 import { fallbackProductDescription } from '@site/product/seo';
 
 import type { SiteConfig } from '@site/core/config';
@@ -57,7 +57,7 @@ function itemXml(item: MerchantFeedItem, config: SiteConfig): string {
     ['g:brand', item.brand],
     // Door hardware has no barcodes in 1C, so Google must not ask for GTIN or MPN.
     ['g:identifier_exists', 'no'],
-    ['g:item_group_id', item.groupId],
+    ['g:item_group_id', item.groupId && modelGroupCode(item.groupId)],
     ['g:product_type', item.categoryPath.length ? item.categoryPath.join(' > ') : null],
   ];
   const body = fields

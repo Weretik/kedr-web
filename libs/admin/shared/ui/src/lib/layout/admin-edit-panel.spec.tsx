@@ -59,7 +59,7 @@ describe('AdminEditPanel', () => {
 describe('AdminEditPanel for a role that may only view the section', () => {
   it('hides the save buttons', () => {
     render(
-      <SectionAccessProvider value={{ canEdit: false, canDelete: false }}>
+      <SectionAccessProvider value={{ canEdit: false, canDelete: false, canEditSeo: false }}>
         <AdminEditPanel
           actions={<button type="submit">Зберегти</button>}
           onClose={vi.fn()}

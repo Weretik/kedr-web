@@ -27,3 +27,8 @@ export {
   useGetSiteModelCategoriesQuery,
   useGetSiteModelsQuery,
 } from './api/site-model-lists.api';
+export {
+  useGetSiteModelDocumentsQuery,
+  useSetSiteModelDocumentsMutation,
+  useUploadSiteModelDocumentFileMutation,
+} from './api/site-model-documents.api';

@@ -11,17 +11,14 @@ describe('adminTableComponents', () => {
     expect(adminTableComponents.MuiDataGrid.styleOverrides.root).toBeTypeOf('function');
   });
 
-  it('centres the content of auto-height rows vertically, as in fixed rows', () => {
+  it('centres auto-height rows vertically and keeps the buttons of a cell in one line', () => {
     // The override reads only the theme; the grid's own props do not matter here.
     const rootStyles = adminTableComponents.MuiDataGrid.styleOverrides.root as unknown as (props: {
       theme: Theme;
     }) => Record<string, unknown>;
     const root = rootStyles({ theme: createTheme() });
 
-    expect(root[dynamicRowCell]).toEqual({
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'center',
-    });
+    // A column flex box would stack the buttons of «Дії» and stretch them to the full cell width.
+    expect(root[dynamicRowCell]).toEqual({ alignContent: 'center', display: 'block' });
   });
 });

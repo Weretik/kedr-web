@@ -89,3 +89,16 @@ export type { LoneModelCandidate } from './entities/showcase/lone-product-model'
 export { similarModelForProduct } from './entities/showcase/lone-product-model';
 export { isProductsRow, siteModelsGridRows } from './mappers/site-models-grid-rows';
 export type { SiteModelProductsRow, SiteModelsGridRow } from './mappers/site-models-grid-rows';
+export type {
+  SiteModelDocument,
+  SiteModelDocumentFile,
+  SiteModelDocumentInput,
+  SiteModelDocuments,
+} from './entities/documents/site-model-document';
+export {
+  siteModelDocumentFileError,
+  siteModelDocumentSize,
+  siteModelDocumentsMax,
+  siteModelDocumentTitleMaxLength,
+  siteModelDocumentType,
+} from './validators/site-model-document-rules';

@@ -12,3 +12,6 @@ export type {
 } from './lib/model/model-variant-picker';
 export { ModelAlternatives } from './lib/model/model-alternatives';
 export { ModelLead, ModelTexts, ProductSection } from './lib/model/model-texts';
+export { ModelDocuments } from './lib/documents/model-documents';
+export type { ModelDocumentView } from './lib/documents/model-documents';
+export { ModelDocumentsLink } from './lib/documents/model-documents-link';

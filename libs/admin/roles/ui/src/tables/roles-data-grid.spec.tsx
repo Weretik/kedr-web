@@ -44,7 +44,7 @@ describe('RolesDataGrid', () => {
       />,
     );
 
-    expect(screen.getByText('Усе')).toBeTruthy();
+    expect(screen.getByText('Усе, крім змін SEO')).toBeTruthy();
     expect(screen.getByText('Продаж')).toBeTruthy();
     expect(
       screen.getByText('Немає жодного права: користувач побачить порожню адмінку'),

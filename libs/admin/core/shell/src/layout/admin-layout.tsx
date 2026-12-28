@@ -8,6 +8,7 @@ import { RouteErrorBoundary } from '../error-pages/route-error-boundary';
 import { adminDrawerCollapsedWidth, adminDrawerWidth } from '../navigation/drawer/admin-navigation';
 import { sidebarColors } from '../navigation/drawer/sidebar-colors';
 import { useNavigationCollapsed } from '../navigation/drawer/use-navigation-collapsed';
+import { pageKey } from '../navigation/menu/page-key';
 import { AdminTopBar } from '../top-bar/admin-top-bar';
 
 import type { ReactNode } from 'react';
@@ -107,12 +108,12 @@ export function AdminLayout({ currentOrderPositionCount = 0, topBarActions }: Ad
         <Box component="main">
           <Container maxWidth="xl" sx={{ py: { xs: 3, lg: 5 }, px: { xs: 2, sm: 3, lg: 5 } }}>
             <Box
-              key={pathname}
+              key={pageKey(pathname)}
               sx={(theme) => ({
                 animation: `${pageEnter} ${theme.transitions.duration.standard}ms ${theme.transitions.easing.easeOut} both`,
               })}
             >
-              <RouteErrorBoundary>
+              <RouteErrorBoundary resetKey={pathname}>
                 <Suspense fallback={<RouteLoadingFallback />}>
                   <Outlet />
                 </Suspense>

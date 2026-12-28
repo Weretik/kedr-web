@@ -10,7 +10,7 @@ const pencil = (
 describe('RowEditAction', () => {
   it('shows the pencil to a role that may change the section', () => {
     render(
-      <SectionAccessProvider value={{ canEdit: true, canDelete: false }}>
+      <SectionAccessProvider value={{ canEdit: true, canDelete: false, canEditSeo: false }}>
         {pencil}
       </SectionAccessProvider>,
     );
@@ -20,7 +20,7 @@ describe('RowEditAction', () => {
 
   it('hides the pencil from a role that may only view the section', () => {
     render(
-      <SectionAccessProvider value={{ canEdit: false, canDelete: false }}>
+      <SectionAccessProvider value={{ canEdit: false, canDelete: false, canEditSeo: false }}>
         {pencil}
       </SectionAccessProvider>,
     );

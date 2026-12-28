@@ -1,5 +1,5 @@
 import { Appear, BuyerFlowCards, BuyerFlowChart } from '@admin/reports/ui';
-import { AdminPageHeader, SectionCard } from '@admin/shared/ui';
+import { SectionCard } from '@admin/shared/ui';
 import { Stack } from '@mui/material';
 import { useState } from 'react';
 
@@ -22,7 +22,6 @@ export function BuyerFlowPage() {
 
   return (
     <Stack component="section" spacing={3}>
-      <AdminPageHeader title="Нові й втрачені покупці" />
       <NoMonthsAlert
         monthsError={view.monthsError}
         noMonths={view.noMonths}

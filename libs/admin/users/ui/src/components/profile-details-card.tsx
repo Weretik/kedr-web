@@ -1,5 +1,5 @@
 import { DetailField, DetailFieldList, SectionCard, StatusPill } from '@admin/shared/ui';
-import { administratorRole, canChangeOwnCredentials } from '@admin/users/model';
+import { canChangeOwnCredentials, isAdministratorRole } from '@admin/users/model';
 import { Button, Stack } from '@mui/material';
 
 import type { StaffProfile } from '@admin/users/model';
@@ -47,7 +47,7 @@ export function ProfileDetailsCard({ onEdit, profile }: ProfileDetailsCardProps)
           value={
             <StatusPill
               label={profile.roleTitle}
-              tone={profile.role === administratorRole ? 'info' : 'success'}
+              tone={isAdministratorRole(profile.role) ? 'info' : 'success'}
             />
           }
         />

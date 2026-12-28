@@ -11,6 +11,8 @@ import {
 } from '@site/product/seo';
 import {
   ModelAlternatives,
+  ModelDocuments,
+  ModelDocumentsLink,
   ModelLead,
   ModelTexts,
   ModelVariantPicker,
@@ -22,7 +24,12 @@ import { getCompanyContacts } from '@site/shared/company';
 
 import { loadAcceptedModel } from './model-response';
 import { modelGroupSeoInput, modelSeoInput } from './model-seo';
-import { modelAlternativeLinks, modelVariantGroups, modelVariantRows } from './model-view';
+import {
+  modelAlternativeLinks,
+  modelDocumentViews,
+  modelVariantGroups,
+  modelVariantRows,
+} from './model-view';
 import { ProductPage } from '../detail/product-page';
 import { productPurchaseDescriptor } from '../detail/product-purchase-descriptor';
 import { productCategoryHref } from '../mapping/product-category-href';
@@ -98,14 +105,18 @@ export async function ModelPage({
           </>
         }
         notice={
-          <ModelAlternatives
-            locale={locale}
-            items={product.inStock ? [] : modelAlternativeLinks(locale, model, chosen)}
-          />
+          <>
+            <ModelDocumentsLink locale={locale} count={model.documents.length} />
+            <ModelAlternatives
+              locale={locale}
+              items={product.inStock ? [] : modelAlternativeLinks(locale, model, chosen)}
+            />
+          </>
         }
         sections={
           <>
             {variants && <ProductSection title={dictionary.allVariants}>{variants}</ProductSection>}
+            <ModelDocuments locale={locale} documents={modelDocumentViews(locale, model)} />
             <ModelTexts
               locale={locale}
               descriptionHtml={model.texts.descriptionHtml}

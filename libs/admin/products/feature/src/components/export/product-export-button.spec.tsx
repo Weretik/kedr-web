@@ -38,7 +38,7 @@ const categories = [
 const openPanel = (categoryId?: number) => {
   render(
     // A role that may only view «Товари» can still download.
-    <SectionAccessProvider value={{ canEdit: false, canDelete: false }}>
+    <SectionAccessProvider value={{ canEdit: false, canDelete: false, canEditSeo: false }}>
       <ProductExportButton
         categoriesQuery={{ data: categories, isError: false, isLoading: false }}
         categoryId={categoryId}

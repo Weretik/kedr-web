@@ -1,6 +1,6 @@
 # Admin «Переадресації»
 
-**Status:** implemented. Route: `/site-redirects` (menu «Сайт» → «Переадресації», all staff). Backend: KedrStore Content module, spec `content/013-site-redirects`, contract [site redirects](../../contracts/openapi/openapi.json). Delivery: [SEO stage 3](../../specs/site/migration/seo-stage-3-2026-11-26/README.md).
+**Status:** implemented. Route: `/site-redirects` (menu «Сайт» → «Переадресації»; all staff view, only «SEO-адмін» adds, edits and deletes, [spec 003](../../specs/admin/users/003-seo-administrator/README.md)). Backend: KedrStore Content module, spec `content/013-site-redirects`, contract [site redirects](../../contracts/openapi/openapi.json). Delivery: [SEO stage 3](../../specs/site/migration/seo-stage-3-2026-11-26/README.md).
 
 - The table lists old addresses with their new address and who changed them last, newest first, with search in the toolbar and server paging (10/25/50/100, kept in the address).
 - «Додати переадресацію» and the pencil open the right panel «Стара адреса» / «Нова адреса». The old address is a site path or a full URL of the site; the panel shows how it is stored (decoded, lower case, no query or trailing slash). The new address is a site path or an `http(s)` URL. `/`, `/uk`, `/ru`, `/api` and `/_next` are refused.

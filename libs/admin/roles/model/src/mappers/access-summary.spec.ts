@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { groupSummary, roleAccessSummary } from './access-summary';
+import { groupSummary, lockedRoleNote, roleAccessSummary } from './access-summary';
 
 import type { PermissionCatalog } from '../entities/permission-catalog';
 
@@ -25,8 +25,12 @@ describe('access summary', () => {
     expect(roleAccessSummary(new Set(['sales.orders:view']), false, catalog)).toBe('Продаж');
   });
 
-  it('says «Усе» for the administrator and for a role with every right', () => {
-    expect(roleAccessSummary(new Set(), true, catalog)).toBe('Усе');
+  it('says «Усе» for «SEO-адмін» only; others with every right do not change SEO', () => {
+    const seoAdmin = new Set(['extra.seo']);
+    expect(roleAccessSummary(seoAdmin, true, catalog)).toBe('Усе');
+    expect(lockedRoleNote(seoAdmin)).toContain('лише вона змінює SEO');
+    expect(roleAccessSummary(new Set(), true, catalog)).toBe('Усе, крім змін SEO');
+    expect(lockedRoleNote(new Set())).toContain('SEO лише переглядає');
     const every = new Set([
       'sales.orders:view',
       'sales.orders:edit',
@@ -35,7 +39,7 @@ describe('access summary', () => {
       'system.users:edit',
       'extra.mobile-app',
     ]);
-    expect(roleAccessSummary(every, false, catalog)).toBe('Усе');
+    expect(roleAccessSummary(every, false, catalog)).toBe('Усе, крім змін SEO');
   });
 
   it('shows a dash for a role that opens no section', () => {

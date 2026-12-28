@@ -11,6 +11,7 @@ const api = vi.hoisted(() => ({
   model: vi.fn(),
   accept: vi.fn(),
   add: vi.fn(),
+  documents: vi.fn(),
   idle: () => [vi.fn(), { isLoading: false }],
 }));
 
@@ -20,6 +21,9 @@ vi.mock('@admin/media/data-access', () => ({
 
 vi.mock('@admin/site-models/data-access', () => ({
   useGetSiteModelQuery: api.model,
+  useGetSiteModelDocumentsQuery: api.documents,
+  useUploadSiteModelDocumentFileMutation: api.idle,
+  useSetSiteModelDocumentsMutation: api.idle,
   useGetSiteShowcaseQuery: () => ({
     data: {
       items: [
@@ -98,6 +102,16 @@ const model: SiteModel = {
   oneCCategories: ['Накладки'],
 };
 
+const passport = {
+  id: 1,
+  fileId: 11,
+  titleUk: 'Паспорт',
+  titleRu: '',
+  fileName: 'a.pdf',
+  sizeBytes: 2048,
+  url: 'https://cdn.example/a.pdf',
+};
+
 const renderPage = (state?: unknown) =>
   render(
     <MemoryRouter initialEntries={[{ pathname: '/site-models/5', state }]}>
@@ -113,6 +127,7 @@ describe('SiteModelPage', () => {
   beforeEach(() => {
     [api.model, api.accept, api.add].forEach((mock) => mock.mockReset());
     api.model.mockReturnValue({ data: model, isLoading: false, isError: false });
+    api.documents.mockReturnValue({ data: { version: 3, items: [passport] } });
   });
 
   it('shows the read-only blocks with the back link keeping the list (SC-006)', () => {
@@ -136,6 +151,22 @@ describe('SiteModelPage', () => {
     expect(screen.queryByText('Ручка Рим хром')).toBeNull();
     fireEvent.click(screen.getByRole('tab', { name: 'SEO та опис' }));
     expect(screen.getByRole('heading', { name: 'SEO та опис' })).toBeTruthy();
+  });
+
+  it('shows the documents of an accepted model and opens their panel (spec 002)', async () => {
+    api.model.mockReturnValue({ data: { ...model, status: 'accepted' } });
+    renderPage();
+    fireEvent.click(screen.getByRole('tab', { name: 'Документи (1)' }));
+    expect(screen.getByRole('link', { name: 'Відкрити «Паспорт»' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Редагувати документи' }));
+    expect(await screen.findByRole('dialog', { name: 'Документи моделі' })).toBeTruthy();
+  });
+
+  it('asks to accept a proposal before adding documents (spec 002)', () => {
+    renderPage();
+    fireEvent.click(screen.getByRole('tab', { name: /Документи/ }));
+    expect(screen.getByText(/Спершу погодьте модель/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Редагувати документи' })).toBeNull();
   });
 
   it('shows the notice it was opened with, as after «Створити модель»', () => {

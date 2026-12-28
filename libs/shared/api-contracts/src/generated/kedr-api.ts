@@ -538,7 +538,7 @@ export interface paths {
         get?: never;
         /**
          * Change a group slug
-         * @description Admin or Seo only. The old slug goes to the slug history and is never given to another group.
+         * @description The SEO administrator only. The old slug goes to the slug history and is never given to another group.
          */
         put: operations["changeAdminProductGroupSlug"];
         post?: never;
@@ -1239,7 +1239,7 @@ export interface paths {
         get?: never;
         /**
          * Save the model's texts in one language
-         * @description All four texts are replaced; a missing or blank text is stored empty. DescriptionHtml keeps paragraphs, headings, lists, links and pictures of the media library.
+         * @description All four texts are replaced; a missing or blank text is stored empty. DescriptionHtml keeps paragraphs, headings, lists, links and pictures of the media library. Changing the SEO title or description takes the SEO administrator; anyone else sends them as they are stored.
          */
         put: operations["setAdminSiteModelText"];
         post?: never;
@@ -1369,6 +1369,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/site-models/{id}/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the model's documents in site order */
+        get: operations["getAdminSiteModelDocuments"];
+        /**
+         * Save the model's documents
+         * @description Replaces the whole list in the sent order: titles, added, replaced and removed files. The file of a removed or replaced document is deleted. Only an accepted model has documents (409 for a proposed one); up to 10.
+         */
+        put: operations["setAdminSiteModelDocuments"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/site-models/document-files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload a PDF for a model document
+         * @description A PDF (checked by content) up to 20 MB. Nothing on the site changes: send `fileId` with the save of the model's documents.
+         */
+        post: operations["uploadAdminSiteModelDocumentFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/articles": {
         parameters: {
             query?: never;
@@ -1381,7 +1422,7 @@ export interface paths {
         put?: never;
         /**
          * Create an article
-         * @description An empty `slug` is generated from the Ukrainian title (KMU-2010 transliteration, `-2`, `-3`… on a clash). `bodyHtml` is sanitized to p, br, strong, em, ul, ol, li, h2, h3, blockquote, and a[href] (http, https, or a path starting with `/`). Not idempotent: repeating the request creates another article.
+         * @description An empty `slug` is generated from the Ukrainian title (KMU-2010 transliteration, `-2`, `-3`… on a clash). `bodyHtml` is sanitized to p, br, strong, em, ul, ol, li, h2, h3, blockquote, and a[href] (http, https, or a path starting with `/`). Only the SEO administrator sends `slug`, `seoTitle` and `metaDescription`; anyone else leaves them empty. Not idempotent: repeating the request creates another article.
          */
         post: operations["createAdminArticle"];
         delete?: never;
@@ -1401,7 +1442,7 @@ export interface paths {
         get: operations["getAdminArticle"];
         /**
          * Replace an article's slug, date, publication flag, and both texts
-         * @description Full replacement; `slug` is required and must not belong to another article. Repeating it is safe.
+         * @description Full replacement; `slug` is required and must not belong to another article. Changing `slug`, `seoTitle` or `metaDescription` takes the SEO administrator; anyone else sends them as they are stored. Repeating it is safe.
          */
         put: operations["updateAdminArticle"];
         post?: never;
@@ -6129,6 +6170,14 @@ export interface components {
             name: string;
             values: string[];
         };
+        PublicSiteModelDocumentDto: {
+            /** Format: int32 */
+            id: number;
+            title: string;
+            /** Format: int64 */
+            sizeBytes: number;
+            url: string;
+        };
         PublicSiteModelDto: {
             slug: string;
             name: string;
@@ -6141,6 +6190,7 @@ export interface components {
             products: components["schemas"]["PublicSiteModelProductDto"][];
             characteristics: components["schemas"]["PublicSiteModelCharacteristicDto"][];
             isClosedFromSearch: boolean;
+            documents: components["schemas"]["PublicSiteModelDocumentDto"][];
         };
         PublicSiteModelFilterDto: {
             code: string;
@@ -6724,6 +6774,19 @@ export interface components {
         SetSiteModelAxesRequest: {
             attributeIds?: number[];
         };
+        SetSiteModelDocumentItem: {
+            /** Format: int32 */
+            id?: null | number;
+            /** Format: int64 */
+            fileId?: number;
+            titleUk?: string;
+            titleRu?: null | string;
+        };
+        SetSiteModelDocumentsRequest: {
+            /** Format: uint32 */
+            version?: null | number;
+            items?: components["schemas"]["SetSiteModelDocumentItem"][];
+        };
         SetSiteModelTextRequest: {
             shortDescription?: null | string;
             description?: null | string;
@@ -6774,6 +6837,31 @@ export interface components {
             attributeId: number;
             name: string;
             values: string[];
+        };
+        SiteModelDocumentDto: {
+            /** Format: int32 */
+            id: number;
+            /** Format: int64 */
+            fileId: number;
+            titleUk: string;
+            titleRu: string;
+            fileName: string;
+            /** Format: int64 */
+            sizeBytes: number;
+            url: string;
+        };
+        SiteModelDocumentFileDto: {
+            /** Format: int64 */
+            fileId: number;
+            fileName: string;
+            /** Format: int64 */
+            sizeBytes: number;
+            url: string;
+        };
+        SiteModelDocumentsDto: {
+            /** Format: uint32 */
+            version: number;
+            items: components["schemas"]["SiteModelDocumentDto"][];
         };
         SiteModelDto: {
             /** Format: int32 */
@@ -11568,6 +11656,168 @@ export interface operations {
             };
         };
     };
+    getAdminSiteModelDocuments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SiteModelDocumentsDto"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    setAdminSiteModelDocuments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetSiteModelDocumentsRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SiteModelDocumentsDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    uploadAdminSiteModelDocumentFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    file?: components["schemas"]["IFormFile"];
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SiteModelDocumentFileDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Payload Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     getAdminArticles: {
         parameters: {
             query?: never;
@@ -11612,6 +11862,15 @@ export interface operations {
             };
             /** @description Bad Request */
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11678,6 +11937,15 @@ export interface operations {
             };
             /** @description Bad Request */
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

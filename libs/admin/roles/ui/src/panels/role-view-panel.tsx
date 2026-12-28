@@ -1,3 +1,4 @@
+import { lockedRoleNote } from '@admin/roles/model';
 import { AdminEditPanel, DetailField, DetailFieldList } from '@admin/shared/ui';
 import { Alert, Button, Stack } from '@mui/material';
 
@@ -39,10 +40,7 @@ export function RoleViewPanel({ canEdit, catalog, onClose, onEdit, role }: RoleV
           <DetailField label="Користувачів" value={String(role.userCount)} />
         </DetailFieldList>
         {role.isLocked ? (
-          <Alert severity="info">
-            «Адміністратор» має всі права, зокрема на нові розділи. Змінити або видалити цю роль не
-            можна.
-          </Alert>
+          <Alert severity="info">{lockedRoleNote(role.permissions)}</Alert>
         ) : (
           <>
             <PermissionMatrix catalog={catalog} permissions={role.permissions} />

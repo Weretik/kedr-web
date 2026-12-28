@@ -24,7 +24,7 @@ describe('section access', () => {
 
   it('hides edit and delete for a role that may only view the section', () => {
     render(
-      <SectionAccessProvider value={{ canEdit: false, canDelete: false }}>
+      <SectionAccessProvider value={{ canEdit: false, canDelete: false, canEditSeo: false }}>
         {actions}
       </SectionAccessProvider>,
     );
@@ -35,7 +35,7 @@ describe('section access', () => {
 
   it('keeps edit but hides delete for a role that may edit without deleting', () => {
     render(
-      <SectionAccessProvider value={{ canEdit: true, canDelete: false }}>
+      <SectionAccessProvider value={{ canEdit: true, canDelete: false, canEditSeo: false }}>
         {actions}
       </SectionAccessProvider>,
     );

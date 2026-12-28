@@ -2,7 +2,8 @@ import type { ProductMediaItem } from '@site/product/model';
 
 const PRODUCT_IMAGE_HOST = 'images-kedr.cdn.express';
 
-function toMediaUrl(value: unknown): string | null {
+/** The address only when it is a plain https file of the product CDN. */
+export function toMediaUrl(value: unknown): string | null {
   if (typeof value !== 'string' || !value.trim()) return null;
   try {
     const url = new URL(value.trim());

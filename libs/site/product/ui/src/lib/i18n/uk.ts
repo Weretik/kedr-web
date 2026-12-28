@@ -43,5 +43,10 @@ export const uk = {
   allVariants: 'Усі варіанти',
   description: 'Опис',
   characteristics: 'Характеристики',
+  documentsLink: 'Інструкції та документи',
+  documents: 'Документи',
+  download: 'Завантажити',
+  kilobytes: 'КБ',
+  megabytes: 'МБ',
   otherModels: 'Інші моделі в категорії',
 } as const;

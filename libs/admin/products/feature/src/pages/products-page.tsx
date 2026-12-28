@@ -27,12 +27,12 @@ const emptyMessages: Partial<Record<ProductsListMode, string>> = {
 };
 
 export function ProductsPage({
-  canEditSlug = false,
+  canEditSite = false,
   canSeeDeleted = false,
   listActions,
   onAddProduct,
 }: {
-  canEditSlug?: boolean;
+  canEditSite?: boolean;
   canSeeDeleted?: boolean;
   /** Header actions another feature gives through the app, such as «Завантажити роздрібні ціни». */
   listActions?: ReactNode;
@@ -134,7 +134,7 @@ export function ProductsPage({
         )}
       </Card>
       <ProductEditPanel
-        canEditSlug={canEditSlug}
+        canEditSite={canEditSite}
         onClose={editPanel.close}
         onSlugChanged={editPanel.slugChanged}
         open={editPanel.open}

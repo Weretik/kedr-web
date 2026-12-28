@@ -42,7 +42,7 @@ Actions, without Claude and without touching production.
   `http://localhost:5081`; Chromium treats localhost as secure, so the production cookie settings work unchanged,
   only the CSRF cookie domain is emptied.
 - **Data.** KedrStore `Host.Jobs --job=migrate` creates the schema and the administrator from
-  `ADMIN_DEFAULT_PASSWORD`. Products normally come only from 1C, so `fixtures/catalog.sql` inserts two categories and
+  `ADMIN_DEFAULT_PASSWORD`; the fixture gives it the role «SEO-адмін», the only one that changes SEO. Products normally come only from 1C, so `fixtures/catalog.sql` inserts two categories and
   two products (ids 700001+, one in stock, one not) with their prices and list projection. The fixture follows the
   KedrStore schema; a schema change that breaks it fails the «Seed the test catalog» step with a clear SQL error.
 - **Workflow.** [`.github/workflows/e2e.yml`](../../../../.github/workflows/e2e.yml): Postgres service container →

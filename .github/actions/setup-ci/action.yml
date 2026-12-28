@@ -9,12 +9,12 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@v7
       with:
         node-version-file: '.nvmrc'
 
     # node_modules is restored whole while package-lock.json is unchanged; npm ci runs only on a miss.
-    - uses: actions/cache@v4
+    - uses: actions/cache@v6
       id: node-modules
       with:
         path: node_modules
@@ -24,7 +24,7 @@ runs:
       run: npm ci
 
     # Pull requests check only the projects their changes affect; pushes to main check everything.
-    - uses: nrwl/nx-set-shas@v4
+    - uses: nrwl/nx-set-shas@v5
       with:
         main-branch-name: main
     - name: Choose check scope
@@ -36,7 +36,7 @@ runs:
     # Nx keeps its task cache and its database under ~/.nx. Restoring it lets unchanged
     # projects replay lint, typecheck, test, and build results from earlier runs of this
     # branch or of main instead of running them again.
-    - uses: actions/cache@v4
+    - uses: actions/cache@v6
       with:
         path: ~/.nx
         key: nx-${{ runner.os }}-${{ inputs.cache-name }}-${{ github.sha }}

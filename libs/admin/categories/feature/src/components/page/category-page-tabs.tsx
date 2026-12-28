@@ -1,4 +1,5 @@
 import { CategoryChildrenList } from '@admin/categories/ui';
+import { useSectionAccess } from '@admin/shared/access';
 import { SectionCard } from '@admin/shared/ui';
 import { Box, Stack, Tab, Tabs } from '@mui/material';
 
@@ -27,6 +28,7 @@ interface CategoryPageTabsProps {
 /** One tab at a time: models or subcategories, SEO texts, search and sharing, place (spec 003 R-008). */
 export function CategoryPageTabs({ data, tab, ...props }: CategoryPageTabsProps) {
   const { category } = data;
+  const { canEditSeo } = useSectionAccess();
   const first = data.isFinal
     ? `Моделі · ${category.modelCount ?? '—'}`
     : `Підкатегорії · ${data.children.length}`;
@@ -59,7 +61,7 @@ export function CategoryPageTabs({ data, tab, ...props }: CategoryPageTabsProps)
       ) : null}
       {tab === 'seo' ? (
         <CategorySeoSection
-          canEdit={props.canEdit}
+          canEdit={canEditSeo}
           category={category}
           content={props.content.data}
           error={props.content.isError}
@@ -69,11 +71,7 @@ export function CategoryPageTabs({ data, tab, ...props }: CategoryPageTabsProps)
         />
       ) : null}
       {tab === 'search' ? (
-        <CategorySearchSection
-          canEdit={props.canEdit}
-          category={category}
-          onNotice={props.onNotice}
-        />
+        <CategorySearchSection canEdit={canEditSeo} category={category} onNotice={props.onNotice} />
       ) : null}
       {tab === 'place' ? (
         <CategoryPlacementSection

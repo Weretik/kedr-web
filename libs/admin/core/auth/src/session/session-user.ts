@@ -2,7 +2,7 @@ export interface SessionUser {
   id: string;
   email: string;
   fullName: string;
-  /** Role keys from the API: `Admin`, `Seo`, `Manager`, or a role made in «Ролі та доступ». */
+  /** Role keys from the API: `Admin`, `SeoAdmin`, `Seo`, `Manager`, or a role made in «Ролі та доступ». */
   roles: readonly string[];
   /** Permission codes of the user's roles (spec identity/003): `<section>:<action>` or `extra.<name>`. */
   permissions: ReadonlySet<string>;
@@ -25,5 +25,8 @@ export const canView = (user: SessionUser, section: string): boolean =>
  */
 export const isStaff = (user: SessionUser): boolean => user.permissions.size > 0;
 
-/** The locked «Адміністратор» role: own email and password, other administrators' accounts. */
-export const isAdministrator = (user: SessionUser): boolean => user.roles.includes('Admin');
+const administratorRoles: readonly string[] = ['Admin', 'SeoAdmin'];
+
+/** The locked roles «Адміністратор» and «SEO-адмін»: own email and password, other administrators' accounts. */
+export const isAdministrator = (user: SessionUser): boolean =>
+  user.roles.some((role) => administratorRoles.includes(role));

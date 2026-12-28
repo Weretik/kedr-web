@@ -1,4 +1,5 @@
 import { createSiteConfig } from '@site/core/config';
+import { modelGroupCode } from '@site/product/model';
 
 import { buildMerchantFeedXml, merchantItemLink } from './merchant-feed-xml';
 
@@ -65,5 +66,13 @@ describe('Google Merchant feed XML', () => {
     expect(buildMerchantFeedXml([item({ brand: 'Ap\u0001ecs' })], config)).toContain(
       '<g:brand>Apecs</g:brand>',
     );
+  });
+
+  it('keeps the group id within 50 characters', () => {
+    const slug = 'standartna-vidpovidna-planka-k-mekh-mu-wc-z-vidbiinykom';
+    const xml = buildMerchantFeedXml([item({ modelSlug: slug, groupId: slug })], config);
+    const [, groupId = ''] = /<g:item_group_id>(.*?)<\/g:item_group_id>/.exec(xml) ?? [];
+    expect(groupId).toBe(modelGroupCode(slug));
+    expect(groupId.length).toBeLessThanOrEqual(50);
   });
 });

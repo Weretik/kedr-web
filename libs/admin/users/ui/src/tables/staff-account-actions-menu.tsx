@@ -1,5 +1,5 @@
 import { CanEdit } from '@admin/shared/access';
-import { administratorRole, avatarAcceptedTypes } from '@admin/users/model';
+import { avatarAcceptedTypes, isAdministratorRole } from '@admin/users/model';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { Divider, IconButton, Menu, MenuItem } from '@mui/material';
 import { useState } from 'react';
@@ -34,8 +34,8 @@ export function StaffAccountActionsMenu({
   const [anchorElement, setAnchorElement] = useState<HTMLElement | null>(null);
   const otherRoles = roles.filter((role) => role.key !== account.role);
   const menuId = `staff-actions-${account.id}`;
-  // Profile data and passwords are edited here for every role but Admin; an admin edits their own in the cabinet.
-  const canEditProfile = account.role !== administratorRole;
+  // Profile data and passwords are edited here for every role but the administrators; an admin edits their own in the cabinet.
+  const canEditProfile = !isAdministratorRole(account.role);
 
   const run = (action: StaffAccountAction) => {
     setAnchorElement(null);

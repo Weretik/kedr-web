@@ -1,6 +1,6 @@
 import { isValidProductSlug } from '@site/product/model';
 
-import { mapProductMedia } from './product-media';
+import { mapProductMedia, toMediaUrl } from './product-media';
 
 import type {
   ApiSiteModel,
@@ -11,6 +11,8 @@ import type {
 import type {
   SiteModel,
   SiteModelAxis,
+  SiteModelDocument,
+  SiteModelDocumentFile,
   SiteModelProduct,
   SiteModelSelection,
 } from '@site/product/model';
@@ -44,6 +46,10 @@ const mapProduct = (product: ApiSiteModelProduct): SiteModelProduct => ({
   selection: { ...product.selection },
 });
 
+/** The site lists the documents; their CDN address stays on the server (`mapSiteModelDocumentFile`). */
+const mapDocuments = (dto: ApiSiteModel): SiteModelDocument[] =>
+  (dto.documents ?? []).map(({ id, title, sizeBytes }) => ({ id, title, sizeBytes }));
+
 /** A model without a valid product slug cannot open a variant, so it is treated as missing. */
 export function mapSiteModel(dto: ApiSiteModel): SiteModel | null {
   const products = dto.products
@@ -68,6 +74,7 @@ export function mapSiteModel(dto: ApiSiteModel): SiteModel | null {
     characteristics: dto.characteristics
       .map((item) => ({ name: item.name, values: item.values.filter((value) => value.trim()) }))
       .filter((item) => item.values.length > 0),
+    documents: mapDocuments(dto),
     isClosedFromSearch: dto.isClosedFromSearch,
   };
 }
@@ -86,4 +93,15 @@ export function parseModelAddress(
     }
   }
   return { modelSlug, selection: clean };
+}
+
+/** The document with its CDN address, or `null` when the model has none with this id or its address is not ours. */
+export function mapSiteModelDocumentFile(
+  dto: ApiSiteModel,
+  documentId: number,
+): SiteModelDocumentFile | null {
+  const document = dto.documents?.find((item) => item.id === documentId);
+  const url = toMediaUrl(document?.url);
+  if (!document || !url) return null;
+  return { id: document.id, title: document.title, sizeBytes: document.sizeBytes, url };
 }

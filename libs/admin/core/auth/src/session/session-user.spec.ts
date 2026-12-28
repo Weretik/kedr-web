@@ -34,8 +34,9 @@ describe('session user permissions', () => {
     expect(isStaff(userWith(['overview:view']))).toBe(true);
   });
 
-  it('knows the locked administrator role by its key', () => {
+  it('knows the locked administrator roles by their keys', () => {
     expect(isAdministrator(userWith([], ['Admin']))).toBe(true);
+    expect(isAdministrator(userWith([], ['SeoAdmin']))).toBe(true);
     expect(isAdministrator(userWith([], ['Seo']))).toBe(false);
   });
 
@@ -47,9 +48,21 @@ describe('session user permissions', () => {
   it('gives a page the edit and delete of its own section', () => {
     const user = userWith(['system.roles:view', 'system.roles:edit', 'catalog.media:delete']);
 
-    expect(sectionAccess(user, ['system.roles'])).toEqual({ canEdit: true, canDelete: false });
-    expect(sectionAccess(user, ['catalog.media'])).toEqual({ canEdit: false, canDelete: true });
-    expect(sectionAccess(user, ['catalog.products'])).toEqual({ canEdit: false, canDelete: false });
+    expect(sectionAccess(user, ['system.roles'])).toEqual({
+      canEdit: true,
+      canDelete: false,
+      canEditSeo: false,
+    });
+    expect(sectionAccess(user, ['catalog.media'])).toEqual({
+      canEdit: false,
+      canDelete: true,
+      canEditSeo: false,
+    });
+    expect(sectionAccess(user, ['catalog.products'])).toEqual({
+      canEdit: false,
+      canDelete: false,
+      canEditSeo: false,
+    });
   });
 
   it('takes the actions of the first section when one page serves several', () => {
@@ -58,7 +71,16 @@ describe('session user permissions', () => {
     expect(sectionAccess(user, ['sales.orders', 'sales.history'])).toEqual({
       canEdit: false,
       canDelete: false,
+      canEditSeo: false,
     });
+  });
+
+  it('opens SEO editing only with its own right on top of the section edit', () => {
+    const edit = 'site.articles:edit';
+
+    expect(sectionAccess(userWith([edit]), ['site.articles']).canEditSeo).toBe(false);
+    expect(sectionAccess(userWith(['extra.seo']), ['site.articles']).canEditSeo).toBe(false);
+    expect(sectionAccess(userWith([edit, 'extra.seo']), ['site.articles']).canEditSeo).toBe(true);
   });
 
   it('loads retail prices only with the special action and the edit of products', () => {

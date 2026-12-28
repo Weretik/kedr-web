@@ -1,6 +1,5 @@
 import { deviationTabTotals } from '@admin/reports/model';
 import { DeviationTabs } from '@admin/reports/ui';
-import { AdminPageHeader } from '@admin/shared/ui';
 import { Box, Stack } from '@mui/material';
 import { useState } from 'react';
 
@@ -22,7 +21,6 @@ export function SalesDeviationsPage() {
 
   return (
     <Stack component="section" spacing={3}>
-      <AdminPageHeader title="Провисання та понаднорма" />
       <NoMonthsAlert
         monthsError={view.monthsError}
         noMonths={noMonths}

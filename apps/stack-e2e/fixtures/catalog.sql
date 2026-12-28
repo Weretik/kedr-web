@@ -38,4 +38,11 @@ VALUES
   (700001, 'Ручка-кноб E2E Тест', 'Ручка-кноб E2E Тест', 'ruchka-knob-e2e-test', '', 6488, true, false, true, 350.00, 'ручка-кноб e2e тест', 'ручка-кноб e2e тест', 'ruchky-knoby', true),
   (700002, 'Ручка-кноб E2E Другий', 'Ручка-кноб E2E Второй', 'ruchka-knob-e2e-druhyi', '', 6488, false, false, false, 410.00, 'ручка-кноб e2e другий', 'ручка-кноб e2e второй', 'ruchky-knoby', true);
 
+-- The tests change addresses and SEO texts, which only «SEO-адмін» may do (KedrStore spec identity/004). It has every
+-- other administrator right, so the one test account takes this role.
+UPDATE identity."AspNetUserRoles" AS link
+SET "RoleId" = seo_admin."Id"
+FROM identity."AspNetRoles" AS seo_admin, identity."AspNetRoles" AS admin
+WHERE seo_admin."Name" = 'SeoAdmin' AND admin."Name" = 'Admin' AND link."RoleId" = admin."Id";
+
 COMMIT;

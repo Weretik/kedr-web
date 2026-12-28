@@ -1,3 +1,4 @@
+import { seoReadOnlyHint, useSectionAccess } from '@admin/shared/access';
 import { CountedTextField, RichTextEditor, SectionCard } from '@admin/shared/ui';
 import { siteModelText, siteModelTextLimits } from '@admin/site-models/model';
 import { Alert, Box, Button, Stack, Tab, Tabs, Typography } from '@mui/material';
@@ -42,7 +43,8 @@ function SearchPreview({ slug, text }: { slug: string; text: SiteModelTextInput 
   );
 }
 
-/** SEO and descriptions of the model page in two languages; each language is saved on its own. */
+/** SEO and descriptions of the model page in two languages; each language is saved on its own.
+ * The SEO title and description stay read-only without the SEO right. */
 export function SiteModelTextsCard({
   error,
   model,
@@ -50,6 +52,7 @@ export function SiteModelTextsCard({
   onSave,
   saving,
 }: SiteModelTextsCardProps) {
+  const { canEditSeo } = useSectionAccess();
   const [language, setLanguage] = useState<SiteModelLanguage>('uk');
   const [drafts, setDrafts] = useState<Partial<Record<SiteModelLanguage, SiteModelTextInput>>>({});
   const saved = siteModelText(model, language);
@@ -76,18 +79,20 @@ export function SiteModelTextsCard({
       </Tabs>
       <Stack spacing={2}>
         <CountedTextField
-          hint="Заголовок у пошуку Google"
+          hint={canEditSeo ? 'Заголовок у пошуку Google' : seoReadOnlyHint}
           label="SEO-заголовок"
           maxLength={siteModelTextLimits.seoTitle}
           onChange={(value) => update('seoTitle', value)}
+          readOnly={!canEditSeo}
           value={draft.seoTitle}
         />
         <CountedTextField
-          hint="Опис під заголовком у Google"
+          hint={canEditSeo ? 'Опис під заголовком у Google' : seoReadOnlyHint}
           label="SEO-опис"
           maxLength={siteModelTextLimits.seoDescription}
           multiline
           onChange={(value) => update('seoDescription', value)}
+          readOnly={!canEditSeo}
           value={draft.seoDescription}
         />
         <SearchPreview slug={model.slug} text={draft} />

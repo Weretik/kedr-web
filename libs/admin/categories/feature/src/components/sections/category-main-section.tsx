@@ -1,4 +1,5 @@
 import { CategoryMainView, CategorySiteNamesForm } from '@admin/categories/ui';
+import { useSectionAccess } from '@admin/shared/access';
 import { SectionCard, SlugEditForm } from '@admin/shared/ui';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import { Box, Button, Stack, Typography } from '@mui/material';
@@ -18,13 +19,14 @@ interface CategoryMainSectionProps {
   onNotice: (message: string) => void;
 }
 
-/** «Основне»: four columns to read; «Редагувати» turns it into the site names and address forms (spec 003 R-006). */
+/** «Основне»: four columns to read; «Редагувати» turns it into the site names form and, for «SEO-адмін», the address form (spec 003 R-006). */
 export function CategoryMainSection({
   canEdit,
   category,
   onNotice,
   path,
 }: CategoryMainSectionProps) {
+  const { canEditSeo } = useSectionAccess();
   const [editing, setEditing] = useState(false);
   const names = useCategorySiteNames(category, onNotice);
   const slug = useCategorySlugChange(category.id, onNotice);
@@ -72,18 +74,20 @@ export function CategoryMainSection({
               value={names.draft}
             />
           </Stack>
-          <Stack spacing={1}>
-            <Typography component="h3" variant="subtitle2">
-              Адреса на сайті
-            </Typography>
-            <SlugEditForm
-              currentSlug={category.slug}
-              error={slug.error}
-              onSubmit={(input) => void slug.submit(input)}
-              pathPrefix={publicPathPrefix}
-              saving={slug.saving}
-            />
-          </Stack>
+          {canEditSeo ? (
+            <Stack spacing={1}>
+              <Typography component="h3" variant="subtitle2">
+                Адреса на сайті
+              </Typography>
+              <SlugEditForm
+                currentSlug={category.slug}
+                error={slug.error}
+                onSubmit={(input) => void slug.submit(input)}
+                pathPrefix={publicPathPrefix}
+                saving={slug.saving}
+              />
+            </Stack>
+          ) : null}
         </Box>
       ) : (
         <CategoryMainView category={category} path={path} pathPrefix={publicPathPrefix} />
