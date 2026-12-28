@@ -26,6 +26,7 @@ export interface ProductsGridColumnsOptions {
   basicFilters: boolean;
   /** Set on the site tabs: «Модель» replaces «Категорія». */
   onOpenModel?: (modelId: number) => void;
+  renderStock?: ProductsDataGridProps['renderStock'];
 }
 
 /** Static product columns plus the category path, boolean filter headers, and the actions column. */
@@ -39,6 +40,7 @@ export function useProductsGridColumns({
   onAddProduct,
   basicFilters,
   onOpenModel,
+  renderStock,
 }: ProductsGridColumnsOptions) {
   const theme = useTheme();
   const phone = useMediaQuery(theme.breakpoints.down('sm'));
@@ -80,6 +82,8 @@ export function useProductsGridColumns({
         if (column.field === 'stock') {
           return {
             ...column,
+            renderCell: ({ row, formattedValue }: GridRenderCellParams<AdminProductListItem>) =>
+              row.stock > 0 && renderStock ? renderStock(row) : formattedValue,
             renderHeader: () => (
               <ProductsBooleanFilterHeader
                 field="hasStock"
@@ -129,6 +133,7 @@ export function useProductsGridColumns({
       phone,
       basicFilters,
       onOpenModel,
+      renderStock,
     ],
   );
 }

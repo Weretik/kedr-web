@@ -112,6 +112,7 @@ const renderPage = (entry = '/orders/new?customerId=C1') =>
           element={
             <NewOrderPage
               CustomerPicker={({ value }) => <div>Клієнт {value}</div>}
+              useWarehouseStock={() => ({ syncedAt: null, failed: false, byProduct: new Map() })}
               CustomerPriceTypes={({ counterpartyId, usage }) => (
                 <div>
                   Типи цін {counterpartyId}: {JSON.stringify(usage)}

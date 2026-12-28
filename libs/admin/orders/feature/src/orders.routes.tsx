@@ -2,7 +2,7 @@ import { lazy } from 'react';
 
 import { OrderTables } from './components/order-tables';
 
-import type { PriceTypeUsage } from '@admin/orders/model';
+import type { OrderWarehouseStock, PriceTypeUsage } from '@admin/orders/model';
 import type { ComponentType } from 'react';
 import type { RouteObject } from 'react-router-dom';
 
@@ -18,10 +18,12 @@ export interface CustomerPriceTypesProps {
   usage: PriceTypeUsage;
 }
 export type CustomerPriceTypesComponent = ComponentType<CustomerPriceTypesProps>;
-/** Components the orders feature takes from the clients domain through the app. */
-export interface OrderCustomerSlots {
+/** What the orders feature takes from the clients and warehouses domains through the app. */
+export interface OrderSlots {
   CustomerPicker: CustomerPickerComponent;
   CustomerPriceTypes: CustomerPriceTypesComponent;
+  /** Stock by warehouse of the products of an order set; one request for all of them. */
+  useWarehouseStock: (productIds: readonly string[]) => OrderWarehouseStock;
 }
 const NewOrderPage = lazy(() => import('./pages/new-order-page'));
 const OrderDetailPage = lazy(() => import('./pages/order-detail-page'));
@@ -29,7 +31,7 @@ const DraftDetailPage = lazy(() => import('./pages/draft-detail-page'));
 const DraftEditPage = lazy(() => import('./pages/draft-edit-page'));
 const ProductPickerPage = lazy(() => import('./pages/product-picker-page'));
 
-export function createOrdersRoutes(slots: OrderCustomerSlots): RouteObject[] {
+export function createOrdersRoutes(slots: OrderSlots): RouteObject[] {
   return [
     { path: 'orders', element: <OrderTables prefix="orders" /> },
     { path: 'orders/new', element: <NewOrderPage {...slots} /> },

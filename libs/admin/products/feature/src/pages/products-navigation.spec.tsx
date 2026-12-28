@@ -303,13 +303,19 @@ describe('products navigation context', () => {
       <MemoryRouter initialEntries={['/catalog/cable']}>
         <Routes>
           <Route
-            element={<ProductDetailsPage renderStock={renderStock} />}
+            element={
+              <ProductDetailsPage
+                renderStock={renderStock}
+                renderStockAndPrices={(id) => <p>{`Ціни ${id}`}</p>}
+              />
+            }
             path="/catalog/:productSlug"
           />
         </Routes>
       </MemoryRouter>,
     );
 
+    expect(screen.getByText(/^Ціни \d+$/u)).toBeTruthy();
     expect(screen.getByText(/^Склад товару \d+$/u)).toBeTruthy();
   });
 

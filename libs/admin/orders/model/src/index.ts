@@ -38,3 +38,4 @@ export { positionsLabel } from './mappers/positions-label';
 export { orderCommentMaxLength } from './entities/orders-model';
 export { priceTypeSummary, priceTypeUsage } from './mappers/price-type-usage';
 export type { PriceTypeUsage } from './mappers/price-type-usage';
+export type { LineWarehouse, OrderWarehouseStock } from './entities/order-warehouse-stock';

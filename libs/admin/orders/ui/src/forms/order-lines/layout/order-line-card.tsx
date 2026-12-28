@@ -5,6 +5,7 @@ import { isProblemLine, problemBackground } from './order-line-row';
 import { OrderLineProduct } from '../fields/order-line-product';
 import { OrderLineQuantity } from '../fields/order-line-quantity';
 import { lineMoney, OrderLineUnitPrice } from '../fields/order-line-unit-price';
+import { OrderLineWarehouses } from '../fields/order-line-warehouses';
 import { PriceAdjustmentField } from '../fields/price-adjustment-field';
 
 import type { OrderLineActions } from './order-line-row';
@@ -27,6 +28,7 @@ function Cell({ label, children }: { label: string; children: ReactNode }) {
  */
 export function OrderLineCard({
   line,
+  warehouses = [],
   disabled,
   onQuantity,
   onAdjustment,
@@ -47,6 +49,7 @@ export function OrderLineCard({
       <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <OrderLineProduct line={line} />
+          <OrderLineWarehouses warehouses={warehouses} />
         </Box>
         <IconButton
           aria-label={`Видалити товар ${line.productId}`}

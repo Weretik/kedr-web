@@ -41,6 +41,7 @@ export function ProductsDataGrid({
   basicFilters = false,
   sortable = true,
   onOpenModel,
+  renderStock,
 }: ProductsDataGridProps) {
   const [panelAnchor, setPanelAnchor] = useState<HTMLDivElement | null>(null);
   const panelWidth = usePanelWidth(panelAnchor);
@@ -54,6 +55,7 @@ export function ProductsDataGrid({
     onAddProduct,
     basicFilters,
     onOpenModel,
+    renderStock,
   });
   const paginationModel: GridPaginationModel = { page, pageSize };
   const noRowsOverlay = errorMessage

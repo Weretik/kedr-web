@@ -13,6 +13,7 @@ import { useProductsListData } from '../hooks/list/use-products-list-data';
 import { useProductsListState } from '../hooks/list/use-products-list-state';
 import { addProductFeedback } from '../model/add-product-feedback';
 import { toProductsGridFilterModel } from '../model/products-grid-filters';
+import { productsListEmptyMessages } from '../model/products-url-state';
 
 import type { AddProductFeedback } from '../model/add-product-feedback';
 import type { ProductsListMode } from '../model/products-url-state';
@@ -20,23 +21,19 @@ import type { AddProductResult } from '../products.routes';
 import type { AdminProductListItem } from '@admin/products/model';
 import type { ReactNode } from 'react';
 
-const emptyMessages: Partial<Record<ProductsListMode, string>> = {
-  missing: 'Товарів без фото немає.',
-  site: 'Товарів на сайті немає.',
-  siteMissing: 'Товарів на сайті без фото немає.',
-};
-
 export function ProductsPage({
   canEditSite = false,
   canSeeDeleted = false,
   listActions,
   onAddProduct,
+  renderStock,
 }: {
   canEditSite?: boolean;
   canSeeDeleted?: boolean;
   /** Header actions another feature gives through the app, such as «Завантажити роздрібні ціни». */
   listActions?: ReactNode;
   onAddProduct?: (productId: number) => AddProductResult;
+  renderStock?: (product: AdminProductListItem) => ReactNode;
 }) {
   const navigate = useNavigate();
   const [feedback, setFeedback] = useState<AddProductFeedback | null>(null);
@@ -107,7 +104,7 @@ export function ProductsPage({
             onOpenModel={mode === 'site' || mode === 'siteMissing' ? openModel : undefined}
             booleanFilters={currentQuery}
             filterModel={toProductsGridFilterModel(currentQuery, basicFilters)}
-            emptyMessage={emptyMessages[mode]}
+            emptyMessage={productsListEmptyMessages[mode]}
             errorMessage={activeQuery.isError ? 'Не вдалося завантажити товари.' : undefined}
             loading={activeQuery.isLoading || activeQuery.isFetching}
             onFilterChange={list.changeFilters}
@@ -125,6 +122,7 @@ export function ProductsPage({
                 ? (product) => setFeedback(addProductFeedback(onAddProduct(product.id)))
                 : undefined
             }
+            renderStock={renderStock}
             page={currentQuery.page - 1}
             pageSize={currentQuery.pageSize}
             rowCount={rowCount}

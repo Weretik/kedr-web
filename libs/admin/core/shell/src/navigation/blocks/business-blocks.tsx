@@ -11,6 +11,7 @@ import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
 import TuneOutlinedIcon from '@mui/icons-material/TuneOutlined';
+import WarehouseOutlinedIcon from '@mui/icons-material/WarehouseOutlined';
 
 import type { NavigationGroup } from '../menu/navigation-item';
 
@@ -88,6 +89,12 @@ export const businessBlocks: NavigationGroup[] = [
         label: 'Типи цін',
         permission: 'catalog.price-types:view',
         to: '/price-types',
+      },
+      {
+        icon: <WarehouseOutlinedIcon />,
+        label: 'Склади',
+        permission: 'catalog.warehouses:view',
+        to: '/warehouses',
       },
       {
         icon: <PhotoLibraryOutlinedIcon />,

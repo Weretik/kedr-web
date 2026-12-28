@@ -1,6 +1,7 @@
 import { useSectionAccess } from '@admin/shared/access';
 import { lazy } from 'react';
 
+import type { AdminProductListItem } from '@admin/products/model';
 import type { ReactNode } from 'react';
 import type { RouteObject } from 'react-router-dom';
 
@@ -14,6 +15,10 @@ export interface ProductsRouteOptions {
   useCanEditCatalog?: () => boolean;
   /** The product's site model block from the site models feature («Модель на сайті»). */
   renderSiteModel?: (productId: number) => ReactNode;
+  /** «Залишок» in the list with a look by warehouse, from the warehouses feature. */
+  renderListStock?: (product: AdminProductListItem) => ReactNode;
+  /** «Залишок по складах» and «Ціни» of the product card, from the warehouses and price types features. */
+  renderStockAndPrices?: (productId: number) => ReactNode;
   /** The product's block «Склад» from the stock reports (spec admin/reports/003 R-34). */
   renderStock?: (productId: number) => ReactNode;
   /** Header actions of «Каталог товарів» from other features («Завантажити роздрібні ціни»). */
@@ -24,6 +29,8 @@ export function createProductsRoutes({
   onAddProduct,
   useCanEditCatalog = () => false,
   renderSiteModel,
+  renderListStock,
+  renderStockAndPrices,
   renderStock,
   listActions,
 }: ProductsRouteOptions): RouteObject[] {
@@ -42,6 +49,7 @@ export function createProductsRoutes({
         canSeeDeleted={canEditCatalog}
         listActions={listActions}
         onAddProduct={onAddProduct}
+        renderStock={renderListStock}
       />
     );
   }
@@ -53,6 +61,7 @@ export function createProductsRoutes({
         onAddProduct={onAddProduct}
         renderSiteModel={renderSiteModel}
         renderStock={renderStock}
+        renderStockAndPrices={renderStockAndPrices}
       />
     );
   }
