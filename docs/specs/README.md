@@ -21,6 +21,7 @@
 - [Customer prices and per-unit discount/markup](admin/orders/003-customer-prices-and-adjustments/README.md)
 - [Price type currency and checkout split by currency](admin/orders/004-currency-split-checkout/README.md) — implemented 2026-11-30 with the «Типи цін» page; contract sync pending the KedrStore merge.
 - [Checkout product list and the customer's price types](admin/orders/005-checkout-product-list/README.md) — implemented 2026-11-30: variant A table, cards below 900 px, «Типи цін клієнта».
+- [Warehouses, stock by warehouse, all prices and 1C employees](admin/warehouses/001-warehouses-stock-and-employees/README.md) — implemented 2026-12-28 (backend KedrStore #329).
 - [Delivery date at checkout](admin/orders/006-delivery-date/README.md) — implemented 2026-12-28.
 - [Orders and drafts in customer details](admin/clients/002-customer-orders/README.md)
 - [Redesign: design system and shell](admin/redesign/001-design-system-and-shell/README.md)

@@ -16,6 +16,8 @@ import type {
 interface CreateStaffPanelProps {
   open: boolean;
   submitting: boolean;
+  /** Fills the form of a new user, for example from a 1C employee. */
+  initial?: Partial<CreateStaffAccountInput>;
   /** Server error to show above the form. */
   error: string | null;
   /** Accounts found for the «З бази» search. */
@@ -37,6 +39,7 @@ export function CreateStaffPanel({
   candidates = [],
   candidatesLoading = false,
   error,
+  initial,
   onCandidateSearch,
   onClose,
   onGrant,
@@ -47,7 +50,7 @@ export function CreateStaffPanel({
   submitting,
 }: CreateStaffPanelProps) {
   const { candidate, changeMode, close, fieldErrors, input, mode, pickCandidate, submit, update } =
-    useCreateStaffForm({ onClose, onGrant, onModeChange, onSubmit });
+    useCreateStaffForm({ initial, onClose, onGrant, onModeChange, onSubmit });
   const canPickExisting = Boolean(onGrant && onCandidateSearch);
 
   const submitLabel = mode === 'existing' ? 'Надати доступ' : 'Створити';

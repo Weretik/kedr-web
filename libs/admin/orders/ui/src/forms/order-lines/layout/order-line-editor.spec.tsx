@@ -4,7 +4,12 @@ import { useState } from 'react';
 
 import { OrderLineEditor } from './order-line-editor';
 
-import type { CatalogLineInfo, CustomerPrice, OrderInputLine } from '@admin/orders/model';
+import type {
+  CatalogLineInfo,
+  CustomerPrice,
+  OrderInputLine,
+  OrderWarehouseStock,
+} from '@admin/orders/model';
 
 const catalogLines: CatalogLineInfo[] = [
   { productId: 'P1', productName: 'Ручка', unitPrice: 10, stock: 40 },
@@ -28,10 +33,12 @@ function Editor({
   initial,
   customerPrices,
   hasCustomer = true,
+  warehouseStock,
 }: {
   initial: OrderInputLine[];
   customerPrices?: Record<string, CustomerPrice>;
   hasCustomer?: boolean;
+  warehouseStock?: OrderWarehouseStock;
 }) {
   const [lines, setLines] = useState(initial);
   const pricing = lines.map((line) =>
@@ -43,6 +50,7 @@ function Editor({
       lines={lines}
       onChange={setLines}
       pricing={pricing}
+      warehouseStock={warehouseStock}
     />
   );
 }
@@ -200,6 +208,53 @@ describe('OrderLineEditor', () => {
     const rows = screen.getAllByRole('row').map((row) => plain(row.textContent));
     expect(rows[1]).toBe('Без ціни · 1 позиція · немає ціни в *ОПТ $');
     expect(rows[3]).toMatch(/^₴ Гривня · 1 позиція · ОПТ ГРН485,00 ₴$/);
+  });
+
+  it('shows under a product where it is, and nothing under a product without stock', () => {
+    render(
+      <Editor
+        hasCustomer={false}
+        initial={[
+          { productId: 'P1', quantity: 1 },
+          { productId: 'P2', quantity: 1 },
+        ]}
+        warehouseStock={{
+          syncedAt: '2026-12-28T11:00:00Z',
+          failed: false,
+          byProduct: new Map([
+            [
+              'P1',
+              [
+                { id: '3', name: 'Новый-Склад', quantity: 30 },
+                { id: '4', name: 'Склад Космос', quantity: 10 },
+              ],
+            ],
+          ]),
+        }}
+      />,
+    );
+
+    const [list, ...others] = screen.getAllByRole('list', { name: 'Залишок по складах' });
+    expect(others).toEqual([]);
+    expect(
+      within(list)
+        .getAllByRole('listitem')
+        .map((item) => item.textContent),
+    ).toEqual(['Новый-Склад 30', 'Склад Космос 10']);
+    expect(screen.getByText(/^Залишки з 1С: /)).toBeTruthy();
+  });
+
+  it('says that the stock by warehouse did not load, and keeps the order usable', () => {
+    render(
+      <Editor
+        hasCustomer={false}
+        initial={[{ productId: 'P1', quantity: 1 }]}
+        warehouseStock={{ syncedAt: null, failed: true, byProduct: new Map() }}
+      />,
+    );
+
+    expect(screen.getByText('Залишки по складах не завантажились')).toBeTruthy();
+    expect(screen.getByText('Ручка')).toBeTruthy();
   });
 
   it('shows cards instead of the table below 900 px', () => {

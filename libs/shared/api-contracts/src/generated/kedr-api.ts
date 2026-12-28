@@ -822,6 +822,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/products/{productId}/prices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get every price of a product
+         * @description Spec catalog/017 WS-08. One row for each price type that has a price, by type code, each in its own currency. The purchase price (`Catalog:Pricing:PurchasePriceTypeId`) is left out unless the caller has `extra.purchase-prices`.
+         */
+        get: operations["getAdminProductPrices"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/products/{id}/slug": {
         parameters: {
             query?: never;
@@ -1404,6 +1424,66 @@ export interface paths {
          * @description A PDF (checked by content) up to 20 MB. Nothing on the site changes: send `fileId` with the save of the model's documents.
          */
         post: operations["uploadAdminSiteModelDocumentFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/warehouses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the 1C warehouses with our descriptions
+         * @description Spec catalog/017. The warehouses 1C has now, by name, with the description staff wrote and the number of products each holds; about twenty rows, no paging.
+         */
+        get: operations["getAdminWarehouses"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/warehouses/{warehouseId}/description": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set or clear a warehouse's description
+         * @description Spec catalog/017 WS-02. The description is ours: the 1C sync never changes it. 404 for a warehouse 1C no longer sends.
+         */
+        put: operations["setAdminWarehouseDescription"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/warehouse-stocks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the stock by warehouse of the given products
+         * @description Spec catalog/017 WS-06. `productIds` repeats, up to 200. Each asked product comes back once, with only the warehouses that hold it, the largest quantity first.
+         */
+        get: operations["getAdminProductWarehouseStocks"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3023,6 +3103,26 @@ export interface paths {
         };
         /** Get one active Sales customer */
         get: operations["getAdminCustomerById"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/one-c-employees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the 1C employees
+         * @description Spec sales/012. The employees 1C last sent, by name; some dozens of rows, no paging. They are not admin users.
+         */
+        get: operations["getAdminOneCEmployees"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4695,6 +4795,15 @@ export interface components {
             groupName: null | string;
             problems: components["schemas"]["AdminAttributeProblemDto"][];
         };
+        AdminProductPriceDto: {
+            /** Format: int32 */
+            priceTypeId: number;
+            priceTypeName: string;
+            /** Format: double */
+            amount: number;
+            currency: string;
+            isSitePrice: boolean;
+        };
         AdminProductReviewDto: {
             state: string;
             reasons: components["schemas"]["AdminAttributeProblemDto"][];
@@ -4761,6 +4870,18 @@ export interface components {
             /** Format: int32 */
             productCount: number;
             meanings: components["schemas"]["AdminCodeMeaningDto"][];
+        };
+        AdminWarehouseDto: {
+            id: string;
+            name: string;
+            description: null | string;
+            /** Format: int32 */
+            productCount: number;
+        };
+        AdminWarehouseListDto: {
+            /** Format: date-time */
+            syncedAt: null | string;
+            items: components["schemas"]["AdminWarehouseDto"][];
         };
         AdminWholesalePageResponse: {
             texts: components["schemas"]["WholesaleTextPayload"][];
@@ -5845,6 +5966,17 @@ export interface components {
             /** Format: double */
             turnover: number;
         };
+        OneCEmployeeItemDto: {
+            id: string;
+            name: string;
+            email: null | string;
+            phone: null | string;
+        };
+        OneCEmployeeListDto: {
+            /** Format: date-time */
+            syncedAt: null | string;
+            items: components["schemas"]["OneCEmployeeItemDto"][];
+        };
         OverboughtRowDto: {
             code: string;
             name: string;
@@ -6057,6 +6189,16 @@ export interface components {
         };
         /** @enum {string} */
         ProductSort: "IdAsc" | "IdDesc" | "NameAsc" | "NameDesc" | "PriceAsc" | "PriceDesc" | "CategoryAsc" | "CategoryDesc" | "AvailabilityThenName";
+        ProductWarehouseStockDto: {
+            /** Format: int32 */
+            productId: number;
+            warehouses: components["schemas"]["WarehouseQuantityDto"][];
+        };
+        ProductWarehouseStocksDto: {
+            /** Format: date-time */
+            syncedAt: null | string;
+            items: components["schemas"]["ProductWarehouseStockDto"][];
+        };
         ProfileResponse: {
             /** Format: uuid */
             id: string;
@@ -6722,6 +6864,9 @@ export interface components {
             name: null | string;
             code: null | string;
             notProduct: null | boolean;
+        };
+        SetAdminWarehouseDescriptionRequest: {
+            description: null | string;
         };
         SetCategoryAttributeFilterRequest: {
             /** Format: int32 */
@@ -7615,6 +7760,12 @@ export interface components {
         };
         /** @enum {integer} */
         ValidationSeverity: 0 | 1 | 2;
+        WarehouseQuantityDto: {
+            warehouseId: string;
+            warehouseName: string;
+            /** Format: double */
+            quantity: number;
+        };
         WholesaleFaqPayload: {
             question: string;
             answer: string;
@@ -10225,6 +10376,55 @@ export interface operations {
             };
         };
     };
+    getAdminProductPrices: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                productId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminProductPriceDto"][];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
     changeAdminProductSlug: {
         parameters: {
             query?: never;
@@ -11819,6 +12019,126 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    getAdminWarehouses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminWarehouseListDto"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    setAdminWarehouseDescription: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                warehouseId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetAdminWarehouseDescriptionRequest"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminProductWarehouseStocks: {
+        parameters: {
+            query: {
+                productIds: number[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductWarehouseStocksDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
             };
         };
     };
@@ -16044,6 +16364,35 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    getAdminOneCEmployees: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OneCEmployeeListDto"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

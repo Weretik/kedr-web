@@ -193,6 +193,16 @@
       "@admin/retail-prices/data-access": ["./libs/admin/retail-prices/data-access/src/index.ts"],
       "@admin/retail-prices/feature": ["./libs/admin/retail-prices/feature/src/index.ts"],
       "@admin/shared/money": ["./libs/admin/shared/money/src/index.ts"],
+      "@admin/warehouses/model": ["./libs/admin/warehouses/model/src/index.ts"],
+      "@admin/warehouses/data-access": ["./libs/admin/warehouses/data-access/src/index.ts"],
+      "@admin/warehouses/ui": ["./libs/admin/warehouses/ui/src/index.ts"],
+      "@admin/warehouses/feature": ["./libs/admin/warehouses/feature/src/index.ts"],
+      "@admin/one-c-employees/model": ["./libs/admin/one-c-employees/model/src/index.ts"],
+      "@admin/one-c-employees/data-access": [
+        "./libs/admin/one-c-employees/data-access/src/index.ts"
+      ],
+      "@admin/one-c-employees/ui": ["./libs/admin/one-c-employees/ui/src/index.ts"],
+      "@admin/one-c-employees/feature": ["./libs/admin/one-c-employees/feature/src/index.ts"],
       "@admin/price-types/model": ["./libs/admin/price-types/model/src/index.ts"],
       "@admin/price-types/data-access": ["./libs/admin/price-types/data-access/src/index.ts"],
       "@admin/price-types/ui": ["./libs/admin/price-types/ui/src/index.ts"],

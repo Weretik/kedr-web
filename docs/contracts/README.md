@@ -56,6 +56,7 @@ To consume a new or changed operation: merge the backend change, run `contracts:
   - [Products without a photo](catalog/missing-photo-products.md)
   - [Admin retail prices from a file](catalog/admin-retail-prices.md)
   - [Admin price types](catalog/admin-price-types.md)
+  - [Admin warehouses, stock and product prices](catalog/admin-warehouses.md)
   - [Admin categories](catalog/admin-categories.md)
   - [Quick order](catalog/quick-order.md)
 - Media:
@@ -71,6 +72,7 @@ To consume a new or changed operation: merge the backend change, run `contracts:
 - Reports:
   - [Admin sales reports](reports/admin-sales-reports.md)
   - [Admin order workspace](sales/admin-order-workspace.md)
+  - [Admin 1C employees](sales/admin-one-c-employees.md)
 
 A detailed consumer projection is needed only for operations with status `used`, `planned`, or `blocked`. For `not consumed`, OpenAPI and the registry row are sufficient; do not create a manual copy of a request/response schema without a frontend decision.
 

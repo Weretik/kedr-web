@@ -24,11 +24,13 @@ export function ProductDetailsPage({
   onAddProduct,
   renderSiteModel,
   renderStock,
+  renderStockAndPrices,
 }: {
   canEditSite?: boolean;
   onAddProduct?: (productId: number) => AddProductResult;
   renderSiteModel?: (productId: number) => ReactNode;
   renderStock?: (productId: number) => ReactNode;
+  renderStockAndPrices?: (productId: number) => ReactNode;
 }) {
   const { productSlug } = useParams();
   const location = useLocation();
@@ -101,6 +103,7 @@ export function ProductDetailsPage({
                 : undefined
             }
           />
+          {renderStockAndPrices?.(query.data.id)}
           {renderSiteModel?.(query.data.id)}
           {renderStock?.(query.data.id)}
           <PublicAddressCard pathPrefix={publicPathPrefix} slug={query.data.productSlug} />

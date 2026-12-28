@@ -8,9 +8,13 @@ import { Link as RouterLink, useParams } from 'react-router-dom';
 import { DetailHeader } from '../components/detail-header';
 import { useDraftEditForm } from '../hooks/editor/use-draft-edit-form';
 
-import type { OrderCustomerSlots } from '../orders.routes';
+import type { OrderSlots } from '../orders.routes';
 
-export function DraftEditPage({ CustomerPicker, CustomerPriceTypes }: OrderCustomerSlots) {
+export function DraftEditPage({
+  CustomerPicker,
+  CustomerPriceTypes,
+  useWarehouseStock,
+}: OrderSlots) {
   const id = Number(useParams<{ draftId: string }>().draftId);
   const valid = Number.isSafeInteger(id) && id > 0;
   const {
@@ -32,6 +36,7 @@ export function DraftEditPage({ CustomerPicker, CustomerPriceTypes }: OrderCusto
     saving,
     pickerPath,
   } = useDraftEditForm(id, valid);
+  const warehouseStock = useWarehouseStock(lines.map((line) => line.productId));
   return (
     <Stack component="section" spacing={3}>
       <DetailHeader title="Редагування чернетки" />
@@ -93,6 +98,7 @@ export function DraftEditPage({ CustomerPicker, CustomerPriceTypes }: OrderCusto
             hasCustomer={Boolean(customerId)}
             lines={lines}
             onChange={setLines}
+            warehouseStock={warehouseStock}
             pricing={pricing}
           />
           {totals.totals.length > 0 && (

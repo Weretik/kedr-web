@@ -11,16 +11,21 @@ import { useCheckout } from '../hooks/editor/use-checkout';
 import { getCurrentOrderCustomer } from '../state/current-order-customer';
 import { setCurrentOrderLines } from '../state/current-order-set';
 
-import type { OrderCustomerSlots } from '../orders.routes';
+import type { OrderSlots } from '../orders.routes';
 
 /**
  * Checkout: client (with the customer's price types) and products on the left, a sticky «Підсумок»
  * on the right from xl (1536 px); below xl the summary goes under the products so the names get the width.
  */
-export function NewOrderPage({ CustomerPicker, CustomerPriceTypes }: OrderCustomerSlots) {
+export function NewOrderPage({
+  CustomerPicker,
+  CustomerPriceTypes,
+  useWarehouseStock,
+}: OrderSlots) {
   const [params] = useSearchParams();
   const checkout = useCheckout(params.get('customerId') ?? getCurrentOrderCustomer());
   const { order, draft, summary } = checkout;
+  const warehouseStock = useWarehouseStock(checkout.pricing.map((line) => line.productId));
   return (
     <Stack component="section" spacing={3}>
       <AdminPageHeader
@@ -69,6 +74,7 @@ export function NewOrderPage({ CustomerPicker, CustomerPriceTypes }: OrderCustom
             hasCustomer={checkout.hasCustomer}
             lines={checkout.current.lines}
             onChange={setCurrentOrderLines}
+            warehouseStock={warehouseStock}
             pricing={checkout.pricing}
           />
           {checkout.catalogFailed && (

@@ -8,13 +8,16 @@ import { lineErrorsId, OrderLineErrors } from '../fields/order-line-errors';
 import { OrderLineProduct } from '../fields/order-line-product';
 import { OrderLineQuantity } from '../fields/order-line-quantity';
 import { lineMoney, OrderLineUnitPrice } from '../fields/order-line-unit-price';
+import { OrderLineWarehouses } from '../fields/order-line-warehouses';
 import { PriceAdjustmentField } from '../fields/price-adjustment-field';
 
-import type { LinePricing } from '@admin/orders/model';
+import type { LinePricing, LineWarehouse } from '@admin/orders/model';
 import type { Theme } from '@mui/material';
 
 export interface OrderLineActions {
   line: LinePricing;
+  /** The warehouses that hold the product. */
+  warehouses?: readonly LineWarehouse[];
   disabled?: boolean;
   onQuantity: (quantity: number) => void;
   onAdjustment: (value: number) => void;
@@ -30,6 +33,7 @@ export const problemBackground = (theme: Theme) =>
 /** Variant A: the product takes the free width; numbers sit in narrow columns. */
 export function OrderLineRow({
   line,
+  warehouses = [],
   disabled,
   onQuantity,
   onAdjustment,
@@ -47,6 +51,7 @@ export function OrderLineRow({
     >
       <TableCell sx={{ verticalAlign: 'top' }}>
         <OrderLineProduct line={line} />
+        <OrderLineWarehouses warehouses={warehouses} />
       </TableCell>
       <TableCell sx={{ verticalAlign: 'top' }}>
         <OrderLineQuantity

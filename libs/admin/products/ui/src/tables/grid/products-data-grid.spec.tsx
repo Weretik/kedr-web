@@ -77,6 +77,7 @@ describe('ProductsDataGrid responsive actions', () => {
         onRetry={() => undefined}
         onSortChange={() => undefined}
         onEditProduct={onEditProduct}
+        renderStock={({ id, stock }) => <button>{`${stock} по складах ${id}`}</button>}
         onViewProduct={onViewProduct}
         page={0}
         pageSize={20}
@@ -88,6 +89,7 @@ describe('ProductsDataGrid responsive actions', () => {
 
     expect(screen.getByRole('columnheader', { name: 'Ціна (роздріб)' })).toBeTruthy();
     expect(screen.getByRole('columnheader', { name: 'Дії' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '2 по складах 7' })).toBeTruthy();
     const searchInput = screen.getByPlaceholderText('Пошук товарів');
     expect(searchInput.getAttribute('aria-label')).toBe('Пошук товарів');
     expect(

@@ -9,6 +9,7 @@ import type {
   ProductsListSort,
 } from '@admin/products/model';
 import type { GridFilterModel } from '@mui/x-data-grid';
+import type { ReactNode } from 'react';
 
 /** Inputs of the products grid: server paging, sorting and filters. */
 export interface ProductsDataGridProps {
@@ -43,4 +44,6 @@ export interface ProductsDataGridProps {
   sortable?: boolean;
   /** «На сайті»: the «Модель» column (model ID as a link) replaces «Категорія». */
   onOpenModel?: (modelId: number) => void;
+  /** «Залишок» of a product in stock, such as a button that shows it by warehouse; a plain number without it. */
+  renderStock?: (product: AdminProductListItem) => ReactNode;
 }

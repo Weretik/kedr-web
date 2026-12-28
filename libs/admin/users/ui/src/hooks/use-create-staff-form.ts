@@ -20,6 +20,8 @@ const emptyInput: CreateStaffAccountInput = {
 };
 
 interface CreateStaffFormOptions {
+  /** Known values of the new user, such as the name and email of a 1C employee. */
+  initial?: Partial<CreateStaffAccountInput>;
   onClose: () => void;
   onSubmit: (input: CreateStaffAccountInput) => Promise<boolean>;
   onGrant?: (input: GrantStaffAccessInput) => Promise<boolean>;
@@ -28,13 +30,15 @@ interface CreateStaffFormOptions {
 
 /** The «Новий користувач» form: mode, values, the picked account, field errors, and submit. */
 export function useCreateStaffForm({
+  initial,
   onClose,
   onGrant,
   onModeChange,
   onSubmit,
 }: CreateStaffFormOptions) {
   const [mode, setMode] = useState<CreateStaffMode>('new');
-  const [input, setInput] = useState(emptyInput);
+  const startInput = { ...emptyInput, ...initial };
+  const [input, setInput] = useState(startInput);
   const [candidate, setCandidate] = useState<StaffCandidate | null>(null);
   const [fieldErrors, setFieldErrors] = useState<
     StaffAccountFieldErrors & GrantStaffAccessFieldErrors
@@ -56,7 +60,7 @@ export function useCreateStaffForm({
 
   const close = () => {
     setMode('new');
-    setInput(emptyInput);
+    setInput(startInput);
     setCandidate(null);
     setFieldErrors({});
     onClose();

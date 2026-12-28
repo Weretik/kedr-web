@@ -9,3 +9,14 @@ export const priceTypeSchema = z.object({
 });
 
 export const priceTypeListSchema = z.array(priceTypeSchema);
+
+/** Every price of one product, each in its own currency. */
+export const productPriceListSchema = z.array(
+  z.object({
+    priceTypeId: z.number().int().positive(),
+    priceTypeName: z.string(),
+    amount: z.number(),
+    currency: z.enum(currencies),
+    isSitePrice: z.boolean(),
+  }),
+);

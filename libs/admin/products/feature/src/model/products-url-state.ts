@@ -16,6 +16,13 @@ export interface ProductsUrlState {
 
 export type ProductsListMode = 'all' | 'missing' | 'site' | 'siteMissing' | 'deleted';
 
+/** What an empty list says in each mode; other modes use the grid's own text. */
+export const productsListEmptyMessages: Partial<Record<ProductsListMode, string>> = {
+  missing: 'Товарів без фото немає.',
+  site: 'Товарів на сайті немає.',
+  siteMissing: 'Товарів на сайті без фото немає.',
+};
+
 const listModes: readonly ProductsListMode[] = ['all', 'missing', 'site', 'siteMissing', 'deleted'];
 
 export function readProductsUrlState(params: URLSearchParams): ProductsUrlState {

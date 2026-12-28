@@ -77,6 +77,9 @@ describe('AdminNavigation by role', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Система' }));
 
     expect(screen.getByRole('link', { name: 'Користувачі' }).getAttribute('href')).toBe('/users');
+    expect(screen.getByRole('link', { name: 'Співробітники 1С' }).getAttribute('href')).toBe(
+      '/one-c-employees',
+    );
     expect(screen.getByRole('link', { name: 'Реквізити' }).getAttribute('href')).toBe(
       '/company-requisites',
     );
@@ -196,6 +199,7 @@ describe('AdminNavigation by role', () => {
       'Ознаки та фільтри',
       'Категорії',
       'Типи цін',
+      'Склади',
       'Медіа',
     ]);
     expect(screen.getByRole('link', { name: 'Типи цін' }).getAttribute('href')).toBe(

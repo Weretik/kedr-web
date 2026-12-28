@@ -10,6 +10,7 @@ import { documentsRoutes } from '@admin/documents/feature';
 import { galleryRoutes } from '@admin/gallery/feature';
 import { homeContentRoutes } from '@admin/home-content/feature';
 import { mediaRoutes } from '@admin/media/feature';
+import { createOneCEmployeesRoutes } from '@admin/one-c-employees/feature';
 import {
   addProductToCurrentOrder,
   createOrdersRoutes,
@@ -27,6 +28,7 @@ import { createSiteModelsRoutes, ProductSiteModelSection } from '@admin/site-mod
 import { siteOrdersRoutes } from '@admin/site-orders/feature';
 import { siteRedirectsRoutes } from '@admin/site-redirects/feature';
 import { createProfileRoutes, createUsersRoutes } from '@admin/users/feature';
+import { WarehouseStockButton, warehousesRoutes } from '@admin/warehouses/feature';
 import { wholesaleContentRoutes } from '@admin/wholesale-content/feature';
 import { createMyTasksRoutes, createWorkReportRoutes, MyTasksOverview } from '@admin/work/feature';
 import { useRoutes } from 'react-router-dom';
@@ -35,6 +37,8 @@ import { AdminShellRoute } from './admin-shell-route';
 import { guardSection } from './section-guard';
 import { CustomerPicker } from '../slots/customer-picker/customer-picker';
 import { CustomerPriceTypes } from '../slots/customer-price-types/customer-price-types';
+import { CreateUserPanel } from '../slots/one-c-employees/create-user-panel';
+import { useUserEmails } from '../slots/one-c-employees/use-user-emails';
 import {
   ProductStockSection,
   RetailPricesAction,
@@ -46,6 +50,8 @@ import {
   useSignedInUserId,
   useSignedInUserName,
 } from '../slots/session/use-session-permissions';
+import { ProductStockAndPrices } from '../slots/warehouse-stock/product-stock-and-prices';
+import { useOrderWarehouseStock } from '../slots/warehouse-stock/use-order-warehouse-stock';
 import { useStaffMembers, useWorkAssignees } from '../slots/work/use-staff-members';
 
 const usersRoutes = createUsersRoutes({ useCurrentUserId: useSignedInUserId });
@@ -70,6 +76,7 @@ const clientsRoutes = createClientsRoutes({
   ),
 });
 const workReportRoutes = createWorkReportRoutes({ useStaffMembers });
+const oneCEmployeesRoutes = createOneCEmployeesRoutes({ CreateUserPanel, useUserEmails });
 const myTasksRoutes = createMyTasksRoutes({ useAssignees: useWorkAssignees });
 
 export function AppRouter() {
@@ -87,6 +94,10 @@ export function AppRouter() {
           createProductsRoutes({
             onAddProduct: (productId) => addProductToCurrentOrder(String(productId)),
             renderSiteModel: (productId) => <ProductSiteModelSection productId={productId} />,
+            renderListStock: ({ id, nameUk, stock }) => (
+              <WarehouseStockButton productId={id} productName={nameUk} stock={stock} />
+            ),
+            renderStockAndPrices: (productId) => <ProductStockAndPrices productId={productId} />,
             renderStock: (productId) => <ProductStockSection productId={productId} />,
             listActions: <RetailPricesAction />,
             useCanEditCatalog,
@@ -95,10 +106,15 @@ export function AppRouter() {
         guardSection('catalog.categories', categoriesRoutes),
         guardSection('catalog.showcase', siteModelsRoutes),
         guardSection('catalog.price-types', priceTypesRoutes),
+        guardSection('catalog.warehouses', warehousesRoutes),
         guardSection('catalog.media', mediaRoutes),
         guardSection(
           ['sales.orders', 'sales.history'],
-          createOrdersRoutes({ CustomerPicker, CustomerPriceTypes }),
+          createOrdersRoutes({
+            CustomerPicker,
+            CustomerPriceTypes,
+            useWarehouseStock: useOrderWarehouseStock,
+          }),
         ),
         guardSection('sales.site-orders', siteOrdersRoutes),
         guardSection('sales.customers', clientsRoutes),
@@ -116,6 +132,7 @@ export function AppRouter() {
         guardSection('reports.sales', reportsRoutes),
         guardSection('system.requisites', companyAdminRoutes),
         guardSection('system.users', usersRoutes),
+        guardSection('system.one-c-employees', oneCEmployeesRoutes),
         guardSection('system.roles', rolesRoutes),
         guardSection('system.work-report', workReportRoutes),
         guardSection('system.background-tasks', backgroundTasksRoutes),

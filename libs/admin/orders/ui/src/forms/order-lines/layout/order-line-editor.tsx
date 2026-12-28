@@ -15,14 +15,17 @@ import { Fragment } from 'react';
 import { OrderLineCard } from './order-line-card';
 import { OrderLineRow } from './order-line-row';
 import { orderLineColumnCount, OrderLinesTableHead } from './order-lines-table-head';
+import { OrderStockNote } from './order-stock-note';
 import { CurrencyGroupHeading, CurrencyGroupRow } from '../../../components/currency-group-row';
 
-import type { LinePricing, OrderInputLine } from '@admin/orders/model';
+import type { LinePricing, OrderInputLine, OrderWarehouseStock } from '@admin/orders/model';
 
 interface Props {
   lines: OrderInputLine[];
   /** Price, currency, price type, and stock of each line, in the order of `lines`. */
   pricing: LinePricing[];
+  /** Stock by warehouse, shown under each product. */
+  warehouseStock?: OrderWarehouseStock;
   hasCustomer?: boolean;
   /** Locks quantities, adjustments, and removal, for example while the order is being sent. */
   disabled?: boolean;
@@ -37,6 +40,7 @@ interface Props {
 export function OrderLineEditor({
   lines,
   pricing,
+  warehouseStock,
   hasCustomer = true,
   disabled = false,
   onChange,
@@ -48,6 +52,7 @@ export function OrderLineEditor({
     onChange(lines.map((item) => (item.productId === productId ? { ...item, ...change } : item)));
   const actions = (line: LinePricing) => ({
     line,
+    warehouses: warehouseStock?.byProduct.get(line.productId),
     disabled,
     onAdjustment: (priceAdjustment: number) => update(line.productId, { priceAdjustment }),
     onQuantity: (quantity: number) => {
@@ -61,7 +66,12 @@ export function OrderLineEditor({
     priceTypes: priceTypeSummary(group.lines),
   });
   return (
-    <SectionCard title="Товари">
+    <SectionCard
+      action={
+        warehouseStock && lines.length > 0 ? <OrderStockNote stock={warehouseStock} /> : undefined
+      }
+      title="Товари"
+    >
       {lines.length === 0 ? (
         <Alert severity="info">Товарів ще немає. Додайте їх на сторінці товарів.</Alert>
       ) : cards ? (

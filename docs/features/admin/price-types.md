@@ -6,6 +6,7 @@
 - The [page](../../../libs/admin/price-types/feature/src/pages/price-types-page.tsx) shows one Data Grid with ID, name from 1C, and the currency pill; no paging (about fifteen types) and no bulk selection.
 - The eye opens the [right panel](../../../libs/admin/price-types/ui/src/panels/price-type-panel.tsx) read-only with «Редагувати»; the pencil opens it in edit mode. The currency is a select (₴ Гривня / $ Долар); after a change the panel says what it does ([currencyChangeNote](../../../libs/admin/price-types/model/src/mappers/currency-change-note.ts)). «Зберегти» is locked while the request runs and when nothing changed.
 - The server refuses USD for the site retail type (409); the panel keeps its reason. A success closes the panel, reloads the list, and shows a notice.
+- [ProductPricesCard](../../../libs/admin/price-types/feature/src/components/product-prices-card.tsx) is the «Ціни» block of the [product card](products.md): every price type of the product, one column per currency, the site price marked ([SDD](../../specs/admin/warehouses/001-warehouses-stock-and-employees/README.md) R-004, [contract](../../contracts/catalog/admin-warehouses.md)).
 - The currency decides how [orders](orders.md) split: lines of a dollar type go to a separate dollar order.
 
 ## Architecture
@@ -27,12 +28,15 @@ flowchart LR
 ```text
 libs/admin/price-types/
 ├── model/src/entities/price-type.ts                      # PriceType, currency change
+├── model/src/{entities/product-price,mappers/price-columns}.ts # prices of one product by currency
 ├── model/src/mappers/currency-change-note.ts             # what a new currency changes
 ├── data-access/src/api/admin-price-types.api.ts          # list query, currency mutation, PriceTypes tag
 ├── data-access/src/{contracts,validators,mappers}/       # generated DTOs, zod schema, mapper
 ├── ui/src/tables/                                        # grid and columns (eye, pencil)
 ├── ui/src/panels/price-type-panel.tsx                    # view and edit modes
+├── ui/src/components/price-columns.tsx                   # «Ціни» columns
 └── feature/src/
+    ├── components/product-prices-card.tsx                # block of the product card
     ├── price-types.routes.tsx                            # route with the edit-right hook from the app
     ├── pages/price-types-page.tsx                        # list, panel, notice
     ├── hooks/use-price-type-panel.ts                     # open mode, save with pending lock, error, notice

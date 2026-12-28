@@ -9,6 +9,8 @@ libs/admin/
 ├── products/{feature,data-access,model,ui}/
 ├── categories/{feature,data-access,model,ui}/
 ├── price-types/{feature,data-access,model,ui}/
+├── warehouses/{feature,data-access,model,ui}/
+├── one-c-employees/{feature,data-access,model,ui}/
 ├── orders/{feature,data-access,model,ui}/
 ├── clients/{feature,data-access,model,ui}/
 ├── users/{feature,data-access,model,ui}/

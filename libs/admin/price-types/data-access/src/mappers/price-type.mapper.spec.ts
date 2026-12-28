@@ -1,4 +1,9 @@
-import { mapPriceType, mapPriceTypes, toSetCurrencyBody } from './price-type.mapper';
+import {
+  mapPriceType,
+  mapPriceTypes,
+  mapProductPrices,
+  toSetCurrencyBody,
+} from './price-type.mapper';
 
 describe('price type mappers', () => {
   it('keeps the server order of the price types with their currency', () => {
@@ -15,6 +20,21 @@ describe('price type mappers', () => {
 
   it('refuses an unknown currency', () => {
     expect(() => mapPriceType({ id: 1, name: 'EUR', currency: 'EUR' })).toThrow();
+  });
+
+  it('reads the prices of a product, each in its own currency', () => {
+    const prices = [
+      { priceTypeId: 1, priceTypeName: '*ОПТ $', amount: 7.2, currency: 'USD', isSitePrice: false },
+      {
+        priceTypeId: 11,
+        priceTypeName: 'Розница',
+        amount: 378,
+        currency: 'UAH',
+        isSitePrice: true,
+      },
+    ];
+    expect(mapProductPrices(prices)).toEqual(prices);
+    expect(() => mapProductPrices([{ ...prices[0], currency: 'EUR' }])).toThrow();
   });
 
   it('sends only the currency', () => {
