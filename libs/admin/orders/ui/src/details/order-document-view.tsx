@@ -13,6 +13,8 @@ interface Props {
   counterpartyId: string;
   reference: string;
   date: string;
+  /** Delivery day of an order, `YYYY-MM-DD`. */
+  deliveryDate?: string | null;
   note?: string | null;
   lines: PricedLine[];
   /** Totals per currency, hryvnias first; empty when pricing is unavailable. */
@@ -24,12 +26,14 @@ interface Props {
   linkedOrders?: readonly LinkedOrder[];
 }
 const dateFormat = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'medium', timeStyle: 'short' });
+const dayFormat = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'medium' });
 
 export function OrderDocumentView({
   customerName,
   counterpartyId,
   reference,
   date,
+  deliveryDate,
   note,
   lines,
   totals,
@@ -61,6 +65,12 @@ export function OrderDocumentView({
         <SectionCard eyebrow="Документ" title={reference}>
           <DetailFieldList columns={2}>
             <DetailField label="Дата" value={dateFormat.format(new Date(date))} />
+            {deliveryDate && (
+              <DetailField
+                label="Дата доставки"
+                value={dayFormat.format(new Date(`${deliveryDate}T00:00:00`))}
+              />
+            )}
             {siteOrder && <DetailField label="Замовлення з сайту" value={siteOrder} />}
             {linkedOrders.length > 0 && (
               <DetailField

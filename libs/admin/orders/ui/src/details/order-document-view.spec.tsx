@@ -24,6 +24,7 @@ describe('OrderDocumentView', () => {
         counterpartyId="C-1"
         customerName="ТОВ Кедр"
         date="2026-10-20T10:00:00Z"
+        deliveryDate="2026-10-25"
         lines={[line({})]}
         note="Терміново"
         reference="KD-1"
@@ -34,6 +35,7 @@ describe('OrderDocumentView', () => {
     expect(screen.getByRole('region', { name: 'ТОВ Кедр' }).textContent).toContain('C-1');
     const document = screen.getByRole('region', { name: 'KD-1' });
     expect(document.textContent).toContain('Терміново');
+    expect(document.textContent).toMatch(/Дата доставки25 жовт/);
     expect(plain(screen.getByRole('region', { name: 'Товари' }).textContent)).toMatch(
       /Разом48,00 ₴/,
     );

@@ -51,6 +51,7 @@ export function useCheckout(initialCustomerId: string) {
         calculating: quoting && quoted.loading,
         quoteReady: order.ready,
         quoteError,
+        deliveryDateInvalid: order.deliveryDateInvalid,
       }),
       commentMaxLength: orderCommentMaxLength,
     },
