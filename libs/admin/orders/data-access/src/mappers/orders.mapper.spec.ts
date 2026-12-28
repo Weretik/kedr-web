@@ -161,7 +161,9 @@ describe('Admin workspace runtime contract', () => {
         { productId: '7', productName: 'Товар', quantity: 3, amount: 150, priceAdjustment: -50 },
       ],
       linkedOrders: [{ orderId: 13, orderNumber: 'SO-13', currency: 'USD' }],
+      deliveryDate: '2026-12-30',
     });
+    expect(order.deliveryDate).toBe('2026-12-30');
     expect(order.adjustmentAmount).toBe(-150);
     expect(order.linkedOrders).toEqual([{ orderId: 13, orderNumber: 'SO-13', currency: 'USD' }]);
   });

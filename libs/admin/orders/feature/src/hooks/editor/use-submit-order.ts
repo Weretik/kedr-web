@@ -26,6 +26,7 @@ export function useSubmitOrder(
 ) {
   const navigate = useNavigate();
   const [comment, setComment] = useState('');
+  const [delivery, setDelivery] = useState({ date: '', invalid: false });
   const [confirm, setConfirm] = useState(false);
   const [error, setError] = useState('');
   const [changedQuote, setChangedQuote] = useState<{ key: string; quote: OrderQuote } | null>(null);
@@ -39,12 +40,13 @@ export function useSubmitOrder(
   const ready = Boolean(customerId && lines.length && quote && !loading);
 
   const submit = async () => {
-    if (!quote || !ready || state.isLoading) return;
+    if (!quote || !ready || delivery.invalid || state.isLoading) return;
     const request = {
       counterpartyId: customerId,
       lines,
       quoteFingerprint: quote.quoteFingerprint,
       comment: comment.trim() || undefined,
+      deliveryDate: delivery.date || undefined,
     };
     setConfirm(false);
     try {
@@ -74,6 +76,8 @@ export function useSubmitOrder(
   return {
     comment,
     setComment,
+    deliveryDateInvalid: delivery.invalid,
+    setDeliveryDate: (date: string, invalid: boolean) => setDelivery({ date, invalid }),
     confirm,
     setConfirm,
     error,

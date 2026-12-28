@@ -14,6 +14,7 @@ interface CheckoutState {
   quoteReady: boolean;
   /** Why the last calculation failed, in the manager's words. */
   quoteError: string | undefined;
+  deliveryDateInvalid: boolean;
 }
 
 const calculating: CheckoutBlocker = { reason: 'Розраховуємо актуальну суму…', calculating: true };
@@ -30,6 +31,7 @@ export function checkoutBlocker(state: CheckoutState): CheckoutBlocker | null {
     );
   const wrong = state.pricing.find((line) => line.issue);
   if (wrong) return problem(`«${wrong.productName}»: ${wrong.issue}`);
+  if (state.deliveryDateInvalid) return problem('Перевірте дату доставки.');
   if (state.calculating) return calculating;
   if (state.quoteError) return problem(state.quoteError);
   return state.quoteReady ? null : calculating;

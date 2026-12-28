@@ -39,6 +39,8 @@ interface CreateOrderArgs {
   lines: OrderInputLine[];
   quoteFingerprint: string;
   comment?: string;
+  /** `YYYY-MM-DD`; missing when the manager chose no day. */
+  deliveryDate?: string;
   idempotencyKey: string;
 }
 interface CreateDraftArgs {
@@ -109,6 +111,7 @@ export const ordersApi = baseApi.injectEndpoints({
             body: {
               ...body,
               comment: body.comment ?? null,
+              deliveryDate: body.deliveryDate ?? null,
               lines: toInputLines(lines),
             } satisfies CreateOrderBody,
             headers: { 'Idempotency-Key': idempotencyKey },

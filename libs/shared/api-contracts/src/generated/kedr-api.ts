@@ -7848,6 +7848,8 @@ export interface components {
             lines: components["schemas"]["WorkspaceInputLine"][];
             quoteFingerprint: string;
             comment: null | string;
+            /** Format: date */
+            deliveryDate?: null | string;
         };
         WorkspaceCurrencyTotal: {
             currency: string;
@@ -7975,6 +7977,8 @@ export interface components {
             /** Format: uuid */
             checkoutId: null | string;
             linkedOrders: components["schemas"]["WorkspaceLinkedOrder"][];
+            /** Format: date */
+            deliveryDate: null | string;
         };
         WorkspaceOrderListItem: {
             /** Format: int64 */

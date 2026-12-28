@@ -4,6 +4,8 @@ import {
 } from '@admin/orders/data-access';
 import { useGetAllAdminProductsQuery } from '@admin/products/data-access';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import dayjs from 'dayjs';
 import { MemoryRouter, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -213,6 +215,24 @@ describe('checkout', () => {
     );
     expect(create).toHaveBeenCalledTimes(1);
     expect(create.mock.calls[0][0]).toMatchObject({ comment: 'Нова пошта' });
+  });
+  it('sends the chosen delivery date, and no date when none was chosen', async () => {
+    create.mockReturnValue(created([[30, 'SO-30', 'UAH']]));
+    const day = dayjs().add(2, 'day');
+    const { unmount } = renderPage();
+    await userEvent.click(screen.getByRole('spinbutton', { name: 'День' }));
+    await userEvent.keyboard(day.format('DDMMYYYY'));
+    fireEvent.click(screen.getByRole('button', { name: 'Оформити замовлення' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Відправити' }));
+    await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
+    expect(create.mock.calls[0][0].deliveryDate).toBe(day.format('YYYY-MM-DD'));
+    unmount();
+
+    renderPage();
+    fireEvent.click(screen.getByRole('button', { name: 'Оформити замовлення' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Відправити' }));
+    await waitFor(() => expect(create).toHaveBeenCalledTimes(2));
+    expect(create.mock.calls[1][0].deliveryDate).toBeUndefined();
   });
   it('shows the customer price types with the lines each rule priced, and a highlighted catalog button', async () => {
     renderPage();

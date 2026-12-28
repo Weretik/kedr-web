@@ -25899,6 +25899,10 @@
           },
           "comment": {
             "type": ["null", "string"]
+          },
+          "deliveryDate": {
+            "type": ["null", "string"],
+            "format": "date"
           }
         }
       },
@@ -26219,7 +26223,8 @@
           "siteOrderNumber",
           "currency",
           "checkoutId",
-          "linkedOrders"
+          "linkedOrders",
+          "deliveryDate"
         ],
         "type": "object",
         "properties": {
@@ -26293,6 +26298,10 @@
             "items": {
               "$ref": "#/components/schemas/WorkspaceLinkedOrder"
             }
+          },
+          "deliveryDate": {
+            "type": ["null", "string"],
+            "format": "date"
           }
         }
       },

@@ -38,3 +38,7 @@ Every price type has a currency, `'UAH' | 'USD'` ([price types](../catalog/admin
 - Customer prices, quote lines and draft lines also return `priceTypeId`, `priceTypeName` and `priceTypeRuleCategoryId` (KedrStore spec sales/010 R-13): the customer's price type for the product and the category of the rule that chose it, `null` for the default type. A customer price names the type even without a price. The Admin parser treats the fields as optional.
 - Order list and detail: each order has `currency` and nullable `checkoutId`; the detail also has `linkedOrders: [{ orderId, orderNumber, currency }]`, the other orders of the same checkout. Overview `latestOrders` items have `currency`.
 - A discount may not take a unit price below 1 unit of the line's currency (1 ₴ or 1 $); the server message names the currency. The server appends «Гривнева заявка» or «Доларова заявка» (and the pair number for a split checkout) to the comment it sends to 1C, so it reserves 64 characters: the manager's comment is at most 936 characters.
+
+## Delivery date (2026-12-28)
+
+`createAdminWorkspaceOrder` takes an optional `deliveryDate` (`YYYY-MM-DD`, null when none; a past day answers 400), the same for every order of the checkout; the order detail returns it (KedrStore spec sales/011).
