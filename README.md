@@ -10,6 +10,9 @@ Frontend monorepo of the **Kedr** platform: a door hardware wholesaler's public 
 
 Live: [classkedr.com.ua](https://classkedr.com.ua). Managers work **about 25% faster** than with the previous tablet app.
 
+- About 100 orders a week
+- Site: Google PageSpeed 100 on phone and desktop, loads in under 2 seconds
+
 ## Applications
 
 | Application | Stack                                                       | Purpose                                                                                       |
