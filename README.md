@@ -11,7 +11,7 @@ Frontend monorepo of the **Kedr** platform for a company that sells door hardwar
 Live: [classkedr.com.ua](https://classkedr.com.ua). Managers work **about 25% faster** than with the previous tablet app.
 
 - About 100 orders a week
-- Site: Google PageSpeed 100 on phone and desktop, loads in under 2 seconds
+- Site: Google PageSpeed 100 on phone and desktop, loads in under 2 seconds: Next.js prerendered and cached pages, optimized images
 
 **What the apps do.** The system works every day and is actively growing.
 
